@@ -7,7 +7,7 @@ TypeScript + Vite 로 만든 Chrome Manifest V3 확장 두 개. Edge 에서도 �
 | **Dusk** | `dusk/` | 어떤 사이트든 다크 테마로 바꾼다. 사이트별 켜기/끄기, 밝기·대비 조절, 흰 화면 깜빡임 방지 | Ctrl+Shift+S 이 사이트 켜기/끄기 (설정 화면은 툴바 아이콘) |
 | **Inkline** | `inkline/` | 현재 탭에 펜·형광펜을 띄워 밑줄을 긋는다 | Ctrl+Shift+X (툴바 아이콘도 같음) |
 
-Inkline 을 켠 뒤: 1~3 도구 변경(펜·형광펜·지우개), Q~R 색 변경, Shift 를 누른 채 그으면 직선, Ctrl+Z 되돌리기, Esc 모두 지우기(선이 없으면 끄기).
+Inkline 을 켠 뒤: `1~3` 도구 변경(펜·형광펜·지우개), `Q~R` 색 변경, Shift 를 누른 채 그으면 직선, Ctrl+Z 되돌리기, Esc 모두 지우기(선이 없으면 끄기).
 
 ## 설치
 
