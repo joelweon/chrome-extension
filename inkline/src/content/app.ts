@@ -38,7 +38,8 @@ export class Inkline {
   private dark = false;
   private readonly strokes = new Set<Stroke>();
   private readonly history: Action[] = [];
-  private drawing: { pointerId: number; stroke: Stroke; straight: boolean } | null = null;
+  /** byButton: 오른쪽 버튼으로 시작한 선. Shift 와 무관하게 끝까지 직선 */
+  private drawing: { pointerId: number; stroke: Stroke; straight: boolean; byButton: boolean } | null = null;
   private erasing: { pointerId: number; last: Point; removed: Stroke[] } | null = null;
 
   constructor(readonly build: string) {
@@ -55,6 +56,8 @@ export class Inkline {
     s.addEventListener('pointerup', this.onUp);
     s.addEventListener('pointercancel', this.onUp);
     s.addEventListener('lostpointercapture', this.onUp);
+    // 오른쪽 버튼 직선을 긋고 뗄 때 페이지 메뉴가 뜨지 않게
+    s.addEventListener('contextmenu', (e) => e.preventDefault());
     void loadSettings().then((loaded) => {
       this.settings = loaded;
       this.render();
@@ -129,7 +132,8 @@ export class Inkline {
   }
 
   private readonly onDown = (e: PointerEvent): void => {
-    if (e.button !== 0 || this.drawing || this.erasing) return;
+    // 왼쪽: 보통 긋기(Shift 면 직선), 오른쪽: 직선. 지우개는 둘 다 지우기
+    if ((e.button !== 0 && e.button !== 2) || this.drawing || this.erasing) return;
     e.preventDefault();
     this.toolbar.surface.setPointerCapture(e.pointerId);
     const [p] = this.toPoints(e);
@@ -142,14 +146,15 @@ export class Inkline {
     const width = WIDTH[tool];
     const color = colorOf(swatchOf(tool, this.settings.colors[tool]), this.dark);
     const stroke: Stroke = { tool, width, points: [p], el: this.layer.createPath(tool, color, width) };
-    this.drawing = { pointerId: e.pointerId, stroke, straight: e.shiftKey };
+    const byButton = e.button === 2;
+    this.drawing = { pointerId: e.pointerId, stroke, straight: byButton || e.shiftKey, byButton };
     this.redraw();
   };
 
   private readonly onMove = (e: PointerEvent): void => {
     if (this.drawing?.pointerId === e.pointerId) {
       for (const p of this.toPoints(e)) addPoint(this.drawing.stroke.points, p);
-      this.drawing.straight = e.shiftKey;
+      this.drawing.straight = this.drawing.byButton || e.shiftKey;
       this.redraw();
     } else if (this.erasing?.pointerId === e.pointerId) {
       for (const p of this.toPoints(e)) {
@@ -161,7 +166,7 @@ export class Inkline {
 
   private readonly onUp = (e: PointerEvent): void => {
     if (this.drawing?.pointerId === e.pointerId) {
-      if (e.type === 'pointerup') this.drawing.straight = e.shiftKey;
+      if (e.type === 'pointerup') this.drawing.straight = this.drawing.byButton || e.shiftKey;
       this.finishStroke();
     } else if (this.erasing?.pointerId === e.pointerId) {
       const { removed } = this.erasing;
@@ -171,7 +176,7 @@ export class Inkline {
     }
   };
 
-  /** Shift 를 누르고 있으면 시작점→현재 점 직선 (수평·수직 근처는 반듯하게) */
+  /** Shift 를 누르고 있거나 오른쪽 버튼으로 그으면 시작점→현재 점 직선 (수평·수직 근처는 반듯하게) */
   private shownPoints(): Point[] {
     const { stroke, straight } = this.drawing!;
     const pts = stroke.points;

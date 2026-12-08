@@ -158,8 +158,8 @@ export class Toolbar {
     this.enableDrag(grip);
 
     const tools: [Tool, string][] = [
-      ['pen', '펜 · 도구 변경 (1) · Shift 를 누른 채 그으면 직선'],
-      ['highlighter', '형광펜 · 도구 변경 (2) · Shift 를 누른 채 그으면 직선'],
+      ['pen', '펜 · 도구 변경 (1) · Shift 나 오른쪽 버튼을 누른 채 그으면 직선'],
+      ['highlighter', '형광펜 · 도구 변경 (2) · Shift 나 오른쪽 버튼을 누른 채 그으면 직선'],
       ['eraser', '지우개 · 도구 변경 (3) · 닿은 선을 지운다'],
     ];
     for (const [t, title] of tools) this.toolButtons.set(t, button(t, title, ICONS[t], () => on.tool(t)));

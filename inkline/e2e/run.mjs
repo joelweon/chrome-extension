@@ -174,16 +174,16 @@ async function waitFor(page, pred, ms = 3000) {
   return s;
 }
 
-async function drag(page, from, to, { steps = 20, shift = false, wobble = 0 } = {}) {
+async function drag(page, from, to, { steps = 20, shift = false, wobble = 0, button = 'left' } = {}) {
   if (shift) await page.keyboard.down('Shift');
   await page.mouse.move(from.x, from.y);
-  await page.mouse.down();
+  await page.mouse.down({ button });
   for (let i = 1; i <= steps; i++) {
     const t = i / steps;
     const dy = wobble ? Math.sin(t * Math.PI * 4) * wobble : 0;
     await page.mouse.move(from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t + dy);
   }
-  await page.mouse.up();
+  await page.mouse.up({ button });
   if (shift) await page.keyboard.up('Shift');
 }
 
@@ -272,6 +272,17 @@ try {
   const penPx = img.at(190, 200);
   check('펜 선 픽셀이 빨강', near(penPx, '#e5484d'), fmt(penPx));
   check('펜 선 밖은 그대로 흰색', near(img.at(190, 215), '#ffffff', 6), fmt(img.at(190, 215)));
+
+  // 오른쪽 버튼으로 그으면 Shift 없이도 반듯한 직선. 확인 뒤 Ctrl+Z 로 되돌린다
+  await drag(page, { x: 60, y: 260 }, { x: 320, y: 266 }, { button: 'right', wobble: 5 });
+  s = await state(page);
+  const pens = (await inspect(page)).pens;
+  const rd = attr(pens[pens.length - 1], 'd');
+  const rys = [...rd.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => Number(m[2]));
+  check('오른쪽 버튼으로 그으면 떨려도 반듯한 수평선', s.pens === 2 && /^M[\d. ]+L[\d. ]+$/.test(rd) && new Set(rys).size === 1, rd);
+  await page.keyboard.press('Control+z');
+  s = await state(page);
+  check('오른쪽 버튼 직선도 Ctrl+Z 로 되돌린다', s.pens === 1, `pens=${s.pens}`);
 
   // 형광펜: 2 키로 바꾸고 첫 단락 첫 줄 위를 Shift 직선으로 (손 떨림 섞어서)
   await page.keyboard.press('2');
