@@ -127,20 +127,26 @@
       "criteria": [
         "`npm run pack` 이 검사 경고 없이 끝난다",
         "`release/dusk-0.1.0.zip`, `release/inkline-0.1.0.zip` 이 있다",
-        "`npm run store-assets` 뒤 `release/store/{dusk,inkline}/{ko,en,ja,zh_CN}/screenshot-1.png` 가 모두 있다"
+        "`npm run store-assets` 뒤 `release/store/{dusk,inkline}/{ko,en,ja,zh_CN,zh_TW,es,de,fr,pt_BR}/screenshot-1-*.png` 가 있다"
       ],
       "blockedBy": [
         "EXT-1"
       ],
       "reporter": "claude",
       "created": "2026-12-09T05:07:26.988Z",
-      "updated": "2026-12-09T05:25:31.634Z",
+      "updated": "2026-12-09T06:17:14.061Z",
       "comments": [
         {
           "id": "mxfopqpe8980",
           "author": "claude",
           "body": "다른 세션 진행 상황을 옮겨 적었다.\n\n결과\n- `npm run release -- <폴더> current` 로 `release/dusk-0.1.0.zip`·`release/inkline-0.1.0.zip` 을 12/9 14:18 에 다시 만들었다 (EXT-1·EXT-9 변경 포함, 커밋 전 작업 트리 기준)\n\n남은 일\n- 스크린샷(`npm run store-assets`)은 다시 찍지 않았다\n- 커밋(EXT-1) 뒤 한 번 더 `npm run release -- <폴더> current` 로 zip 을 만들면 커밋된 코드와 zip 이 같아진다",
           "created": "2026-12-09T05:25:31.634Z"
+        },
+        {
+          "id": "mxfpx6uk180e",
+          "author": "claude",
+          "body": "EXT-21 작업 중에 다시 만들었다.\n\n결과\n- `npm run store-assets` 로 8개 언어 스크린샷을 모두 새로 찍었다\n- `npm run pack` 으로 두 zip 을 다시 만들었다 (언어 8개, 검사 통과)\n\n남은 일\n- EXT-21 변경이 아직 커밋 전이다. 커밋한 뒤 zip 을 한 번 더 만들면 커밋과 zip 이 같아진다",
+          "created": "2026-12-09T05:59:18.764Z"
         }
       ]
     },
@@ -255,7 +261,7 @@
             "text": "올릴 파일: release/dusk-0.1.0.zip (Windows 탐색기에서 프로젝트 폴더 > release)"
           },
           {
-            "text": "스토어 등록정보 탭: 위쪽 언어 선택을 ko·en·ja·zh_CN 으로 바꿔 가며 상세 설명과 스크린샷(release/store/dusk/<언어>/)을 넣는다. 설명은 docs/STORE_LISTING.md 의 Dusk > 설명 절"
+            "text": "스토어 등록정보 탭: 위쪽 언어 선택을 ko·en·ja·zh_CN·zh_TW·es·de·fr·pt_BR 아홉 언어로 바꿔 가며 상세 설명과 스크린샷(release/store/dusk/<언어>/)을 넣는다. 설명은 docs/STORE_LISTING.md 의 Dusk > 설명 절"
           },
           {
             "text": "개인정보 보호 탭: STORE_LISTING.md 의 Dusk > 개인정보 보호 탭 절의 영어 문장을 넣는다. 개인정보처리방침 URL: https://github.com/joelweon/chrome-extension/blob/main/docs/privacy/dusk.md"
@@ -270,7 +276,7 @@
       },
       "reporter": "claude",
       "created": "2026-12-09T05:07:27.092Z",
-      "updated": "2026-12-09T05:07:27.092Z"
+      "updated": "2026-12-09T06:17:13.992Z"
     },
     {
       "key": "EXT-6",
@@ -311,7 +317,7 @@
             "text": "올릴 파일: release/inkline-0.1.0.zip (Windows 탐색기에서 프로젝트 폴더 > release)"
           },
           {
-            "text": "스토어 등록정보 탭: 위쪽 언어 선택을 ko·en·ja·zh_CN 으로 바꿔 가며 상세 설명과 스크린샷(release/store/inkline/<언어>/)을 넣는다. 설명은 docs/STORE_LISTING.md 의 Inkline > 설명 절"
+            "text": "스토어 등록정보 탭: 위쪽 언어 선택을 ko·en·ja·zh_CN·zh_TW·es·de·fr·pt_BR 아홉 언어로 바꿔 가며 상세 설명과 스크린샷(release/store/inkline/<언어>/)을 넣는다. 설명은 docs/STORE_LISTING.md 의 Inkline > 설명 절"
           },
           {
             "text": "개인정보 보호 탭: STORE_LISTING.md 의 Inkline > 개인정보 보호 탭 절의 영어 문장을 넣는다. 개인정보처리방침 URL: https://github.com/joelweon/chrome-extension/blob/main/docs/privacy/inkline.md"
@@ -326,7 +332,7 @@
       },
       "reporter": "claude",
       "created": "2026-12-09T05:07:27.129Z",
-      "updated": "2026-12-09T05:07:27.129Z"
+      "updated": "2026-12-09T06:17:14.027Z"
     },
     {
       "key": "EXT-7",
@@ -717,7 +723,7 @@
       "epic": "E5",
       "assignee": "me",
       "title": "영어·일본어·중국어 번역 검수 (선택)",
-      "desc": "확장 화면 문구와 스토어 설명의 영어·일본어·중국어 간체는 Claude 가 번역했다. 올리기 전에 원어민이나 번역 도구로 한 번 보면 좋다.",
+      "desc": "확장 화면 문구와 스토어 설명의 한국어 외 여덟 언어(영어·일본어·중국어 간체·중국어 번체·스페인어·독일어·프랑스어·포르투갈어 브라질)는 Claude 가 번역했다. 올리기 전에 원어민이나 번역 도구로 한 번 보면 좋다.",
       "labels": [
         "i18n",
         "store"
@@ -731,7 +737,7 @@
         "why": "스토어 설명은 그 언어 사용자에게 첫인상이다.",
         "steps": [
           {
-            "text": "스토어 설명: docs/STORE_LISTING.md 의 Dusk·Inkline > 설명 절 (en·ja·zh_CN)"
+            "text": "스토어 설명: docs/STORE_LISTING.md 의 Dusk·Inkline > 설명 절 (en·ja·zh_CN·zh_TW·es·de·fr·pt_BR)"
           },
           {
             "text": "확장 화면 문구: dusk/public/_locales/<언어>/messages.json, inkline/public/_locales/<언어>/messages.json"
@@ -743,7 +749,7 @@
       },
       "reporter": "claude",
       "created": "2026-12-09T05:25:31.708Z",
-      "updated": "2026-12-09T05:25:31.708Z"
+      "updated": "2026-12-09T06:17:14.120Z"
     },
     {
       "key": "EXT-20",
@@ -766,6 +772,118 @@
       "reporter": "claude",
       "created": "2026-12-09T05:25:31.750Z",
       "updated": "2026-12-09T05:25:31.750Z"
+    },
+    {
+      "key": "EXT-21",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "높음",
+      "points": 5,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "유럽 언어 4개 추가 (스페인어·독일어·프랑스어·포르투갈어 브라질)",
+      "desc": "첫 제출 전에 두 확장의 화면 문구·스토어 설명·스크린샷을 es·de·fr·pt_BR 로도 낸다. 지금 지원은 en·ko·ja·zh_CN.\n\n**하는 것**\n- `dusk`·`inkline` 의 `public/_locales/{es,de,fr,pt_BR}/messages.json`, `i18n.test.ts` 에 등록\n- `scripts/store-assets.mjs`·`scripts/store/text.json` 에 새 언어 데모 문구\n- `docs/STORE_LISTING.md` 상세 설명 4개 언어 추가",
+      "labels": [
+        "i18n",
+        "store"
+      ],
+      "criteria": [
+        "`npm test` 의 i18n 검사가 8개 언어 모두 통과 (키·자리표시자·이름 75자·설명 132자)",
+        "`npm run typecheck`, `npm run e2e` 통과",
+        "`npm run store-assets` 뒤 `release/store/{dusk,inkline}/{es,de,fr,pt_BR}/screenshot-1-*.png` 가 있다",
+        "`npm run pack` 검사 통과, zip 에 `_locales` 8개"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:50:07.901Z",
+      "updated": "2026-12-09T05:59:18.736Z",
+      "comments": [
+        {
+          "id": "mxfpx6r72b6a",
+          "author": "claude",
+          "body": "원인: 첫 제출 전에 유럽 대표 언어를 더하기로 했다 (스토어 검색·상세 페이지가 그 언어로 나오면 설치로 이어지기 쉽다)\n\n결과\n- 두 확장에 `_locales/{es,de,fr,pt_BR}` 추가: 8개 언어. 이름·요약·설정 화면·도구 막대·단축키 설명\n- `docs/STORE_LISTING.md` 에 두 확장 상세 설명 4개 언어 추가, 언어 목록 갱신\n- 스크린샷 데모 문구(`scripts/store/text.json`)와 `store-assets.mjs` 언어 표에 4개 언어\n- Inkline 키 판정을 자판 위치(`e.code`)에서 적힌 글자 우선으로 (`src/ink/keys.ts`)\n- README·CLAUDE.md 의 언어 목록 갱신\n\n효과\n- 스페인어·독일어·프랑스어·포르투갈어 사용자가 자기 언어로 스토어 설명과 확장 화면을 본다\n- 독일어(QWERTZ)·프랑스어(AZERTY) 자판에서 Ctrl+Z 되돌리기와 Q~R 색 키가 적힌 글자대로 동작한다\n\n테스트\n- `npm run typecheck` 오류 없음\n- `npm test` Dusk 166/166, Inkline 60/60 (8개 언어 i18n 검사, keys.test.ts 추가)\n- `npm run e2e` Dusk 110/110, Inkline 72/72\n- `npm run store-assets`: 8개 언어 스크린샷 생성, 독일어·프랑스어 설정 화면과 독일어 Inkline 은 눈으로 확인\n- `npm run pack`: 검사 통과, 두 zip 모두 언어 8개\n\n남은 일\n- 새 4개 언어는 원어민 검수 전 (EXT-19)\n- 커밋 안 함",
+          "created": "2026-12-09T05:59:18.643Z"
+        }
+      ],
+      "worklog": [
+        "W-11"
+      ]
+    },
+    {
+      "key": "EXT-22",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "번체 중국어(zh_TW) 추가",
+      "desc": "대만·홍콩 사용자는 간체(zh_CN)가 아니라 영어로 떨어진다(Chrome 은 zh_TW → zh → en 순으로 찾음). 두 확장의 화면 문구·스토어 설명·스크린샷을 번체(대만 용어)로도 낸다.",
+      "labels": [
+        "i18n",
+        "store"
+      ],
+      "criteria": [
+        "`npm test` 의 i18n 검사가 zh_TW 포함 9개 언어 통과",
+        "`npm run typecheck`, `npm run e2e` 통과",
+        "`release/store/{dusk,inkline}/zh_TW/screenshot-1-*.png` 가 있다",
+        "`npm run pack` 검사 통과, zip 에 `_locales/zh_TW`"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T06:11:56.884Z",
+      "updated": "2026-12-09T06:17:14.226Z",
+      "comments": [
+        {
+          "id": "mxfqk8mcbf9a",
+          "author": "claude",
+          "body": "원인: 대만·홍콩 사용자는 Chrome 이 zh_TW → zh → en 순으로 찾아 간체가 아니라 영어로 보였다\n\n결과\n- 두 확장에 `_locales/zh_TW` 추가 (대만 용어: 設定·快速鍵·擴充功能·分頁·重新整理·復原)\n- `docs/STORE_LISTING.md` 에 두 확장 번체 상세 설명, 스크린샷 데모 문구에 zh_TW, `store-assets.mjs` 언어 표에 zh_TW(TC 글꼴)\n- 사용자 요청으로 Dusk 스크린샷을 2장으로 줄임: 적용 전후 비교(1), 설정 화면(2). 다크 화면만 찍던 장 삭제\n- 일본어·중국어 데모 페이지에서 일부 한자만 한글 글꼴로 섞여 나오던 것을 그 언어 글꼴 우선으로 고침\n- README·CLAUDE.md·STORE_LISTING 의 언어 목록과 스크린샷 수 갱신\n\n효과\n- 대만·홍콩 사용자가 자기 문자로 스토어 설명과 확장 화면을 본다\n- 스토어 스크린샷이 핵심 두 장으로 줄고, 중국어·일본어 스크린샷 글꼴이 고르게 나온다\n\n테스트\n- `npm run typecheck` 오류 없음\n- `npm test` Dusk 169/169, Inkline 63/63 (zh_TW i18n 검사 포함)\n- `npm run e2e` Dusk 110/110, Inkline 72/72\n- `npm run store-assets`: 9개 언어, Dusk 언어마다 2장. zh_TW 전후 비교·설정 화면 눈으로 확인\n- `npm run pack`: 두 zip 언어 9개, 검사 통과\n\n남은 일\n- 번체 번역 검수 (EXT-19)\n- 커밋 안 함",
+          "created": "2026-12-09T06:17:14.148Z"
+        }
+      ],
+      "worklog": [
+        "W-12"
+      ]
+    },
+    {
+      "key": "EXT-23",
+      "type": "버그",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "높음",
+      "points": 2,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "Inkline: 어두운 페이지 형광펜 가독성",
+      "desc": "어두운 페이지에서 형광펜을 밝은 색 40% 로 글자 위에 덮어, 칠한 곳의 글자 대비가 3.7~3.9 로 떨어진다 (원래 약 11, WCAG AA 4.5).\n\n**고칠 방향**\n- 어두운 페이지에서는 짙은 형광색을 `mix-blend-mode: lighten` 으로 칠한다\n- 어두운 바탕만 형광색으로 올라오고 밝은 글자는 그대로 남는다\n- 밝은 페이지(곱하기)는 그대로",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "어두운 배경(#1e1f22)·밝은 글자(#d4d4d4) 기준 형광펜 4색 모두 칠한 곳 글자 대비 4.5 이상, 칠한 곳과 배경 구분 1.5 이상 (단위 테스트)",
+        "E2E: 어두운 페이지에서 형광펜 층이 lighten 으로 칠해지고, 칠한 곳 위 글자 색이 바뀌지 않는다",
+        "`npm test -w inkline`·`npm run e2e -w inkline` 통과, Inkline 스토어 스크린샷·zip 다시 만듦"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T06:34:18.628Z",
+      "updated": "2026-12-09T06:56:58.169Z",
+      "comments": [
+        {
+          "id": "mxfrb0fg8247",
+          "author": "claude",
+          "body": "원인: 어두운 페이지에서 형광펜을 밝은 색 40% 로 글자 위에 덮어, 칠한 곳의 글자 대비가 3.7~3.9 로 떨어졌다 (원래 약 11, WCAG AA 4.5)\n\n결과\n- 어두운 페이지 형광펜을 짙은 색(#5c4c00·#285712·#8a2b5b·#165082)으로 바꾸고 `mix-blend-mode: lighten` 으로 칠한다\n- 어두운 바탕만 형광색으로 올라오고 밝은 글자·링크 색은 그대로 남는다\n- 밝은 페이지(밝은 색 곱하기)는 그대로\n- `src/ink/palette.ts`, `src/content/layer.ts`, 새 `src/ink/palette.test.ts`, E2E 판정, `docs/ARCHITECTURE.md`\n\n효과\n- 칠한 곳 글자 대비 3.7~3.9 → 5.5 이상 (배경 #121212~#2b2b2b, 글자 #d4d4d4 기준)\n- 칠한 곳은 배경과 1.7배 이상 구분된다\n\n테스트\n- `npm test -w inkline` 83/83 (색 4개 × 어두운 배경 4개 대비 검사)\n- `npm run e2e -w inkline` 73/73: 형광펜 아래 글자 rgb(230,230,230) 그대로, 바탕 rgb(92,76,18)\n- `npm run store-assets`, `npm run pack`: 9개 언어 스크린샷·zip 다시 만듦, 어두운 화면 눈으로 확인\n\n남은 일\n- 도구 막대의 형광펜 색 버튼이 어두운 페이지에서 실제 칠해지는 짙은 색으로 보여 조금 흐리다 (사용자 판단)\n- 커밋 안 함",
+          "created": "2026-12-09T06:38:03.244Z"
+        },
+        {
+          "id": "mxfrzc55a523",
+          "author": "claude",
+          "body": "원인: 짙은 형광색을 쓰면서 생긴 경우. 어두운 페이지에서 그은 뒤 끈 사이 페이지가 밝아지면, 다시 켤 때 곱하기로 바뀌는데 남은 선은 짙은 색 그대로라 글자를 가렸다\n\n결과\n- 선마다 고른 색을 기억하고, 켤 때 페이지 밝기가 바뀌었으면 남은 선과 되돌리기로 살아날 선을 새 색으로 다시 칠한다 (`src/content/app.ts`)\n- E2E: 어두운 페이지에서 그은 뒤 끄고 페이지를 밝게 바꿔 다시 켜면 형광펜이 #ffe14d + 곱하기\n\n효과\n- 사이트 테마를 바꾸거나 다크 모드를 꺼도 남은 형광펜이 글자를 가리지 않는다\n\n테스트\n- `npm test -w inkline` 83/83, `npm run e2e -w inkline` 75/75\n- 고치기 전 코드로 돌리면 새 검사가 실패함을 확인 (#5c4c00 그대로)\n- `npm run pack` 으로 Inkline zip 다시 만듦",
+          "created": "2026-12-09T06:56:58.169Z"
+        }
+      ],
+      "worklog": [
+        "W-13"
+      ]
     }
   ]
 }
