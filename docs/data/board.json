@@ -1,0 +1,771 @@
+{
+  "project": {
+    "key": "EXT",
+    "name": "chrome-extension",
+    "desc": "Dusk(다크 테마)·Inkline(펜·형광펜)을 Chrome 웹 스토어에 올려 누구나 설치해 쓰게 한다",
+    "initialized": true,
+    "setup": {
+      "by": "web",
+      "at": "2026-12-09T04:59:40.336Z"
+    },
+    "stack": "Node.js, TypeScript"
+  },
+  "people": {
+    "me": {
+      "name": "나",
+      "initials": "나",
+      "color": "#6e5dc6"
+    },
+    "claude": {
+      "name": "Claude",
+      "initials": "C",
+      "color": "#c15f3c"
+    }
+  },
+  "epics": [
+    {
+      "key": "E1",
+      "name": "다크 모드 MVP",
+      "desc": "Dusk 가 일반 사이트를 깜빡임 없이 다크 테마로 바꾸고 사이트별 설정이 유지된다",
+      "status": "완료",
+      "color": "--p1"
+    },
+    {
+      "key": "E2",
+      "name": "사이트 호환과 고급 설정",
+      "desc": "Dusk 사이트별 수정 규칙·예약·배경 이미지 분석·성능",
+      "status": "완료",
+      "color": "--p2"
+    },
+    {
+      "key": "E3",
+      "name": "테스트와 배포",
+      "desc": "E2E 확대, zip 패키징, 권한 사유·개인정보 설명",
+      "status": "완료",
+      "color": "--p3"
+    },
+    {
+      "key": "E4",
+      "name": "Inkline 펜·형광펜",
+      "desc": "단축키·아이콘으로 도구 막대를 띄워 펜·형광펜으로 밑줄을 긋는다",
+      "status": "완료",
+      "color": "--p4"
+    },
+    {
+      "key": "E5",
+      "name": "웹 스토어 출시",
+      "desc": "출시 전 점검을 마치고 Dusk·Inkline 을 웹 스토어에 제출해 공개한다",
+      "status": "진행 중",
+      "color": "--p5"
+    },
+    {
+      "key": "E6",
+      "name": "출시 뒤 개선",
+      "desc": "Inkline 안쪽 스크롤·선 복원·굵기, Dusk 원격 수정 데이터",
+      "status": "대기",
+      "color": "#b0763a"
+    }
+  ],
+  "sprints": [
+    {
+      "id": "S1",
+      "name": "EXT 스프린트 1",
+      "active": true,
+      "start": "2026-12-09",
+      "end": "2026-12-23",
+      "goal": "Dusk·Inkline 0.1.0 을 웹 스토어에 제출해 심사 대기 상태로 둔다"
+    }
+  ],
+  "issues": [
+    {
+      "key": "EXT-1",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "검토",
+      "priority": "높음",
+      "points": 3,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "출시 전 점검 변경 검증·커밋",
+      "desc": "`store-release` 브랜치에 커밋 안 된 출시 전 점검 변경을 테스트로 확인하고 커밋한다.\n\n**하는 것**\n- Dusk: 교차 출처 CSS 크기 제한, 캐시 정책, 테마 값만 바뀔 때 깜빡임 방지 CSS 재등록 생략\n- Inkline: 닫을 때 지우개 되돌리기 기록, 페이지가 만든 가짜 키 무시\n- `scripts/pack.mjs`: 스토어 버전 규칙, `desktop.ini` 같은 잡파일 검사\n- `docs/STORE_LISTING.md`: 안쪽 스크롤 영역 한계 안내",
+      "labels": [
+        "dusk",
+        "inkline"
+      ],
+      "criteria": [
+        "`npm test` 통과",
+        "`npm run typecheck` 통과",
+        "`npm run e2e` 통과",
+        "`git status --short dusk inkline scripts docs/STORE_LISTING.md` 출력이 비어 있다 (커밋됨, 커밋은 사용자 승인 후)"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:07:26.953Z",
+      "updated": "2026-12-09T05:25:31.599Z",
+      "comments": [
+        {
+          "id": "mxfopqnl37ab",
+          "author": "claude",
+          "body": "다른 세션(12/9) 진행 상황을 옮겨 적었다. 구현과 테스트는 끝났고 커밋만 남아 검토로 옮긴다.\n\n결과\n- 전체 코드 검토(세 영역)에서 나온 출시 전 수정이 작업 트리에 있다 (커밋 안 됨)\n- Dusk: 편집기(contenteditable) 안에는 data-dusk 표시를 붙이지 않음, 페이지 원래 `--dusk-*` 변수를 지우지 않음\n- Dusk: 교차 출처 CSS 4MB 제한, `force-cache` 제거, 테마 값만 바뀔 때 깜빡임 방지 CSS 재등록 안 함, 100.64/10 대역 차단\n- Inkline: 실제 키 입력만 받음(`isTrusted`), 지우개 도중 닫아도 Ctrl+Z 로 복구\n- `pack.mjs`: 스토어 버전 규칙, `desktop.ini`·`Thumbs.db` 제외, 스토어 설명에 안쪽 스크롤 한계 안내\n- 같은 작업 트리에 EXT-9 변경도 함께 있다\n\n테스트\n- 당시 세션: `npm run release -- dusk current` 단위 154/154·E2E 110/110, `inkline current` 단위 43/43·E2E 72/72\n- 오늘 다시: `npm run typecheck` 오류 없음, `npm test` Dusk 154/154·Inkline 43/43\n\n남은 일\n- 커밋: 사용자 승인 후 `store-release` 에 커밋 (EXT-9 변경과 나눌지 정해야 함)",
+          "created": "2026-12-09T05:25:31.569Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-2",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "높음",
+      "points": 2,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "스토어용 zip·스크린샷 다시 만들기",
+      "desc": "EXT-1 변경을 반영한 `release/` 결과물을 다시 만든다. 지금 `release/` 의 zip 은 점검 변경 전 것이다.",
+      "labels": [
+        "store"
+      ],
+      "criteria": [
+        "`npm run pack` 이 검사 경고 없이 끝난다",
+        "`release/dusk-0.1.0.zip`, `release/inkline-0.1.0.zip` 이 있다",
+        "`npm run store-assets` 뒤 `release/store/{dusk,inkline}/{ko,en,ja,zh_CN}/screenshot-1.png` 가 모두 있다"
+      ],
+      "blockedBy": [
+        "EXT-1"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:07:26.988Z",
+      "updated": "2026-12-09T05:25:31.634Z",
+      "comments": [
+        {
+          "id": "mxfopqpe8980",
+          "author": "claude",
+          "body": "다른 세션 진행 상황을 옮겨 적었다.\n\n결과\n- `npm run release -- <폴더> current` 로 `release/dusk-0.1.0.zip`·`release/inkline-0.1.0.zip` 을 12/9 14:18 에 다시 만들었다 (EXT-1·EXT-9 변경 포함, 커밋 전 작업 트리 기준)\n\n남은 일\n- 스크린샷(`npm run store-assets`)은 다시 찍지 않았다\n- 커밋(EXT-1) 뒤 한 번 더 `npm run release -- <폴더> current` 로 zip 을 만들면 커밋된 코드와 zip 이 같아진다",
+          "created": "2026-12-09T05:25:31.634Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-3",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "높음",
+      "points": 1,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "store-release 를 main 에 병합·push",
+      "desc": "스토어 개인정보처리방침 URL 이 GitHub `main` 의 `docs/privacy/*.md` 를 가리키므로, 제출 전에 `main` 에 올라가 있어야 한다. push 는 사용자 승인 후 한다.",
+      "labels": [
+        "git"
+      ],
+      "criteria": [
+        "`git rev-parse main` 과 `git rev-parse origin/main` 이 같다 (`git fetch` 뒤)",
+        "`curl -s -o /dev/null -w \"%{http_code}\" https://github.com/joelweon/chrome-extension/blob/main/docs/privacy/dusk.md` → 200 (inkline.md 도)"
+      ],
+      "blockedBy": [
+        "EXT-1"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:07:27.021Z",
+      "updated": "2026-12-09T05:07:27.021Z"
+    },
+    {
+      "key": "EXT-4",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "높음",
+      "points": 1,
+      "epic": "E5",
+      "assignee": "me",
+      "title": "웹 스토어 개발자 계정 등록",
+      "desc": "Chrome 웹 스토어에 확장을 올리려면 개발자 계정이 있어야 한다. 등록비 5달러는 한 번만 낸다.",
+      "labels": [
+        "store"
+      ],
+      "criteria": [
+        "개발자 대시보드에 들어가면 \"새 항목\" 버튼이 보인다 (사용자 확인)"
+      ],
+      "guide": {
+        "order": 1,
+        "time": "15분",
+        "why": "스토어 제출(EXT-5, EXT-6)에 필요하다.",
+        "steps": [
+          {
+            "text": "개발자 대시보드에 확장을 올릴 Google 계정으로 들어간다",
+            "link": {
+              "href": "https://chrome.google.com/webstore/devconsole",
+              "label": "개발자 대시보드"
+            }
+          },
+          {
+            "text": "개발자 계약에 동의하고 등록비 5달러를 결제한다"
+          },
+          {
+            "text": "계정 탭에서 연락처 이메일을 인증한다. 등록 페이지에 보일 수 있으니 공개해도 되는 주소로"
+          },
+          {
+            "text": "판매자(trader) 여부는 \"판매자 아님(non-trader)\"을 고른다 (무료 확장)"
+          }
+        ],
+        "think": [
+          "\"새 항목\" 버튼이 보이면 끝. Claude 에게 \"EXT-4 끝났어\"라고 알린다"
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-09T05:07:27.057Z",
+      "updated": "2026-12-09T05:07:27.057Z"
+    },
+    {
+      "key": "EXT-5",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "높음",
+      "points": 2,
+      "epic": "E5",
+      "assignee": "me",
+      "title": "Dusk 0.1.0 웹 스토어 제출",
+      "desc": "개발자 대시보드에 Dusk 항목을 만들고 zip·등록 정보·개인정보 탭을 채워 심사에 보낸다. 칸마다 넣을 값은 `docs/STORE_LISTING.md` 의 Dusk 절에 있다.",
+      "labels": [
+        "store",
+        "dusk"
+      ],
+      "criteria": [
+        "대시보드의 Dusk 항목 상태가 \"검토 대기 중\"(Pending review)이다 (사용자 확인)"
+      ],
+      "blockedBy": [
+        "EXT-2",
+        "EXT-3",
+        "EXT-4"
+      ],
+      "guide": {
+        "order": 2,
+        "time": "30분",
+        "why": "Dusk 를 스토어에 올려 누구나 설치하게 한다.",
+        "steps": [
+          {
+            "text": "대시보드에서 \"새 항목\"을 누르고 zip 을 올린다",
+            "link": {
+              "href": "https://chrome.google.com/webstore/devconsole",
+              "label": "개발자 대시보드"
+            }
+          },
+          {
+            "text": "올릴 파일: release/dusk-0.1.0.zip (Windows 탐색기에서 프로젝트 폴더 > release)"
+          },
+          {
+            "text": "스토어 등록정보 탭: 위쪽 언어 선택을 ko·en·ja·zh_CN 으로 바꿔 가며 상세 설명과 스크린샷(release/store/dusk/<언어>/)을 넣는다. 설명은 docs/STORE_LISTING.md 의 Dusk > 설명 절"
+          },
+          {
+            "text": "개인정보 보호 탭: STORE_LISTING.md 의 Dusk > 개인정보 보호 탭 절의 영어 문장을 넣는다. 개인정보처리방침 URL: https://github.com/joelweon/chrome-extension/blob/main/docs/privacy/dusk.md"
+          },
+          {
+            "text": "배포 탭: 공개, 모든 지역. \"검토를 위해 제출\"을 누른다"
+          }
+        ],
+        "think": [
+          "제출 뒤 상태가 \"검토 대기 중\"인지 본다. 반려 메일이 오면 사유를 Claude 에게 알려 준다"
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-09T05:07:27.092Z",
+      "updated": "2026-12-09T05:07:27.092Z"
+    },
+    {
+      "key": "EXT-6",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "높음",
+      "points": 2,
+      "epic": "E5",
+      "assignee": "me",
+      "title": "Inkline 0.1.0 웹 스토어 제출",
+      "desc": "개발자 대시보드에 Inkline 항목을 만들고 zip·등록 정보·개인정보 탭을 채워 심사에 보낸다. 칸마다 넣을 값은 `docs/STORE_LISTING.md` 의 Inkline 절에 있다.",
+      "labels": [
+        "store",
+        "inkline"
+      ],
+      "criteria": [
+        "대시보드의 Inkline 항목 상태가 \"검토 대기 중\"(Pending review)이다 (사용자 확인)"
+      ],
+      "blockedBy": [
+        "EXT-2",
+        "EXT-3",
+        "EXT-4"
+      ],
+      "guide": {
+        "order": 3,
+        "time": "30분",
+        "why": "Inkline 를 스토어에 올려 누구나 설치하게 한다.",
+        "steps": [
+          {
+            "text": "대시보드에서 \"새 항목\"을 누르고 zip 을 올린다",
+            "link": {
+              "href": "https://chrome.google.com/webstore/devconsole",
+              "label": "개발자 대시보드"
+            }
+          },
+          {
+            "text": "올릴 파일: release/inkline-0.1.0.zip (Windows 탐색기에서 프로젝트 폴더 > release)"
+          },
+          {
+            "text": "스토어 등록정보 탭: 위쪽 언어 선택을 ko·en·ja·zh_CN 으로 바꿔 가며 상세 설명과 스크린샷(release/store/inkline/<언어>/)을 넣는다. 설명은 docs/STORE_LISTING.md 의 Inkline > 설명 절"
+          },
+          {
+            "text": "개인정보 보호 탭: STORE_LISTING.md 의 Inkline > 개인정보 보호 탭 절의 영어 문장을 넣는다. 개인정보처리방침 URL: https://github.com/joelweon/chrome-extension/blob/main/docs/privacy/inkline.md"
+          },
+          {
+            "text": "배포 탭: 공개, 모든 지역. \"검토를 위해 제출\"을 누른다"
+          }
+        ],
+        "think": [
+          "제출 뒤 상태가 \"검토 대기 중\"인지 본다. 반려 메일이 오면 사유를 Claude 에게 알려 준다"
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-09T05:07:27.129Z",
+      "updated": "2026-12-09T05:07:27.129Z"
+    },
+    {
+      "key": "EXT-7",
+      "type": "스토리",
+      "sprint": null,
+      "status": "백로그",
+      "priority": "보통",
+      "points": 5,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 안쪽 스크롤 영역·iframe 에서 선이 따라가게",
+      "desc": "선은 문서 좌표에 붙어 있어, 페이지 안의 일부 영역만 따로 스크롤되거나 iframe 안에 그으면 글자를 따라가지 않는다. 스토어 설명에도 한계로 적어 두었다.",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "안쪽 스크롤 영역이 있는 E2E 페이지에서 그 영역을 스크롤해도 선이 글자와 같이 움직인다 (`npm run e2e -w inkline`)"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:07:27.164Z",
+      "updated": "2026-12-09T05:07:27.164Z"
+    },
+    {
+      "key": "EXT-8",
+      "type": "스토리",
+      "sprint": null,
+      "status": "백로그",
+      "priority": "낮음",
+      "points": 5,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 새로고침 뒤 선 복원·굵기 조절",
+      "desc": "지금은 새로고침하면 선이 사라지고 굵기는 고정이다. 페이지별로 선을 저장해 다시 띄울 때 복원하고, 도구 막대에서 굵기를 고르게 한다.",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "E2E: 선을 긋고 새로고침한 뒤 다시 켜면 같은 선이 보인다",
+        "E2E: 굵기를 바꾸면 새 선의 stroke-width 가 바뀐다",
+        "`npm test -w inkline` 통과"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:07:27.201Z",
+      "updated": "2026-12-09T05:07:27.201Z"
+    },
+    {
+      "key": "EXT-9",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "높음",
+      "points": 5,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "출시 뒤 개선 항목 미리 반영 (메모리·견고성) + release 명령",
+      "desc": "전체 검토에서 출시 뒤로 미룬 항목을 출시 전에 고친다. 메모리 사용량을 가장 중요하게 본다.\n\n- Dusk: shadow root 해제·시트 공유, CSS-in-JS 묶어 처리, 다크 사이트 감지 고정, document.write 재시작, 남는 리스너 정리, use_dynamic_url(최소 Chrome 130)\n- Inkline: 모달·전체 화면 위에서 쓰기, 창 크기 변경 시 막대 위치, SPA 이동 시 선 정리, 반전 필터 다크 모드 색\n- `npm run release -- <폴더> <patch|minor|major|x.y.z|current>`",
+      "descBy": "me",
+      "labels": [
+        "dusk",
+        "inkline"
+      ],
+      "reporter": "me",
+      "created": "2026-12-09T05:19:35.027Z",
+      "updated": "2026-12-09T05:20:00.769Z",
+      "comments": [
+        {
+          "id": "mxfoijlk2b01",
+          "author": "claude",
+          "body": "**원인**\n전체 검토에서 출시 뒤로 미룬 항목(메모리 누수·성능·모달/전체 화면·SPA 등)을 출시 전에 고치기로 했다. 메모리 사용량을 가장 중요하게 본다.\n\n**결과**\n- Dusk: 사라진 shadow root 해제, 컴포넌트끼리 변환 시트 공유(WeakMap), root 마다 넣던 `<style>` 제거, CSS-in-JS 규칙은 프레임마다 모아 덧붙이기만, 다크 사이트 감지는 로드·테마 신호 때만, document.open/write 뒤 재시작, 남는 리스너·observer 정리, 설정 화면 `use_dynamic_url`(최소 Chrome 120 → 130)\n- Inkline: 선 층·도구 막대를 최상위 층(popover)에 올려 모달·전체 화면 위에서도 사용, 창 크기 변경 시 막대 위치 보정, SPA 주소 변경 시 선 지움(Ctrl+Z 복구), 반전 필터 다크 모드면 어두운 페이지 색\n- `scripts/release.mjs`: `npm run release -- <폴더> <patch|minor|major|x.y.z|current>` 검사·E2E 통과 뒤 버전 올리고 zip\n- docs/ARCHITECTURE.md, README, CLAUDE.md, docs/STORE_LISTING.md 갱신\n\n**효과**\n컴포넌트 1000개를 5번 붙였다 지운 뒤 JS 힙 4.42MB → 2.23MB, DOM 노드 30027 → 27. 서로 다른 시트 1001 → 3. CSS-in-JS 규칙 300개 추가 시 덮어쓰기 다시 쓰기 300번 → 1번.\n\n**테스트**\n`npm run release -- dusk current`: typecheck, 단위 154/154, E2E 110/110 (93 → 110), zip\n`npm run release -- inkline current`: typecheck, 단위 43/43, E2E 72/72 (50 → 72), zip\n수정 전 빌드에 새 E2E 를 돌리면 Dusk 12개 실패(98/110), Inkline 은 blocked() 무력화 시 10개 실패 → 검사가 실제 문제를 잡는다\n\n**남은 일**\n- use_dynamic_url 은 Chromium 159 에서만 확인 (Chrome 130~158 미확인). 최소 130 미만 사용자는 업데이트를 못 받는다\n- Inkline: 꺼 둔 사이 SPA 이동하면 다시 켤 때 지움. Chrome 120~131 은 켜진 뒤 열린 모달 위로 못 올라가고 키를 모달에 넘김\n- 스토어 스크린샷은 다시 찍지 않음 (EXT-2)\n- 커밋 안 함",
+          "created": "2026-12-09T05:19:55.832Z"
+        }
+      ],
+      "worklog": [
+        "W-02"
+      ]
+    },
+    {
+      "key": "EXT-10",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E2",
+      "assignee": "claude",
+      "title": "Dusk: 단축키 Ctrl+Shift+S 와 아이콘 툴팁 단축키 안내",
+      "desc": "이 사이트 켜기/끄기에만 기본 단축키 Ctrl+Shift+S 를 두고, 툴바 아이콘에 마우스를 올리면 실제 지정된 단축키가 보이게 한다.",
+      "labels": [
+        "dusk"
+      ],
+      "criteria": [
+        "`npm run e2e -w dusk` 의 단축키·아이콘 설명 검사 통과",
+        "커밋 `b66cbeb` 에 포함"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:25:02.867Z",
+      "updated": "2026-12-09T05:25:02.985Z",
+      "comments": [
+        {
+          "id": "mxfop4jd44e0",
+          "author": "claude",
+          "body": "원인: 다크 모드 단축키를 Ctrl+Shift+S 로 바꾸고, Inkline 처럼 아이콘 툴팁에 단축키를 보여 달라는 요청\n\n결과\n- 이 사이트 켜기/끄기에만 기본 단축키 Ctrl+Shift+S. 설정 화면·전체 켜기/끄기는 기본 단축키 없음\n- 아이콘 툴팁을 `chrome.commands` 의 실제 단축키로 만든다. 없으면 단축키 설정 화면을 안내\n- E2E 에서 주소 순서·설정 반영 시점에 기대던 불안정한 검사 2개를 고침\n\n효과\n- 단축키 하나만 외우면 되고, 아이콘 위에서 바로 확인할 수 있다\n\n테스트\n- 당시 세션: `npm run e2e -w dusk` 두 번 모두 통과\n- 오늘 다시 확인: `npm run typecheck` 오류 없음, `npm test` Dusk 154/154·Inkline 43/43\n\n메모\n- 다른 세션에서 2026-12-07 에 한 작업을 보드에 옮겨 적었다",
+          "created": "2026-12-09T05:25:02.905Z"
+        }
+      ],
+      "worklog": [
+        "W-03"
+      ]
+    },
+    {
+      "key": "EXT-11",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 3,
+      "epic": "E2",
+      "assignee": "claude",
+      "title": "Dusk: 켜는 속도 개선 (덮개·결과 재사용·CSS 미리 받기)",
+      "desc": "보던 페이지에서 Dusk 를 켜면 어두워지기까지 오래 걸렸다. 켜는 시간 대부분이 CSS 색 계산이라 체감 시간과 반복 계산을 줄인다.",
+      "labels": [
+        "dusk",
+        "성능"
+      ],
+      "criteria": [
+        "보던 페이지에서 켤 때 처음 어두워지기까지 100ms 미만 (측정 페이지)",
+        "`npm run e2e -w dusk` 통과"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:25:03.018Z",
+      "updated": "2026-12-09T05:25:03.130Z",
+      "comments": [
+        {
+          "id": "mxfop4nhc245",
+          "author": "claude",
+          "body": "원인: Dusk 가 켜지기까지 오래 걸린다는 문제. 측정해 보니 시간 대부분이 사이트 CSS 를 다크 색으로 바꾸는 계산\n\n결과\n- 켜는 순간 기본 배경·글자색 덮개를 씌우고, 무거운 첫 계산은 한 프레임 뒤에 시작\n- 바꾼 CSS·색 변환·받은 CSS 를 엔진을 껐다 켜도 페이지가 열린 동안 재사용\n- 페이지가 다른 주소 CSS 를 받기 시작하면 Dusk 도 같이 미리 받는다\n\n효과\n- 보던 페이지에서 켤 때 처음 어두워지기까지 510ms → 23ms\n- 끄고 다시 켤 때 진짜 테마까지 402ms → 110ms (규칙 3,000개 × 6)\n\n테스트\n- 당시 세션: 측정 페이지 전후 비교, 기존 단위·E2E 모두 통과\n- 오늘 다시 확인: `npm run typecheck` 오류 없음, `npm test` Dusk 154/154·Inkline 43/43\n\n메모\n- 다른 세션에서 2026-12-07 에 한 작업을 보드에 옮겨 적었다",
+          "created": "2026-12-09T05:25:03.053Z"
+        }
+      ],
+      "worklog": [
+        "W-04"
+      ]
+    },
+    {
+      "key": "EXT-12",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 3,
+      "epic": "E2",
+      "assignee": "claude",
+      "title": "Dusk: 아이콘 갱신 줄이기와 설정 화면 빨리 띄우기",
+      "desc": "아이콘을 누를 때 설정 화면을 띄우는 일 말고 다른 일이 함께 돌고, `setIcon` 이 설정이 바뀔 때마다 PNG 를 다시 읽었다. 둘을 걷어 설정 화면이 바로 뜨게 한다.",
+      "labels": [
+        "dusk",
+        "성능"
+      ],
+      "criteria": [
+        "밝기만 바꾸거나 탭을 옮길 때 `setIcon` 호출 0회 (E2E 검사)",
+        "`npm run e2e -w dusk` 통과"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:25:03.164Z",
+      "updated": "2026-12-09T05:25:03.286Z",
+      "comments": [
+        {
+          "id": "mxfop4rm38b3",
+          "author": "claude",
+          "body": "원인: 느린 PC 에서 아이콘을 눌러 설정 화면이 뜨기까지 오래 걸림. setIcon 이 매번 PNG 4장을 읽고 디코딩했다\n\n결과\n- 켜짐·꺼짐 아이콘을 처음 한 번만 ImageData 로 만들어 `setIcon({ imageData })` 로 넘긴다\n- 탭마다 마지막 상태를 기억해 같으면 건너뛰고, 켜짐 판정 값이 바뀔 때만 모든 탭을 다시 그린다\n- service worker 가 깨어날 때 하던 일을 없애고, 툴팁·사이드 패널 설정은 설치·업데이트·브라우저 시작 때만\n- 설정 화면을 띄울 때 스타일 계산 대신 이미 아는 필터 상태로 판단\n\n효과\n- 아이콘을 누르면 설정 화면만 띄우므로 바로 뜬다\n- 밝기 5번 바꾸기·탭 3번 옮기기에서 setIcon 0회\n\n테스트\n- 당시 세션: `npm test -w dusk` 86/86, `npm run e2e -w dusk` 90/90, setIcon 호출 수 측정\n- 오늘 다시 확인: `npm run typecheck` 오류 없음, `npm test` Dusk 154/154·Inkline 43/43\n\n메모\n- 다른 세션에서 2026-12-07 에 한 작업을 보드에 옮겨 적었다",
+          "created": "2026-12-09T05:25:03.202Z"
+        }
+      ],
+      "worklog": [
+        "W-05"
+      ]
+    },
+    {
+      "key": "EXT-13",
+      "type": "버그",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E2",
+      "assignee": "claude",
+      "title": "Dusk: 확장을 다시 불러온 뒤 남은 설정 화면이 닫히지 않음",
+      "desc": "설정 화면을 연 채 확장을 새로고침하면 옛 화면이 남아 닫기가 안 되고 `Extension context invalidated` 오류가 났다.",
+      "labels": [
+        "dusk"
+      ],
+      "criteria": [
+        "재현 스크립트(설정 화면 열기 → 확장 다시 불러오기 → 닫기)에서 화면이 닫히고 페이지 오류 0개"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:25:03.326Z",
+      "updated": "2026-12-09T05:25:03.436Z",
+      "comments": [
+        {
+          "id": "mxfop4w4fb99",
+          "author": "claude",
+          "body": "원인: 설정 화면을 열어 둔 채 확장을 다시 불러오면 chrome API 가 끊겨 닫기가 안 되고 콘솔 오류가 남았다\n\n결과\n- 설정 화면은 chrome API 가 끊겼으면 예외를 잡고 닫기만 `postMessage` 로 페이지에 알린다\n- content script 는 패널을 열 때 확장 origin 을 적어 두고, 그 origin 에서 온 닫기만 받는다 (페이지가 흉내 낼 수 없음)\n\n효과\n- 확장을 새로고침해도 닫히지 않는 빈 화면이나 오류가 남지 않는다\n\n테스트\n- 당시 세션: 재현 스크립트 고치기 전 남음·오류 2건 → 고친 뒤 닫힘·오류 0\n- 당시 세션: `npm test -w dusk` 86/86, `npm run e2e -w dusk` 90/90\n- 오늘 다시 확인: `npm run typecheck` 오류 없음, `npm test` Dusk 154/154·Inkline 43/43\n\n메모\n- 다른 세션에서 2026-12-07 에 한 작업을 보드에 옮겨 적었다",
+          "created": "2026-12-09T05:25:03.364Z"
+        }
+      ],
+      "worklog": [
+        "W-06"
+      ]
+    },
+    {
+      "key": "EXT-14",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E4",
+      "assignee": "claude",
+      "title": "Inkline: 단축키 Ctrl+Shift+X·도구/색 키 안내·오른쪽 버튼 직선",
+      "desc": "Inkline 단축키를 Ctrl+Shift+X 로 바꾸고, 버튼과 아이콘 툴팁에 도구(1~3)·색(Q~R) 키를 보여 준다. 오른쪽 버튼을 누른 채 그으면 직선.",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "`npm run e2e -w inkline` 의 버튼·아이콘 설명 검사 통과",
+        "커밋 `b66cbeb`, `b24e3b4` 에 포함"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:25:03.468Z",
+      "updated": "2026-12-09T05:25:03.593Z",
+      "comments": [
+        {
+          "id": "mxfop50763b2",
+          "author": "claude",
+          "body": "원인: Dusk 와 겹치지 않는 단축키, 숫자·글자 키가 무엇인지 알기 어렵다는 요청, Shift 없이 직선 긋기\n\n결과\n- 단축키 Ctrl+Shift+X (Chromium 159 에서 Dusk 와 함께 확인)\n- 도구 버튼 \"펜 · 도구 변경 (1)\", 색 버튼 \"펜 빨강 · 색 변경 (Q)\", 아이콘 툴팁 \"도구 변경 1~3 · 색 변경 Q~R\"\n- 오른쪽 버튼을 누른 채 그으면 직선 (12/8)\n\n효과\n- 마우스만 올려도 어느 키가 도구·색을 바꾸는지 안다\n\n테스트\n- 당시 세션: `npm test -w inkline` 27개, `npm run e2e -w inkline` 47/47 통과\n- 오늘 다시 확인: `npm run typecheck` 오류 없음, `npm test` Dusk 154/154·Inkline 43/43\n\n메모\n- 다른 세션에서 2026-12-08 에 한 작업을 보드에 옮겨 적었다",
+          "created": "2026-12-09T05:25:03.511Z"
+        }
+      ],
+      "worklog": [
+        "W-07"
+      ]
+    },
+    {
+      "key": "EXT-15",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E3",
+      "assignee": "claude",
+      "title": "공개 저장소 준비와 첫 push",
+      "desc": "공개 GitHub 저장소에 처음 올리기 전에 비밀값·불필요한 파일을 걸러 내고 README 를 만든 뒤 `main` 에 push 한다.",
+      "labels": [
+        "git"
+      ],
+      "criteria": [
+        "`git ls-remote origin main` 이 커밋을 가리킨다",
+        "`.envrc`, `*.pem`, `.env`, `release/` 가 `.gitignore` 로 빠진다"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:25:03.626Z",
+      "updated": "2026-12-09T05:25:03.754Z",
+      "comments": [
+        {
+          "id": "mxfop54n5efc",
+          "author": "claude",
+          "body": "원인: 공개 저장소라 비밀값·개인 설정이 섞이지 않게 점검이 필요했다\n\n결과\n- 비밀값·이메일·사내 주소 검색: 실제 비밀값 없음. `.envrc`, `*.pem`, `*.crx`, `*.zip`, `.env*`, OS·편집기 파일을 `.gitignore` 에\n- `README.md` 새로 작성 (두 확장 소개·단축키·빌드·테스트·구조), 12/9 \"Chrome 에 올리기\" 절 추가\n- 12/7 `b66cbeb` 첫 커밋 push, 12/8 원격의 README 수정 위로 rebase 해 `b24e3b4`·`f3bf2c2` push\n- `f3bf2c2`: 처음엔 뺐던 `docs/`·`CLAUDE.md`·`.claude/settings.json` 을 저장소에 포함\n\n효과\n- 코드와 문서가 GitHub 에 올라가 개인정보처리방침 링크를 걸 곳이 생겼다\n\n테스트\n- 당시 세션: `git status --porcelain -uall` 로 올릴 파일 확인, `git check-ignore -v .envrc` 무시 확인\n- 오늘 다시 확인: `npm run typecheck` 오류 없음, `npm test` Dusk 154/154·Inkline 43/43\n\n메모\n- 다른 세션에서 2026-12-08 에 한 작업을 보드에 옮겨 적었다",
+          "created": "2026-12-09T05:25:03.671Z"
+        }
+      ],
+      "worklog": [
+        "W-08"
+      ]
+    },
+    {
+      "key": "EXT-16",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 5,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "웹 스토어 등록 자료와 4개 언어 (영어·한국어·일본어·중국어 간체)",
+      "desc": "스토어에 올릴 zip·스크린샷·등록 문구·개인정보처리방침을 만들고, 화면 문구를 `_locales` 로 옮겨 4개 언어를 지원한다.",
+      "labels": [
+        "store",
+        "i18n"
+      ],
+      "criteria": [
+        "`npm run pack` 이 두 zip 을 만든다",
+        "`i18n.test.ts` 가 네 언어 키·길이 제한을 확인한다",
+        "커밋 `6694119` 에 포함"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:25:03.781Z",
+      "updated": "2026-12-09T05:25:03.892Z",
+      "comments": [
+        {
+          "id": "mxfop58r944f",
+          "author": "claude",
+          "body": "원인: 웹 스토어로 배포하기로 했다. 스토어에는 zip·스크린샷·설명·개인정보처리방침이 필요하고, 화면 문구가 코드에 한국어로 박혀 있었다\n\n결과\n- `npm run pack` (scripts/pack.mjs): 빌드·검사 뒤 `release/<폴더>-<버전>.zip`\n- `npm run store-assets`: 데모 페이지에서 언어별 스크린샷과 440x280 타일\n- `docs/STORE_LISTING.md` 대시보드 칸별 문구 (설명 4개 언어, 권한 사유 영어), `docs/privacy/` 개인정보처리방침\n- 화면 문구를 `public/_locales/<언어>/messages.json` 과 `t()` 로, 매니페스트는 `__MSG_키__`\n- 배포 범위를 공개 서비스 기준으로\n\n효과\n- 대시보드에 파일을 올리고 문구를 붙여 넣기만 하면 된다\n- 해외 사용자는 자기 언어로 확장을 쓴다\n\n테스트\n- 당시 세션: typecheck 통과, 단위 Dusk 100·Inkline 41, E2E Dusk 90/90·Inkline 49/49\n- zip 안 `_locales` 4개 언어 확인, 스크린샷 4개 언어 눈으로 확인\n- 오늘 다시 확인: `npm run typecheck` 오류 없음, `npm test` Dusk 154/154·Inkline 43/43\n\n메모\n- 다른 세션에서 2026-12-09 에 한 작업을 보드에 옮겨 적었다",
+          "created": "2026-12-09T05:25:03.819Z"
+        }
+      ],
+      "worklog": [
+        "W-09"
+      ]
+    },
+    {
+      "key": "EXT-17",
+      "type": "버그",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "Dusk: 리다이렉트로 교차 출처 CSS 내부망 차단 우회",
+      "desc": "Dusk 가 다른 도메인 CSS 를 대신 가져올 때 내부망 검사를 처음 주소에만 해서, 외부 주소가 127.0.0.1·사내 서버로 리다이렉트하면 내용을 읽을 수 있었다.",
+      "labels": [
+        "dusk",
+        "보안"
+      ],
+      "criteria": [
+        "`npm test -w dusk` 의 `net.test.ts` 차단 사례 통과",
+        "커밋 `9c3eed5` 에 포함"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:25:03.926Z",
+      "updated": "2026-12-09T05:25:04.030Z",
+      "comments": [
+        {
+          "id": "mxfop5cnae16",
+          "author": "claude",
+          "body": "원인: 보안 검토에서 `fetchCss` 가 `redirect: follow` 뒤 최종 주소를 다시 검사하지 않는 것을 발견\n\n결과\n- 받은 뒤 최종 주소(`res.url`)로 프로토콜·내부망·`.css` 검사를 다시 하고, 막히면 본문을 읽지 않고 버린다\n- IPv4 를 IPv6 형식으로 쓴 주소(`[::ffff:7f00:1]`)도 내부망 목록에\n- 사내 도메인 이름(예: wiki.회사.co.kr)은 확장에서 IP 를 알 수 없어 막지 않기로 함 (공개 서비스)\n\n효과\n- 악성 사이트가 Dusk 를 거쳐 로컬·내부망 CSS 를 읽는 길이 막혔다\n\n테스트\n- 당시 세션: 단위 테스트 49개 추가·통과\n- 오늘 다시 확인: `npm run typecheck` 오류 없음, `npm test` Dusk 154/154·Inkline 43/43\n\n메모\n- 다른 세션에서 2026-12-09 에 한 작업을 보드에 옮겨 적었다",
+          "created": "2026-12-09T05:25:03.959Z"
+        }
+      ],
+      "worklog": [
+        "W-10"
+      ]
+    },
+    {
+      "key": "EXT-18",
+      "type": "조사",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "높음",
+      "points": 1,
+      "epic": "E5",
+      "assignee": "me",
+      "title": "Dusk 최소 Chrome 130 확정 (use_dynamic_url)",
+      "desc": "EXT-9 에서 설정 화면 주소를 세션마다 바꾸는 `use_dynamic_url` 을 넣어 Dusk 최소 Chrome 버전이 120 → 130 으로 올라갔다. 출시 전에 이대로 갈지 정한다.\n\n**정할 것**\n- 130 유지: 다른 사이트가 Dusk 설치 여부를 알아내거나 설정 화면을 iframe 으로 띄우지 못한다. Chrome 130 미만은 설치 불가\n- 120 으로 되돌림: 설정 화면에 확인 토큰을 붙인다. 클릭 유도는 막지만 설치 여부 감지는 못 막는다\n\n**확인 범위**\n- Chromium 159 에서만 동작 확인, Chrome 130~158 은 시험하지 못함",
+      "labels": [
+        "dusk",
+        "결정"
+      ],
+      "criteria": [
+        "결정을 이 이슈 댓글로 남긴다",
+        "`dusk/src/manifest.json` 의 `minimum_chrome_version` 이 결정과 같다"
+      ],
+      "guide": {
+        "order": 0,
+        "time": "5분",
+        "why": "최소 버전은 출시 뒤 올리면 그보다 낮은 Chrome 사용자가 업데이트를 못 받으므로 첫 출시 전에 정하는 게 좋다.",
+        "steps": [
+          {
+            "text": "이슈 설명의 두 안을 읽고 고른다. 추천은 130 유지 (Chrome 은 자동 업데이트라 130 미만 사용자가 드물다)"
+          },
+          {
+            "text": "Claude 에게 \"EXT-18 130 유지\" 또는 \"EXT-18 120 으로\"라고 알려 준다"
+          }
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-09T05:25:31.668Z",
+      "updated": "2026-12-09T05:25:40.758Z"
+    },
+    {
+      "key": "EXT-19",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "낮음",
+      "points": 1,
+      "epic": "E5",
+      "assignee": "me",
+      "title": "영어·일본어·중국어 번역 검수 (선택)",
+      "desc": "확장 화면 문구와 스토어 설명의 영어·일본어·중국어 간체는 Claude 가 번역했다. 올리기 전에 원어민이나 번역 도구로 한 번 보면 좋다.",
+      "labels": [
+        "i18n",
+        "store"
+      ],
+      "criteria": [
+        "검수 결과(고칠 문구 또는 이상 없음)를 이 이슈 댓글로 남긴다"
+      ],
+      "guide": {
+        "order": 4,
+        "time": "30분",
+        "why": "스토어 설명은 그 언어 사용자에게 첫인상이다.",
+        "steps": [
+          {
+            "text": "스토어 설명: docs/STORE_LISTING.md 의 Dusk·Inkline > 설명 절 (en·ja·zh_CN)"
+          },
+          {
+            "text": "확장 화면 문구: dusk/public/_locales/<언어>/messages.json, inkline/public/_locales/<언어>/messages.json"
+          },
+          {
+            "text": "고칠 문구를 Claude 에게 알려 주면 네 언어 키를 맞춰 고친다"
+          }
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-09T05:25:31.708Z",
+      "updated": "2026-12-09T05:25:31.708Z"
+    },
+    {
+      "key": "EXT-20",
+      "type": "버그",
+      "sprint": null,
+      "status": "백로그",
+      "priority": "낮음",
+      "points": 2,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Dusk: 설치 순간 두 번 들어가면 물러난 content script 가 계속 응답",
+      "desc": "설치 직후 Dusk content script 가 같은 탭에 두 번 들어가면, `dusk:takeover` 로 물러난 쪽도 `chrome.runtime.onMessage` 리스너가 남아 메시지에 답한다.\n\n**증상**\n- 설정 화면이 두 개 겹쳐 뜨고 상태 줄이 \"준비 중…\"에 멈춘다\n- 스토어 스크린샷 스크립트는 1초 기다려 피하고 있다\n\n**고칠 방향**\n- 물러날 때 `onMessage`·`storage.onChanged` 리스너도 뗀다 (`dusk/src/content/index.ts`)",
+      "labels": [
+        "dusk"
+      ],
+      "criteria": [
+        "E2E: 같은 탭에 content script 를 두 번 넣은 뒤 아이콘을 누르면 설정 화면이 하나만 뜬다",
+        "`npm run e2e -w dusk` 통과"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-09T05:25:31.750Z",
+      "updated": "2026-12-09T05:25:31.750Z"
+    }
+  ]
+}

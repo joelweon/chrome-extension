@@ -4,9 +4,10 @@
 - 목적: Chrome MV3 확장 모음. TypeScript + Vite로 만들며 확장 API를 익힌다
   - **Dusk** (`dusk/`): 어떤 사이트든 다크 테마로 바꿔 준다. 단축키: Ctrl+Shift+S 이 사이트 (설정 화면·전체 켜기/끄기는 기본 단축키 없음, 툴바 아이콘으로 설정 화면)
   - **Inkline** (`inkline/`): 단축키(Ctrl+Shift+X)나 아이콘으로 현재 탭에 펜·형광펜을 띄워 밑줄을 긋는다
+- 이슈 키: EXT (예: EXT-1). 보드 `docs/data/board.json` (DEV Studio)
 - 구성: 루트 `package.json` 은 npm workspaces (`dusk`, `inkline`). `npm install` 은 루트에서 한 번, 의존성은 루트 `node_modules/` 에 모인다
 - 실행: `npm run build -w <폴더>` → Chrome `chrome://extensions` > 압축해제된 확장 로드 > `<폴더>/dist/` (개발 중 `npm run dev -w <폴더>` 는 watch, 바꾼 뒤 확장 카드 새로고침). 루트 `npm run build` 는 둘 다
-- 배포: 루트 `npm run pack` → `release/<폴더>-<버전>.zip` (웹 스토어용), `npm run store-assets` → `release/store/<폴더>/<언어>/` 스크린샷 (일본어·중국어는 `~/.local/share/fonts` 의 Noto Sans CJK 필요). 등록 문구 `docs/STORE_LISTING.md`, 개인정보처리방침 `docs/privacy/`
+- 배포: 새 버전은 루트 `npm run release -- <폴더> <patch|minor|major|x.y.z|current>` (검사·E2E 통과 뒤 버전 올리고 zip, git 은 안 건드림). `npm run pack` → `release/<폴더>-<버전>.zip` (웹 스토어용), `npm run store-assets` → `release/store/<폴더>/<언어>/` 스크린샷 (일본어·중국어는 `~/.local/share/fonts` 의 Noto Sans CJK 필요). 등록 문구 `docs/STORE_LISTING.md`, 개인정보처리방침 `docs/privacy/`
 - 테스트: 루트에서 `npm test`·`npm run typecheck`·`npm run e2e` 는 두 확장 모두, 하나만은 `-w dusk` / `-w inkline`
   - E2E 는 빌드한 `<폴더>/dist/` 를 Playwright Chromium 에 올려 `<폴더>/e2e/pages/` 를 판정, 스크린샷 `<폴더>/e2e/out/`
   - E2E 의 Chromium 은 WSL 에 없는 라이브러리(libnss3 등)를 `~/.cache/dusk-e2e-libs` 에서 읽는다 (root 없이 `apt-get download` 로 풀어 둠, 두 확장 공용). 한글 글꼴은 `~/.local/share/fonts`

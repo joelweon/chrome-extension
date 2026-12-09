@@ -22,3 +22,7 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# dev-studio
+docs/data/*.tmp-*
+.studio/logs/
