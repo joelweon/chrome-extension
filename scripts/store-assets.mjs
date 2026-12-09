@@ -23,6 +23,11 @@ const LOCALES = {
   en: { env: 'en_US', html: 'en', cjk: 'KR' },
   ja: { env: 'ja', html: 'ja', cjk: 'JP' },
   zh_CN: { env: 'zh_CN', html: 'zh-CN', cjk: 'SC' },
+  zh_TW: { env: 'zh_TW', html: 'zh-TW', cjk: 'TC' },
+  es: { env: 'es', html: 'es', cjk: 'KR' },
+  de: { env: 'de', html: 'de', cjk: 'KR' },
+  fr: { env: 'fr', html: 'fr', cjk: 'KR' },
+  pt_BR: { env: 'pt_BR', html: 'pt-BR', cjk: 'KR' },
 };
 const picked = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const langs = picked.length ? picked : Object.keys(LOCALES);
@@ -49,7 +54,9 @@ function translate(html, lang) {
   if (lang !== 'ko') for (const e of TEXT) html = html.replaceAll(e.ko, e[lang]);
   return html
     .replace('<html lang="ko">', `<html lang="${LOCALES[lang].html}">`)
-    .replaceAll("'Noto Sans CJK KR'", `'Noto Sans CJK ${LOCALES[lang].cjk}'`);
+    .replaceAll("'Noto Sans CJK KR'", `'Noto Sans CJK ${LOCALES[lang].cjk}'`)
+    // sample.html 은 한글 글꼴(NanumGothic)이 먼저라 일본어·중국어 한자 일부만 그 글꼴로 섞여 나온다. 그 언어 글꼴을 앞에 둔다
+    .replace("system-ui, 'NanumGothic'", LOCALES[lang].cjk === 'KR' ? "system-ui, 'NanumGothic'" : `'Noto Sans CJK ${LOCALES[lang].cjk}', system-ui, 'NanumGothic'`);
 }
 const PAGES = {
   'sample.html': join(root, 'dusk/e2e/pages/sample.html'),
@@ -154,7 +161,6 @@ async function dusk(lang) {
     await page.waitForFunction(() => document.documentElement.dataset.dusk === 'on', null, { timeout: 10000 });
     await page.waitForTimeout(400);
     const after = await page.screenshot();
-    await shot(page, join(out, 'screenshot-2-dark.png'));
 
     // 설정 화면: 툴바 아이콘을 누르면 페이지 오른쪽 위에 뜬다
     await clickIcon(page);
@@ -171,7 +177,7 @@ async function dusk(lang) {
       { timeout: 5000 },
     );
     await page.waitForTimeout(500);
-    await shot(page, join(out, 'screenshot-3-panel.png'));
+    await shot(page, join(out, 'screenshot-2-panel.png'));
     await clickIcon(page);
 
     // 1번 이미지: 왼쪽 반은 원래 페이지, 오른쪽 반은 Dusk 적용

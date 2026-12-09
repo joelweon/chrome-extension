@@ -1,0 +1,74 @@
+{
+  "extName": {
+    "message": "Inkline Bolígrafo y resaltador"
+  },
+  "extDescription": {
+    "message": "Subraya cualquier web con bolígrafo o resaltador con un atajo. Solo actúa en la pestaña que pulsas, sin acceso a todos los sitios."
+  },
+  "actionTitle": {
+    "message": "Activar/desactivar Inkline bolígrafo y resaltador"
+  },
+  "cmdToggle": {
+    "message": "Activar/desactivar bolígrafo y resaltador"
+  },
+  "grip": {
+    "message": "Arrastra para mover"
+  },
+  "toolPen": {
+    "message": "Bolígrafo · Cambiar herramienta (1) · Mantén Mayús o el botón derecho para una línea recta"
+  },
+  "toolHighlighter": {
+    "message": "Resaltador · Cambiar herramienta (2) · Mantén Mayús o el botón derecho para una línea recta"
+  },
+  "toolEraser": {
+    "message": "Borrador · Cambiar herramienta (3) · Borra las líneas que toca"
+  },
+  "undo": {
+    "message": "Deshacer (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "Borrar todo (Esc)"
+  },
+  "close": {
+    "message": "Listo · Las líneas se quedan (Esc si no hay líneas)"
+  },
+  "pen": {
+    "message": "Bolígrafo"
+  },
+  "highlighter": {
+    "message": "Resaltador"
+  },
+  "swatchTitle": {
+    "message": "$1: $2 · Cambiar color ($3)"
+  },
+  "colorRed": {
+    "message": "Rojo"
+  },
+  "colorBlue": {
+    "message": "Azul"
+  },
+  "colorGreen": {
+    "message": "Verde"
+  },
+  "colorInk": {
+    "message": "Negro (blanco en páginas oscuras)"
+  },
+  "colorYellow": {
+    "message": "Amarillo"
+  },
+  "colorLime": {
+    "message": "Lima"
+  },
+  "colorPink": {
+    "message": "Rosa"
+  },
+  "colorSky": {
+    "message": "Celeste"
+  },
+  "noShortcut": {
+    "message": "Sin atajo: configúralo en chrome://extensions/shortcuts"
+  },
+  "drawKeys": {
+    "message": "Cambiar herramienta 1–3 · Cambiar color Q–R"
+  }
+}

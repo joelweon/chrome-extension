@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk Mode sombre"
+  },
+  "extDescription": {
+    "message": "Passe n'importe quel site en thème sombre reposant. Activation par site, luminosité et contraste, sans flash blanc."
+  },
+  "cmdSettings": {
+    "message": "Ouvrir/fermer les réglages"
+  },
+  "cmdToggleGlobal": {
+    "message": "Activer/désactiver le mode sombre partout"
+  },
+  "cmdToggleSite": {
+    "message": "Activer/désactiver sur le site actuel"
+  },
+  "tagline": {
+    "message": "Le mode sombre, site par site"
+  },
+  "toggleAll": {
+    "message": "Activer/désactiver partout"
+  },
+  "close": {
+    "message": "Fermer (Échap)"
+  },
+  "toggleSite": {
+    "message": "Activer/désactiver sur ce site"
+  },
+  "forceApply": {
+    "message": "Appliquer quand même à ce site"
+  },
+  "mode": {
+    "message": "Mode"
+  },
+  "modeDynamic": {
+    "message": "Dynamique"
+  },
+  "modeFilter": {
+    "message": "Filtre"
+  },
+  "hintDynamic": {
+    "message": "Analyse chaque couleur de la page et la remplace. Recommandé pour la plupart des sites."
+  },
+  "hintFilter": {
+    "message": "Inverse tout l'écran. Rapide et compatible avec tous les sites, mais les images de fond peuvent aussi être inversées."
+  },
+  "brightness": {
+    "message": "Luminosité"
+  },
+  "contrast": {
+    "message": "Contraste"
+  },
+  "sepia": {
+    "message": "Sépia"
+  },
+  "grayscale": {
+    "message": "Niveaux de gris"
+  },
+  "automation": {
+    "message": "Automatique"
+  },
+  "automationAlways": {
+    "message": "Toujours"
+  },
+  "automationSystem": {
+    "message": "Selon le système"
+  },
+  "detectDark": {
+    "message": "Ne pas modifier les sites déjà sombres"
+  },
+  "shortcuts": {
+    "message": "Raccourcis"
+  },
+  "statusBlocked": {
+    "message": "Le navigateur bloque les extensions sur cette page"
+  },
+  "statusGlobalOff": {
+    "message": "Désactivé partout"
+  },
+  "statusSiteOff": {
+    "message": "Désactivé sur ce site"
+  },
+  "statusNotListed": {
+    "message": "Désactivé · L'activer enregistre ce site"
+  },
+  "statusSystemLight": {
+    "message": "En pause : le système est en mode clair"
+  },
+  "statusChecking": {
+    "message": "Vérification…"
+  },
+  "statusReload": {
+    "message": "Rechargez la page pour appliquer"
+  },
+  "statusDarkSite": {
+    "message": "Déjà sombre, laissé tel quel"
+  },
+  "statusOnDynamic": {
+    "message": "Activé · Mode dynamique"
+  },
+  "statusOnFilter": {
+    "message": "Activé · Mode filtre"
+  },
+  "statusPreparing": {
+    "message": "Préparation…"
+  },
+  "thisPage": {
+    "message": "Cette page"
+  },
+  "resetSite": {
+    "message": "Réinitialiser le thème de ce site"
+  },
+  "resetDefault": {
+    "message": "Réinitialiser le thème par défaut"
+  },
+  "keySite": {
+    "message": "Ce site"
+  },
+  "keyAll": {
+    "message": "Tout"
+  },
+  "keySettings": {
+    "message": "Réglages"
+  },
+  "shortcutsUnset": {
+    "message": "Raccourcis : chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Réglages de Dusk"
+  },
+  "titleSite": {
+    "message": "Activer/désactiver sur ce site"
+  },
+  "titleSettings": {
+    "message": "Ouvrir/fermer les réglages"
+  },
+  "noShortcut": {
+    "message": "Aucun raccourci : définissez-en un dans chrome://extensions/shortcuts"
+  }
+}

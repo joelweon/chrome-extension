@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk Dunkelmodus"
+  },
+  "extDescription": {
+    "message": "Macht jede Website dunkel und augenschonend. Pro Website ein/aus, Helligkeit und Kontrast, ohne weißes Aufblitzen."
+  },
+  "cmdSettings": {
+    "message": "Einstellungen öffnen/schließen"
+  },
+  "cmdToggleGlobal": {
+    "message": "Dunkelmodus überall ein/aus"
+  },
+  "cmdToggleSite": {
+    "message": "Für die aktuelle Website ein/aus"
+  },
+  "tagline": {
+    "message": "Dunkelmodus pro Website"
+  },
+  "toggleAll": {
+    "message": "Überall ein/aus"
+  },
+  "close": {
+    "message": "Schließen (Esc)"
+  },
+  "toggleSite": {
+    "message": "Für diese Website ein/aus"
+  },
+  "forceApply": {
+    "message": "Trotzdem auf diese Website anwenden"
+  },
+  "mode": {
+    "message": "Modus"
+  },
+  "modeDynamic": {
+    "message": "Dynamisch"
+  },
+  "modeFilter": {
+    "message": "Filter"
+  },
+  "hintDynamic": {
+    "message": "Analysiert jede Farbe der Seite und färbt sie um. Für die meisten Websites empfohlen."
+  },
+  "hintFilter": {
+    "message": "Invertiert den ganzen Bildschirm. Schnell und funktioniert überall, aber auch Hintergrundbilder können invertiert werden."
+  },
+  "brightness": {
+    "message": "Helligkeit"
+  },
+  "contrast": {
+    "message": "Kontrast"
+  },
+  "sepia": {
+    "message": "Sepia"
+  },
+  "grayscale": {
+    "message": "Graustufen"
+  },
+  "automation": {
+    "message": "Automatisch"
+  },
+  "automationAlways": {
+    "message": "Immer"
+  },
+  "automationSystem": {
+    "message": "Wie das System"
+  },
+  "detectDark": {
+    "message": "Bereits dunkle Websites nicht ändern"
+  },
+  "shortcuts": {
+    "message": "Tastenkürzel"
+  },
+  "statusBlocked": {
+    "message": "Der Browser blockiert Erweiterungen auf dieser Seite"
+  },
+  "statusGlobalOff": {
+    "message": "Überall aus"
+  },
+  "statusSiteOff": {
+    "message": "Auf dieser Website aus"
+  },
+  "statusNotListed": {
+    "message": "Aus · Beim Einschalten wird diese Website gespeichert"
+  },
+  "statusSystemLight": {
+    "message": "Pausiert: Das System ist im hellen Modus"
+  },
+  "statusChecking": {
+    "message": "Wird geprüft…"
+  },
+  "statusReload": {
+    "message": "Seite neu laden, um es anzuwenden"
+  },
+  "statusDarkSite": {
+    "message": "Bereits dunkel, bleibt unverändert"
+  },
+  "statusOnDynamic": {
+    "message": "An · Dynamischer Modus"
+  },
+  "statusOnFilter": {
+    "message": "An · Filtermodus"
+  },
+  "statusPreparing": {
+    "message": "Wird vorbereitet…"
+  },
+  "thisPage": {
+    "message": "Diese Seite"
+  },
+  "resetSite": {
+    "message": "Design dieser Website zurücksetzen"
+  },
+  "resetDefault": {
+    "message": "Standarddesign zurücksetzen"
+  },
+  "keySite": {
+    "message": "Diese Website"
+  },
+  "keyAll": {
+    "message": "Alle"
+  },
+  "keySettings": {
+    "message": "Einstellungen"
+  },
+  "shortcutsUnset": {
+    "message": "Tastenkürzel: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Dusk-Einstellungen"
+  },
+  "titleSite": {
+    "message": "Für diese Website ein/aus"
+  },
+  "titleSettings": {
+    "message": "Einstellungen öffnen/schließen"
+  },
+  "noShortcut": {
+    "message": "Kein Tastenkürzel: unter chrome://extensions/shortcuts festlegen"
+  }
+}

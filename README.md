@@ -60,7 +60,7 @@ npm run release -- dusk patch   # 새 버전: 검사·E2E 통과 → 버전 올�
 npm run store-assets   # release/store/<폴더>/<언어>/ 스크린샷 1280x800, 프로모션 타일 440x280
 ```
 
-확장 화면은 영어(기본)·한국어·일본어·중국어 간체로 나온다 (`<폴더>/public/_locales/`). 대시보드 칸마다 넣을 언어별 설명·권한 사유·개인정보 답은 [docs/STORE_LISTING.md](docs/STORE_LISTING.md), 개인정보처리방침은 [docs/privacy/](docs/privacy/) 에 있다.
+확장 화면은 영어(기본)·한국어·일본어·중국어 간체·중국어 번체·스페인어·독일어·프랑스어·포르투갈어(브라질)로 나온다 (`<폴더>/public/_locales/`). 대시보드 칸마다 넣을 언어별 설명·권한 사유·개인정보 답은 [docs/STORE_LISTING.md](docs/STORE_LISTING.md), 개인정보처리방침은 [docs/privacy/](docs/privacy/) 에 있다.
 
 ## 구조
 

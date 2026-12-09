@@ -4,9 +4,14 @@ import en from '../../public/_locales/en/messages.json';
 import ja from '../../public/_locales/ja/messages.json';
 import ko from '../../public/_locales/ko/messages.json';
 import zh_CN from '../../public/_locales/zh_CN/messages.json';
+import zh_TW from '../../public/_locales/zh_TW/messages.json';
+import es from '../../public/_locales/es/messages.json';
+import de from '../../public/_locales/de/messages.json';
+import fr from '../../public/_locales/fr/messages.json';
+import pt_BR from '../../public/_locales/pt_BR/messages.json';
 
 type Messages = Record<string, { message: string }>;
-const LOCALES: Record<string, Messages> = { en, ko, ja, zh_CN };
+const LOCALES: Record<string, Messages> = { en, ko, ja, zh_CN, zh_TW, es, de, fr, pt_BR };
 const base: Messages = en;
 const placeholders = (m: string) => [...m.matchAll(/\$(\d)/g)].map((x) => x[1]).sort().join(',');
 

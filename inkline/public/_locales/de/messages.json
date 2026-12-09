@@ -1,0 +1,74 @@
+{
+  "extName": {
+    "message": "Inkline Stift & Textmarker"
+  },
+  "extDescription": {
+    "message": "Unterstreiche jede Webseite mit Stift oder Textmarker per Kürzel. Läuft nur im angeklickten Tab, ohne Zugriff auf alle Websites."
+  },
+  "actionTitle": {
+    "message": "Inkline Stift & Textmarker ein/aus"
+  },
+  "cmdToggle": {
+    "message": "Stift & Textmarker ein/aus"
+  },
+  "grip": {
+    "message": "Zum Verschieben ziehen"
+  },
+  "toolPen": {
+    "message": "Stift · Werkzeug wechseln (1) · Umschalt oder rechte Maustaste halten für eine gerade Linie"
+  },
+  "toolHighlighter": {
+    "message": "Textmarker · Werkzeug wechseln (2) · Umschalt oder rechte Maustaste halten für eine gerade Linie"
+  },
+  "toolEraser": {
+    "message": "Radierer · Werkzeug wechseln (3) · Löscht die berührten Linien"
+  },
+  "undo": {
+    "message": "Rückgängig (Strg+Z)"
+  },
+  "clearAll": {
+    "message": "Alles löschen (Esc)"
+  },
+  "close": {
+    "message": "Fertig · Linien bleiben (Esc, wenn keine Linien da sind)"
+  },
+  "pen": {
+    "message": "Stift"
+  },
+  "highlighter": {
+    "message": "Textmarker"
+  },
+  "swatchTitle": {
+    "message": "$1: $2 · Farbe wechseln ($3)"
+  },
+  "colorRed": {
+    "message": "Rot"
+  },
+  "colorBlue": {
+    "message": "Blau"
+  },
+  "colorGreen": {
+    "message": "Grün"
+  },
+  "colorInk": {
+    "message": "Schwarz (weiß auf dunklen Seiten)"
+  },
+  "colorYellow": {
+    "message": "Gelb"
+  },
+  "colorLime": {
+    "message": "Hellgrün"
+  },
+  "colorPink": {
+    "message": "Rosa"
+  },
+  "colorSky": {
+    "message": "Himmelblau"
+  },
+  "noShortcut": {
+    "message": "Kein Tastenkürzel: unter chrome://extensions/shortcuts festlegen"
+  },
+  "drawKeys": {
+    "message": "Werkzeug wechseln 1–3 · Farbe wechseln Q–R"
+  }
+}

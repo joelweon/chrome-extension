@@ -1,0 +1,74 @@
+{
+  "extName": {
+    "message": "Inkline Caneta e marca-texto"
+  },
+  "extDescription": {
+    "message": "Sublinhe qualquer página com caneta ou marca-texto usando um atalho. Funciona só na aba clicada, sem acesso a todos os sites."
+  },
+  "actionTitle": {
+    "message": "Ligar/desligar Inkline caneta e marca-texto"
+  },
+  "cmdToggle": {
+    "message": "Ligar/desligar caneta e marca-texto"
+  },
+  "grip": {
+    "message": "Arraste para mover"
+  },
+  "toolPen": {
+    "message": "Caneta · Trocar ferramenta (1) · Segure Shift ou o botão direito para uma linha reta"
+  },
+  "toolHighlighter": {
+    "message": "Marca-texto · Trocar ferramenta (2) · Segure Shift ou o botão direito para uma linha reta"
+  },
+  "toolEraser": {
+    "message": "Borracha · Trocar ferramenta (3) · Apaga as linhas que tocar"
+  },
+  "undo": {
+    "message": "Desfazer (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "Limpar tudo (Esc)"
+  },
+  "close": {
+    "message": "Concluir · As linhas ficam (Esc quando não houver linhas)"
+  },
+  "pen": {
+    "message": "Caneta"
+  },
+  "highlighter": {
+    "message": "Marca-texto"
+  },
+  "swatchTitle": {
+    "message": "$1: $2 · Trocar cor ($3)"
+  },
+  "colorRed": {
+    "message": "Vermelho"
+  },
+  "colorBlue": {
+    "message": "Azul"
+  },
+  "colorGreen": {
+    "message": "Verde"
+  },
+  "colorInk": {
+    "message": "Preto (branco em páginas escuras)"
+  },
+  "colorYellow": {
+    "message": "Amarelo"
+  },
+  "colorLime": {
+    "message": "Verde-limão"
+  },
+  "colorPink": {
+    "message": "Rosa"
+  },
+  "colorSky": {
+    "message": "Azul-celeste"
+  },
+  "noShortcut": {
+    "message": "Sem atalho: defina um em chrome://extensions/shortcuts"
+  },
+  "drawKeys": {
+    "message": "Trocar ferramenta 1–3 · Trocar cor Q–R"
+  }
+}

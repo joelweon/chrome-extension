@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk 深色模式"
+  },
+  "extDescription": {
+    "message": "把任何網站變成護眼的深色主題。可依網站開關，調整亮度和對比，不會出現白畫面閃爍。"
+  },
+  "cmdSettings": {
+    "message": "開啟/關閉設定"
+  },
+  "cmdToggleGlobal": {
+    "message": "在所有網站開啟/關閉深色模式"
+  },
+  "cmdToggleSite": {
+    "message": "在目前網站開啟/關閉"
+  },
+  "tagline": {
+    "message": "依網站設定的深色模式"
+  },
+  "toggleAll": {
+    "message": "在所有網站開啟/關閉"
+  },
+  "close": {
+    "message": "關閉 (Esc)"
+  },
+  "toggleSite": {
+    "message": "在此網站開啟/關閉"
+  },
+  "forceApply": {
+    "message": "仍要套用到此網站"
+  },
+  "mode": {
+    "message": "模式"
+  },
+  "modeDynamic": {
+    "message": "動態"
+  },
+  "modeFilter": {
+    "message": "濾鏡"
+  },
+  "hintDynamic": {
+    "message": "逐一分析頁面顏色並轉換。建議大多數網站使用。"
+  },
+  "hintFilter": {
+    "message": "反轉整個畫面。速度快且適用於任何網站，但背景圖片也可能被反轉。"
+  },
+  "brightness": {
+    "message": "亮度"
+  },
+  "contrast": {
+    "message": "對比"
+  },
+  "sepia": {
+    "message": "懷舊"
+  },
+  "grayscale": {
+    "message": "灰階"
+  },
+  "automation": {
+    "message": "自動"
+  },
+  "automationAlways": {
+    "message": "一律"
+  },
+  "automationSystem": {
+    "message": "跟隨系統"
+  },
+  "detectDark": {
+    "message": "原本就是深色的網站維持不變"
+  },
+  "shortcuts": {
+    "message": "快速鍵"
+  },
+  "statusBlocked": {
+    "message": "瀏覽器禁止擴充功能在此頁面執行"
+  },
+  "statusGlobalOff": {
+    "message": "已在所有網站關閉"
+  },
+  "statusSiteOff": {
+    "message": "已在此網站關閉"
+  },
+  "statusNotListed": {
+    "message": "已關閉 · 開啟後會記住此網站"
+  },
+  "statusSystemLight": {
+    "message": "系統為淺色模式，暫停中"
+  },
+  "statusChecking": {
+    "message": "檢查中…"
+  },
+  "statusReload": {
+    "message": "重新整理頁面後生效"
+  },
+  "statusDarkSite": {
+    "message": "網站原本就是深色，維持不變"
+  },
+  "statusOnDynamic": {
+    "message": "已套用 · 動態模式"
+  },
+  "statusOnFilter": {
+    "message": "已套用 · 濾鏡模式"
+  },
+  "statusPreparing": {
+    "message": "準備中…"
+  },
+  "thisPage": {
+    "message": "此頁面"
+  },
+  "resetSite": {
+    "message": "重設此網站的主題"
+  },
+  "resetDefault": {
+    "message": "重設預設主題"
+  },
+  "keySite": {
+    "message": "此網站"
+  },
+  "keyAll": {
+    "message": "全部"
+  },
+  "keySettings": {
+    "message": "設定"
+  },
+  "shortcutsUnset": {
+    "message": "快速鍵: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Dusk 設定"
+  },
+  "titleSite": {
+    "message": "在此網站開啟/關閉"
+  },
+  "titleSettings": {
+    "message": "開啟/關閉設定"
+  },
+  "noShortcut": {
+    "message": "未設定快速鍵: 可在 chrome://extensions/shortcuts 設定"
+  }
+}

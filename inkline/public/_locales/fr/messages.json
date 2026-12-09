@@ -1,0 +1,74 @@
+{
+  "extName": {
+    "message": "Inkline Stylo et surligneur"
+  },
+  "extDescription": {
+    "message": "Soulignez toute page web au stylo ou au surligneur d'un raccourci. Agit seulement sur l'onglet choisi, sans accès à tous les sites."
+  },
+  "actionTitle": {
+    "message": "Activer/désactiver Inkline stylo et surligneur"
+  },
+  "cmdToggle": {
+    "message": "Activer/désactiver stylo et surligneur"
+  },
+  "grip": {
+    "message": "Glisser pour déplacer"
+  },
+  "toolPen": {
+    "message": "Stylo · Changer d'outil (1) · Maintenez Maj ou le bouton droit pour une ligne droite"
+  },
+  "toolHighlighter": {
+    "message": "Surligneur · Changer d'outil (2) · Maintenez Maj ou le bouton droit pour une ligne droite"
+  },
+  "toolEraser": {
+    "message": "Gomme · Changer d'outil (3) · Efface les lignes touchées"
+  },
+  "undo": {
+    "message": "Annuler (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "Tout effacer (Échap)"
+  },
+  "close": {
+    "message": "Terminé · Les lignes restent (Échap s'il n'y en a pas)"
+  },
+  "pen": {
+    "message": "Stylo"
+  },
+  "highlighter": {
+    "message": "Surligneur"
+  },
+  "swatchTitle": {
+    "message": "$1 : $2 · Changer de couleur ($3)"
+  },
+  "colorRed": {
+    "message": "Rouge"
+  },
+  "colorBlue": {
+    "message": "Bleu"
+  },
+  "colorGreen": {
+    "message": "Vert"
+  },
+  "colorInk": {
+    "message": "Noir (blanc sur les pages sombres)"
+  },
+  "colorYellow": {
+    "message": "Jaune"
+  },
+  "colorLime": {
+    "message": "Vert citron"
+  },
+  "colorPink": {
+    "message": "Rose"
+  },
+  "colorSky": {
+    "message": "Bleu ciel"
+  },
+  "noShortcut": {
+    "message": "Aucun raccourci : définissez-en un dans chrome://extensions/shortcuts"
+  },
+  "drawKeys": {
+    "message": "Changer d'outil 1–3 · Changer de couleur Q–R"
+  }
+}

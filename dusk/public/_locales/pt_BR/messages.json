@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk Modo escuro"
+  },
+  "extDescription": {
+    "message": "Deixa qualquer site com um tema escuro confortável para os olhos. Liga/desliga por site, brilho e contraste, sem clarão branco."
+  },
+  "cmdSettings": {
+    "message": "Abrir/fechar configurações"
+  },
+  "cmdToggleGlobal": {
+    "message": "Ligar/desligar o modo escuro em todos os sites"
+  },
+  "cmdToggleSite": {
+    "message": "Ligar/desligar no site atual"
+  },
+  "tagline": {
+    "message": "Modo escuro, site a site"
+  },
+  "toggleAll": {
+    "message": "Ligar/desligar em todos os sites"
+  },
+  "close": {
+    "message": "Fechar (Esc)"
+  },
+  "toggleSite": {
+    "message": "Ligar/desligar neste site"
+  },
+  "forceApply": {
+    "message": "Aplicar neste site mesmo assim"
+  },
+  "mode": {
+    "message": "Modo"
+  },
+  "modeDynamic": {
+    "message": "Dinâmico"
+  },
+  "modeFilter": {
+    "message": "Filtro"
+  },
+  "hintDynamic": {
+    "message": "Analisa cada cor da página e a substitui. Recomendado para a maioria dos sites."
+  },
+  "hintFilter": {
+    "message": "Inverte a tela inteira. É rápido e funciona em qualquer site, mas as imagens de fundo também podem ser invertidas."
+  },
+  "brightness": {
+    "message": "Brilho"
+  },
+  "contrast": {
+    "message": "Contraste"
+  },
+  "sepia": {
+    "message": "Sépia"
+  },
+  "grayscale": {
+    "message": "Escala de cinza"
+  },
+  "automation": {
+    "message": "Automático"
+  },
+  "automationAlways": {
+    "message": "Sempre"
+  },
+  "automationSystem": {
+    "message": "Seguir o sistema"
+  },
+  "detectDark": {
+    "message": "Não alterar sites que já são escuros"
+  },
+  "shortcuts": {
+    "message": "Atalhos"
+  },
+  "statusBlocked": {
+    "message": "O navegador bloqueia extensões nesta página"
+  },
+  "statusGlobalOff": {
+    "message": "Desligado em todos os sites"
+  },
+  "statusSiteOff": {
+    "message": "Desligado neste site"
+  },
+  "statusNotListed": {
+    "message": "Desligado · Ao ligar, este site é salvo"
+  },
+  "statusSystemLight": {
+    "message": "Pausado: o sistema está no modo claro"
+  },
+  "statusChecking": {
+    "message": "Verificando…"
+  },
+  "statusReload": {
+    "message": "Recarregue a página para aplicar"
+  },
+  "statusDarkSite": {
+    "message": "Já é escuro, mantido como está"
+  },
+  "statusOnDynamic": {
+    "message": "Ligado · Modo dinâmico"
+  },
+  "statusOnFilter": {
+    "message": "Ligado · Modo filtro"
+  },
+  "statusPreparing": {
+    "message": "Preparando…"
+  },
+  "thisPage": {
+    "message": "Esta página"
+  },
+  "resetSite": {
+    "message": "Redefinir o tema deste site"
+  },
+  "resetDefault": {
+    "message": "Redefinir o tema padrão"
+  },
+  "keySite": {
+    "message": "Este site"
+  },
+  "keyAll": {
+    "message": "Todos"
+  },
+  "keySettings": {
+    "message": "Configurações"
+  },
+  "shortcutsUnset": {
+    "message": "Atalhos: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Configurações do Dusk"
+  },
+  "titleSite": {
+    "message": "Ligar/desligar neste site"
+  },
+  "titleSettings": {
+    "message": "Abrir/fechar configurações"
+  },
+  "noShortcut": {
+    "message": "Sem atalho: defina um em chrome://extensions/shortcuts"
+  }
+}

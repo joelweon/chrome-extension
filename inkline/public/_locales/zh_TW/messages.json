@@ -1,0 +1,74 @@
+{
+  "extName": {
+    "message": "Inkline 畫筆·螢光筆"
+  },
+  "extDescription": {
+    "message": "一個快速鍵，就能在任何網頁上用畫筆或螢光筆畫線。只在你點選的分頁中執行，不需要存取所有網站的權限。"
+  },
+  "actionTitle": {
+    "message": "Inkline 畫筆·螢光筆 開啟/關閉"
+  },
+  "cmdToggle": {
+    "message": "畫筆·螢光筆 開啟/關閉"
+  },
+  "grip": {
+    "message": "拖曳以移動"
+  },
+  "toolPen": {
+    "message": "畫筆 · 切換工具 (1) · 按住 Shift 或用右鍵拖曳可畫直線"
+  },
+  "toolHighlighter": {
+    "message": "螢光筆 · 切換工具 (2) · 按住 Shift 或用右鍵拖曳可畫直線"
+  },
+  "toolEraser": {
+    "message": "橡皮擦 · 切換工具 (3) · 擦除碰到的線"
+  },
+  "undo": {
+    "message": "復原 (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "全部清除 (Esc)"
+  },
+  "close": {
+    "message": "結束 · 已畫的線會保留 (沒有線時按 Esc)"
+  },
+  "pen": {
+    "message": "畫筆"
+  },
+  "highlighter": {
+    "message": "螢光筆"
+  },
+  "swatchTitle": {
+    "message": "$1 $2 · 更換顏色 ($3)"
+  },
+  "colorRed": {
+    "message": "紅色"
+  },
+  "colorBlue": {
+    "message": "藍色"
+  },
+  "colorGreen": {
+    "message": "綠色"
+  },
+  "colorInk": {
+    "message": "黑色 (深色頁面上為白色)"
+  },
+  "colorYellow": {
+    "message": "黃色"
+  },
+  "colorLime": {
+    "message": "淺綠"
+  },
+  "colorPink": {
+    "message": "粉紅"
+  },
+  "colorSky": {
+    "message": "天藍"
+  },
+  "noShortcut": {
+    "message": "未設定快速鍵: 可在 chrome://extensions/shortcuts 設定"
+  },
+  "drawKeys": {
+    "message": "切換工具 1~3 · 更換顏色 Q~R"
+  }
+}
