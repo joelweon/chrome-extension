@@ -11,7 +11,7 @@ import {
   updateSettings,
   type Settings,
 } from '../shared/settings';
-import { isPrivateHost } from '../shared/net';
+import { cssFetchBlock, isPrivateHost } from '../shared/net';
 import { t } from '../shared/i18n';
 
 // ── 깜빡임 방지 CSS 등록 ─────────────────────────────────────
@@ -188,25 +188,36 @@ const CSS_CACHE_LIMIT = 64;
 
 async function fetchCss(url: string, pageUrl: string | undefined): Promise<FetchCssResponse> {
   try {
-    const u = new URL(url);
-    if (u.protocol !== 'http:' && u.protocol !== 'https:') return { ok: false, error: 'protocol' };
     let pageHost = '';
     try {
       pageHost = pageUrl ? new URL(pageUrl).hostname : '';
     } catch {
       /* about:blank 등 */
     }
-    if (isPrivateHost(u.hostname) && !(pageHost && isPrivateHost(pageHost))) return { ok: false, error: 'private host' };
-    const hit = cssCache.get(url);
+    const blocked = cssFetchBlock(url, pageHost);
+    if (blocked) return { ok: false, error: blocked };
+    // 사설 주소 페이지에만 허용한 결과가 공개 페이지에 캐시로 새지 않게 따로 둔다
+    const cacheKey = pageHost && isPrivateHost(pageHost) ? `private ${url}` : url;
+    const hit = cssCache.get(cacheKey);
     if (hit !== undefined) return { ok: true, text: hit };
+    // 리다이렉트는 따라가되(CDN 이 흔히 쓴다) 최종 주소를 다시 검사한다. 공개 주소가 127.0.0.1·사내 IP 로
+    // 302 하면 원래 주소 검사만으로는 못 막는다. 서비스 워커에서는 redirect: 'manual' 이 Location 을
+    // 가려 직접 따라갈 수 없다. 그 GET 이 내부 주소에 닿는 것까지는 페이지도 no-cors 로 할 수 있는 일이라
+    // 두고, 응답을 읽어 돌려주는 것만 막는다 (본문은 읽지 않고 버린다)
     const res = await fetch(url, { credentials: 'omit', cache: 'force-cache', redirect: 'follow' });
+    const finalBlocked = cssFetchBlock(res.url, pageHost);
+    if (finalBlocked) {
+      void res.body?.cancel();
+      return { ok: false, error: `redirect ${finalBlocked}` };
+    }
     if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
     const type = res.headers.get('content-type') ?? '';
-    const looksCss = /text\/css/i.test(type) || ((type === '' || /text\/plain/i.test(type)) && /\.css$/i.test(u.pathname));
+    const path = new URL(res.url).pathname;
+    const looksCss = /text\/css/i.test(type) || ((type === '' || /text\/plain/i.test(type)) && /\.css$/i.test(path));
     if (!looksCss) return { ok: false, error: `content-type ${type}` };
     const text = await res.text();
     if (cssCache.size >= CSS_CACHE_LIMIT) cssCache.delete(cssCache.keys().next().value!);
-    cssCache.set(url, text);
+    cssCache.set(cacheKey, text);
     return { ok: true, text };
   } catch (err) {
     return { ok: false, error: String(err) };
