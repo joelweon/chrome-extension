@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Dusk E2E: 같은 시트를 쓰는 컴포넌트 수백 개 (무한 스크롤)</title>
+<style>body { margin: 0; background: #fff; color: #111; font: 14px system-ui, sans-serif; } #list { display: flex; flex-wrap: wrap; gap: 2px; }</style>
+</head>
+<body>
+<div id="list"></div>
+<script>
+  // Lit 처럼 생성자 스타일시트 하나를 모든 컴포넌트가 함께 쓴다
+  const shared = new CSSStyleSheet();
+  shared.replaceSync('.in { background: #fff; color: #000; padding: 2px; border: 1px solid #ddd }');
+  customElements.define('x-item', class extends HTMLElement {
+    constructor() {
+      super();
+      const root = this.attachShadow({ mode: 'open' });
+      root.adoptedStyleSheets = [shared];
+      root.innerHTML = '<div class="in" style="background-color: #fafafa">item</div>';
+    }
+  });
+  window.addItems = (n) => {
+    const list = document.getElementById('list');
+    for (let i = 0; i < n; i++) list.append(document.createElement('x-item'));
+  };
+  // 지운 컴포넌트를 잠시 들고 있다가 다시 붙이기 (가상 스크롤의 재사용)
+  let removed = [];
+  window.clearItems = (keep) => {
+    const list = document.getElementById('list');
+    removed = keep ? [...list.children] : [];
+    list.replaceChildren();
+  };
+  window.reattachItems = () => {
+    document.getElementById('list').append(...removed);
+    removed = [];
+  };
+  // 페이지 쪽에서 본 상태: shadow root 안 우리 <style>, 모든 컴포넌트가 쓰는 서로 다른 시트 수
+  window.inspectItems = () => {
+    const items = [...document.querySelectorAll('x-item')];
+    const sheets = new Set();
+    let ourStyles = 0;
+    let firstIsPage = true;
+    for (const el of items) {
+      const r = el.shadowRoot;
+      r.adoptedStyleSheets.forEach((s) => sheets.add(s));
+      ourStyles += r.querySelectorAll('[data-dusk-style]').length;
+      if (r.firstElementChild?.className !== 'in') firstIsPage = false;
+    }
+    const last = items[items.length - 1]?.shadowRoot.querySelector('.in');
+    return {
+      n: items.length,
+      sheets: sheets.size,
+      ourStyles,
+      firstIsPage,
+      bg: last ? getComputedStyle(last).backgroundColor : null,
+      border: last ? getComputedStyle(last).borderTopColor : null,
+    };
+  };
+  // CSS-in-JS(emotion speedy)처럼 한 프레임에 규칙 하나씩 뒤에 붙인다
+  window.insertRules = (n) => new Promise((done) => {
+    const style = document.createElement('style');
+    style.id = 'speedy';
+    document.head.append(style);
+    const box = document.createElement('div');
+    document.body.append(box);
+    let i = 0;
+    const step = () => {
+      if (i === n) {
+        // 마지막에 맨 앞에 끼워 넣기 (뒤에 붙이기가 아닌 경우)
+        style.sheet.insertRule('.mid { background: #fff; color: #000 }', 0);
+        const mid = document.createElement('div');
+        mid.className = 'mid';
+        mid.textContent = 'mid';
+        box.append(mid);
+        done();
+        return;
+      }
+      style.sheet.insertRule(`.r${i} { background: #fff; color: #000 }`, style.sheet.cssRules.length);
+      const el = document.createElement('div');
+      el.className = `r${i}`;
+      el.textContent = String(i);
+      box.append(el);
+      i++;
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isDarkShade, parseCssColor } from './color';
+import { invertsColors, isDarkShade, parseCssColor } from './color';
 
 const dark = (s: string) => isDarkShade(parseCssColor(s)!);
 
@@ -34,5 +34,20 @@ describe('isDarkShade', () => {
     expect(dark('rgb(18, 18, 18)')).toBe(true);
     expect(dark('rgb(32, 35, 52)')).toBe(true);
     expect(dark('oklch(0.25 0.01 260)')).toBe(true);
+  });
+});
+
+describe('invertsColors', () => {
+  it('필터 방식 다크 모드는 뒤집힌다', () => {
+    expect(invertsColors('invert(1) hue-rotate(180deg)')).toBe(true);
+    expect(invertsColors('invert(0.9) hue-rotate(180deg) brightness(1.1)')).toBe(true);
+    expect(invertsColors('invert(100%)')).toBe(true);
+    expect(invertsColors('invert()')).toBe(true);
+  });
+  it('없음·약한 invert·두 번 뒤집기는 그대로', () => {
+    expect(invertsColors('none')).toBe(false);
+    expect(invertsColors('grayscale(1) blur(2px)')).toBe(false);
+    expect(invertsColors('invert(0.2)')).toBe(false);
+    expect(invertsColors('invert(1) invert(1)')).toBe(false);
   });
 });

@@ -12,4 +12,6 @@ export interface Engine {
   /** 불러오는 중인 스타일시트가 다 처리될 때까지 (최대 timeoutMs) */
   settled(timeoutMs: number): Promise<void>;
   readonly sheetCount: number;
+  /** 따라가는 root(문서·shadow root) 수 (진단용) */
+  readonly rootCount: number;
 }

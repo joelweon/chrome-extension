@@ -20,6 +20,7 @@ export function isPrivateHost(host: string): boolean {
     /^192\.168\./.test(h) ||
     /^172\.(1[6-9]|2\d|3[01])\./.test(h) ||
     /^169\.254\./.test(h) ||
+    /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(h) || // CGNAT 100.64.0.0/10 (Tailscale 등)
     /^\[(::1|f[cd]|fe80)/.test(h)
   );
 }

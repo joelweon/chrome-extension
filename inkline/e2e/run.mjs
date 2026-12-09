@@ -120,13 +120,15 @@ async function inspect(page) {
   const { root } = await (await cdpOf(page)).send('DOM.getDocument', { depth: -1, pierce: true });
   const all = [...walk(root)];
   const inside = (host) => (host?.shadowRoots ?? []).flatMap((r) => [...walk(r)]);
-  const ink = (name) =>
-    inside(all.find((n) => n.localName === 'inkline-ink' && attr(n, 'data-inkline') === name)).filter((n) => n.localName === 'path');
+  const layer = (name) => inside(all.find((n) => n.localName === 'inkline-ink' && attr(n, 'data-inkline') === name));
+  const ink = (name) => layer(name).filter((n) => n.localName === 'path');
   const ui = inside(all.find((n) => n.localName === 'inkline-ui'));
   const find = (pred) => ui.find(pred) ?? null;
   return {
     pens: ink('pen'),
     marks: ink('highlighter'),
+    /** 형광펜 층에서 최상위 층에 올라가는 판 (popover). 섞기·불투명도가 여기 달린다 */
+    markTop: layer('highlighter').find((n) => attr(n, 'popover') === 'manual') ?? null,
     find,
     tool: attr(find((n) => attr(n, 'data-action') && attr(n, 'aria-pressed') === 'true'), 'data-action'),
     color: attr(find((n) => attr(n, 'data-color') && attr(n, 'aria-pressed') === 'true'), 'data-color'),
@@ -134,18 +136,24 @@ async function inspect(page) {
   };
 }
 
+/** 닫힌 shadow root 안 노드의 계산된 스타일 (CDP) */
+async function computed(page, node, ...props) {
+  const cdp = await cdpOf(page);
+  await cdp.send('DOM.enable');
+  await cdp.send('CSS.enable');
+  const { computedStyle } = await cdp.send('CSS.getComputedStyleForNode', { nodeId: node.nodeId });
+  return props.map((p) => computedStyle.find((c) => c.name === p)?.value);
+}
+
 /** 그리기 화면 상태: 도구 막대가 보이는지, 눌린 도구, 선 개수, 형광펜 층 섞기 */
 async function state(page) {
   const d = await inspect(page);
-  const host = await page.evaluate(() => {
+  const visible = await page.evaluate(() => {
     const ui = document.querySelector('inkline-ui');
-    const h = document.querySelector('inkline-ink[data-inkline="highlighter"]');
-    return {
-      visible: !!ui && getComputedStyle(ui).display !== 'none',
-      blend: h ? `${getComputedStyle(h).mixBlendMode}/${getComputedStyle(h).opacity}` : null,
-    };
+    return !!ui && getComputedStyle(ui).display !== 'none';
   });
-  return { ...host, tool: d.tool, pens: d.pens.length, marks: d.marks.length };
+  const blend = d.markTop ? (await computed(page, d.markTop, 'mix-blend-mode', 'opacity')).join('/') : null;
+  return { visible, blend, tool: d.tool, pens: d.pens.length, marks: d.marks.length };
 }
 
 /** 도구 막대 안 노드의 화면 위치 */
@@ -271,6 +279,14 @@ try {
   await drag(page, { x: 60, y: 200 }, { x: 320, y: 200 });
   s = await state(page);
   check('펜으로 그으면 선이 하나 생긴다', s.pens === 1, `pens=${s.pens}`);
+  // 페이지 스크립트가 만든 가짜 키(Esc 두 번 = 모두 지우고 닫기, 3 = 지우개)는 무시한다
+  await page.evaluate(() => {
+    for (const key of ['Escape', 'Escape', '3']) {
+      dispatchEvent(new KeyboardEvent('keydown', { key, code: key === '3' ? 'Digit3' : key, bubbles: true }));
+    }
+  });
+  s = await state(page);
+  check('페이지가 만든 가짜 키는 무시한다 (선·도구 그대로)', s.visible && s.pens === 1 && s.tool === 'pen', JSON.stringify(s));
   let img = await shot(page, 'light-1-pen');
   const penPx = img.at(190, 200);
   check('펜 선 픽셀이 빨강', near(penPx, '#e5484d'), fmt(penPx));
@@ -360,6 +376,17 @@ try {
   check('손잡이로 도구 막대를 옮긴다', Math.abs(after.y - before.y - 400 + g.height / 2) < 30, `${Math.round(before.y)} → ${Math.round(after.y)}`);
   s = await state(page);
   check('막대를 옮기는 동안에는 선이 생기지 않는다', s.pens === 3, `pens=${s.pens}`);
+  // 옮긴 막대는 창을 줄여도 화면 안에 남는다
+  await page.setViewportSize({ width: 600, height: 380 });
+  await page.waitForTimeout(150);
+  const shrunk = await boxOf(page, isBar);
+  check(
+    '창을 줄이면 옮긴 막대가 화면 안으로 돌아온다',
+    shrunk.x >= 0 && shrunk.y >= 0 && shrunk.x + shrunk.width <= 600 && shrunk.y + shrunk.height <= 380,
+    `${Math.round(shrunk.x)},${Math.round(shrunk.y)} ${Math.round(shrunk.width)}x${Math.round(shrunk.height)}`,
+  );
+  await page.setViewportSize({ width: 1100, height: 700 });
+  await page.waitForTimeout(100);
 
   // Esc 한 번: 선이 있으면 모두 지우기 (막대는 남는다), Ctrl+Z 로 되돌린다
   await page.keyboard.press('Escape');
@@ -429,6 +456,122 @@ try {
   await page.keyboard.press('Escape');
   s = await state(page);
   check('Esc 2번: 지울 선이 없으면 끈다', !s.visible, JSON.stringify(s));
+
+  // ── 필터 방식 다크 모드로 뒤집힌 페이지 ───────────────────────
+  // 선·막대는 최상위 층이라 html filter 를 받지 않는다: 화면에 보이는 대로(검은 바탕) 어두운 페이지처럼 칠해야 한다
+  await page.goto(`${BASE}/inverted.html`);
+  await page.waitForTimeout(200);
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible && !!x.tool);
+  check('뒤집힌 페이지: 어두운 페이지로 본다 (형광펜 반투명)', s.blend === 'normal/0.4', s.blend);
+  check('뒤집힌 페이지: 도구 막대도 어두운 색', (await inspect(page)).barDark);
+  await page.keyboard.press('2');
+  const il = await lineOf(page, 'p1');
+  await drag(page, { x: il.left + 4, y: il.mid }, { x: il.left + 300, y: il.mid }, { shift: true });
+  await page.keyboard.press('1');
+  await page.keyboard.press('q');
+  await drag(page, { x: 60, y: 260 }, { x: 320, y: 260 });
+  img = await shot(page, 'inverted-1');
+  check('뒤집힌 페이지: 바탕이 검게 보인다 (필터 적용 확인)', near(img.at(190, 300), '#000000', 10), fmt(img.at(190, 300)));
+  check('뒤집힌 페이지: 빨강 펜이 빨강으로 보인다 (청록 아님)', near(img.at(190, 260), '#ff6b70', 30), fmt(img.at(190, 260)));
+  tinted = null;
+  for (let x = il.left + 20; x < il.left + 280; x += 2) {
+    const c = img.at(x, il.mid);
+    if (!tinted || lum(c) < lum(tinted)) tinted = c;
+  }
+  check('뒤집힌 페이지: 형광펜 바탕이 어두운 노랑 (파랑 아님)', tinted.r > 80 && tinted.r < 160 && tinted.b < 70 && tinted.r > tinted.b + 40, fmt(tinted));
+  await clickUi(page, action('close'));
+  await waitFor(page, (x) => !x.visible);
+  img = await shot(page, 'inverted-2-closed');
+  check('뒤집힌 페이지: 끈 뒤에도 선 색이 그대로', near(img.at(190, 260), '#ff6b70', 30), fmt(img.at(190, 260)));
+
+  // ── 모달 대화상자·전체 화면 ────────────────────────────────────
+  // overlay.html 은 열리자마자 모달(쿠키 배너)을 띄운다. 모달 밖은 inert 라 그냥 올라가면 눌리지 않는다
+  const cookieOpen = () => page.evaluate(() => document.getElementById('cookie').open);
+  await page.goto(`${BASE}/overlay.html`);
+  await page.waitForTimeout(200);
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible && !!x.tool);
+  await clickUi(page, action('highlighter'));
+  s = await state(page);
+  check('모달이 열린 페이지: 도구 막대 버튼이 눌린다', s.tool === 'highlighter', s.tool);
+  await page.keyboard.press('1');
+  const cb = await page.evaluate(() => document.getElementById('cookie').getBoundingClientRect().toJSON());
+  const cy = cb.top + cb.height - 30;
+  await drag(page, { x: 60, y: cy }, { x: cb.left + 200, y: cy });
+  s = await state(page);
+  img = await shot(page, 'overlay-1-modal');
+  check('모달이 열린 페이지: 선이 그어진다', s.pens === 1, `pens=${s.pens}`);
+  check('모달 배경 위에 선이 보인다', near(img.at(190, cy), '#e5484d'), fmt(img.at(190, cy)));
+  check('모달 대화상자 위에도 선이 보인다', near(img.at(cb.left + 100, cy), '#e5484d'), fmt(img.at(cb.left + 100, cy)));
+  await page.keyboard.press('Escape');
+  s = await state(page);
+  check('모달 위에서 Esc 1번: 선만 지우고 대화상자는 그대로', s.visible && s.pens === 0 && (await cookieOpen()), JSON.stringify(s));
+  await page.keyboard.press('Escape');
+  s = await state(page);
+  check('Esc 2번: 그리기를 끄고 대화상자는 그대로', !s.visible && (await cookieOpen()), JSON.stringify(s));
+  await page.keyboard.press('Escape');
+  check('끈 뒤 Esc 는 페이지 대화상자를 닫는다', !(await cookieOpen()));
+
+  // 켜 있는 동안 모달이 열려도(toggle 이벤트) 다시 그 위로 올라간다
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible && !!x.tool);
+  await page.evaluate(() => document.getElementById('cookie').showModal());
+  await page.waitForTimeout(150);
+  await clickUi(page, action('eraser'));
+  s = await state(page);
+  check('켜 있는 동안 열린 모달 위에서도 막대가 눌린다', s.tool === 'eraser', s.tool);
+  await page.keyboard.press('1');
+  await page.evaluate(() => document.getElementById('cookie').close());
+
+  // 다시 올리지 못하는 모달(페이지 shadow root 안: toggle 이 문서까지 오지 않는다)이 덮으면 Esc 는 그 모달 몫
+  await drag(page, { x: 60, y: 200 }, { x: 320, y: 200 });
+  await page.evaluate(() => openShadowDialog());
+  await page.waitForTimeout(100);
+  await page.keyboard.press('Escape');
+  const shadowOpen = await page.evaluate(() => shadowDialog.open);
+  s = await state(page);
+  check('덮은 모달이 있으면 Esc 를 가로채지 않는다 (모달이 닫히고 선은 그대로)', !shadowOpen && s.visible && s.pens === 1, `open=${shadowOpen} ${JSON.stringify(s)}`);
+
+  // 전체 화면 요소 위에도 막대·선이 올라온다
+  await page.evaluate(() => document.getElementById('slide').requestFullscreen());
+  await page.waitForTimeout(300);
+  await clickUi(page, action('highlighter'));
+  s = await state(page);
+  check('전체 화면에서도 막대가 눌린다', s.tool === 'highlighter', s.tool);
+  await page.keyboard.press('1');
+  await drag(page, { x: 60, y: 300 }, { x: 320, y: 300 });
+  img = await shot(page, 'overlay-2-fullscreen');
+  const fsOn = await page.evaluate(() => document.fullscreenElement?.id);
+  check('전체 화면 요소 위에 선이 보인다', fsOn === 'slide' && near(img.at(190, 300), '#e5484d'), `${fsOn} ${fmt(img.at(190, 300))}`);
+  await page.evaluate(() => document.exitFullscreen());
+  await page.waitForTimeout(200);
+  await clickUi(page, action('close'));
+
+  // ── SPA 주소 바뀜 ─────────────────────────────────────────────
+  // 같은 문서에서 주소만 바뀌면(history.pushState) 옛 화면 좌표의 선을 지운다. # 만 바뀐 것은 그대로
+  await page.goto(`${BASE}/light.html`);
+  await page.waitForTimeout(200);
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible && !!x.tool);
+  await drag(page, { x: 60, y: 200 }, { x: 320, y: 200 });
+  await page.evaluate(() => history.pushState(null, '', '#part2'));
+  await page.waitForTimeout(100);
+  s = await state(page);
+  check('SPA: # 만 바뀌면 선은 그대로', s.pens === 1, `pens=${s.pens}`);
+  await page.evaluate(() => history.pushState(null, '', '/light.html?route=2'));
+  await page.waitForTimeout(100);
+  s = await state(page);
+  check('SPA: 다른 주소로 가면 선을 지운다', s.visible && s.pens === 0, JSON.stringify(s));
+  await page.keyboard.press('Control+z');
+  s = await state(page);
+  check('SPA: 지운 선은 Ctrl+Z 로 돌아온다', s.pens === 1, `pens=${s.pens}`);
+  await clickUi(page, action('close'));
+  await page.evaluate(() => history.pushState(null, '', '/light.html?route=3'));
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible);
+  check('SPA: 꺼 둔 사이 주소가 바뀌었으면 켤 때 지운다', s.pens === 0, `pens=${s.pens}`);
+  await clickUi(page, action('close'));
 
   // ── 들어갈 수 없는 페이지 ────────────────────────────────────
   await page.goto('chrome://version');

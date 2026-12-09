@@ -54,3 +54,16 @@ export function parseCssColor(input: string): Shade | null {
 export const DARK_LUMINANCE = 0.18;
 
 export const isDarkShade = (c: Shade) => c.luminance < DARK_LUMINANCE;
+
+/**
+ * 계산된 `filter` 값이 밝기를 뒤집는지 (필터 방식 다크 모드: `invert(1) hue-rotate(180deg)` 등).
+ * invert 양이 0.5 이상인 함수가 홀수 개면 뒤집힌다. `invert()` 는 1, `invert(90%)` 는 0.9
+ */
+export function invertsColors(filter: string): boolean {
+  let flips = 0;
+  for (const m of filter.toLowerCase().matchAll(/invert\(\s*([\d.]*)(%?)\s*\)/g)) {
+    const amount = m[1] === '' ? 1 : parseFloat(m[1]) / (m[2] ? 100 : 1);
+    if (amount >= 0.5) flips++;
+  }
+  return flips % 2 === 1;
+}

@@ -1,6 +1,9 @@
 // 그리기 모드 화면: 페이지 전체를 덮어 포인터를 받는 투명 판(surface)과 도구 막대.
 // 닫힌 shadow DOM 안에 두어 페이지 CSS·스크립트, 다른 확장의 색 바꾸기와 섞이지 않는다. DOM 은 문자열(innerHTML) 없이 만든다
 // (Trusted Types 를 쓰는 페이지에서도 동작).
+// 켜 있는 동안 판과 막대는 최상위 층(top layer)에 올린다: 모달 <dialog>·전체 화면 요소 위에서도 보이고 눌린다.
+// 보통은 popover 로 올리고, 페이지의 모달 대화상자가 열려 있어 막혔으면(모달 밖은 inert) 감싼 <dialog> 를 모달로 띄워
+// 그 위로 간다. popover 를 <dialog> 에 바로 달지 않는 까닭: dialog 는 popover 로 열어도 초점을 가져가 페이지 입력란의 초점을 뺏는다.
 import { ERASER_RADIUS, PALETTE, WIDTH, colorOf, type InkTool, type Tool } from '../ink/palette';
 import { setHostStyle } from './layer';
 import { t } from '../shared/i18n';
@@ -85,6 +88,10 @@ function cursorFor(state: ToolbarState): string {
 
 const CSS = `
 :host { all: initial; }
+/* 최상위 층에 올라가는 판(.top popover)과 막혔을 때만 모달로 여는 감싸개(.modal dialog).
+   popover·dialog 기본 스타일(inset·margin·border·background·overflow·크기 제한, 닫힌 dialog 의 display:none)을 지운다 */
+.top, .modal { all: unset; display: block; position: fixed; inset: 0; pointer-events: none; }
+.modal::backdrop { background: transparent; }
 .surface {
   position: fixed; inset: 0; pointer-events: auto; touch-action: none;
   background: transparent; cursor: crosshair;
@@ -129,6 +136,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 export class Toolbar {
   readonly host: HTMLElement;
   readonly surface: HTMLDivElement;
+  /** 최상위 층에 올리는 판 (popover) */
+  private readonly top: HTMLDivElement;
+  /** 모달 대화상자에 막혔을 때만 모달로 여는 감싸개. 그 안의 popover 는 inert 가 되지 않는다 */
+  private readonly modal: HTMLDialogElement;
   private readonly bar: HTMLDivElement;
   private readonly toolButtons = new Map<Tool, HTMLButtonElement>();
   private readonly swatchBox: HTMLDivElement;
@@ -143,6 +154,16 @@ export class Toolbar {
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(CSS); // <style> 대신 constructable stylesheet: 페이지 CSP 와 무관
     root.adoptedStyleSheets = [sheet];
+
+    this.top = document.createElement('div');
+    this.top.className = 'top';
+    this.top.setAttribute('popover', 'manual');
+    this.modal = document.createElement('dialog');
+    this.modal.className = 'modal';
+    // 모달로 띄울 때 첫 버튼 대신 dialog 자체에 초점 (버튼에 초점 테두리가 생기지 않게)
+    this.modal.autofocus = true;
+    // 모달일 때 Esc 는 app.ts 가 keydown 에서 처리한다. 대화상자가 스스로 닫히지 않게
+    this.modal.addEventListener('cancel', (e) => e.preventDefault());
 
     this.surface = document.createElement('div');
     this.surface.className = 'surface';
@@ -175,7 +196,9 @@ export class Toolbar {
 
     const sep = () => Object.assign(document.createElement('div'), { className: 'sep' });
     this.bar.append(grip, ...this.toolButtons.values(), sep(), this.swatchBox, sep(), this.undoButton, this.clearButton, sep(), close);
-    root.append(this.surface, this.bar);
+    this.top.append(this.surface, this.bar);
+    this.modal.append(this.top);
+    root.append(this.modal);
   }
 
   attach(): void {
@@ -185,10 +208,35 @@ export class Toolbar {
   show(): void {
     this.attach();
     this.host.style.setProperty('display', 'block', 'important');
+    this.raise();
+    this.clamp(); // 꺼 둔 사이 창 크기가 바뀌었을 수 있다
+    addEventListener('resize', this.clamp);
   }
 
   hide(): void {
+    removeEventListener('resize', this.clamp);
+    this.lower();
     this.host.style.setProperty('display', 'none', 'important');
+  }
+
+  /** 최상위 층 맨 위로 다시 올린다 (나중에 보인 것이 위). 모달 대화상자에 막혔으면 모달로 */
+  raise(): void {
+    this.lower();
+    this.top.showPopover();
+    if (!this.blocked()) return;
+    this.top.hidePopover();
+    this.modal.showModal();
+    this.top.showPopover();
+  }
+
+  private lower(): void {
+    if (this.top.matches(':popover-open')) this.top.hidePopover();
+    if (this.modal.open) this.modal.close();
+  }
+
+  /** 판이 눌리지 않는 상태: 나중에 열린 모달 대화상자가 위에 있어 우리 판이 inert. 닫힌 shadow 라 host 로 잡힌다 */
+  blocked(): boolean {
+    return document.elementFromPoint(innerWidth / 2, innerHeight / 2) !== this.host;
   }
 
   render(s: ToolbarState): void {
@@ -228,6 +276,21 @@ export class Toolbar {
     );
   }
 
+  /** 옮긴 막대를 화면 안에 둔다 */
+  private place(left: number, top: number): void {
+    const r = this.bar.getBoundingClientRect();
+    this.bar.classList.add('moved');
+    this.bar.style.left = `${Math.max(0, Math.min(left, innerWidth - r.width))}px`;
+    this.bar.style.top = `${Math.max(0, Math.min(top, innerHeight - r.height))}px`;
+  }
+
+  /** 창이 줄어 옮긴 막대가 밖으로 나갔으면 다시 안으로 (켜 있는 동안만 resize 를 듣는다) */
+  private readonly clamp = (): void => {
+    if (!this.bar.classList.contains('moved')) return;
+    const r = this.bar.getBoundingClientRect();
+    this.place(r.left, r.top);
+  };
+
   /** 손잡이를 끌어 막대를 옮긴다. 화면 밖으로는 못 나간다 */
   private enableDrag(grip: HTMLElement): void {
     let start: { x: number; y: number; left: number; top: number } | null = null;
@@ -239,13 +302,7 @@ export class Toolbar {
       grip.setPointerCapture(e.pointerId);
     });
     grip.addEventListener('pointermove', (e) => {
-      if (!start) return;
-      const r = this.bar.getBoundingClientRect();
-      const left = Math.min(Math.max(0, start.left + e.clientX - start.x), innerWidth - r.width);
-      const top = Math.min(Math.max(0, start.top + e.clientY - start.y), innerHeight - r.height);
-      this.bar.classList.add('moved');
-      this.bar.style.left = `${left}px`;
-      this.bar.style.top = `${top}px`;
+      if (start) this.place(start.left + e.clientX - start.x, start.top + e.clientY - start.y);
     });
     const end = () => (start = null);
     grip.addEventListener('pointerup', end);

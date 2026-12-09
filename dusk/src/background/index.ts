@@ -1,4 +1,4 @@
-import type { FetchCssResponse, Message, PanelRequest } from '../shared/messages';
+import { MAX_CSS_BYTES, type FetchCssResponse, type Message, type PanelRequest } from '../shared/messages';
 import {
   decide,
   hostPatterns,
@@ -186,6 +186,31 @@ async function updateAllIcons(s: Settings): Promise<void> {
 const cssCache = new Map<string, string>();
 const CSS_CACHE_LIMIT = 64;
 
+/** 응답을 limit 바이트까지만 읽는다. 넘으면 읽기를 멈추고 null (끝없는·거대한 응답으로 service worker 메모리가 터지지 않게) */
+async function readCapped(res: Response, limit: number): Promise<string | null> {
+  const declared = Number(res.headers.get('content-length'));
+  if (declared > limit) {
+    void res.body?.cancel();
+    return null;
+  }
+  if (!res.body) return '';
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      void reader.cancel();
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  return text + decoder.decode();
+}
+
 async function fetchCss(url: string, pageUrl: string | undefined): Promise<FetchCssResponse> {
   try {
     let pageHost = '';
@@ -204,7 +229,8 @@ async function fetchCss(url: string, pageUrl: string | undefined): Promise<Fetch
     // 302 하면 원래 주소 검사만으로는 못 막는다. 서비스 워커에서는 redirect: 'manual' 이 Location 을
     // 가려 직접 따라갈 수 없다. 그 GET 이 내부 주소에 닿는 것까지는 페이지도 no-cors 로 할 수 있는 일이라
     // 두고, 응답을 읽어 돌려주는 것만 막는다 (본문은 읽지 않고 버린다)
-    const res = await fetch(url, { credentials: 'omit', cache: 'force-cache', redirect: 'follow' });
+    // cache 는 기본값: force-cache 는 사이트가 같은 주소의 CSS 를 바꿔도 오래된 것을 계속 쓴다. 반복 요청은 cssCache 가 막는다
+    const res = await fetch(url, { credentials: 'omit', redirect: 'follow' });
     const finalBlocked = cssFetchBlock(res.url, pageHost);
     if (finalBlocked) {
       void res.body?.cancel();
@@ -215,7 +241,8 @@ async function fetchCss(url: string, pageUrl: string | undefined): Promise<Fetch
     const path = new URL(res.url).pathname;
     const looksCss = /text\/css/i.test(type) || ((type === '' || /text\/plain/i.test(type)) && /\.css$/i.test(path));
     if (!looksCss) return { ok: false, error: `content-type ${type}` };
-    const text = await res.text();
+    const text = await readCapped(res, MAX_CSS_BYTES);
+    if (text === null) return { ok: false, error: 'too large' };
     if (cssCache.size >= CSS_CACHE_LIMIT) cssCache.delete(cssCache.keys().next().value!);
     cssCache.set(cacheKey, text);
     return { ok: true, text };
@@ -290,10 +317,12 @@ chrome.runtime.onStartup.addListener(async () => {
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local' || !changes[STORAGE_KEY]) return;
   const s = normalizeSettings(changes[STORAGE_KEY].newValue);
-  void syncFallback(s);
-  // 밝기·대비 같은 테마 값만 바뀌었으면 아이콘은 그대로다
+  // 밝기·대비 같은 테마 값만 바뀌었으면 아이콘도 깜빡임 방지 CSS 도 그대로다. 슬라이더를 끄는 동안
+  // 매번 등록을 풀었다 다시 하면 그 사이에 열린 페이지가 하얗게 번쩍일 수 있다
   const old = changes[STORAGE_KEY].oldValue;
-  if (!old || iconKey(normalizeSettings(old)) !== iconKey(s)) void updateAllIcons(s);
+  if (old && iconKey(normalizeSettings(old)) === iconKey(s)) return;
+  void syncFallback(s);
+  void updateAllIcons(s);
 });
 
 chrome.tabs.onActivated.addListener(async ({ tabId }) => {

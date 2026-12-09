@@ -9,7 +9,7 @@ import {
   type Mode,
   type Settings,
 } from '../shared/settings';
-import { measureDarkness } from './detector';
+import { measureDarkness, rootIsDark } from './detector';
 import { DynamicEngine } from './dynamic/engine';
 import type { Engine } from './engine';
 import { FilterEngine } from './filter';
@@ -22,8 +22,27 @@ import { PanelOverlay } from './panel';
  * - off: 적용하지 않음 (대체 CSS 꺼짐)
  */
 const ATTR = 'data-dusk';
-/** 사이트가 자기 테마를 바꿀 때 흔히 쓰는 속성 */
+/** 사이트가 자기 테마를 바꿀 때 흔히 쓰는 속성 (<html>·<body>). class·style 은 아래처럼 테마와 관련된 변화만 본다 */
 const THEME_ATTRS = ['class', 'style', 'data-theme', 'data-color-mode', 'data-bs-theme', 'data-mode', 'theme', 'dark'];
+/** class 에 이런 이름이 들어오거나 빠지면 테마를 바꾼 것으로 본다 (스크롤로 붙는 'scrolled' 같은 class 는 무시) */
+const THEME_CLASS = /dark|light|night|theme/i;
+
+const colorSchemeOf = (style: string | null) => /(?:^|;)\s*color-scheme\s*:\s*([^;]*)/i.exec(style ?? '')?.[1].trim() ?? '';
+
+/** <html>·<body> 속성 변화 중 사이트가 테마를 바꿨다는 신호가 있는지. 우리가 다는 인라인 변수(--dusk-i-*)는 해당하지 않는다 */
+function isThemeSignal(r: MutationRecord): boolean {
+  const el = r.target as Element;
+  const now = el.getAttribute(r.attributeName!);
+  if (r.attributeName === 'style') return colorSchemeOf(r.oldValue) !== colorSchemeOf(now);
+  if (r.attributeName === 'class') {
+    const before = new Set((r.oldValue ?? '').split(/\s+/).filter(Boolean));
+    const after = new Set((now ?? '').split(/\s+/).filter(Boolean));
+    for (const c of before) if (!after.has(c) && THEME_CLASS.test(c)) return true;
+    for (const c of after) if (!before.has(c) && THEME_CLASS.test(c)) return true;
+    return false;
+  }
+  return r.oldValue !== now;
+}
 
 const prefersDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -56,17 +75,27 @@ class PageController {
   private measuring = false;
   private disposed = false;
   private detectArmed = false;
+  private armToken = 0;
   private detectTimer = 0;
+  /** <html>·<body> 의 테마 신호 감시 (문서를 새로 쓰면 다시 건다) */
+  private themeWatch: MutationObserver | null = null;
+  private html: HTMLElement | null = document.documentElement;
+  private readonly guard: MutationObserver;
   private observers: MutationObserver[] = [];
 
   constructor(private readonly host: string | null) {
-    const guard = new MutationObserver(() => {
+    this.guard = new MutationObserver(() => {
       // 페이지가 <html> 속성을 다시 쓰며 우리 표시를 지우면 되살린다 (지우면 대체 CSS 가 다시 켜진다)
       const html = document.documentElement;
-      if (!this.measuring && this.wantAttr && html.getAttribute(ATTR) !== this.wantAttr) html.setAttribute(ATTR, this.wantAttr);
+      if (html && !this.measuring && this.wantAttr && html.getAttribute(ATTR) !== this.wantAttr) html.setAttribute(ATTR, this.wantAttr);
     });
-    guard.observe(document.documentElement, { attributes: true, attributeFilter: [ATTR] });
-    this.observers.push(guard);
+    this.guardHtml();
+    // document.open()/write() 로 문서를 새로 쓰면 <html> 이 바뀐다 (광고 iframe 등). 문서 바로 아래만 보아 가볍다
+    const doc = new MutationObserver(() => {
+      if (document.documentElement && document.documentElement !== this.html) this.onDocumentReplaced();
+    });
+    doc.observe(document, { childList: true });
+    this.observers.push(this.guard, doc);
   }
 
   apply(settings: Settings): void {
@@ -111,6 +140,7 @@ class PageController {
       mode: this.settings ? themeFor(this.settings, this.host).mode : 'dynamic',
       host: this.host,
       sheets: this.engine?.sheetCount ?? 0,
+      roots: this.engine?.rootCount ?? 0,
     };
   }
 
@@ -119,7 +149,38 @@ class PageController {
     this.disposed = true;
     this.teardown();
     this.observers.forEach((o) => o.disconnect());
+    this.themeWatch?.disconnect();
     clearTimeout(this.detectTimer);
+  }
+
+  private guardHtml(): void {
+    this.guard.disconnect();
+    this.html = document.documentElement;
+    if (this.html) this.guard.observe(this.html, { attributes: true, attributeFilter: [ATTR] });
+  }
+
+  /**
+   * 문서를 새로 씀: 새 <html> 에는 data-dusk 가 없어 대체 CSS 가 계속 덮고, 엔진이 넣은 기본 스타일도 옛 <html> 과
+   * 함께 사라졌다. document.open() 은 문서의 이벤트 리스너도 지우므로 엔진을 새로 시작한다 (드문 일이라 전체를 다시 해도 된다)
+   */
+  private onDocumentReplaced(): void {
+    if (this.disposed) return;
+    this.guardHtml();
+    this.themeWatch?.disconnect();
+    this.themeWatch = null;
+    this.detectArmed = false;
+    this.armToken++;
+    clearTimeout(this.detectTimer);
+    if (!this.settings) return;
+    if (this.engine) {
+      this.teardown();
+      // 새 문서의 스타일을 다 바꿀 때까지는 대체 CSS 가 덮게 둔다 (markReady 가 다시 data-dusk="on")
+      if (this.wantAttr === 'on') this.wantAttr = null;
+    }
+    this.apply(this.settings);
+    if (this.wantAttr && document.documentElement.getAttribute(ATTR) !== this.wantAttr) {
+      document.documentElement.setAttribute(ATTR, this.wantAttr);
+    }
   }
 
   private teardown(): void {
@@ -148,25 +209,34 @@ class PageController {
 
   // ── 원래 어두운 사이트 감지 ─────────────────────────────────
 
+  /**
+   * 판정은 불러올 때(DOMContentLoaded, load) 하고, 그 뒤에는 사이트가 테마를 바꿨다는 신호가 있을 때만 다시 한다.
+   * 스크롤하다 어두운 배너·푸터가 화면을 채운 순간 재면 밝은 사이트를 어둡다고 보고 테마를 걷어 버리기 때문이다
+   */
   private armDetection(): void {
     if (this.detectArmed) return;
     this.detectArmed = true;
+    const token = ++this.armToken;
     void domReady().then(() => {
-      this.detect();
-      const watch = new MutationObserver(() => this.scheduleDetect());
-      watch.observe(document.documentElement, { attributes: true, attributeFilter: THEME_ATTRS });
-      if (document.body) watch.observe(document.body, { attributes: true, attributeFilter: THEME_ATTRS });
-      this.observers.push(watch);
+      if (this.disposed || token !== this.armToken) return; // 그 사이 문서를 새로 씀
+      this.detect(false);
+      this.themeWatch = new MutationObserver((records) => {
+        if (records.some(isThemeSignal)) this.scheduleDetect(true);
+      });
+      const opts = { attributes: true, attributeOldValue: true, attributeFilter: THEME_ATTRS };
+      this.themeWatch.observe(document.documentElement, opts);
+      if (document.body) this.themeWatch.observe(document.body, opts);
     });
-    window.addEventListener('load', () => this.scheduleDetect(), { once: true });
+    if (document.readyState !== 'complete') window.addEventListener('load', () => this.scheduleDetect(false), { once: true });
   }
 
-  private scheduleDetect(): void {
+  private scheduleDetect(signal: boolean): void {
     clearTimeout(this.detectTimer);
-    this.detectTimer = window.setTimeout(() => this.detect(), 250);
+    this.detectTimer = window.setTimeout(() => this.detect(signal), 250);
   }
 
-  private detect(): void {
+  /** signal: 불러온 뒤 테마 신호로 다시 잼. 이때 켜진 테마를 걷으려면 <html>·<body> 배경 자체도 어두워야 한다 */
+  private detect(signal: boolean): void {
     const s = this.settings;
     if (!s || this.disposed) return;
     const decision = decide(s, this.host, prefersDark());
@@ -177,7 +247,8 @@ class PageController {
       this.measuring = true;
       html.setAttribute(ATTR, 'off');
       try {
-        return measureDarkness().dark;
+        const dark = measureDarkness().dark;
+        return dark && signal && !this.darkSite ? rootIsDark() : dark;
       } finally {
         if (prev === null) html.removeAttribute(ATTR);
         else html.setAttribute(ATTR, prev);

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>모달·전체 화면</title>
+  <style>
+    html, body { margin: 0; background: #ffffff; color: #1f2328; }
+    body { font: 20px/1.8 "Noto Sans CJK KR", "Noto Sans KR", sans-serif; }
+    main { margin-left: 400px; width: 640px; padding: 40px 0 2000px; }
+    /* 쿠키 배너처럼 페이지를 막는 모달. 왼쪽 0~380px 는 배경(backdrop) 위, 가운데는 대화상자 위 */
+    #cookie { width: 420px; height: 240px; border: 0; padding: 20px; background: #ffffff; }
+    #cookie::backdrop { background: rgba(0, 0, 0, .5); }
+    /* 전체 화면으로 띄울 슬라이드 */
+    #slide { width: 300px; height: 200px; background: #b8e0c8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>모달·전체 화면</h1>
+    <p id="p0">쿠키 배너 같은 모달 대화상자가 열려 있어도 그리기 막대를 누르고 선을 그을 수 있어야 한다.</p>
+    <div id="slide"></div>
+  </main>
+  <dialog id="cookie"><p>쿠키를 허용할까요?</p><input id="answer"></dialog>
+  <script>
+    document.getElementById('cookie').showModal();
+    /** 페이지 shadow root 안의 모달 (toggle 이벤트가 문서까지 오지 않는다: 우리가 다시 올리지 못하는 경우) */
+    window.openShadowDialog = () => {
+      const host = document.createElement('div');
+      document.body.append(host);
+      const d = document.createElement('dialog');
+      d.textContent = 'shadow 모달';
+      host.attachShadow({ mode: 'open' }).append(d);
+      d.showModal();
+      window.shadowDialog = d;
+    };
+  </script>
+</body>
+</html>

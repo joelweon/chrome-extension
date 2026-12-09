@@ -45,7 +45,7 @@ flowchart LR
 | content script | `dusk/src/content/index.ts` | 사이트 판정, 엔진 선택(동적/필터), 다크 사이트 감지, `<html data-dusk>` 상태 관리 | ISOLATED world, `document_start`, 모든 프레임 |
 | 동적 엔진 | `dusk/src/content/dynamic/` | 스타일시트·인라인 스타일·shadow root·adoptedStyleSheets 를 따라가며 색 선언만 바꾼 덮어쓰기 스타일 유지 | CSSOM, MutationObserver |
 | 필터 엔진 | `dusk/src/content/filter.ts` | `<html>` 반전 + 미디어 재반전 | CSS `filter` |
-| 다크 사이트 감지 | `dusk/src/content/detector.ts` | 우리 스타일을 끈 채 화면 7개 지점 배경 휘도 측정 | `elementsFromPoint` |
+| 다크 사이트 감지 | `dusk/src/content/detector.ts` | 우리 스타일을 끈 채 화면 7개 지점 배경 휘도 측정. 로드 때와 테마 신호(data-theme·dark/light class·color-scheme 변경) 때만 | `elementsFromPoint` |
 | MAIN world 훅 | `dusk/src/main-world/hook.ts` | `insertRule`·`replaceSync`·`adoptedStyleSheets`·`attachShadow` 호출을 DOM 이벤트로 알림 | MAIN world content script |
 | 색 엔진 | `dusk/src/color/` | CSS 색 파싱, OKLCH 역할별(배경·글자·테두리) 변환, 값 안의 색·`var()`·채널 튜플 치환 | 순수 함수, Vitest |
 | 설정 | `dusk/src/shared/settings.ts` | 설정 형식·기본값·정규화, 사이트 규칙 판정(`decide`), 켜기/끄기 규칙 | `chrome.storage.local` |
@@ -58,7 +58,7 @@ flowchart LR
 | service worker | `inkline/src/background/index.ts` | 단축키(`toggle-ink`)·아이콘 클릭 → 그 탭에 `content.js` 실행, 못 들어가는 페이지는 배지 `!`, 툴팁에 실제 단축키 | `chrome.commands`, `chrome.action`, `chrome.scripting` |
 | content 진입점 | `inkline/src/content/index.ts` | 실행될 때마다 켜기/끄기. 인스턴스는 isolated world 전역에 하나, 빌드 표시가 다르면(확장 다시 불러옴) 새로 만든다 | IIFE |
 | 그리기 본체 | `inkline/src/content/app.ts` | 도구 상태, 포인터로 긋기·지우기, 되돌리기, 키보드(1~3 도구, Q·W·E·R 색, Ctrl+Z, Esc 는 선이 있으면 모두 지우기·없으면 끄기) | Pointer Events, `getCoalescedEvents` |
-| 선 층 | `inkline/src/content/layer.ts` | 문서 원점의 0x0 요소 안 `overflow: visible` SVG. 형광펜 층(밝으면 multiply, 어두우면 불투명도 0.4)과 펜 층 | SVG, 닫힌 shadow root |
+| 선 층 | `inkline/src/content/layer.ts` | 문서 원점의 0x0 요소 안 `overflow: visible` SVG. 형광펜 층(밝으면 multiply, 어두우면 불투명도 0.4)과 펜 층. shadow 안 `div[popover]` 로 최상위 층(top layer)에 올려 모달·전체 화면 위에도 보이고 `<html>` 의 filter 를 받지 않는다 | SVG, 닫힌 shadow root, popover |
 | 도구 막대 | `inkline/src/content/toolbar.ts` | 펜·형광펜·지우개, 색 4개, 되돌리기·모두 지우기·닫기, 손잡이로 옮기기, 화면 전체 입력 판 | constructable stylesheet, innerHTML 없음 |
 | 페이지 밝기 | `inkline/src/content/page.ts`, `inkline/src/ink/color.ts` | 화면 세 지점 배경색 다수결로 어두운 페이지 판단 (Dusk 가 켜진 페이지 포함) | `elementFromPoint` |
 | 선 계산 | `inkline/src/ink/geometry.ts` | 점 거르기, 중점 2차 베지어, Shift 직선(±8° 수평·수직), 지우개 선분 거리 판정 | 순수 함수, Vitest |
@@ -69,7 +69,10 @@ flowchart LR
 1. 브라우저가 문서를 만들자마자 service worker 가 등록해 둔 `fallback.css` 를 주입한다. `html:not([data-dusk])` 일 때만 효력이 있어 화면 전체를 기본 다크 색으로 덮는다. 꺼 둔 사이트는 `excludeMatches` 로 빠진다 (`dusk/src/background/index.ts` `fallbackScript`).
 2. `document_start` 에 `hook.js`(MAIN)와 `content.js`(ISOLATED)가 실행된다. content script 는 `chrome.storage.local` 을 직접 읽고 `decide()` 로 적용 여부를 정한다.
 3. 적용이면 `DynamicEngine.start()`: 문서 맨 앞에 `@layer dusk-base` 기본 스타일, 이후 들어오는 `<style>`·`<link>` 마다 바로 뒤에 덮어쓰기 `<style data-dusk-style="override">` 를 넣는다 (`dusk/src/content/dynamic/engine.ts`).
-4. `DOMContentLoaded` 에 다크 사이트 감지. 어두우면 엔진을 걷고 `data-dusk="off"`.
+   - shadow root 에는 `<style>` 을 넣지 않고 공유 시트 하나를 adoptedStyleSheets 로 붙인다. 페이지가 여러 컴포넌트에 같은 생성자 시트를 쓰면 변환 시트도 하나만 만들어 함께 쓴다 (WeakMap). host 가 문서에서 떨어지면 그 root 의 observer·시트·표시를 놓아준다 (메모리).
+   - CSS-in-JS 가 규칙을 하나씩 넣으면 다음 프레임에 모아 한 번 처리하고, 뒤에 붙기만 했으면 새 규칙만 덮어쓰기 시트에 더한다.
+   - `document.open()/write()` 로 `<html>` 이 바뀌면 다시 시작한다.
+4. `DOMContentLoaded`·`load` 에 다크 사이트 감지. 어두우면 엔진을 걷고 `data-dusk="off"`. 그 뒤에는 사이트가 테마를 명시적으로 바꿀 때만 다시 잰다 (스크롤 중 어두운 영역을 지나도 뒤집히지 않게).
 5. 불러오던 시트·교차 출처 CSS 가 다 처리되면(최대 1.5초, 안전장치 3초) `data-dusk="on"` 으로 정적 CSS 를 끈다.
 
 ### Dusk: 색 하나가 바뀌는 과정
@@ -80,7 +83,7 @@ flowchart LR
 
 ### Dusk: 교차 출처 CSS
 1. `sheet.cssRules` 가 SecurityError → `RemoteSheets.get()` 이 `dusk:fetch-css` 메시지 (`dusk/src/content/dynamic/remote.ts`).
-2. service worker 가 `credentials: omit` 으로 fetch, `text/css` 만, 사설망 주소는 페이지도 사설망일 때만 허용, 메모리 캐시 64개 (`dusk/src/background/index.ts` `fetchCss`, `dusk/src/shared/net.ts`).
+2. service worker 가 `credentials: omit` 으로 fetch, `text/css` 만, 사설망 주소는 페이지도 사설망일 때만 허용 (리다이렉트 뒤 최종 주소도 다시 검사), 한 파일 4MB 까지만 읽음, 메모리 캐시 64개 (`dusk/src/background/index.ts` `fetchCss`, `dusk/src/shared/net.ts`).
 3. content script 가 생성자 스타일시트로 파싱(`@import` 는 따로 추출) → 원래 `<link>` 를 다시 처리.
 
 ### Dusk: 설정 화면 열기
@@ -88,6 +91,7 @@ flowchart LR
 2. http(s) 페이지면 그 탭 최상위 프레임에 `dusk:panel` 메시지. content script 가 없으면 넣고 다시 보낸다. 그래도 안 되면 설정 화면을 탭으로 연다.
 3. chrome://·웹 스토어·로컬 파일은 클릭 순간에 `chrome.sidePanel.open` (await 뒤에는 Chrome 이 거부한다).
 4. content script 가 `<html>` 끝에 `dusk-panel` 을 붙이고, 닫힌 shadow root 안 iframe 으로 `popup/index.html?tab=<id>&overlay=1` 을 띄운다 (`dusk/src/content/panel.ts`). 필터 모드면 패널을 한 번 더 반전한다.
+   - 설정 화면은 `use_dynamic_url` 로만 열린다 (Chrome 130+, 그래서 최소 버전 130). 주소가 세션마다 바뀌어 다른 사이트가 설치 여부를 알아내거나 설정 화면을 iframe 으로 띄워 클릭을 유도할 수 없다.
 5. 설정 화면은 닫기·내용 높이를 `chrome.tabs.sendMessage` 로 그 탭 content script 에 알린다 (페이지 스크립트는 흉내 낼 수 없다).
 
 ### Dusk: 설정 바꾸기
@@ -98,7 +102,7 @@ flowchart LR
 ### Inkline: 켜고 긋기
 1. 사용자가 Ctrl+Shift+X 를 누르거나 아이콘을 누르면 `chrome.commands.onCommand`/`chrome.action.onClicked` → `executeScript({ files: ['content.js'] })`. 이때 받은 `activeTab` 으로 그 탭에만 들어간다 (`inkline/src/background/index.ts`).
 2. `content.js` 는 매번 다시 실행되지만 전역 `__inkline` 인스턴스가 있으면 `toggle()` 만 부른다 (`inkline/src/content/index.ts`).
-3. 켜질 때 페이지 밝기를 재고(`pageIsDark`), 선 층을 `<html>` 끝에 붙이고, 입력 판과 도구 막대를 띄운다.
+3. 켜질 때 페이지 밝기를 재고(`pageIsDark`: 배경 휘도, `<html>` 이 invert 필터로 뒤집혀 있으면 반대로), 선 층을 `<html>` 끝에 붙이고, 입력 판과 도구 막대를 최상위 층에 띄운다. 페이지 모달 대화상자에 막혀 눌리지 않으면 우리 대화상자를 모달로 띄워 그 위로 올라간다. 켜 있는 동안만 모달 열림·전체 화면·창 크기·화면 이동(Navigation API, 주소가 바뀌면 선을 지우고 Ctrl+Z 로 되살릴 수 있게)을 듣는다.
 4. 포인터를 누르면 `client 좌표 - 선 층 원점` 으로 문서 좌표를 얻어 path 를 만들고, 움직일 때마다 `smoothPath()` 로 `d` 를 다시 쓴다. Shift 를 누르고 있거나 오른쪽 버튼으로 그으면 `straighten()` (오른쪽 버튼은 판에서 `contextmenu` 를 막는다).
 5. 닫기 버튼·단축키를 다시 누르면(또는 선이 없을 때 Esc) 입력 판과 도구 막대만 숨긴다. 선이 있을 때 Esc 는 모두 지우기다. 선 층은 남아 스크롤을 따라가고 페이지는 다시 클릭할 수 있다. 새로고침하면 선은 사라진다.
 

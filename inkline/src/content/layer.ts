@@ -3,6 +3,10 @@
 // 형광펜 층과 펜 층을 나눈다: 형광펜은 층 전체를 페이지와 곱하기(multiply)로 섞어 글자가 비치고,
 // 펜은 섞지 않아 선명하다. 펜이 항상 형광펜 위에 온다.
 // shadow root 는 닫아 둔다: 페이지 스크립트나 다크 모드 확장(Dusk 등)이 선 색(stroke)을 다시 바꾸지 못하게.
+// 처음 켤 때부터 층을 최상위 층(top layer, popover)에 올려 둔다: 모달 <dialog> 배경·전체 화면 요소 위에도 선이 보이고,
+// <html> 의 filter(필터 방식 다크 모드)도 받지 않는다. 끈 뒤에도 내리지 않는다 (내리면 기준 상자가 바뀌어
+// html 에 position·여백이 있는 페이지에서 선이 밀리고, html filter 를 다시 받아 색이 뒤집힌다).
+// popover 는 host 가 아니라 shadow 안 요소에 단다: 페이지 CSS 의 [popover]::backdrop 규칙이 닿지 않게.
 import { HIGHLIGHT_OPACITY_ON_DARK, type InkTool } from '../ink/palette';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -14,7 +18,7 @@ export function setHostStyle(el: HTMLElement, props: Record<string, string>): vo
   for (const [k, v] of Object.entries(props)) el.style.setProperty(k, v, 'important');
 }
 
-function makeLayer(name: string, z: number): [HTMLElement, SVGGElement] {
+function makeLayer(name: string, z: number): { host: HTMLElement; top: HTMLDivElement; group: SVGGElement } {
   const host = document.createElement('inkline-ink');
   host.dataset.inkline = name;
   setHostStyle(host, {
@@ -28,49 +32,66 @@ function makeLayer(name: string, z: number): [HTMLElement, SVGGElement] {
     'pointer-events': 'none',
     'z-index': String(z),
   });
+  // 최상위 층에 올라가는 판. 최상위 층의 absolute 는 문서 원점 기준이라 스크롤을 따라간다.
+  // popover 기본 스타일(inset·margin·border·background·overflow)은 all:initial 로 지운다
+  const top = document.createElement('div');
+  top.setAttribute('popover', 'manual');
+  // style 속성 대신 CSSOM: 페이지 CSP(style-src)가 막지 않는다
+  top.style.cssText = 'all:initial;display:block;position:absolute;left:0;top:0;width:0;height:0;overflow:visible;pointer-events:none';
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('width', '1');
   svg.setAttribute('height', '1');
-  // style 속성 대신 CSSOM: 페이지 CSP(style-src)가 막지 않는다
   svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible;pointer-events:none';
   const g = document.createElementNS(SVG_NS, 'g');
   g.setAttribute('fill', 'none');
   g.setAttribute('stroke-linecap', 'round');
   g.setAttribute('stroke-linejoin', 'round');
   svg.append(g);
-  host.attachShadow({ mode: 'closed' }).append(svg);
-  return [host, g];
+  top.append(svg);
+  host.attachShadow({ mode: 'closed' }).append(top);
+  return { host, top, group: g };
 }
 
 export class InkLayer {
-  private readonly markHost: HTMLElement;
-  private readonly penHost: HTMLElement;
+  private readonly hosts: HTMLElement[];
+  private readonly tops: HTMLDivElement[];
   private readonly groups: Record<InkTool, SVGGElement>;
 
   constructor() {
-    const [markHost, marks] = makeLayer('highlighter', Z_TOP - 2);
-    const [penHost, pens] = makeLayer('pen', Z_TOP - 1);
-    this.markHost = markHost;
-    this.penHost = penHost;
-    this.groups = { highlighter: marks, pen: pens };
+    const marks = makeLayer('highlighter', Z_TOP - 2);
+    const pens = makeLayer('pen', Z_TOP - 1);
+    // 순서대로 올린다: 펜이 형광펜 위
+    this.hosts = [marks.host, pens.host];
+    this.tops = [marks.top, pens.top];
+    this.groups = { highlighter: marks.group, pen: pens.group };
   }
 
   /** 페이지가 <html> 을 갈아 끼웠거나 처음이면 붙인다 */
   attach(): void {
-    for (const host of [this.markHost, this.penHost]) {
+    for (const host of this.hosts) {
       if (!host.isConnected) document.documentElement.append(host);
     }
   }
 
-  /** 밝은 페이지: 곱하기로 섞어 글자가 그대로 보인다. 어두운 페이지: 곱하면 안 보이니 반투명으로 */
+  /** 최상위 층 맨 위로 다시 올린다 (나중에 보인 것이 위: 그 사이 열린 모달·전체 화면 요소보다 위로) */
+  raise(): void {
+    for (const top of this.tops) {
+      if (top.matches(':popover-open')) top.hidePopover();
+      top.showPopover();
+    }
+  }
+
+  /** 밝은 페이지: 곱하기로 섞어 글자가 그대로 보인다. 어두운 페이지: 곱하면 안 보이니 반투명으로.
+   *  최상위 층은 host 의 opacity·blend 를 받지 않으므로 올라가는 판에 단다 */
   setDark(dark: boolean): void {
-    this.markHost.style.setProperty('mix-blend-mode', dark ? 'normal' : 'multiply', 'important');
-    this.markHost.style.setProperty('opacity', dark ? String(HIGHLIGHT_OPACITY_ON_DARK) : '1', 'important');
+    const marks = this.tops[0];
+    marks.style.setProperty('mix-blend-mode', dark ? 'normal' : 'multiply');
+    marks.style.setProperty('opacity', dark ? String(HIGHLIGHT_OPACITY_ON_DARK) : '1');
   }
 
   /** 문서 원점의 화면 위치. 선 좌표 = client 좌표 - origin (html 의 position·여백과 무관하게 맞는다) */
   origin(): { x: number; y: number } {
-    const r = this.penHost.getBoundingClientRect();
+    const r = this.tops[1].getBoundingClientRect();
     return { x: r.left, y: r.top };
   }
 
@@ -87,8 +108,8 @@ export class InkLayer {
     this.groups[tool].append(path);
   }
 
+  /** host 를 떼면 최상위 층에서도 내려간다 */
   destroy(): void {
-    this.markHost.remove();
-    this.penHost.remove();
+    for (const host of this.hosts) host.remove();
   }
 }

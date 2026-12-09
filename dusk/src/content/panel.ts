@@ -24,8 +24,9 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: trans
 export class PanelOverlay {
   private host: HTMLElement | null = null;
   private iframe: HTMLIFrameElement | null = null;
-  /** 설정 화면(확장 페이지)의 origin. 확장을 다시 불러오면 chrome.runtime 을 못 쓰므로 열 때 적어 둔다 */
-  private origin = '';
+  /** 설정 화면(확장 페이지)의 origin. 확장을 다시 불러오면 chrome.runtime 을 못 쓰므로 열 때 적어 둔다.
+   *  주소는 세션마다 바뀌는 dynamic id(use_dynamic_url)지만 열린 문서의 origin 은 고정 id 라 둘 다 받는다 */
+  private origins: string[] = [];
   private height = INITIAL_HEIGHT;
 
   /** filterOn: 필터 모드로 페이지를 반전 중인지. getComputedStyle 로 재면 무거운 페이지에서 스타일 계산을 기다린다 */
@@ -77,8 +78,10 @@ export class PanelOverlay {
     frame.className = 'frame';
     const iframe = document.createElement('iframe');
     iframe.title = t('panelTitle');
+    // use_dynamic_url: getURL 은 세션 주소를 준다. 고정 주소(chrome-extension://<id>/…)로는 페이지가 이 화면을
+    // iframe 으로 띄우거나(클릭 가로채기) 확장 설치 여부를 알아낼 수 없다
     iframe.src = chrome.runtime.getURL(`popup/index.html?tab=${tabId}&overlay=1`);
-    this.origin = new URL(iframe.src).origin;
+    this.origins = [new URL(iframe.src).origin, `chrome-extension://${chrome.runtime.id}`];
     // 열자마자 Esc·Tab 이 설정 화면으로 가게
     iframe.addEventListener('load', () => iframe.focus(), { once: true });
     frame.append(iframe);
@@ -132,6 +135,6 @@ export class PanelOverlay {
    *  보낸 쪽이 우리 확장 페이지일 때만 (origin 은 페이지가 꾸밀 수 없다).
    *  e.source === iframe.contentWindow 는 Chrome 에서 확장 iframe 이면 늘 false 라 쓰지 않는다 */
   private readonly onMessage = (e: MessageEvent): void => {
-    if (e.data === PANEL_CLOSE_MESSAGE && this.iframe && e.origin === this.origin) this.close();
+    if (e.data === PANEL_CLOSE_MESSAGE && this.iframe && this.origins.includes(e.origin)) this.close();
   };
 }

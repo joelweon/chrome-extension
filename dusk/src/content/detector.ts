@@ -46,6 +46,19 @@ function backgroundAt(x: number, y: number): number | null {
   return stack.length ? canvasLuminance() : null;
 }
 
+/**
+ * 페이지 바탕(<body>, 없으면 <html>, 둘 다 투명이면 캔버스)이 어두운지. 불러온 뒤 테마 신호로 다시 잴 때
+ * 화면 일부(어두운 배너 등)가 아니라 사이트 전체가 바뀌었는지 확인한다
+ */
+export function rootIsDark(): boolean {
+  for (const el of [document.body, document.documentElement]) {
+    if (!el) continue;
+    const bg = parseColor(getComputedStyle(el).backgroundColor);
+    if (bg && bg.a >= 0.5) return relativeLuminance(bg) < DARK_LUMINANCE;
+  }
+  return canvasLuminance() < DARK_LUMINANCE;
+}
+
 /** 사이트가 "자체 다크 테마가 있으니 다크 확장은 건드리지 말라"고 밝힌 신호 (Dark Reader 와 같은 meta) */
 export const hasOptOut = () => document.querySelector('meta[name="darkreader-lock"]') !== null;
 

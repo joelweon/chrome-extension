@@ -112,10 +112,19 @@ for (const name of targets) {
 
   // 스토어가 거부하거나 심사에서 걸리는 것들을 미리 막는다
   const problems = [];
-  if (!/^\d+(\.\d+){0,3}$/.test(manifest.version) || manifest.version === '0.0.0') problems.push(`버전이 이상합니다: ${manifest.version}`);
+  // 스토어 규칙: 점으로 나눈 숫자 1~4개, 각각 0~65535, 0 이 아닌 숫자는 0 으로 시작하지 않는다
+  const parts = String(manifest.version).split('.');
+  const versionOk =
+    parts.length <= 4 && parts.every((p) => /^(0|[1-9]\d{0,4})$/.test(p) && Number(p) <= 65535) && parts.some((p) => p !== '0');
+  if (!versionOk) problems.push(`버전이 이상합니다: ${manifest.version}`);
   // 이름·설명은 _locales 의 언어마다 따로 잰다 (__MSG_키__ 를 언어별 문구로 바꿔서)
   const localesDir = join(dist, '_locales');
-  const langs = existsSync(localesDir) ? await readdir(localesDir) : [];
+  // 언어 폴더만 (Windows 탐색기가 만드는 desktop.ini 같은 파일은 건너뛴다)
+  const langs = existsSync(localesDir)
+    ? (await readdir(localesDir, { withFileTypes: true }))
+        .filter((e) => e.isDirectory() && existsSync(join(localesDir, e.name, 'messages.json')))
+        .map((e) => e.name)
+    : [];
   if (manifest.default_locale && !langs.includes(manifest.default_locale)) problems.push(`기본 언어 ${manifest.default_locale} 문구가 없습니다`);
   const localized = langs.length ? langs : [null];
   for (const lang of localized) {
@@ -131,7 +140,10 @@ for (const name of targets) {
   if (!existsSync(join(dist, manifest.icons?.['128'] ?? '-'))) problems.push('128px 아이콘이 없습니다');
   const paths = await listFiles(dist);
   const rel = paths.map((p) => relative(dist, p).split(sep).join('/'));
-  const junk = rel.filter((r) => r.endsWith('.map') || r.endsWith('.pem') || r.startsWith('.') || r.includes('/.'));
+  const JUNK_NAMES = ['Thumbs.db', 'desktop.ini'];
+  const junk = rel.filter(
+    (r) => r.endsWith('.map') || r.endsWith('.pem') || r.startsWith('.') || r.includes('/.') || JUNK_NAMES.includes(r.split('/').pop()),
+  );
   if (junk.length) problems.push(`올리면 안 되는 파일: ${junk.join(', ')}`);
   if (problems.length) {
     console.error(`${name}:\n  - ${problems.join('\n  - ')}`);

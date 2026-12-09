@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Dusk E2E: document.open/write 로 다시 쓰는 문서</title>
+<style>body { background: #fff; color: #111; }</style>
+</head>
+<body>
+<p>처음 문서</p>
+<script>
+  // 광고 "friendly iframe" 처럼 불러온 뒤 문서 전체를 document.open/write 로 새로 쓴다
+  addEventListener('load', () => setTimeout(() => {
+    document.open();
+    document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>다시 쓴 문서</title>
+<style>body { margin: 0; background: #fff; color: #000; } .card { background: #fff; color: #111; padding: 8px }</style></head>
+<body><div id="rewritten" class="card">다시 쓴 문서</div><div id="cssinjs2">CSS-in-JS (다시 쓴 뒤)</div>
+<script>
+  const s = document.createElement('style');
+  document.head.append(s);
+  setTimeout(() => s.sheet.insertRule('#cssinjs2 { background: #fff; color: #000 }'), 200);
+<\/script></body></html>`);
+    document.close();
+  }, 200));
+</script>
+</body>
+</html>

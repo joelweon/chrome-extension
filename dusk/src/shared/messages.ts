@@ -7,6 +7,9 @@ export interface FetchCssRequest {
 }
 export type FetchCssResponse = { ok: true; text: string } | { ok: false; error: string };
 
+/** 교차 출처 CSS 한 파일의 최대 크기. background 가 이보다 크면 읽다 말고 버린다 */
+export const MAX_CSS_BYTES = 4 * 1024 * 1024;
+
 /** 설정 화면(사이드 패널) → content: 이 탭(최상위 프레임)의 적용 상태 */
 export interface StatusRequest {
   type: 'dusk:status';
@@ -24,6 +27,8 @@ export interface StatusResponse {
   host: string | null;
   /** 동적 모드에서 처리한 스타일시트 수 (진단용) */
   sheets: number;
+  /** 동적 모드에서 따라가는 root(문서·shadow root) 수 (진단용, 떨어져 나간 shadow root 는 빠진다) */
+  roots: number;
 }
 
 /** background → content(최상위 프레임): 툴바 아이콘·단축키로 설정 화면을 페이지 위에 띄우거나 닫는다 */

@@ -31,14 +31,24 @@ html{filter:${INVERT} ${adjust}!important;color-scheme:light!important}
 :is(${MEDIA}):is(${TOP_LAYER}){filter:none!important}`;
 }
 
+/** 다른 확장·페이지도 자기 스타일을 맨 뒤에 두려고 하면 서로 옮기기를 끝없이 반복한다. 1초에 이보다 많이 옮기면 그만둔다 */
+const MAX_MOVES_PER_SECOND = 30;
+
 export class FilterEngine implements Engine {
   private style: HTMLStyleElement | null = null;
+  private observer: MutationObserver | null = null;
+  /** <head> 가 생기기를 기다리는 감시 */
+  private headWait: MutationObserver | null = null;
+  private moves = 0;
+  private movesSince = 0;
 
   constructor(private theme: Theme) {}
 
   get sheetCount(): number {
     return this.style ? 1 : 0;
   }
+
+  readonly rootCount = 0;
 
   start(): void {
     this.style = document.createElement('style');
@@ -56,6 +66,9 @@ export class FilterEngine implements Engine {
 
   stop(): void {
     this.observer?.disconnect();
+    this.observer = null;
+    this.headWait?.disconnect();
+    this.headWait = null;
     this.style?.remove();
     this.style = null;
   }
@@ -72,24 +85,35 @@ export class FilterEngine implements Engine {
 
   async settled(): Promise<void> {}
 
-  private observer: MutationObserver | null = null;
-
   private keepLast(): void {
     this.observer = new MutationObserver(() => {
       const el = this.style;
       if (!el) return;
       const parent = document.head ?? document.documentElement;
-      if (el.parentNode !== parent || el.nextElementSibling) parent.append(el);
+      if (el.parentNode === parent && !el.nextElementSibling) return;
+      const now = Date.now();
+      if (now - this.movesSince > 1000) {
+        this.movesSince = now;
+        this.moves = 0;
+      }
+      if (++this.moves > MAX_MOVES_PER_SECOND) {
+        // 서로 맨 뒤를 다툼: 지금 자리에 두고 감시를 그만둔다 (규칙이 !important 라 대부분 그대로 이긴다)
+        this.observer?.disconnect();
+        this.headWait?.disconnect();
+        return;
+      }
+      parent.append(el);
     });
     this.observer.observe(document.documentElement, { childList: true, subtree: false });
     if (document.head) this.observer.observe(document.head, { childList: true });
     else {
-      const once = new MutationObserver(() => {
+      this.headWait = new MutationObserver(() => {
         if (!document.head) return;
-        once.disconnect();
+        this.headWait?.disconnect();
+        this.headWait = null;
         this.observer?.observe(document.head, { childList: true });
       });
-      once.observe(document.documentElement, { childList: true });
+      this.headWait.observe(document.documentElement, { childList: true });
     }
   }
 }

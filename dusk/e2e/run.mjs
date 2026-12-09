@@ -372,6 +372,16 @@ try {
     bgDark(sel);
     fgLight(sel);
   }
+  {
+    // 글 편집기 안에는 표시를 달지 않는다 (편집기가 저장할 HTML 에 섞이지 않게). 페이지 자신의 --dusk-* 변수는 지우지 않는다
+    const marks = await page.evaluate(() => ({
+      editor: document.getElementById('edit-inline').outerHTML,
+      ownVar: document.getElementById('own-var').style.getPropertyValue('--dusk-accent').trim(),
+      ownVarMarked: document.getElementById('own-var').hasAttribute('data-dusk-i'),
+    }));
+    check('동적: 글 편집기(contenteditable) 안 요소에는 표시·변수를 달지 않는다', !/data-dusk|--dusk/.test(marks.editor), marks.editor);
+    check('동적: 페이지가 원래 쓰는 --dusk-* 변수는 그대로 둔다', marks.ownVar === '#ff8800' && marks.ownVarMarked, JSON.stringify(marks));
+  }
   bgDark('#shorthand');
   bgDark('#legacy');
   fgLight('#font');
@@ -410,6 +420,123 @@ try {
   }));
   check('감지: 어두운 페이지는 data-dusk="off" 이고 우리 스타일이 없다', darkState.attr === 'off' && darkState.ours === 0, JSON.stringify(darkState));
   check('감지: 어두운 페이지 색이 그대로', darkState.body === 'rgb(17, 17, 17)' && darkState.card === 'rgb(28, 28, 28)', `${darkState.body} / ${darkState.card}`);
+
+  // 3-2) 같은 생성자 스타일시트를 쓰는 컴포넌트 수백 개를 붙였다 지우기 (Lit + 무한 스크롤).
+  //      root 마다 <style>·시트를 따로 만들지 않고, 떨어져 나간 shadow root 는 놓아준다
+  {
+    const p = await ctx.newPage();
+    await p.goto(`${BASE}/components.html`);
+    await p.waitForFunction(() => document.documentElement.dataset.dusk === 'on', null, { timeout: 10000 });
+    const tabId = (await sw.evaluate(() => chrome.tabs.query({}))).find((t) => t.url?.endsWith('components.html'))?.id;
+    const roots = async () => (await sw.evaluate((id) => chrome.tabs.sendMessage(id, { type: 'dusk:status' }, { frameId: 0 }), tabId))?.roots;
+    const cdp = await ctx.newCDPSession(p);
+    await cdp.send('Performance.enable');
+    const metrics = async () => {
+      await cdp.send('HeapProfiler.collectGarbage');
+      const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((x) => [x.name, x.value]));
+      return { heapMB: +(m.JSHeapUsedSize / 1048576).toFixed(2), nodes: m.Nodes };
+    };
+    const inspect = () => p.evaluate(() => inspectItems());
+    const darkItems = (v) => v && v.n > 0 && lum(rgbOf(v.bg)) < DARK;
+    const m0 = await metrics();
+    await p.evaluate(() => addItems(300));
+    const a = await waitValue(inspect, darkItems, 5000);
+    check('shadow root: 같은 시트를 쓰는 컴포넌트 300개가 어두워진다 (인라인·시트 색 모두)', darkItems(a) && lum(rgbOf(a.border)) < 0.2, JSON.stringify(a));
+    check('shadow root: shadow root 안에 우리 <style> 을 넣지 않는다 (firstElementChild 는 페이지 요소)', a?.ourStyles === 0 && a?.firstIsPage, JSON.stringify(a));
+    check('shadow root: 300개가 쓰는 시트는 페이지 시트 1 + 변환 1 + 공유 인라인 1 = 3개', a?.sheets === 3, `${a?.sheets}개`);
+    check('shadow root: 따라가는 root 는 문서 + 300', (await roots()) === 301, String(await roots()));
+    await p.evaluate(() => clearItems(true));
+    const released = await waitValue(roots, (v) => v === 1, 3000);
+    check('shadow root: 컴포넌트를 지우면 그 shadow root 를 놓아준다', released === 1, `${released}`);
+    await p.evaluate(() => reattachItems());
+    const back = await waitValue(inspect, darkItems, 3000);
+    check('shadow root: 지웠던 컴포넌트를 다시 붙이면 다시 어둡다', darkItems(back) && (await roots()) === 301, JSON.stringify(back));
+    // 붙였다 지우기를 되풀이해도 쌓이지 않는다
+    for (let i = 0; i < 4; i++) {
+      await p.evaluate(() => {
+        clearItems();
+        addItems(300);
+      });
+      await p.waitForTimeout(50);
+    }
+    await p.evaluate(() => clearItems());
+    const left = await waitValue(roots, (v) => v === 1, 3000);
+    const m1 = await metrics();
+    check('shadow root: 300개씩 5번 붙였다 지운 뒤 남은 root 는 문서 하나', left === 1, `${left}`);
+    console.log(`      메모리: 시작 ${m0.heapMB}MB / DOM ${m0.nodes} → 끝 ${m1.heapMB}MB / DOM ${m1.nodes} (GC 후)`);
+
+    // CSS-in-JS: 한 프레임에 규칙 하나씩 120번. 덮어쓰기 <style> 전체를 매번 다시 쓰지 않는다
+    const speedy = await p.evaluate(async () => {
+      let rewrites = 0;
+      const mo = new MutationObserver((rs) => {
+        for (const r of rs) {
+          const t = r.target instanceof Element ? r.target : r.target.parentElement;
+          if (t?.getAttribute('data-dusk-style') === 'override' && t.previousElementSibling?.id === 'speedy') rewrites++;
+        }
+      });
+      mo.observe(document.head, { subtree: true, childList: true, characterData: true });
+      await insertRules(120);
+      await new Promise((r) => setTimeout(r, 300));
+      mo.disconnect();
+      const bg = (sel) => getComputedStyle(document.querySelector(sel)).backgroundColor;
+      return { rewrites, first: bg('.r0'), last: bg('.r119'), mid: bg('.mid') };
+    });
+    check(
+      'CSS-in-JS: 규칙을 하나씩 120번 넣어도 덮어쓰기 <style> 을 다시 쓰는 것은 몇 번뿐 (뒤에 붙인 규칙만 더함)',
+      speedy.rewrites <= 3,
+      `다시 쓰기 ${speedy.rewrites}번`,
+    );
+    check(
+      'CSS-in-JS: 처음·마지막·중간에 끼워 넣은 규칙 모두 어둡다',
+      [speedy.first, speedy.last, speedy.mid].every((c) => lum(rgbOf(c)) < DARK),
+      JSON.stringify(speedy),
+    );
+    await p.close();
+  }
+
+  // 3-3) 다크 사이트 감지: 불러올 때 정하고, 그 뒤에는 사이트가 테마를 바꿨을 때만 다시 잰다
+  {
+    const p = await ctx.newPage();
+    await p.goto(`${BASE}/scroll.html`);
+    await p.waitForFunction(() => document.documentElement.dataset.dusk === 'on', null, { timeout: 10000 });
+    await p.waitForTimeout(400);
+    await p.evaluate(() => scrollTo(0, document.getElementById('hero').offsetTop + 20));
+    await p.waitForTimeout(800);
+    const st = await p.evaluate(() => ({
+      attr: document.documentElement.dataset.dusk,
+      cls: document.body.className,
+      ours: document.querySelectorAll('[data-dusk-style]').length,
+    }));
+    check('감지: 밝은 사이트를 스크롤해 어두운 배너가 화면을 채우고 body class 가 바뀌어도 테마를 걷지 않는다', st.attr === 'on' && st.ours > 0 && /header-dark/.test(st.cls), JSON.stringify(st));
+    await p.evaluate(() => scrollTo(0, 0));
+    await p.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
+    const off = await p.waitForFunction(() => document.documentElement.dataset.dusk === 'off', null, { timeout: 3000 }).then(() => true, () => false);
+    check('감지: 사이트가 자기 다크 테마로 바꾸면(data-theme) 테마를 걷는다', off);
+    await p.evaluate(() => delete document.documentElement.dataset.theme);
+    const on = await p.waitForFunction(() => document.documentElement.dataset.dusk === 'on', null, { timeout: 3000 }).then(() => true, () => false);
+    check('감지: 다시 밝은 테마로 바꾸면 다시 적용한다', on);
+    await p.close();
+  }
+
+  // 3-4) document.open/write 로 문서를 새로 써도 (광고 iframe 등) 새 문서에 다시 적용한다
+  {
+    const p = await ctx.newPage();
+    await p.goto(`${BASE}/rewrite.html`);
+    const ok = await p
+      .waitForFunction(() => document.getElementById('rewritten') && document.documentElement.dataset.dusk === 'on', null, { timeout: 10000 })
+      .then(() => true, () => false);
+    await p.waitForTimeout(600);
+    const r = await p.evaluate(() => ({
+      attr: document.documentElement.dataset.dusk,
+      body: getComputedStyle(document.body).backgroundColor,
+      card: getComputedStyle(document.getElementById('rewritten')).backgroundColor,
+      js: getComputedStyle(document.getElementById('cssinjs2')).backgroundColor,
+      base: document.querySelectorAll('[data-dusk-style="base"]').length,
+    }));
+    check('문서 다시 쓰기: 새 <html> 에 data-dusk="on" 이 붙고 기본 스타일이 다시 들어간다', ok && r.attr === 'on' && r.base === 1, JSON.stringify(r));
+    check('문서 다시 쓰기: 새 문서의 배경·CSS-in-JS 규칙도 어둡다', [r.body, r.card, r.js].every((c) => lum(rgbOf(c)) < DARK), JSON.stringify(r));
+    await p.close();
+  }
 
   // 4) 느린 페이지: content script 준비 전에도 깜빡임 방지 CSS 로 어둡다
   const slow = await ctx.newPage();
@@ -488,6 +615,11 @@ try {
     !manifest.action.default_popup && manifest.web_accessible_resources?.[0]?.resources?.includes('popup/index.html') && manifest.side_panel?.default_path === 'popup/index.html',
     JSON.stringify({ war: manifest.web_accessible_resources?.[0]?.resources, side: manifest.side_panel }),
   );
+  check(
+    '패널: 설정 화면은 세션마다 바뀌는 주소로만 열린다 (use_dynamic_url, Chrome 130+)',
+    manifest.web_accessible_resources?.[0]?.use_dynamic_url === true && Number(manifest.minimum_chrome_version) >= 130,
+    JSON.stringify({ dynamic: manifest.web_accessible_resources?.[0]?.use_dynamic_url, min: manifest.minimum_chrome_version }),
+  );
   const keys = Object.fromEntries((await sw.evaluate(() => chrome.commands.getAll())).map((c) => [c.name, c.shortcut]));
   check(
     '단축키: 이 사이트는 Ctrl+Shift+S, 설정·전체는 기본 단축키가 없다',
@@ -530,6 +662,20 @@ try {
   const appH = await panelFrame(page).evaluate(() => Math.ceil(document.querySelector('.app').getBoundingClientRect().height));
   const fitted = await waitValue(() => panelBox(page), (b) => b && Math.abs(b.h - Math.min(appH, b.vh - 16)) <= 1, 3000);
   check('패널: 높이가 설정 화면 내용에 맞는다', !!fitted && Math.abs(fitted.h - Math.min(appH, fitted.vh - 16)) <= 1, `내용 ${appH}px → 패널 ${fitted?.h}px`);
+  {
+    // 페이지는 고정 주소(chrome-extension://<확장 id>/…)로 설정 화면을 iframe 으로 띄울 수 없다 (클릭 가로채기·설치 여부 알아내기)
+    await page.evaluate((u) => {
+      const f = document.createElement('iframe');
+      f.id = 'probe-static';
+      f.src = u;
+      document.body.append(f);
+    }, `chrome-extension://${extId}/popup/index.html?probe=1`);
+    await page.waitForTimeout(800);
+    const probed = page.frames().find((f) => f.url().includes('probe=1'));
+    const probeTitle = probed ? await probed.evaluate(() => document.title).catch(() => '') : '';
+    await page.evaluate(() => document.getElementById('probe-static').remove());
+    check('패널: 페이지가 고정 주소로 띄운 설정 화면은 열리지 않는다 (확장 iframe 은 열린다)', !probeTitle, `probe frame=${probed?.url() ?? '없음'} "${probeTitle}"`);
+  }
   const keysText = await panelFrame(page).evaluate(() => document.querySelector('#keys').textContent);
   check('패널: 단축키 안내가 Chrome 에 지정된 단축키로 나온다', keysText.trim() === 'Ctrl+Shift+S 이 사이트', keysText);
   await page.waitForTimeout(200);
@@ -581,7 +727,9 @@ try {
     html: getComputedStyle(document.documentElement).filter,
     img: getComputedStyle(document.getElementById('img')).filter,
     dynamicLeft: document.querySelectorAll('[data-dusk-style="override"], [data-dusk-i]').length,
+    ownVar: document.getElementById('own-var').style.getPropertyValue('--dusk-accent').trim(),
   }));
+  check('필터: 동적 모드를 걷어도 페이지 자신의 --dusk-* 변수는 남는다', filterInfo.ownVar === '#ff8800', filterInfo.ownVar);
   check('필터: html 에 반전 필터, 이미지는 다시 반전', /invert/.test(filterInfo.html) && /invert/.test(filterInfo.img), JSON.stringify(filterInfo));
   check('필터: 동적 모드 흔적이 남지 않는다', filterInfo.dynamicLeft === 0, String(filterInfo.dynamicLeft));
   {
@@ -604,6 +752,31 @@ try {
     check('필터: 페이지 위 설정 화면은 반전되지 않는다 (어둡다)', lum(px) < DARK, fmt(px));
     await clickIcon('light.html');
     await panelClosed(page);
+  }
+  {
+    // 다른 확장·페이지도 자기 <style> 을 맨 뒤에 두려 하면 서로 옮기기를 끝없이 반복하지 않는다
+    const p = await ctx.newPage();
+    await p.goto(`${BASE}/light.html`);
+    await p.waitForFunction(() => document.querySelector('[data-dusk-style="filter"]'), null, { timeout: 5000 });
+    const fight = await Promise.race([
+      p.evaluate(async () => {
+        const mine = document.createElement('style');
+        document.head.append(mine);
+        let moves = 0;
+        new MutationObserver(() => {
+          if (mine.nextElementSibling && moves < 5000) {
+            moves++;
+            document.head.append(mine);
+          }
+        }).observe(document.head, { childList: true });
+        document.head.append(mine); // 우리 스타일 뒤로 옮겨 다툼 시작
+        await new Promise((r) => setTimeout(r, 1200));
+        return { moves, filter: getComputedStyle(document.documentElement).filter };
+      }),
+      new Promise((r) => setTimeout(() => r(null), 8000)),
+    ]);
+    check('필터: 다른 스타일과 맨 뒤 자리를 다투면 몇십 번 뒤 그만둔다 (필터는 그대로)', !!fight && fight.moves < 100 && /invert/.test(fight.filter), JSON.stringify(fight));
+    await p.close();
   }
   await putSettings({ ...s1, theme: { ...s1.theme, mode: 'dynamic' } });
   await page.waitForFunction(() => document.querySelector('[data-dusk-style="override"]'), null, { timeout: 5000 });

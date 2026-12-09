@@ -109,7 +109,7 @@ function importRule(rule: CSSImportRule, env: GenerateEnv, seen: Set<string>): s
 }
 
 /** 규칙 목록 → 덮어쓰기 텍스트. baseUrl 은 url() 을 절대 경로로 풀 기준 */
-export function generateRules(rules: CSSRuleList, env: GenerateEnv, baseUrl: string, seen = new Set<string>()): string {
+export function generateRules(rules: ArrayLike<CSSRule>, env: GenerateEnv, baseUrl: string, seen = new Set<string>()): string {
   const ctx = env.ctx.baseUrl === baseUrl ? env.ctx : { ...env.ctx, baseUrl };
   const sub: GenerateEnv = ctx === env.ctx ? env : { ...env, ctx };
   let out = '';

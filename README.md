@@ -56,6 +56,7 @@ zip 으로 묶지 않고 빌드된 폴더를 그대로 올린다.
 
 ```bash
 npm run pack           # release/<폴더>-<버전>.zip (스토어에 올릴 패키지)
+npm run release -- dusk patch   # 새 버전: 검사·E2E 통과 → 버전 올림(patch|minor|major|x.y.z) → zip. 첫 출시는 current
 npm run store-assets   # release/store/<폴더>/<언어>/ 스크린샷 1280x800, 프로모션 타일 440x280
 ```
 

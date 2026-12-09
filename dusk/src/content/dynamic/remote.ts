@@ -1,4 +1,4 @@
-import type { FetchCssRequest, FetchCssResponse } from '../../shared/messages';
+import { MAX_CSS_BYTES, type FetchCssRequest, type FetchCssResponse } from '../../shared/messages';
 import { extractImports } from './generate';
 
 /**
@@ -11,7 +11,6 @@ export interface RemoteSheet {
   imports: Array<{ href: string; condition: string }>;
 }
 
-const MAX_BYTES = 4 * 1024 * 1024;
 
 export class RemoteSheets {
   private sheets = new Map<string, RemoteSheet>();
@@ -49,7 +48,7 @@ export class RemoteSheets {
     try {
       const req: FetchCssRequest = { type: 'dusk:fetch-css', url: href };
       const res = (await chrome.runtime.sendMessage(req)) as FetchCssResponse | undefined;
-      if (!res?.ok || res.text.length > MAX_BYTES) throw new Error(res && !res.ok ? res.error : 'too large');
+      if (!res?.ok || res.text.length > MAX_CSS_BYTES) throw new Error(res && !res.ok ? res.error : 'too large');
       const sheet = new CSSStyleSheet({ baseURL: href } as CSSStyleSheetInit);
       sheet.replaceSync(res.text); // @import 는 무시된다 → imports 로 따로
       entry.sheet = sheet;

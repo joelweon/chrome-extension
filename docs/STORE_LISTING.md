@@ -218,7 +218,8 @@ https://github.com/joelweon/chrome-extension/blob/main/docs/privacy/dusk.md
 · 형광펜은 글자를 가리지 않습니다. 밝은 페이지와 어두운 페이지 모두에서 글자가 비쳐 보입니다.
 
 ■ 페이지와 함께 움직이는 선
-그은 선은 문서에 붙어 있어 스크롤해도 글자를 따라갑니다. Ctrl+Z 로 되돌리고, 휴지통 버튼으로 모두 지웁니다.
+그은 선은 문서에 붙어 있어 페이지를 스크롤해도 글자를 따라갑니다. Ctrl+Z 로 되돌리고, 휴지통 버튼으로 모두 지웁니다.
+(페이지 안의 일부 영역만 따로 스크롤되는 사이트에서는 선이 따라가지 않을 수 있습니다.)
 
 ■ 필요한 권한만
 누른 탭에만 들어갑니다(activeTab). 모든 사이트 접근 권한을 요구하지 않고, 평소에는 어떤 페이지에도 들어가 있지 않습니다.
@@ -243,7 +244,8 @@ Pull out a pen or highlighter on any web page with a single shortcut.
 · The highlighter never hides the text: words show through on both light and dark pages.
 
 ■ Lines that stay with the page
-Lines are anchored to the document and follow the text as you scroll. Ctrl+Z undoes, and the trash button clears everything.
+Lines are anchored to the document and follow the text as you scroll the page. Ctrl+Z undoes, and the trash button clears everything.
+(On sites where only an inner panel scrolls, lines may not follow.)
 
 ■ Only the access it needs
 It runs only on the tab you click (activeTab). It doesn't ask for access to all sites and isn't present on any page until you call it.
@@ -268,7 +270,8 @@ You can change the shortcut at chrome://extensions/shortcuts.
 · 蛍光ペンは文字を隠しません。明るいページでも暗いページでも文字が透けて見えます。
 
 ■ ページと一緒に動く線
-引いた線は文書に固定され、スクロールしても文字についていきます。Ctrl+Z で元に戻し、ゴミ箱ボタンですべて消せます。
+引いた線は文書に固定され、ページをスクロールしても文字についていきます。Ctrl+Z で元に戻し、ゴミ箱ボタンですべて消せます。
+（ページ内の一部の領域だけがスクロールするサイトでは、線がついていかないことがあります。）
 
 ■ 必要な権限だけ
 押したタブでのみ動作します（activeTab）。すべてのサイトへのアクセス権限は求めず、普段はどのページにも入っていません。
@@ -293,7 +296,8 @@ You can change the shortcut at chrome://extensions/shortcuts.
 · 荧光笔不会遮住文字，无论浅色还是深色页面，文字都清晰可见。
 
 ■ 随页面移动的线
-画好的线固定在文档上，滚动时会跟着文字移动。按 Ctrl+Z 撤销，点垃圾桶按钮全部清除。
+画好的线固定在文档上，滚动页面时会跟着文字移动。按 Ctrl+Z 撤销，点垃圾桶按钮全部清除。
+（在只有页面内部区域单独滚动的网站上，线可能不会跟着移动。）
 
 ■ 只要必要的权限
 只在你点击的标签页中运行（activeTab）。不需要访问所有网站的权限，平时不会进入任何页面。
@@ -348,7 +352,11 @@ https://github.com/joelweon/chrome-extension/blob/main/docs/privacy/inkline.md
 
 - 제출하면 보통 며칠 안에 끝난다. Dusk 는 `<all_urls>` 호스트 권한이 있어 Inkline 보다 오래 걸릴 수 있다
 - 반려되면 메일로 사유가 온다. 권한 사유와 개인정보 탭 답이 실제 동작과 맞는지가 가장 흔한 반려 사유다
-- 다음 버전은 `package.json` 버전을 올리고 `npm run pack` 한 zip 을 "패키지" 탭에 새로 올린다. 설치한 사용자에게는 자동으로 업데이트된다
+- 다음 버전은 `npm run release -- <폴더> <patch|minor|major>` 로 만든 zip 을 "패키지" 탭에 새로 올린다. 설치한 사용자에게는 자동으로 업데이트된다
+  - 타입 검사·단위 테스트·빌드·E2E 가 모두 통과해야 `<폴더>/package.json`·`package-lock.json` 의 버전을 올리고 zip 을 만든다. 실패하면 아무것도 바뀌지 않는다
+  - 미리 보기는 `--dry-run`, 버전을 그대로 두고 검사·zip 만 하려면 `current` (첫 출시)
+  - 커밋·태그·push 는 하지 않는다. 끝나면 할 일을 보여 준다 (`git tag <폴더>-v<버전>`)
+  - 권한을 늘리면 업데이트 뒤 Chrome 이 확장을 끄고 다시 허락을 받는다. 최소 Chrome 버전을 올리면 그보다 낮은 브라우저는 옛 버전에 머문다
 
 ## 사용량 보기
 

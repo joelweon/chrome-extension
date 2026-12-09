@@ -38,10 +38,24 @@ const SHORTHAND_SLOTS: Array<Slot & { longhand: string }> = [
 
 export const INLINE_ATTR = 'data-dusk-i';
 const VAR = (token: string) => `--dusk-i-${token}`;
+/** 우리가 다는 변수: --dusk-i-* 와 역할별 파생 변수 --dusk-{bg,fg,bd}--*. 페이지가 원래 쓰는 --dusk-* 는 건드리지 않는다 */
+const isOwnVar = (name: string) => /^--dusk-(i-|(bg|fg|bd)--)/.test(name);
 
-/** 인라인 덮어쓰기 규칙 (문서와 각 shadow root 에 한 번씩) */
+/** 글 편집기(contenteditable·designMode) 안인지. 편집기는 내용을 HTML 로 저장·전송하므로 표시를 달면 함께 나간다 */
+function inEditor(el: Element): boolean {
+  if (el.ownerDocument.designMode === 'on') return true;
+  let h: Element | null = el;
+  while (h && !(h instanceof HTMLElement)) h = h.parentElement; // svg 안 요소는 가장 가까운 HTML 요소로 판단
+  return !!(h as HTMLElement | null)?.isContentEditable;
+}
+
+/**
+ * 인라인 덮어쓰기 규칙 (문서는 기본 <style>, shadow root 들은 공유 시트 하나).
+ * :where() 로 우선순위를 0 으로 둔다: 원래 페이지에서 인라인 값을 이기던 스타일시트 !important 는
+ * 우리 규칙의 위치(문서는 맨 앞, shadow root 는 adoptedStyleSheets 맨 뒤)와 상관없이 계속 이긴다
+ */
 export const INLINE_CSS = [...SLOTS, ...SHORTHAND_SLOTS]
-  .map(({ token, prop }) => `[${INLINE_ATTR}~="${token}"]{${prop}:var(${VAR(token)})!important}`)
+  .map(({ token, prop }) => `:where([${INLINE_ATTR}~="${token}"]){${prop}:var(${VAR(token)})!important}`)
   .join('\n');
 
 /** 처리할 후보를 찾는 선택자 */
@@ -55,6 +69,10 @@ const legacyColor = (v: string | null) => (v && /^[0-9a-f]{6}$/i.test(v.trim()) 
 export function processInline(el: Element, ctx: RewriteContext): void {
   const style = (el as HTMLElement).style as CSSStyleDeclaration | undefined;
   if (!style) return;
+  if (inEditor(el)) {
+    apply(el, style, new Map(), []); // 편집기가 된 뒤면 전에 단 표시도 뗀다
+    return;
+  }
   const next = new Map<string, string>();
   const tokens: string[] = [];
   const done = new Set<string>();
@@ -111,7 +129,7 @@ function apply(el: Element, style: CSSStyleDeclaration, next: Map<string, string
   // 지난번에 달았던 변수 중 이제 필요 없는 것 제거. 같은 값이면 쓰지 않아 변이 감시가 되돌아오지 않는다
   for (let i = style.length - 1; i >= 0; i--) {
     const p = style[i];
-    if (p.startsWith('--dusk-') && !next.has(p)) style.removeProperty(p);
+    if (isOwnVar(p) && !next.has(p)) style.removeProperty(p);
   }
   for (const [name, value] of next) {
     if (style.getPropertyValue(name) !== value) style.setProperty(name, value);
@@ -128,7 +146,7 @@ export function clearInline(root: ParentNode): void {
     const style = (el as HTMLElement).style;
     if (style) {
       for (let i = style.length - 1; i >= 0; i--) {
-        if (style[i].startsWith('--dusk-')) style.removeProperty(style[i]);
+        if (isOwnVar(style[i])) style.removeProperty(style[i]);
       }
     }
     el.removeAttribute(INLINE_ATTR);

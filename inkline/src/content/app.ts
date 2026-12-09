@@ -1,6 +1,7 @@
 // 그리기 모드 본체: 도구 상태, 포인터로 선 긋기·지우기, 되돌리기, 키보드.
 // 켜면 도구 막대와 투명 판이 페이지를 덮고, 끄면(닫기 버튼·단축키, 또는 선이 없을 때 Esc) 판만 걷어
 // 페이지를 다시 쓸 수 있다. 그린 선은 남는다.
+// 켜 있는 동안만 듣는 이벤트: 키, 전체 화면·모달 열림(최상위 층에 다시 올리기), SPA 주소 바뀜. 끄면 모두 뗀다.
 import { addPoint, hitsStroke, smoothPath, straighten, type Point } from '../ink/geometry';
 import { ERASER_RADIUS, PALETTE, WIDTH, colorOf, swatchOf, type InkTool, type Tool } from '../ink/palette';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, type Settings } from '../shared/settings';
@@ -30,6 +31,9 @@ const KEY_TOOLS: Record<string, Tool> = {
 };
 const KEY_COLORS: Record<string, number> = { KeyQ: 0, KeyW: 1, KeyE: 2, KeyR: 3 };
 
+/** 선이 속한 페이지: # 뒤만 바뀐 것은 같은 페이지 */
+const routeOf = () => location.href.split('#')[0];
+
 export class Inkline {
   active = false;
   private readonly layer = new InkLayer();
@@ -41,6 +45,8 @@ export class Inkline {
   /** byButton: 오른쪽 버튼으로 시작한 선. Shift 와 무관하게 끝까지 직선 */
   private drawing: { pointerId: number; stroke: Stroke; straight: boolean; byButton: boolean } | null = null;
   private erasing: { pointerId: number; last: Point; removed: Stroke[] } | null = null;
+  /** 지금 선을 그린 페이지 주소 (routeOf) */
+  private route = '';
 
   constructor(readonly build: string) {
     this.toolbar = new Toolbar({
@@ -73,22 +79,54 @@ export class Inkline {
     if (this.active) return;
     // 판을 띄우기 전에 잰다 (판이 덮으면 elementFromPoint 가 판을 돌려준다)
     this.dark = pageIsDark();
+    this.onRoute(); // 꺼 둔 사이 SPA 가 다른 화면으로 갔으면 옛 선을 걷는다
     this.layer.attach();
+    this.layer.raise();
     this.layer.setDark(this.dark);
     this.render();
     this.toolbar.show();
     addEventListener('keydown', this.onKey, true);
+    addEventListener('toggle', this.onToggle, true);
+    document.addEventListener('fullscreenchange', this.raise);
+    navigation.addEventListener('currententrychange', this.onRoute);
     this.active = true;
   }
 
   deactivate(): void {
     if (!this.active) return;
     this.finishStroke();
-    this.erasing = null;
+    this.finishErase();
     this.toolbar.hide();
     removeEventListener('keydown', this.onKey, true);
+    removeEventListener('toggle', this.onToggle, true);
+    document.removeEventListener('fullscreenchange', this.raise);
+    navigation.removeEventListener('currententrychange', this.onRoute);
     this.active = false;
   }
+
+  // ── 최상위 층·주소 ──────────────────────────────────────────
+  /** 선·판을 최상위 층 맨 위로 (나중에 보인 것이 위: 그 사이 들어간 전체 화면 요소·모달보다 위로). 판이 맨 위 */
+  private readonly raise = (): void => {
+    this.layer.attach();
+    this.layer.raise();
+    this.toolbar.raise();
+  };
+
+  /** 페이지의 모달 <dialog>·popover 가 열리면 다시 올린다. toggle 은 버블링하지 않아 capture 로 듣는다.
+   *  우리 popover 의 toggle 은 닫힌 shadow 밖으로 나오지 않는다 */
+  private readonly onToggle = (e: Event): void => {
+    if ((e as ToggleEvent).newState === 'open') this.raise();
+  };
+
+  /** SPA 가 다른 화면으로 가면(# 만 바뀐 것은 제외) 옛 화면 좌표의 선을 모두 지운다. Ctrl+Z 로 되돌린다 */
+  private readonly onRoute = (): void => {
+    const route = routeOf();
+    if (route === this.route) return;
+    this.route = route;
+    this.finishStroke();
+    this.finishErase();
+    this.clear();
+  };
 
   /** 확장을 다시 불러온 뒤 새 버전이 옛 인스턴스를 걷어 낼 때 */
   destroy(): void {
@@ -169,12 +207,18 @@ export class Inkline {
       if (e.type === 'pointerup') this.drawing.straight = this.drawing.byButton || e.shiftKey;
       this.finishStroke();
     } else if (this.erasing?.pointerId === e.pointerId) {
-      const { removed } = this.erasing;
-      if (removed.length) this.history.push({ kind: 'remove', strokes: removed });
-      this.erasing = null;
+      this.finishErase();
       this.render();
     }
   };
+
+  /** 지우개로 지운 선을 되돌리기 기록에 남긴다 (지우던 도중에 닫아도 Ctrl+Z 로 살릴 수 있게) */
+  private finishErase(): void {
+    if (!this.erasing) return;
+    const { removed } = this.erasing;
+    if (removed.length) this.history.push({ kind: 'remove', strokes: removed });
+    this.erasing = null;
+  }
 
   /** Shift 를 누르고 있거나 오른쪽 버튼으로 그으면 시작점→현재 점 직선 (수평·수직 근처는 반듯하게) */
   private shownPoints(): Point[] {
@@ -244,7 +288,10 @@ export class Inkline {
 
   // ── 키보드 (그리기 모드일 때만) ──────────────────────────────
   private readonly onKey = (e: KeyboardEvent): void => {
-    if (e.isComposing) return;
+    // 페이지 스크립트가 만든 가짜 키(dispatchEvent)로 선을 지우거나 도구를 바꾸지 못하게
+    if (!e.isTrusted || e.isComposing) return;
+    // 나중에 열린 모달 대화상자가 판을 덮고 있으면(올리지 못한 경우) 키는 그 대화상자 몫: Esc 로 닫고 입력란에 글자를 친다
+    if (this.toolbar.blocked()) return;
     const mod = e.ctrlKey || e.metaKey;
     let handled = true;
     if (e.key === 'Escape') this.escape();

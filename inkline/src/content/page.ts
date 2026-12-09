@@ -1,5 +1,8 @@
 // 지금 보이는 페이지 배경이 어두운지. 다크 모드 확장(Dusk 등)이 켜진 상태도 계산된 색으로 잡힌다.
-import { isDarkShade, parseCssColor } from '../ink/color';
+// 필터 방식 다크 모드(<html> 에 invert)는 계산된 색이 원래 색 그대로라 따로 뒤집어 본다.
+// Inkline 의 선·막대는 최상위 층(top layer)에 있어 <html> 의 filter 를 받지 않는다: 보이는 그대로 어두운 페이지로 칠하면 된다
+// (곱하기로 칠하면 뒤집힌 화면 위에서 거의 안 보인다).
+import { invertsColors, isDarkShade, parseCssColor } from '../ink/color';
 
 /** el 부터 위로 올라가며 처음 만나는 불투명한 배경 */
 function backgroundOf(el: Element | null): boolean | null {
@@ -11,6 +14,11 @@ function backgroundOf(el: Element | null): boolean | null {
 }
 
 export function pageIsDark(): boolean {
+  return backgroundIsDark() !== invertsColors(getComputedStyle(document.documentElement).filter);
+}
+
+/** 계산된 배경색 기준 (filter 적용 전) */
+function backgroundIsDark(): boolean {
   // 화면 세 곳에서 다수결 (본문 배경이 html/body 가 아니라 큰 div 에 칠해진 사이트가 많다)
   let dark = 0;
   let seen = 0;
