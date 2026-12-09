@@ -7,7 +7,7 @@
 // <html> 의 filter(필터 방식 다크 모드)도 받지 않는다. 끈 뒤에도 내리지 않는다 (내리면 기준 상자가 바뀌어
 // html 에 position·여백이 있는 페이지에서 선이 밀리고, html filter 를 다시 받아 색이 뒤집힌다).
 // popover 는 host 가 아니라 shadow 안 요소에 단다: 페이지 CSS 의 [popover]::backdrop 규칙이 닿지 않게.
-import { HIGHLIGHT_OPACITY_ON_DARK, type InkTool } from '../ink/palette';
+import type { InkTool } from '../ink/palette';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const Z_TOP = 2147483647;
@@ -81,12 +81,14 @@ export class InkLayer {
     }
   }
 
-  /** 밝은 페이지: 곱하기로 섞어 글자가 그대로 보인다. 어두운 페이지: 곱하면 안 보이니 반투명으로.
+  /** 밝은 페이지: 밝은 색을 곱하기로 섞어 어두운 글자가 그대로 보인다.
+   *  어두운 페이지: 짙은 색을 밝게(lighten)로 섞는다. 채널마다 밝은 쪽이 남아 어두운 바탕만 물들고 밝은 글자는 그대로다
+   *  (반투명으로 덮으면 글자까지 물들어 대비가 4 아래로 떨어진다).
    *  최상위 층은 host 의 opacity·blend 를 받지 않으므로 올라가는 판에 단다 */
   setDark(dark: boolean): void {
     const marks = this.tops[0];
-    marks.style.setProperty('mix-blend-mode', dark ? 'normal' : 'multiply');
-    marks.style.setProperty('opacity', dark ? String(HIGHLIGHT_OPACITY_ON_DARK) : '1');
+    marks.style.setProperty('mix-blend-mode', dark ? 'lighten' : 'multiply');
+    marks.style.setProperty('opacity', '1');
   }
 
   /** 문서 원점의 화면 위치. 선 좌표 = client 좌표 - origin (html 의 position·여백과 무관하게 맞는다) */

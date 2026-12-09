@@ -1,5 +1,5 @@
 // 계산된 CSS 색(getComputedStyle 결과)에서 밝기를 읽어 페이지가 어두운지 판단한다.
-// 어두운 페이지에서는 형광펜을 곱하기(multiply) 대신 반투명으로 칠해야 보인다.
+// 어두운 페이지에서는 형광펜을 곱하기(multiply) 대신 짙은 색을 밝게(lighten)로 칠해야 보인다.
 
 export interface Shade {
   /** 상대 휘도 Y (0 검정 ~ 1 흰색) */

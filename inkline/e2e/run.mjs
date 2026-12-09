@@ -424,7 +424,7 @@ try {
   await page.waitForTimeout(200);
   await clickIcon(page);
   s = await waitFor(page, (x) => x.visible);
-  check('어두운 페이지: 형광펜 층은 반투명', s.blend === 'normal/0.4', s.blend);
+  check('어두운 페이지: 형광펜 층은 밝게(lighten)', s.blend === 'lighten/1', s.blend);
   check('어두운 페이지: 도구 막대도 어두운 색', (await inspect(page)).barDark);
   check('shadow root 가 닫혀 있다 (페이지·다른 확장이 선 색을 못 바꾼다)', await page.evaluate(() =>
     [...document.querySelectorAll('inkline-ink, inkline-ui')].every((h) => h.shadowRoot === null)));
@@ -445,9 +445,22 @@ try {
   }
   check('어두운 페이지: 형광펜 바탕이 어두운 노랑', tinted.r > 80 && tinted.r < 160 && tinted.b < 70 && tinted.r > tinted.b + 40, fmt(tinted));
   check('어두운 페이지: 형광펜 아래 글자가 밝게 보인다', lum(brightest) > 0.6, fmt(brightest));
+  // 반투명으로 덮던 때는 글자가 노랗게 물들었다. 밝게 섞으면 글자 색(#e6e6e6)이 그대로 남는다
+  check('어두운 페이지: 형광펜 아래 글자 색이 바뀌지 않는다', near(brightest, '#e6e6e6', 10), fmt(brightest));
   check('어두운 페이지: 4번(검정) 펜은 흰색으로', near(img.at(190, 260), '#f2f2f2', 20), fmt(img.at(190, 260)));
   await page.keyboard.press('q');
   check('Q 키로 1번째 색', (await inspect(page)).color === 'red', (await inspect(page)).color);
+  check('어두운 페이지: 형광펜 선은 짙은 노랑', attr((await inspect(page)).marks[0], 'stroke') === '#5c4c00', attr((await inspect(page)).marks[0], 'stroke'));
+  // 끈 사이 페이지가 밝아지면(사이트 테마 전환·다크 모드 끄기) 다시 켤 때 남은 선도 밝은 페이지 색으로 (짙은 색을 곱하면 글자를 가린다)
+  await clickUi(page, action('close'));
+  await waitFor(page, (x) => !x.visible);
+  await page.evaluate(() => {
+    for (const el of [document.documentElement, document.body]) el.style.cssText = 'background:#ffffff;color:#1f2328';
+  });
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible);
+  const relit = attr((await inspect(page)).marks[0], 'stroke');
+  check('밝아진 뒤 다시 켜면 남은 형광펜도 밝은 색 + 곱하기', s.blend === 'multiply/1' && relit === '#ffe14d', `${s.blend} ${relit}`);
 
   // Esc 두 번: 모두 지우고 → 끄기
   await page.keyboard.press('Escape');
@@ -463,7 +476,7 @@ try {
   await page.waitForTimeout(200);
   await clickIcon(page);
   s = await waitFor(page, (x) => x.visible && !!x.tool);
-  check('뒤집힌 페이지: 어두운 페이지로 본다 (형광펜 반투명)', s.blend === 'normal/0.4', s.blend);
+  check('뒤집힌 페이지: 어두운 페이지로 본다 (형광펜 밝게)', s.blend === 'lighten/1', s.blend);
   check('뒤집힌 페이지: 도구 막대도 어두운 색', (await inspect(page)).barDark);
   await page.keyboard.press('2');
   const il = await lineOf(page, 'p1');

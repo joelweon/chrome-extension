@@ -3,7 +3,8 @@
 // 페이지를 다시 쓸 수 있다. 그린 선은 남는다.
 // 켜 있는 동안만 듣는 이벤트: 키, 전체 화면·모달 열림(최상위 층에 다시 올리기), SPA 주소 바뀜. 끄면 모두 뗀다.
 import { addPoint, hitsStroke, smoothPath, straighten, type Point } from '../ink/geometry';
-import { ERASER_RADIUS, PALETTE, WIDTH, colorOf, swatchOf, type InkTool, type Tool } from '../ink/palette';
+import { keyName } from '../ink/keys';
+import { ERASER_RADIUS, PALETTE, WIDTH, colorOf, swatchOf, type InkTool, type Swatch, type Tool } from '../ink/palette';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, type Settings } from '../shared/settings';
 import { InkLayer } from './layer';
 import { pageIsDark } from './page';
@@ -11,6 +12,8 @@ import { Toolbar } from './toolbar';
 
 interface Stroke {
   tool: InkTool;
+  /** 고른 색. 페이지가 밝음↔어두움으로 바뀌면 이 색의 짝으로 다시 칠한다 */
+  swatch: Swatch;
   points: Point[];
   width: number;
   el: SVGPathElement;
@@ -19,7 +22,7 @@ interface Stroke {
 /** 되돌리기 단위: 선 하나 추가, 또는 지우개 한 번·모두 지우기로 사라진 선들 */
 type Action = { kind: 'add'; strokes: Stroke[] } | { kind: 'remove'; strokes: Stroke[] };
 
-// 키는 e.code(자판 위치)로 본다: 한글 입력 상태에서도 같은 키로 잡힌다.
+// 키는 keyName(e) 로 본다: 영문·숫자는 적힌 글자(QWERTZ·AZERTY 에서도 Q·Z), 한글 입력 등은 자판 위치.
 // 숫자 줄 = 도구, 그 아래 줄 = 지금 도구의 색 1~4
 const KEY_TOOLS: Record<string, Tool> = {
   Digit1: 'pen',
@@ -78,7 +81,12 @@ export class Inkline {
   activate(): void {
     if (this.active) return;
     // 판을 띄우기 전에 잰다 (판이 덮으면 elementFromPoint 가 판을 돌려준다)
-    this.dark = pageIsDark();
+    const dark = pageIsDark();
+    if (dark !== this.dark) {
+      this.dark = dark;
+      // 꺼 둔 사이 페이지가 밝음↔어두움으로 바뀌었으면 남은 선도 새 칠하기 방식에 맞는 색으로 (어두운 형광색을 곱하면 글자를 가린다)
+      for (const st of this.allStrokes()) this.paint(st);
+    }
     this.onRoute(); // 꺼 둔 사이 SPA 가 다른 화면으로 갔으면 옛 선을 걷는다
     this.layer.attach();
     this.layer.raise();
@@ -182,8 +190,8 @@ export class Inkline {
       return;
     }
     const width = WIDTH[tool];
-    const color = colorOf(swatchOf(tool, this.settings.colors[tool]), this.dark);
-    const stroke: Stroke = { tool, width, points: [p], el: this.layer.createPath(tool, color, width) };
+    const swatch = swatchOf(tool, this.settings.colors[tool]);
+    const stroke: Stroke = { tool, swatch, width, points: [p], el: this.layer.createPath(tool, colorOf(swatch, this.dark), width) };
     const byButton = e.button === 2;
     this.drawing = { pointerId: e.pointerId, stroke, straight: byButton || e.shiftKey, byButton };
     this.redraw();
@@ -254,6 +262,17 @@ export class Inkline {
   }
 
   // ── 되돌리기·모두 지우기 ─────────────────────────────────────
+  private paint(s: Stroke): void {
+    s.el.setAttribute('stroke', colorOf(s.swatch, this.dark));
+  }
+
+  /** 보이는 선과 되돌리기로 살아날 수 있는 선 */
+  private allStrokes(): Set<Stroke> {
+    const all = new Set(this.strokes);
+    for (const a of this.history) for (const st of a.strokes) all.add(st);
+    return all;
+  }
+
   private undo(): void {
     if (this.drawing || this.erasing) return;
     const action = this.history.pop();
@@ -264,6 +283,7 @@ export class Inkline {
         s.el.remove();
       } else {
         this.strokes.add(s);
+        this.paint(s); // 지운 뒤 페이지 밝기가 바뀌었을 수 있다
         this.layer.restore(s.tool, s.el);
       }
     }
@@ -293,14 +313,15 @@ export class Inkline {
     // 나중에 열린 모달 대화상자가 판을 덮고 있으면(올리지 못한 경우) 키는 그 대화상자 몫: Esc 로 닫고 입력란에 글자를 친다
     if (this.toolbar.blocked()) return;
     const mod = e.ctrlKey || e.metaKey;
+    const k = keyName(e);
     let handled = true;
     if (e.key === 'Escape') this.escape();
-    else if (mod && !e.shiftKey && !e.altKey && e.code === 'KeyZ') this.undo();
+    else if (mod && !e.shiftKey && !e.altKey && k === 'KeyZ') this.undo();
     else if (mod || e.altKey) handled = false;
-    else if (e.code in KEY_TOOLS) this.setTool(KEY_TOOLS[e.code]);
-    else if (e.code in KEY_COLORS) {
+    else if (k in KEY_TOOLS) this.setTool(KEY_TOOLS[k]);
+    else if (k in KEY_COLORS) {
       const tool = this.settings.inkTool;
-      this.setColor(tool, PALETTE[tool][KEY_COLORS[e.code]].id);
+      this.setColor(tool, PALETTE[tool][KEY_COLORS[k]].id);
     } else handled = false;
     if (handled) {
       e.preventDefault();

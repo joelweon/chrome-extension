@@ -1,4 +1,4 @@
-// 도구와 색 정의. 형광펜은 글자가 비치도록 밝은 색만 쓴다.
+// 도구와 색 정의. 형광펜은 글자가 비치도록 밝은 페이지에서는 밝은 색(곱하기), 어두운 페이지에서는 짙은 색(밝게)을 쓴다.
 import type { MessageKey } from '../shared/i18n';
 
 export type InkTool = 'pen' | 'highlighter';
@@ -21,10 +21,11 @@ export const PALETTE: Record<InkTool, Swatch[]> = {
     { id: 'ink', name: 'colorInk', color: '#1f2328', onDark: '#f2f2f2' },
   ],
   highlighter: [
-    { id: 'yellow', name: 'colorYellow', color: '#ffe14d' },
-    { id: 'green', name: 'colorLime', color: '#a6ef7f' },
-    { id: 'pink', name: 'colorPink', color: '#ffa3d1' },
-    { id: 'blue', name: 'colorSky', color: '#93d2ff' },
+    // onDark: 어두운 바탕(#121212~#2b2b2b)과 밝은 글자(#d4d4d4) 사이 대비가 5.5 이상 남는 가장 밝은 색
+    { id: 'yellow', name: 'colorYellow', color: '#ffe14d', onDark: '#5c4c00' },
+    { id: 'green', name: 'colorLime', color: '#a6ef7f', onDark: '#285712' },
+    { id: 'pink', name: 'colorPink', color: '#ffa3d1', onDark: '#8a2b5b' },
+    { id: 'blue', name: 'colorSky', color: '#93d2ff', onDark: '#165082' },
   ],
 };
 
@@ -33,9 +34,6 @@ export const WIDTH: Record<InkTool, number> = { pen: 2.5, highlighter: 18 };
 
 /** 지우개 반지름 (CSS px) */
 export const ERASER_RADIUS = 10;
-
-/** 어두운 페이지에서 형광펜 층의 불투명도 (밝은 페이지는 곱하기로 칠한다) */
-export const HIGHLIGHT_OPACITY_ON_DARK = 0.4;
 
 export function swatchOf(tool: InkTool, id: string): Swatch {
   return PALETTE[tool].find((s) => s.id === id) ?? PALETTE[tool][0];

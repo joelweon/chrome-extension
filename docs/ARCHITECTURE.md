@@ -58,7 +58,7 @@ flowchart LR
 | service worker | `inkline/src/background/index.ts` | 단축키(`toggle-ink`)·아이콘 클릭 → 그 탭에 `content.js` 실행, 못 들어가는 페이지는 배지 `!`, 툴팁에 실제 단축키 | `chrome.commands`, `chrome.action`, `chrome.scripting` |
 | content 진입점 | `inkline/src/content/index.ts` | 실행될 때마다 켜기/끄기. 인스턴스는 isolated world 전역에 하나, 빌드 표시가 다르면(확장 다시 불러옴) 새로 만든다 | IIFE |
 | 그리기 본체 | `inkline/src/content/app.ts` | 도구 상태, 포인터로 긋기·지우기, 되돌리기, 키보드(1~3 도구, Q·W·E·R 색, Ctrl+Z, Esc 는 선이 있으면 모두 지우기·없으면 끄기) | Pointer Events, `getCoalescedEvents` |
-| 선 층 | `inkline/src/content/layer.ts` | 문서 원점의 0x0 요소 안 `overflow: visible` SVG. 형광펜 층(밝으면 multiply, 어두우면 불투명도 0.4)과 펜 층. shadow 안 `div[popover]` 로 최상위 층(top layer)에 올려 모달·전체 화면 위에도 보이고 `<html>` 의 filter 를 받지 않는다 | SVG, 닫힌 shadow root, popover |
+| 선 층 | `inkline/src/content/layer.ts` | 문서 원점의 0x0 요소 안 `overflow: visible` SVG. 형광펜 층(밝으면 밝은 색 multiply, 어두우면 짙은 색 lighten: 밝은 글자는 그대로)과 펜 층. shadow 안 `div[popover]` 로 최상위 층(top layer)에 올려 모달·전체 화면 위에도 보이고 `<html>` 의 filter 를 받지 않는다 | SVG, 닫힌 shadow root, popover |
 | 도구 막대 | `inkline/src/content/toolbar.ts` | 펜·형광펜·지우개, 색 4개, 되돌리기·모두 지우기·닫기, 손잡이로 옮기기, 화면 전체 입력 판 | constructable stylesheet, innerHTML 없음 |
 | 페이지 밝기 | `inkline/src/content/page.ts`, `inkline/src/ink/color.ts` | 화면 세 지점 배경색 다수결로 어두운 페이지 판단 (Dusk 가 켜진 페이지 포함) | `elementFromPoint` |
 | 선 계산 | `inkline/src/ink/geometry.ts` | 점 거르기, 중점 2차 베지어, Shift 직선(±8° 수평·수직), 지우개 선분 거리 판정 | 순수 함수, Vitest |
