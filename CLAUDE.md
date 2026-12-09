@@ -6,6 +6,7 @@
   - **Inkline** (`inkline/`): 단축키(Ctrl+Shift+X)나 아이콘으로 현재 탭에 펜·형광펜을 띄워 밑줄을 긋는다
 - 구성: 루트 `package.json` 은 npm workspaces (`dusk`, `inkline`). `npm install` 은 루트에서 한 번, 의존성은 루트 `node_modules/` 에 모인다
 - 실행: `npm run build -w <폴더>` → Chrome `chrome://extensions` > 압축해제된 확장 로드 > `<폴더>/dist/` (개발 중 `npm run dev -w <폴더>` 는 watch, 바꾼 뒤 확장 카드 새로고침). 루트 `npm run build` 는 둘 다
+- 배포: 루트 `npm run pack` → `release/<폴더>-<버전>.zip` (웹 스토어용), `npm run store-assets` → `release/store/<폴더>/<언어>/` 스크린샷 (일본어·중국어는 `~/.local/share/fonts` 의 Noto Sans CJK 필요). 등록 문구 `docs/STORE_LISTING.md`, 개인정보처리방침 `docs/privacy/`
 - 테스트: 루트에서 `npm test`·`npm run typecheck`·`npm run e2e` 는 두 확장 모두, 하나만은 `-w dusk` / `-w inkline`
   - E2E 는 빌드한 `<폴더>/dist/` 를 Playwright Chromium 에 올려 `<폴더>/e2e/pages/` 를 판정, 스크린샷 `<폴더>/e2e/out/`
   - E2E 의 Chromium 은 WSL 에 없는 라이브러리(libnss3 등)를 `~/.cache/dusk-e2e-libs` 에서 읽는다 (root 없이 `apt-get download` 로 풀어 둠, 두 확장 공용). 한글 글꼴은 `~/.local/share/fonts`
@@ -24,6 +25,7 @@
 
 ## 디렉터리
 - `docs/` 설계·구조 문서. 확장 폴더 밖, 루트에 둔다
+- `scripts/` 루트 도구: `pack.mjs`(스토어 zip), `store-assets.mjs`(스토어 이미지, 데모 페이지 `scripts/store/`)
 - `dusk/` 다크 모드 확장
   - `src/color/` 색 파싱·OKLCH 역할별 변환·CSS 값 치환 (순수 함수, 단위 테스트 대상)
   - `src/content/` content script: 사이트 판정, 동적 엔진(`dynamic/`), 필터 엔진, 다크 사이트 감지
@@ -38,6 +40,8 @@
   - `src/shared/settings.ts` 마지막 도구·색 저장, `public/icons/` (`npm run icons -w inkline`), `e2e/`
 
 ## 코드 규칙
+- 화면 문구는 코드에 쓰지 않고 `<폴더>/public/_locales/<언어>/messages.json` (en 기본, ko, ja, zh_CN) 에 넣고 `src/shared/i18n.ts` 의 `t()` 로 읽는다. 키를 더하면 네 언어 모두에 넣는다 (`i18n.test.ts` 가 맞춰 본다). 매니페스트는 `__MSG_키__`
+  - E2E 는 `LANGUAGE=ko` 로 띄워 한국어 문구로 판정한다 (Linux Chromium 은 `--lang` 을 무시한다)
 - content script 에는 U+FFFF 같은 유니코드 비문자를 넣지 않는다 (Chrome 이 확장 로드를 거부). 빌드가 검사해 실패시킨다
 - 다른 확장(Dark Reader 등)의 코드를 옮기지 않는다. 기법만 참고한다
 - 페이지 원본 스타일·인라인 값은 바꾸지 않는다. 덮어쓰기 스타일·`data-dusk*` 표시·`--dusk-*` 변수만 더하고, 끄면 모두 걷어 낸다. 설정 화면을 띄울 때만 `<html>` 끝에 `dusk-panel`(닫힌 shadow root + 확장 페이지 iframe)을 붙이고 닫으면 걷는다

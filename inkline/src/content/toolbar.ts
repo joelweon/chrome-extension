@@ -3,6 +3,7 @@
 // (Trusted Types 를 쓰는 페이지에서도 동작).
 import { ERASER_RADIUS, PALETTE, WIDTH, colorOf, type InkTool, type Tool } from '../ink/palette';
 import { setHostStyle } from './layer';
+import { t } from '../shared/i18n';
 
 export interface ToolbarState {
   tool: Tool;
@@ -149,18 +150,18 @@ export class Toolbar {
     this.bar = document.createElement('div');
     this.bar.className = 'bar';
     this.bar.setAttribute('role', 'toolbar');
-    this.bar.setAttribute('aria-label', 'Inkline 펜·형광펜');
+    this.bar.setAttribute('aria-label', t('extName'));
 
     const grip = document.createElement('div');
     grip.className = 'grip';
-    grip.title = '끌어서 옮기기';
+    grip.title = t('grip');
     grip.append(icon(ICONS.grip));
     this.enableDrag(grip);
 
     const tools: [Tool, string][] = [
-      ['pen', '펜 · 도구 변경 (1) · Shift 나 오른쪽 버튼을 누른 채 그으면 직선'],
-      ['highlighter', '형광펜 · 도구 변경 (2) · Shift 나 오른쪽 버튼을 누른 채 그으면 직선'],
-      ['eraser', '지우개 · 도구 변경 (3) · 닿은 선을 지운다'],
+      ['pen', t('toolPen')],
+      ['highlighter', t('toolHighlighter')],
+      ['eraser', t('toolEraser')],
     ];
     for (const [t, title] of tools) this.toolButtons.set(t, button(t, title, ICONS[t], () => on.tool(t)));
 
@@ -168,9 +169,9 @@ export class Toolbar {
     this.swatchBox.className = 'swatches';
     this.swatchBox.style.display = 'flex';
 
-    this.undoButton = button('undo', '되돌리기 (Ctrl+Z)', ICONS.undo, () => on.undo());
-    this.clearButton = button('clear', '모두 지우기 (Esc)', ICONS.clear, () => on.clear());
-    const close = button('close', '끝내기 · 그린 선은 남는다 (선이 없을 때 Esc)', ICONS.close, () => on.close());
+    this.undoButton = button('undo', t('undo'), ICONS.undo, () => on.undo());
+    this.clearButton = button('clear', t('clearAll'), ICONS.clear, () => on.clear());
+    const close = button('close', t('close'), ICONS.close, () => on.close());
 
     const sep = () => Object.assign(document.createElement('div'), { className: 'sep' });
     this.bar.append(grip, ...this.toolButtons.values(), sep(), this.swatchBox, sep(), this.undoButton, this.clearButton, sep(), close);
@@ -211,14 +212,14 @@ export class Toolbar {
 
   private buildSwatches(tool: InkTool): void {
     this.swatchTool = tool;
-    const label = tool === 'pen' ? '펜' : '형광펜';
+    const label = t(tool === 'pen' ? 'pen' : 'highlighter');
     this.swatchBox.replaceChildren(
       ...PALETTE[tool].map((sw, i) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'swatch';
         b.dataset.color = sw.id;
-        b.title = `${label} ${sw.name} · 색 변경 (${SWATCH_KEYS[i]})`;
+        b.title = t('swatchTitle', label, t(sw.name), SWATCH_KEYS[i]);
         b.setAttribute('aria-label', b.title);
         b.append(document.createElement('span'));
         b.addEventListener('click', () => this.on.color(tool, sw.id));

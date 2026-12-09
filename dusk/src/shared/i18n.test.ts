@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+import manifest from '../manifest.json';
+import en from '../../public/_locales/en/messages.json';
+import ja from '../../public/_locales/ja/messages.json';
+import ko from '../../public/_locales/ko/messages.json';
+import zh_CN from '../../public/_locales/zh_CN/messages.json';
+
+type Messages = Record<string, { message: string }>;
+const LOCALES: Record<string, Messages> = { en, ko, ja, zh_CN };
+const base: Messages = en;
+const placeholders = (m: string) => [...m.matchAll(/\$(\d)/g)].map((x) => x[1]).sort().join(',');
+
+describe('다국어 문구', () => {
+  it('기본 언어는 영어', () => expect(manifest.default_locale).toBe('en'));
+
+  it('매니페스트가 쓰는 __MSG_키__ 가 영어 파일에 있다', () => {
+    const used = [...JSON.stringify(manifest).matchAll(/__MSG_(\w+)__/g)].map((m) => m[1]);
+    expect(used.length).toBeGreaterThan(0);
+    for (const key of used) expect(base, key).toHaveProperty(key);
+  });
+
+  for (const [lang, m] of Object.entries(LOCALES)) {
+    describe(lang, () => {
+      it('키가 영어 파일과 같다', () => expect(Object.keys(m).sort()).toEqual(Object.keys(base).sort()));
+      it('빈 문구가 없고 자리표시자($1…)가 영어와 같다', () => {
+        for (const [key, { message }] of Object.entries(m)) {
+          expect(message.trim(), `${lang}.${key}`).not.toBe('');
+          expect(placeholders(message), `${lang}.${key}`).toBe(placeholders(base[key].message));
+        }
+      });
+      it('웹 스토어 길이 제한: 이름 75자, 설명 132자', () => {
+        expect(m.extName.message.length).toBeLessThanOrEqual(75);
+        expect(m.extDescription.message.length).toBeLessThanOrEqual(132);
+      });
+    });
+  }
+});

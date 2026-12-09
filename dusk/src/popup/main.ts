@@ -13,8 +13,22 @@ import {
   themeFor,
   type Settings,
 } from '../shared/settings';
+import { t, type MessageKey } from '../shared/i18n';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+
+/** HTML 의 data-i18n(글자)·data-i18n-title·data-i18n-aria 를 브라우저 언어 문구로 채운다 */
+function localize(): void {
+  document.documentElement.lang = chrome.i18n?.getUILanguage?.() ?? 'en';
+  document.title = chrome.i18n ? t('extName') : 'Dusk';
+  if (!chrome.i18n) return; // 확장을 다시 불러오는 순간 (init 이 바로 닫는다)
+  const each = (attr: string, apply: (el: HTMLElement, text: string) => void) =>
+    document.querySelectorAll<HTMLElement>(`[${attr}]`).forEach((el) => apply(el, t(el.getAttribute(attr) as MessageKey)));
+  each('data-i18n', (el, text) => (el.textContent = text));
+  each('data-i18n-title', (el, text) => (el.title = text));
+  each('data-i18n-aria', (el, text) => el.setAttribute('aria-label', text));
+}
+localize();
 
 const els = {
   app: $('.app'),
@@ -33,10 +47,7 @@ const els = {
   sliders: [...document.querySelectorAll<HTMLElement>('.slider')],
 };
 
-const MODE_HINT = {
-  dynamic: '페이지 색을 하나하나 분석해 바꿉니다. 대부분의 사이트에 권장.',
-  filter: '화면 전체를 반전합니다. 빠르고 어떤 사이트든 동작하지만 배경 이미지가 반전될 수 있어요.',
-};
+const MODE_HINT = { dynamic: 'hintDynamic', filter: 'hintFilter' } as const;
 
 const SLIDER_KEYS = ['brightness', 'contrast', 'sepia', 'grayscale'] as const;
 type SliderKey = (typeof SLIDER_KEYS)[number];
@@ -62,25 +73,24 @@ async function queryStatus(): Promise<StatusResponse | null> {
 }
 
 function statusText(): { cls: string; text: string } {
-  if (!host) return { cls: 'off', text: '이 페이지는 브라우저가 확장을 막습니다' };
+  if (!host) return { cls: 'off', text: t('statusBlocked') };
   const d = decide(settings, host, matchMedia('(prefers-color-scheme: dark)').matches);
   if (!d.active) {
-    const why = {
-      'global-off': '전체 꺼짐',
-      'site-off': '이 사이트에서 꺼짐',
-      'not-listed': '꺼짐 · 켜면 이 사이트에 저장됩니다',
-      'system-light': '시스템이 라이트 모드라 쉬는 중',
-    }[d.reason];
-    return { cls: 'off', text: why };
+    const why = ({
+      'global-off': 'statusGlobalOff',
+      'site-off': 'statusSiteOff',
+      'not-listed': 'statusNotListed',
+      'system-light': 'statusSystemLight',
+    } as const)[d.reason];
+    return { cls: 'off', text: t(why) };
   }
-  if (status === undefined) return { cls: 'off', text: '확인 중…' };
-  if (!status) return { cls: 'off', text: '새로고침하면 적용됩니다' };
-  if (status.state === 'dark-site') return { cls: 'dark-site', text: '원래 어두운 사이트라 그대로 둠' };
+  if (status === undefined) return { cls: 'off', text: t('statusChecking') };
+  if (!status) return { cls: 'off', text: t('statusReload') };
+  if (status.state === 'dark-site') return { cls: 'dark-site', text: t('statusDarkSite') };
   if (status.state === 'on') {
-    const mode = themeFor(settings, host).mode === 'filter' ? '필터' : '동적';
-    return { cls: 'on', text: `적용 중 · ${mode} 모드` };
+    return { cls: 'on', text: t(themeFor(settings, host).mode === 'filter' ? 'statusOnFilter' : 'statusOnDynamic') };
   }
-  return { cls: 'off', text: '준비 중…' };
+  return { cls: 'off', text: t('statusPreparing') };
 }
 
 function setSeg(group: HTMLElement, value: string) {
@@ -92,7 +102,7 @@ function render() {
   els.app.classList.toggle('disabled', !s.enabled);
   els.enabled.checked = s.enabled;
 
-  els.host.textContent = host ?? '이 페이지';
+  els.host.textContent = host ?? t('thisPage');
   els.site.disabled = !host;
   els.site.checked = !!host && decide(s, host, true).active;
   const st = statusText();
@@ -102,7 +112,7 @@ function render() {
 
   const theme = themeFor(s, host);
   setSeg(els.mode, theme.mode);
-  els.modeHint.textContent = MODE_HINT[theme.mode];
+  els.modeHint.textContent = t(MODE_HINT[theme.mode]);
   setSeg(els.automation, s.automation);
   els.detect.checked = s.detectDarkSites;
 
@@ -116,7 +126,7 @@ function render() {
   // 테마는 사이트마다 저장된다. 이 사이트에 저장한 값이 있을 때만 초기화할 수 있다
   const own = !!host && !!s.siteThemes[host];
   els.reset.hidden = !!host && !own;
-  els.reset.textContent = host ? '이 사이트 테마 초기화' : '기본 테마 초기화';
+  els.reset.textContent = t(host ? 'resetSite' : 'resetDefault');
 }
 
 function paintSlider(box: HTMLElement, value: number) {
@@ -209,9 +219,9 @@ function followActiveTab(): void {
 
 /** 단축키 안내: Chrome 에 실제로 지정된 값 (사용자가 바꿨거나 다른 확장과 겹쳐 비어 있을 수 있다) */
 const SHORTCUTS = [
-  ['toggle-site', '이 사이트'],
-  ['toggle-global', '전체'],
-  ['_execute_action', '설정'],
+  ['toggle-site', 'keySite'],
+  ['toggle-global', 'keyAll'],
+  ['_execute_action', 'keySettings'],
 ] as const;
 
 async function renderShortcuts(): Promise<void> {
@@ -226,17 +236,17 @@ async function renderShortcuts(): Promise<void> {
         if (i) item.append('+');
         item.append(Object.assign(document.createElement('kbd'), { textContent: part }));
       });
-    item.append(` ${label}`);
+    item.append(` ${t(label)}`);
     return item;
   });
   if (items.length) els.keys.replaceChildren(...items);
-  else els.keys.textContent = '단축키: chrome://extensions/shortcuts';
+  else els.keys.textContent = t('shortcutsUnset');
   const titled = (input: HTMLElement, text: string, name: string) => {
     const key = keyOf(name);
     input.closest('label')!.title = key ? `${text} (${key})` : text;
   };
-  titled(els.enabled, '전체 켜기/끄기', 'toggle-global');
-  titled(els.site, '이 사이트에서 켜기/끄기', 'toggle-site');
+  titled(els.enabled, t('toggleAll'), 'toggle-global');
+  titled(els.site, t('toggleSite'), 'toggle-site');
 }
 
 /** 페이지 위에 띄운 설정 화면(content script 가 넣은 iframe): 닫기·높이를 그 탭의 content script 에 알린다 */

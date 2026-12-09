@@ -179,9 +179,12 @@ crossPort = cross.port;
 const BASE = `http://127.0.0.1:${main.port}`;
 
 const libDir = join(homedir(), '.cache/dusk-e2e-libs/root/usr/lib/x86_64-linux-gnu');
-const env = existsSync(libDir)
-  ? { ...process.env, LD_LIBRARY_PATH: [libDir, process.env.LD_LIBRARY_PATH].filter(Boolean).join(':') }
-  : process.env;
+// 확장 화면 언어는 LANGUAGE 로 정한다 (Linux Chromium 은 --lang 을 무시한다). 판정 문구가 한국어라 ko 로 띄운다
+const env = {
+  ...process.env,
+  LANGUAGE: 'ko',
+  ...(existsSync(libDir) ? { LD_LIBRARY_PATH: [libDir, process.env.LD_LIBRARY_PATH].filter(Boolean).join(':') } : {}),
+};
 const userDataDir = await mkdtemp(join(tmpdir(), 'dusk-e2e-'));
 // 최근 Chromium 은 --load-extension 을 무시한다. DevTools 프로토콜(Extensions.loadUnpacked)로 올린다
 const ctx = await chromium.launchPersistentContext(userDataDir, {

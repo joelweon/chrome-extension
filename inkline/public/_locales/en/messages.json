@@ -1,0 +1,74 @@
+{
+  "extName": {
+    "message": "Inkline Pen & Highlighter"
+  },
+  "extDescription": {
+    "message": "Underline any web page with a pen or highlighter, one shortcut away. Runs only on the tab you click; no all-sites access."
+  },
+  "actionTitle": {
+    "message": "Inkline pen & highlighter on/off"
+  },
+  "cmdToggle": {
+    "message": "Pen & highlighter on/off"
+  },
+  "grip": {
+    "message": "Drag to move"
+  },
+  "toolPen": {
+    "message": "Pen · Switch tool (1) · Hold Shift or the right button for a straight line"
+  },
+  "toolHighlighter": {
+    "message": "Highlighter · Switch tool (2) · Hold Shift or the right button for a straight line"
+  },
+  "toolEraser": {
+    "message": "Eraser · Switch tool (3) · Erases the lines it touches"
+  },
+  "undo": {
+    "message": "Undo (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "Clear all (Esc)"
+  },
+  "close": {
+    "message": "Done · Lines stay (Esc when there are no lines)"
+  },
+  "pen": {
+    "message": "Pen"
+  },
+  "highlighter": {
+    "message": "Highlighter"
+  },
+  "swatchTitle": {
+    "message": "$1: $2 · Change color ($3)"
+  },
+  "colorRed": {
+    "message": "Red"
+  },
+  "colorBlue": {
+    "message": "Blue"
+  },
+  "colorGreen": {
+    "message": "Green"
+  },
+  "colorInk": {
+    "message": "Black (white on dark pages)"
+  },
+  "colorYellow": {
+    "message": "Yellow"
+  },
+  "colorLime": {
+    "message": "Lime"
+  },
+  "colorPink": {
+    "message": "Pink"
+  },
+  "colorSky": {
+    "message": "Sky blue"
+  },
+  "noShortcut": {
+    "message": "No shortcut: set one at chrome://extensions/shortcuts"
+  },
+  "drawKeys": {
+    "message": "Switch tool 1–3 · Change color Q–R"
+  }
+}

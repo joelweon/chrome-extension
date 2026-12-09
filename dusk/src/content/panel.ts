@@ -4,6 +4,7 @@
 // - 닫힌 shadow root 안에 두어 페이지 CSS·스크립트가 건드리지 못한다. 색은 shadow 안에만 둔다
 //   (동적 모드가 페이지 요소의 인라인 색을 바꾸므로 바깥 요소에는 위치·크기만)
 import { PANEL_CLOSE_MESSAGE, type PanelEvent } from '../shared/messages';
+import { t } from '../shared/i18n';
 
 const TAG = 'dusk-panel';
 const MARGIN = 8;
@@ -75,7 +76,7 @@ export class PanelOverlay {
     const frame = document.createElement('div');
     frame.className = 'frame';
     const iframe = document.createElement('iframe');
-    iframe.title = 'Dusk 설정';
+    iframe.title = t('panelTitle');
     iframe.src = chrome.runtime.getURL(`popup/index.html?tab=${tabId}&overlay=1`);
     this.origin = new URL(iframe.src).origin;
     // 열자마자 Esc·Tab 이 설정 화면으로 가게

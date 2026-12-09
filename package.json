@@ -10,7 +10,9 @@
     "build": "npm run build --workspaces",
     "test": "npm test --workspaces",
     "typecheck": "npm run typecheck --workspaces",
-    "e2e": "npm run e2e --workspaces"
+    "e2e": "npm run e2e --workspaces",
+    "pack": "node scripts/pack.mjs",
+    "store-assets": "node scripts/store-assets.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk Dark Mode"
+  },
+  "extDescription": {
+    "message": "Turns any website into an easy-on-the-eyes dark theme. Per-site on/off, brightness and contrast, no white flash."
+  },
+  "cmdSettings": {
+    "message": "Open/close settings"
+  },
+  "cmdToggleGlobal": {
+    "message": "Turn dark mode on/off everywhere"
+  },
+  "cmdToggleSite": {
+    "message": "Turn on/off for the current site"
+  },
+  "tagline": {
+    "message": "Dark mode, site by site"
+  },
+  "toggleAll": {
+    "message": "Turn on/off everywhere"
+  },
+  "close": {
+    "message": "Close (Esc)"
+  },
+  "toggleSite": {
+    "message": "Turn on/off for this site"
+  },
+  "forceApply": {
+    "message": "Apply to this site anyway"
+  },
+  "mode": {
+    "message": "Mode"
+  },
+  "modeDynamic": {
+    "message": "Dynamic"
+  },
+  "modeFilter": {
+    "message": "Filter"
+  },
+  "hintDynamic": {
+    "message": "Analyzes and recolors each color on the page. Recommended for most sites."
+  },
+  "hintFilter": {
+    "message": "Inverts the whole screen. Fast and works on any site, but background images may be inverted too."
+  },
+  "brightness": {
+    "message": "Brightness"
+  },
+  "contrast": {
+    "message": "Contrast"
+  },
+  "sepia": {
+    "message": "Sepia"
+  },
+  "grayscale": {
+    "message": "Grayscale"
+  },
+  "automation": {
+    "message": "Auto"
+  },
+  "automationAlways": {
+    "message": "Always"
+  },
+  "automationSystem": {
+    "message": "Follow system"
+  },
+  "detectDark": {
+    "message": "Leave sites that are already dark"
+  },
+  "shortcuts": {
+    "message": "Shortcuts"
+  },
+  "statusBlocked": {
+    "message": "The browser blocks extensions on this page"
+  },
+  "statusGlobalOff": {
+    "message": "Off everywhere"
+  },
+  "statusSiteOff": {
+    "message": "Off on this site"
+  },
+  "statusNotListed": {
+    "message": "Off · Turning it on saves this site"
+  },
+  "statusSystemLight": {
+    "message": "Paused: the system is in light mode"
+  },
+  "statusChecking": {
+    "message": "Checking…"
+  },
+  "statusReload": {
+    "message": "Reload the page to apply"
+  },
+  "statusDarkSite": {
+    "message": "Already dark, left as is"
+  },
+  "statusOnDynamic": {
+    "message": "On · Dynamic mode"
+  },
+  "statusOnFilter": {
+    "message": "On · Filter mode"
+  },
+  "statusPreparing": {
+    "message": "Preparing…"
+  },
+  "thisPage": {
+    "message": "This page"
+  },
+  "resetSite": {
+    "message": "Reset this site's theme"
+  },
+  "resetDefault": {
+    "message": "Reset default theme"
+  },
+  "keySite": {
+    "message": "This site"
+  },
+  "keyAll": {
+    "message": "All"
+  },
+  "keySettings": {
+    "message": "Settings"
+  },
+  "shortcutsUnset": {
+    "message": "Shortcuts: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Dusk settings"
+  },
+  "titleSite": {
+    "message": "Turn on/off for this site"
+  },
+  "titleSettings": {
+    "message": "Open/close settings"
+  },
+  "noShortcut": {
+    "message": "No shortcut: set one at chrome://extensions/shortcuts"
+  }
+}

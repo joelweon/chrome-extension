@@ -1,0 +1,74 @@
+{
+  "extName": {
+    "message": "Inkline 画笔·荧光笔"
+  },
+  "extDescription": {
+    "message": "一个快捷键，即可在任何网页上用画笔或荧光笔划线。只在你点击的标签页中运行，无需访问所有网站的权限。"
+  },
+  "actionTitle": {
+    "message": "Inkline 画笔·荧光笔 开启/关闭"
+  },
+  "cmdToggle": {
+    "message": "画笔·荧光笔 开启/关闭"
+  },
+  "grip": {
+    "message": "拖动以移动"
+  },
+  "toolPen": {
+    "message": "画笔 · 切换工具 (1) · 按住 Shift 或右键拖动可画直线"
+  },
+  "toolHighlighter": {
+    "message": "荧光笔 · 切换工具 (2) · 按住 Shift 或右键拖动可画直线"
+  },
+  "toolEraser": {
+    "message": "橡皮擦 · 切换工具 (3) · 擦除碰到的线"
+  },
+  "undo": {
+    "message": "撤销 (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "全部清除 (Esc)"
+  },
+  "close": {
+    "message": "结束 · 已画的线会保留 (没有线时按 Esc)"
+  },
+  "pen": {
+    "message": "画笔"
+  },
+  "highlighter": {
+    "message": "荧光笔"
+  },
+  "swatchTitle": {
+    "message": "$1 $2 · 更换颜色 ($3)"
+  },
+  "colorRed": {
+    "message": "红色"
+  },
+  "colorBlue": {
+    "message": "蓝色"
+  },
+  "colorGreen": {
+    "message": "绿色"
+  },
+  "colorInk": {
+    "message": "黑色 (深色页面上为白色)"
+  },
+  "colorYellow": {
+    "message": "黄色"
+  },
+  "colorLime": {
+    "message": "浅绿"
+  },
+  "colorPink": {
+    "message": "粉色"
+  },
+  "colorSky": {
+    "message": "天蓝"
+  },
+  "noShortcut": {
+    "message": "未设置快捷键: 可在 chrome://extensions/shortcuts 中设置"
+  },
+  "drawKeys": {
+    "message": "切换工具 1~3 · 更换颜色 Q~R"
+  }
+}

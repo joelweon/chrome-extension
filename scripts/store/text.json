@@ -1,0 +1,242 @@
+[
+ {
+  "ko": "패키지를 설치하고 첫 프로젝트를 만듭니다. <a href=\"#\">요구 사항</a>을 먼저 확인하세요.",
+  "en": "Install the package and create your first project. Check the <a href=\"#\">requirements</a> first.",
+  "ja": "パッケージをインストールして最初のプロジェクトを作成します。先に<a href=\"#\">動作要件</a>を確認してください。",
+  "zh_CN": "安装软件包并创建第一个项目。请先查看<a href=\"#\">系统要求</a>。"
+ },
+ {
+  "ko": "Node 20 이상이 필요합니다.",
+  "en": "Requires Node 20 or later.",
+  "ja": "Node 20 以上が必要です。",
+  "zh_CN": "需要 Node 20 或更高版本。"
+ },
+ {
+  "ko": "베타 기능은 설정에서 켜야 합니다.",
+  "en": "Beta features must be enabled in settings.",
+  "ja": "ベータ機能は設定で有効にする必要があります。",
+  "zh_CN": "测试版功能需要在设置中开启。"
+ },
+ {
+  "ko": "5분 안에 첫 화면을 띄웁니다.",
+  "en": "Get your first screen up in 5 minutes.",
+  "ja": "5分で最初の画面を表示します。",
+  "zh_CN": "5 分钟内跑起第一个页面。"
+ },
+ {
+  "ko": "자주 쓰는 구성을 골라 시작합니다.",
+  "en": "Start from a common setup.",
+  "ja": "よく使う構成から始めます。",
+  "zh_CN": "从常用配置开始。"
+ },
+ {
+  "ko": "실제 프로젝트 코드를 봅니다.",
+  "en": "Browse real project code.",
+  "ja": "実際のプロジェクトのコードを見ます。",
+  "zh_CN": "查看真实项目代码。"
+ },
+ {
+  "ko": "<th>명령</th><th>설명</th><th>기본값</th>",
+  "en": "<th>Command</th><th>Description</th><th>Default</th>",
+  "ja": "<th>コマンド</th><th>説明</th><th>デフォルト</th>",
+  "zh_CN": "<th>命令</th><th>说明</th><th>默认值</th>"
+ },
+ {
+  "ko": "class=\"active\">설치<",
+  "en": "class=\"active\">Installation<",
+  "ja": "class=\"active\">インストール<",
+  "zh_CN": "class=\"active\">安装<"
+ },
+ {
+  "ko": "<h1>설치</h1>",
+  "en": "<h1>Installation</h1>",
+  "ja": "<h1>インストール</h1>",
+  "zh_CN": "<h1>安装</h1>"
+ },
+ {
+  "ko": "# 설치",
+  "en": "# Install",
+  "ja": "# インストール",
+  "zh_CN": "# 安装"
+ },
+ {
+  "ko": "<a href=\"#\">시작하기</a>",
+  "en": "<a href=\"#\">Getting started</a>",
+  "ja": "<a href=\"#\">はじめに</a>",
+  "zh_CN": "<a href=\"#\">入门</a>"
+ },
+ {
+  "ko": "<a href=\"#\">설정</a>",
+  "en": "<a href=\"#\">Configuration</a>",
+  "ja": "<a href=\"#\">設定</a>",
+  "zh_CN": "<a href=\"#\">配置</a>"
+ },
+ {
+  "ko": "<a href=\"#\">배포</a>",
+  "en": "<a href=\"#\">Deployment</a>",
+  "ja": "<a href=\"#\">デプロイ</a>",
+  "zh_CN": "<a href=\"#\">部署</a>"
+ },
+ {
+  "ko": "<a href=\"#\">가이드</a>",
+  "en": "<a href=\"#\">Guides</a>",
+  "ja": "<a href=\"#\">ガイド</a>",
+  "zh_CN": "<a href=\"#\">指南</a>"
+ },
+ {
+  "ko": "<a href=\"#\">블로그</a>",
+  "en": "<a href=\"#\">Blog</a>",
+  "ja": "<a href=\"#\">ブログ</a>",
+  "zh_CN": "<a href=\"#\">博客</a>"
+ },
+ {
+  "ko": "검색…",
+  "en": "Search…",
+  "ja": "検索…",
+  "zh_CN": "搜索…"
+ },
+ {
+  "ko": ">새 기능<",
+  "en": ">New<",
+  "ja": ">新機能<",
+  "zh_CN": ">新功能<"
+ },
+ {
+  "ko": ">빠른 시작<",
+  "en": ">Quick start<",
+  "ja": ">クイックスタート<",
+  "zh_CN": ">快速开始<"
+ },
+ {
+  "ko": ">템플릿<",
+  "en": ">Templates<",
+  "ja": ">テンプレート<",
+  "zh_CN": ">模板<"
+ },
+ {
+  "ko": ">예제<",
+  "en": ">Examples<",
+  "ja": ">サンプル<",
+  "zh_CN": ">示例<"
+ },
+ {
+  "ko": "개발 서버",
+  "en": "Dev server",
+  "ja": "開発サーバー",
+  "zh_CN": "开发服务器"
+ },
+ {
+  "ko": "배포용 빌드",
+  "en": "Production build",
+  "ja": "本番用ビルド",
+  "zh_CN": "生产构建"
+ },
+ {
+  "ko": "단위 테스트",
+  "en": "Unit tests",
+  "ja": "単体テスト",
+  "zh_CN": "单元测试"
+ },
+ {
+  "ko": "이메일 주소",
+  "en": "Email address",
+  "ja": "メールアドレス",
+  "zh_CN": "电子邮箱"
+ },
+ {
+  "ko": ">구독<",
+  "en": ">Subscribe<",
+  "ja": ">購読<",
+  "zh_CN": ">订阅<"
+ },
+ {
+  "ko": ">취소<",
+  "en": ">Cancel<",
+  "ja": ">キャンセル<",
+  "zh_CN": ">取消<"
+ },
+ {
+  "ko": "좋은 글은 <span id=\"a\">독자가 다시 읽지 않아도 이해되는 글</span>입니다. 문장을 짧게 끊고, 한 문단에는 한 가지 생각만 담으세요.",
+  "en": "Good writing is <span id=\"a\">writing readers understand without rereading</span>. Keep sentences short, and put only one idea in each paragraph.",
+  "ja": "良い文章とは、<span id=\"a\">読み返さなくても理解できる文章</span>です。文は短く区切り、一つの段落には一つの考えだけを入れましょう。",
+  "zh_CN": "好文章是<span id=\"a\">读者不用重读就能理解的文章</span>。句子要短，每个段落只讲一个观点。"
+ },
+ {
+  "ko": "첫 문장에서 <span id=\"b\">결론부터 말하면</span> 독자는 나머지를 훨씬 빠르게 읽습니다. 근거와 예시는 그다음에 붙여도 늦지 않습니다.",
+  "en": "If you <span id=\"b\">lead with the conclusion</span>, readers get through the rest much faster. Reasons and examples can come after.",
+  "ja": "最初の文で<span id=\"b\">結論から言えば</span>、読者は残りをずっと速く読めます。根拠や例はその後でも遅くありません。",
+  "zh_CN": "在第一句<span id=\"b\">先说结论</span>，读者读其余部分会快得多。理由和例子放在后面也不迟。"
+ },
+ {
+  "ko": "\"많이 늘었다\" 대신 <span id=\"c\">\"지난달보다 32% 늘었다\"</span>처럼 쓰면 읽는 사람이 스스로 판단할 수 있습니다. 비교 기준도 함께 적어 두세요.",
+  "en": "Instead of \"it grew a lot\", write <span id=\"c\">\"up 32% from last month\"</span> so readers can judge for themselves. Note the baseline too.",
+  "ja": "「大きく伸びた」ではなく<span id=\"c\">「先月より32%増えた」</span>と書けば、読む人が自分で判断できます。比較の基準も書いておきましょう。",
+  "zh_CN": "不要写\"增长很多\"，而要写<span id=\"c\">\"比上月增长 32%\"</span>，读者才能自己判断。比较的基准也要写上。"
+ },
+ {
+  "ko": "마지막으로, 다 쓴 글은 <span id=\"d\">소리 내어 한 번 읽어 보세요.</span> 숨이 차는 문장이 고칠 문장입니다.",
+  "en": "Finally, <span id=\"d\">read your draft out loud once.</span> Any sentence that leaves you out of breath needs fixing.",
+  "ja": "最後に、書き終えた文章は<span id=\"d\">一度声に出して読んでみましょう。</span>息が切れる文が直すべき文です。",
+  "zh_CN": "最后，写完后<span id=\"d\">大声朗读一遍。</span>读得喘不过气的句子，就是要改的句子。"
+ },
+ {
+  "ko": "읽기 좋은 글을 쓰는 다섯 가지 습관",
+  "en": "Five habits of writing that reads well",
+  "ja": "読みやすい文章を書く5つの習慣",
+  "zh_CN": "写出易读文章的五个习惯"
+ },
+ {
+  "ko": "1. 숫자는 구체적으로",
+  "en": "1. Be specific with numbers",
+  "ja": "1. 数字は具体的に",
+  "zh_CN": "1. 数字要具体"
+ },
+ {
+  "ko": "8분 읽기 · 편집팀",
+  "en": "8 min read · Editorial team",
+  "ja": "8分で読めます · 編集部",
+  "zh_CN": "阅读约 8 分钟 · 编辑部"
+ },
+ {
+  "ko": "글쓰기 노트",
+  "en": "Writing Notes",
+  "ja": "文章ノート",
+  "zh_CN": "写作笔记"
+ },
+ {
+  "ko": "<span>에세이</span>",
+  "en": "<span>Essays</span>",
+  "ja": "<span>エッセイ</span>",
+  "zh_CN": "<span>随笔</span>"
+ },
+ {
+  "ko": "<span>가이드</span>",
+  "en": "<span>Guides</span>",
+  "ja": "<span>ガイド</span>",
+  "zh_CN": "<span>指南</span>"
+ },
+ {
+  "ko": "<span>뉴스레터</span>",
+  "en": "<span>Newsletter</span>",
+  "ja": "<span>ニュースレター</span>",
+  "zh_CN": "<span>通讯</span>"
+ },
+ {
+  "ko": "<div class=\"kicker\">가이드</div>",
+  "en": "<div class=\"kicker\">Guide</div>",
+  "ja": "<div class=\"kicker\">ガイド</div>",
+  "zh_CN": "<div class=\"kicker\">指南</div>"
+ },
+ {
+  "ko": "원래 페이지",
+  "en": "Original",
+  "ja": "元のページ",
+  "zh_CN": "原始页面"
+ },
+ {
+  "ko": "Dusk 적용",
+  "en": "With Dusk",
+  "ja": "Dusk 適用",
+  "zh_CN": "使用 Dusk"
+ }
+]

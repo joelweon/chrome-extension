@@ -12,6 +12,7 @@ import {
   type Settings,
 } from '../shared/settings';
 import { isPrivateHost } from '../shared/net';
+import { t } from '../shared/i18n';
 
 // ── 깜빡임 방지 CSS 등록 ─────────────────────────────────────
 // content script(JS)는 설정을 비동기로 읽어 첫 화면에 늦을 수 있다. 그래서 설정에 맞는
@@ -96,21 +97,21 @@ async function togglePanel(tab: chrome.tabs.Tab, tabId: number): Promise<void> {
 /** 툴바 아이콘에 마우스를 올리면 보이는 설명. 기본 단축키는 '이 사이트' 하나이고, 나머지는 사용자가
  *  chrome://extensions/shortcuts 에서 지정했을 때만 붙는다 (다른 확장과 겹치면 Chrome 이 비워 둔다) */
 const TITLE_KEYS = [
-  ['toggle-site', '이 사이트 켜기/끄기'],
-  ['toggle-global', '전체 켜기/끄기'],
-  ['_execute_action', '설정 열기/닫기'],
+  ['toggle-site', 'titleSite'],
+  ['toggle-global', 'toggleAll'],
+  ['_execute_action', 'titleSettings'],
 ] as const;
 
 async function updateTitle(): Promise<void> {
   const cmds = await chrome.commands.getAll();
   const parts = TITLE_KEYS.flatMap(([name, label]) => {
     const key = cmds.find((c) => c.name === name)?.shortcut;
-    return key ? [`${label} (${key})`] : [];
+    return key ? [`${t(label)} (${key})`] : [];
   });
   await chrome.action.setTitle({
     title: parts.length
-      ? `Dusk 다크 모드 · ${parts.join(' · ')}`
-      : 'Dusk 다크 모드 (단축키 없음: chrome://extensions/shortcuts 에서 지정)',
+      ? `${t('extName')} · ${parts.join(' · ')}`
+      : `${t('extName')} (${t('noShortcut')})`,
   });
 }
 

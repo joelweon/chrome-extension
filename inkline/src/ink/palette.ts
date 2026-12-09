@@ -1,11 +1,13 @@
 // 도구와 색 정의. 형광펜은 글자가 비치도록 밝은 색만 쓴다.
+import type { MessageKey } from '../shared/i18n';
 
 export type InkTool = 'pen' | 'highlighter';
 export type Tool = InkTool | 'eraser';
 
 export interface Swatch {
   id: string;
-  name: string;
+  /** 색 이름 문구 (public/_locales) */
+  name: MessageKey;
   color: string;
   /** 어두운 페이지에서 바꿔 쓸 색 (없으면 color) */
   onDark?: string;
@@ -13,16 +15,16 @@ export interface Swatch {
 
 export const PALETTE: Record<InkTool, Swatch[]> = {
   pen: [
-    { id: 'red', name: '빨강', color: '#e5484d', onDark: '#ff6b70' },
-    { id: 'blue', name: '파랑', color: '#2f6feb', onDark: '#6aa1ff' },
-    { id: 'green', name: '초록', color: '#1f9d55', onDark: '#4cc38a' },
-    { id: 'ink', name: '검정 (어두운 페이지에서는 흰색)', color: '#1f2328', onDark: '#f2f2f2' },
+    { id: 'red', name: 'colorRed', color: '#e5484d', onDark: '#ff6b70' },
+    { id: 'blue', name: 'colorBlue', color: '#2f6feb', onDark: '#6aa1ff' },
+    { id: 'green', name: 'colorGreen', color: '#1f9d55', onDark: '#4cc38a' },
+    { id: 'ink', name: 'colorInk', color: '#1f2328', onDark: '#f2f2f2' },
   ],
   highlighter: [
-    { id: 'yellow', name: '노랑', color: '#ffe14d' },
-    { id: 'green', name: '연두', color: '#a6ef7f' },
-    { id: 'pink', name: '분홍', color: '#ffa3d1' },
-    { id: 'blue', name: '하늘', color: '#93d2ff' },
+    { id: 'yellow', name: 'colorYellow', color: '#ffe14d' },
+    { id: 'green', name: 'colorLime', color: '#a6ef7f' },
+    { id: 'pink', name: 'colorPink', color: '#ffa3d1' },
+    { id: 'blue', name: 'colorSky', color: '#93d2ff' },
   ],
 };
 

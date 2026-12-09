@@ -52,6 +52,15 @@ zip 으로 묶지 않고 빌드된 폴더를 그대로 올린다.
 
 코드를 바꿔 다시 빌드했으면 확장 카드의 새로고침(↻)을 누른다. 폴더를 다시 고를 필요는 없다. 단축키는 왼쪽 **단축키** 메뉴에서 바꿀 수 있다.
 
+## 웹 스토어에 올리기
+
+```bash
+npm run pack           # release/<폴더>-<버전>.zip (스토어에 올릴 패키지)
+npm run store-assets   # release/store/<폴더>/<언어>/ 스크린샷 1280x800, 프로모션 타일 440x280
+```
+
+확장 화면은 영어(기본)·한국어·일본어·중국어 간체로 나온다 (`<폴더>/public/_locales/`). 대시보드 칸마다 넣을 언어별 설명·권한 사유·개인정보 답은 [docs/STORE_LISTING.md](docs/STORE_LISTING.md), 개인정보처리방침은 [docs/privacy/](docs/privacy/) 에 있다.
+
 ## 구조
 
 ```

@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk ダークモード"
+  },
+  "extDescription": {
+    "message": "どんなサイトも目にやさしいダークテーマに。サイトごとのオン/オフ、明るさ・コントラスト調整、白いちらつき防止。"
+  },
+  "cmdSettings": {
+    "message": "設定画面を開く/閉じる"
+  },
+  "cmdToggleGlobal": {
+    "message": "ダークモード全体のオン/オフ"
+  },
+  "cmdToggleSite": {
+    "message": "現在のサイトでオン/オフ"
+  },
+  "tagline": {
+    "message": "サイトごとのダークモード"
+  },
+  "toggleAll": {
+    "message": "全体のオン/オフ"
+  },
+  "close": {
+    "message": "閉じる (Esc)"
+  },
+  "toggleSite": {
+    "message": "このサイトでオン/オフ"
+  },
+  "forceApply": {
+    "message": "それでもこのサイトに適用"
+  },
+  "mode": {
+    "message": "モード"
+  },
+  "modeDynamic": {
+    "message": "ダイナミック"
+  },
+  "modeFilter": {
+    "message": "フィルター"
+  },
+  "hintDynamic": {
+    "message": "ページの色を一つずつ分析して変換します。ほとんどのサイトにおすすめ。"
+  },
+  "hintFilter": {
+    "message": "画面全体を反転します。高速でどのサイトでも動きますが、背景画像も反転することがあります。"
+  },
+  "brightness": {
+    "message": "明るさ"
+  },
+  "contrast": {
+    "message": "コントラスト"
+  },
+  "sepia": {
+    "message": "セピア"
+  },
+  "grayscale": {
+    "message": "グレースケール"
+  },
+  "automation": {
+    "message": "自動"
+  },
+  "automationAlways": {
+    "message": "常に"
+  },
+  "automationSystem": {
+    "message": "システムに従う"
+  },
+  "detectDark": {
+    "message": "もともと暗いサイトはそのままにする"
+  },
+  "shortcuts": {
+    "message": "ショートカット"
+  },
+  "statusBlocked": {
+    "message": "このページではブラウザが拡張機能をブロックしています"
+  },
+  "statusGlobalOff": {
+    "message": "全体でオフ"
+  },
+  "statusSiteOff": {
+    "message": "このサイトでオフ"
+  },
+  "statusNotListed": {
+    "message": "オフ · オンにするとこのサイトに保存されます"
+  },
+  "statusSystemLight": {
+    "message": "システムがライトモードのため休止中"
+  },
+  "statusChecking": {
+    "message": "確認中…"
+  },
+  "statusReload": {
+    "message": "再読み込みすると適用されます"
+  },
+  "statusDarkSite": {
+    "message": "もともと暗いサイトのためそのまま"
+  },
+  "statusOnDynamic": {
+    "message": "適用中 · ダイナミックモード"
+  },
+  "statusOnFilter": {
+    "message": "適用中 · フィルターモード"
+  },
+  "statusPreparing": {
+    "message": "準備中…"
+  },
+  "thisPage": {
+    "message": "このページ"
+  },
+  "resetSite": {
+    "message": "このサイトのテーマをリセット"
+  },
+  "resetDefault": {
+    "message": "デフォルトのテーマをリセット"
+  },
+  "keySite": {
+    "message": "このサイト"
+  },
+  "keyAll": {
+    "message": "全体"
+  },
+  "keySettings": {
+    "message": "設定"
+  },
+  "shortcutsUnset": {
+    "message": "ショートカット: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Dusk の設定"
+  },
+  "titleSite": {
+    "message": "このサイトでオン/オフ"
+  },
+  "titleSettings": {
+    "message": "設定を開く/閉じる"
+  },
+  "noShortcut": {
+    "message": "ショートカットなし: chrome://extensions/shortcuts で設定"
+  }
+}

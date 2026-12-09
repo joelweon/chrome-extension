@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk 다크 모드"
+  },
+  "extDescription": {
+    "message": "어떤 사이트든 눈이 편한 다크 테마로 바꿔 줍니다. 사이트별 켜기/끄기, 밝기·대비 조절, 흰 화면 깜빡임 방지."
+  },
+  "cmdSettings": {
+    "message": "설정 화면 열기/닫기"
+  },
+  "cmdToggleGlobal": {
+    "message": "다크 모드 전체 켜기/끄기"
+  },
+  "cmdToggleSite": {
+    "message": "현재 사이트에서 켜기/끄기"
+  },
+  "tagline": {
+    "message": "사이트별 다크 모드"
+  },
+  "toggleAll": {
+    "message": "전체 켜기/끄기"
+  },
+  "close": {
+    "message": "닫기 (Esc)"
+  },
+  "toggleSite": {
+    "message": "이 사이트에서 켜기/끄기"
+  },
+  "forceApply": {
+    "message": "그래도 이 사이트에 적용"
+  },
+  "mode": {
+    "message": "모드"
+  },
+  "modeDynamic": {
+    "message": "동적"
+  },
+  "modeFilter": {
+    "message": "필터"
+  },
+  "hintDynamic": {
+    "message": "페이지 색을 하나하나 분석해 바꿉니다. 대부분의 사이트에 권장."
+  },
+  "hintFilter": {
+    "message": "화면 전체를 반전합니다. 빠르고 어떤 사이트든 동작하지만 배경 이미지가 반전될 수 있어요."
+  },
+  "brightness": {
+    "message": "밝기"
+  },
+  "contrast": {
+    "message": "대비"
+  },
+  "sepia": {
+    "message": "세피아"
+  },
+  "grayscale": {
+    "message": "흑백"
+  },
+  "automation": {
+    "message": "자동"
+  },
+  "automationAlways": {
+    "message": "항상"
+  },
+  "automationSystem": {
+    "message": "시스템 따름"
+  },
+  "detectDark": {
+    "message": "원래 어두운 사이트는 그대로 두기"
+  },
+  "shortcuts": {
+    "message": "단축키"
+  },
+  "statusBlocked": {
+    "message": "이 페이지는 브라우저가 확장을 막습니다"
+  },
+  "statusGlobalOff": {
+    "message": "전체 꺼짐"
+  },
+  "statusSiteOff": {
+    "message": "이 사이트에서 꺼짐"
+  },
+  "statusNotListed": {
+    "message": "꺼짐 · 켜면 이 사이트에 저장됩니다"
+  },
+  "statusSystemLight": {
+    "message": "시스템이 라이트 모드라 쉬는 중"
+  },
+  "statusChecking": {
+    "message": "확인 중…"
+  },
+  "statusReload": {
+    "message": "새로고침하면 적용됩니다"
+  },
+  "statusDarkSite": {
+    "message": "원래 어두운 사이트라 그대로 둠"
+  },
+  "statusOnDynamic": {
+    "message": "적용 중 · 동적 모드"
+  },
+  "statusOnFilter": {
+    "message": "적용 중 · 필터 모드"
+  },
+  "statusPreparing": {
+    "message": "준비 중…"
+  },
+  "thisPage": {
+    "message": "이 페이지"
+  },
+  "resetSite": {
+    "message": "이 사이트 테마 초기화"
+  },
+  "resetDefault": {
+    "message": "기본 테마 초기화"
+  },
+  "keySite": {
+    "message": "이 사이트"
+  },
+  "keyAll": {
+    "message": "전체"
+  },
+  "keySettings": {
+    "message": "설정"
+  },
+  "shortcutsUnset": {
+    "message": "단축키: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Dusk 설정"
+  },
+  "titleSite": {
+    "message": "이 사이트 켜기/끄기"
+  },
+  "titleSettings": {
+    "message": "설정 열기/닫기"
+  },
+  "noShortcut": {
+    "message": "단축키 없음: chrome://extensions/shortcuts 에서 지정"
+  }
+}
