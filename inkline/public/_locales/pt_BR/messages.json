@@ -23,6 +23,15 @@
   "toolEraser": {
     "message": "Borracha · Trocar ferramenta (3) · Apaga as linhas que tocar"
   },
+  "toolRect": {
+    "message": "Retângulo · Trocar ferramenta (4) · Segure Shift ou o botão direito para um quadrado"
+  },
+  "toolEllipse": {
+    "message": "Elipse · Trocar ferramenta (5) · Segure Shift ou o botão direito para um círculo"
+  },
+  "toolArrow": {
+    "message": "Seta · Trocar ferramenta (6) · Segure Shift ou o botão direito para passos de 45°"
+  },
   "undo": {
     "message": "Desfazer (Ctrl+Z)"
   },
@@ -69,6 +78,6 @@
     "message": "Sem atalho: defina um em chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Trocar ferramenta 1–3 · Trocar cor Q–R"
+    "message": "Trocar ferramenta 1–6 · Trocar cor Q–R"
   }
 }

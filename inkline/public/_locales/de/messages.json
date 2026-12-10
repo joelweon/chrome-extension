@@ -23,6 +23,15 @@
   "toolEraser": {
     "message": "Radierer · Werkzeug wechseln (3) · Löscht die berührten Linien"
   },
+  "toolRect": {
+    "message": "Rechteck · Werkzeug wechseln (4) · Umschalt oder rechte Maustaste halten für ein Quadrat"
+  },
+  "toolEllipse": {
+    "message": "Ellipse · Werkzeug wechseln (5) · Umschalt oder rechte Maustaste halten für einen Kreis"
+  },
+  "toolArrow": {
+    "message": "Pfeil · Werkzeug wechseln (6) · Umschalt oder rechte Maustaste halten für 45°-Schritte"
+  },
   "undo": {
     "message": "Rückgängig (Strg+Z)"
   },
@@ -69,6 +78,6 @@
     "message": "Kein Tastenkürzel: unter chrome://extensions/shortcuts festlegen"
   },
   "drawKeys": {
-    "message": "Werkzeug wechseln 1–3 · Farbe wechseln Q–R"
+    "message": "Werkzeug wechseln 1–6 · Farbe wechseln Q–R"
   }
 }

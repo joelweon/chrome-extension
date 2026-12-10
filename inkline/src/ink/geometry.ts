@@ -14,7 +14,8 @@ export function addPoint(points: Point[], p: Point, minDist = 1.5): boolean {
 }
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
-const xy = (p: Point) => `${r1(p.x)} ${r1(p.y)}`;
+/** SVG path 좌표 "x y" (소수 한 자리) */
+export const xy = (p: Point) => `${r1(p.x)} ${r1(p.y)}`;
 
 /**
  * 점들을 지나는 부드러운 SVG path. 이웃한 두 점의 중점을 2차 베지어로 잇는다
