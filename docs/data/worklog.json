@@ -526,6 +526,120 @@
         "docs/ARCHITECTURE.md"
       ],
       "updated": "2026-12-09"
+    },
+    {
+      "id": "W-14",
+      "date": "2026-12-09",
+      "epic": "E5",
+      "category": "설정",
+      "status": "완료",
+      "title": "출시 준비 마무리: 커밋·main 병합·push",
+      "summary": "다국어 확대·Inkline 수정·보드 데이터를 커밋하고 main 을 fast-forward 해 push 했다",
+      "cause": "스토어 개인정보처리방침 URL 이 GitHub main 의 docs/privacy 를 가리켜, 심사 제출 전에 main 에 올라가 있어야 한다",
+      "result": "1) store-release 에 커밋 3개: 7be5fd1 다국어 확대, bbf77eb Inkline 키·형광펜, a7c591a 보드·작업일지·Studio 규칙\n2) main 을 store-release 로 fast-forward(7ec80f8 → a7c591a) 해 origin 에 push\n3) 프로젝트 폴더를 main 으로 되돌림 (Studio 규칙: 프로젝트 폴더는 기본 브랜치)",
+      "tests": [
+        {
+          "cmd": "npm run typecheck && npm test",
+          "result": "오류 없음, Dusk 169/169, Inkline 83/83",
+          "ok": true
+        },
+        {
+          "cmd": "git rev-parse main = origin/main",
+          "result": "a7c591a 로 같음",
+          "ok": true
+        },
+        {
+          "cmd": "curl github.com/.../blob/main/docs/privacy/{dusk,inkline}.md",
+          "result": "200, 200",
+          "ok": true
+        }
+      ],
+      "files": [
+        "docs/privacy/dusk.md",
+        "docs/privacy/inkline.md"
+      ]
+    },
+    {
+      "id": "W-15",
+      "date": "2026-12-09",
+      "epic": "E5",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline: 그리기 중 휠로 안쪽 스크롤 상자 스크롤, 1.0.0",
+      "summary": "그리기 판이 가로막던 휠을 아래 스크롤 상자에 넘겨 주고, Inkline 을 1.0.0 으로 올렸다",
+      "cause": "본문 상자만 스크롤되는 앱 형태 사이트에서 Inkline 을 켜면 휠이 판에 막혀 스크롤되지 않았다 (사용자 질문)",
+      "result": "1) scroll.ts forwardWheel: elementsFromPoint 로 Inkline 요소를 뺀 아래 요소부터 위로, 그 방향으로 더 굴릴 수 있는 overflow auto/scroll 상자를 찾아 scrollBy. 없으면 기본 동작\n2) Ctrl+휠은 넘기지 않음(확대), Shift+휠은 가로, deltaMode 줄·페이지 단위 환산\n3) Inkline 1.0.0, 워크트리 브랜치 inkline-wheel 에 커밋 2개",
+      "tests": [
+        {
+          "cmd": "npm run release -- inkline 1.0.0",
+          "result": "typecheck, 단위 83/83, E2E 79/79, zip",
+          "ok": true
+        },
+        {
+          "cmd": "휠 처리 끄고 E2E",
+          "result": "새 검사 2개 실패 확인 (scrollTop=0)",
+          "ok": true
+        }
+      ],
+      "issues": [
+        "그은 선은 안쪽 상자를 따라가지 않음 (EXT-7)"
+      ],
+      "files": [
+        "inkline/src/content/scroll.ts",
+        "inkline/src/content/app.ts",
+        "inkline/e2e/pages/inner-scroll.html",
+        "inkline/package.json"
+      ]
+    },
+    {
+      "id": "W-16",
+      "date": "2026-12-09",
+      "epic": "E5",
+      "category": "설정",
+      "status": "완료",
+      "title": "웹 스토어 개발자 계정 등록 확인 (EXT-4)",
+      "summary": "개발자 대시보드에 Dusk 항목 초안이 만들어진 것으로 계정 등록 완료를 확인했다",
+      "cause": "EXT-4 완료 기준(대시보드에서 새 항목을 만들 수 있음)을 사용자가 보낸 대시보드 화면으로 확인",
+      "result": "1) 대시보드에 'Dusk 다크 모드' 항목이 상태 '초안'으로 있고 ID 가 매겨져 있다\n2) 스토어 등록정보·개인정보 보호 탭을 입력할 수 있다 = 계정 등록·결제 완료",
+      "tests": [
+        "실행 안 함: 사용자 계정 화면이라 명령으로 확인할 수 없음. 사용자가 보낸 대시보드 스크린샷 2장으로 확인"
+      ]
+    },
+    {
+      "id": "W-17",
+      "date": "2026-12-10",
+      "epic": "E5",
+      "category": "설정",
+      "status": "완료",
+      "title": "멈춘 커밋 이어서: inkline-wheel 재검증, main 문서 커밋",
+      "summary": "끊긴 세션의 \"확인하고 커밋해줘\"를 이어, 브랜치를 다시 검증하고 main 에 남은 문서 변경을 커밋했다",
+      "cause": "앞 세션이 커밋 요청을 받고 main 테스트까지 돌린 뒤 멈춰, 스토어 문서·보드·작업일지 변경이 커밋되지 않은 채 남았다",
+      "result": "1) inkline-wheel 브랜치(fafe343, e539f1b)는 이미 커밋돼 있고 작업 트리가 깨끗하다. 다시 검증해 통과\n2) release/inkline-1.0.0.zip 이 브랜치 빌드와 같은 코드임을 확인 (빌드 시각 값만 다름)\n3) main 에 커밋: docs/STORE_LISTING.md(설명 언어를 대시보드 순서로, Inkline zip 1.0.0), 보드·작업일지(EXT-1~4·EXT-24, W-14~16)\n4) inkline-wheel 의 main 병합·push 는 하지 않음 (요청 대기)",
+      "tests": [
+        {
+          "cmd": "npm run typecheck && npm test && npm run build && npm run e2e (main, 앞 세션)",
+          "result": "Dusk 169/169·E2E 110/110, Inkline 83/83·E2E 75/75",
+          "ok": true
+        },
+        {
+          "cmd": "npm run typecheck/test/build/e2e -w inkline (inkline-wheel 워크트리)",
+          "result": "타입 오류 없음, 단위 83/83, E2E 79/79",
+          "ok": true
+        },
+        {
+          "cmd": "release/inkline-1.0.0.zip 풀어 inkline/dist 와 diff",
+          "result": "content.js 의 빌드 시각 값 2줄만 다름, manifest 1.0.0",
+          "ok": true
+        }
+      ],
+      "issues": [
+        "main 의 STORE_LISTING 은 inkline-1.0.0.zip 을 가리키지만 main 코드는 아직 0.1.0. inkline-wheel 을 병합하면 맞는다"
+      ],
+      "files": [
+        "docs/STORE_LISTING.md",
+        "docs/data/board.json",
+        "docs/data/worklog.json"
+      ]
     }
   ]
 }
