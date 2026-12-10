@@ -32,6 +32,9 @@
   "toolArrow": {
     "message": "Seta · Trocar ferramenta (6) · Segure Shift ou o botão direito para passos de 45°"
   },
+  "toolText": {
+    "message": "Texto · Trocar ferramenta (7) · Clique para escrever · Enter para concluir, Shift+Enter para nova linha"
+  },
   "undo": {
     "message": "Desfazer (Ctrl+Z)"
   },
@@ -78,6 +81,6 @@
     "message": "Sem atalho: defina um em chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Trocar ferramenta 1–6 · Trocar cor Q–R"
+    "message": "Trocar ferramenta 1–7 · Trocar cor Q–R"
   }
 }

@@ -68,6 +68,16 @@ export function segmentDistance(a: Point, b: Point, c: Point, d: Point): number 
   );
 }
 
+/** 지우개가 from→to 로 움직이는 동안 a·b 를 대각선 끝으로 하는 상자(글)에 닿았는가. 상자 안쪽도 닿은 것으로 본다 */
+export function hitsBox(a: Point, b: Point, from: Point, to: Point, radius: number): boolean {
+  const [x0, x1] = [Math.min(a.x, b.x), Math.max(a.x, b.x)];
+  const [y0, y1] = [Math.min(a.y, b.y), Math.max(a.y, b.y)];
+  const inside = (p: Point) => p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1;
+  if (inside(from) || inside(to)) return true;
+  const c = [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }];
+  return c.some((p, i) => segmentDistance(p, c[(i + 1) % 4], from, to) <= radius);
+}
+
 /**
  * 지우개가 from→to 로 움직이는 동안 굵기 width 인 선(points)에 닿았는가.
  * 빠르게 그어도 얇은 선을 건너뛰지 않도록 이동 경로 전체(선분)로 판정한다.

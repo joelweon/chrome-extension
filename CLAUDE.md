@@ -3,7 +3,7 @@
 ## 프로젝트
 - 목적: Chrome MV3 확장 모음. TypeScript + Vite로 만들며 확장 API를 익힌다
   - **Dusk** (`dusk/`): 어떤 사이트든 다크 테마로 바꿔 준다. 단축키: Ctrl+Shift+S 이 사이트 (설정 화면·전체 켜기/끄기는 기본 단축키 없음, 툴바 아이콘으로 설정 화면)
-  - **Inkline** (`inkline/`): 단축키(Ctrl+Shift+X)나 아이콘으로 현재 탭에 펜·형광펜·도형(사각형·원·화살표)을 띄워 밑줄을 긋고 표시한다
+  - **Inkline** (`inkline/`): 단축키(Ctrl+Shift+X)나 아이콘으로 현재 탭에 펜·형광펜·도형(사각형·원·화살표)·텍스트를 띄워 밑줄을 긋고 표시한다
 - 이슈 키: EXT (예: EXT-1). 보드 `docs/data/board.json` (DEV Studio)
 - 구성: 루트 `package.json` 은 npm workspaces (`dusk`, `inkline`). `npm install` 은 루트에서 한 번, 의존성은 루트 `node_modules/` 에 모인다
 - 실행: `npm run build -w <폴더>` → Chrome `chrome://extensions` > 압축해제된 확장 로드 > `<폴더>/dist/` (개발 중 `npm run dev -w <폴더>` 는 watch, 바꾼 뒤 확장 카드 새로고침). 루트 `npm run build` 는 둘 다
@@ -36,7 +36,7 @@
   - `public/` 아이콘·깜빡임 방지 CSS (그대로 `dist/` 로 복사), `scripts/` 빌드·아이콘 생성, `e2e/` E2E 실행기와 테스트 페이지
 - `inkline/` 펜·형광펜 확장
   - `src/ink/` 선 다듬기·직선·도형·지우개 판정, 색 밝기, 도구·색 정의 (순수 함수, 단위 테스트 대상)
-  - `src/content/` content script: 그리기 본체(`app.ts`), SVG 선 층(`layer.ts`), 도구 막대(`toolbar.ts`), 페이지 밝기(`page.ts`)
+  - `src/content/` content script: 그리기 본체(`app.ts`), SVG 선 층(`layer.ts`), 도구 막대·글 입력란(`toolbar.ts`), 페이지 밝기(`page.ts`)
   - `src/background/` service worker: 단축키·아이콘 → 현재 탭에 `content.js` 실행 (activeTab, 상주 content script 없음)
   - `src/shared/settings.ts` 마지막 도구·색 저장, `public/icons/` (`npm run icons -w inkline`), `e2e/`
 

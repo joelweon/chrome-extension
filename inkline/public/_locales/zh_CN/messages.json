@@ -32,6 +32,9 @@
   "toolArrow": {
     "message": "箭头 · 切换工具 (6) · 按住 Shift 或右键拖动以 45° 为单位"
   },
+  "toolText": {
+    "message": "文字 · 切换工具 (7) · 在点击处输入文字 · Enter 完成，Shift+Enter 换行"
+  },
   "undo": {
     "message": "撤销 (Ctrl+Z)"
   },
@@ -78,6 +81,6 @@
     "message": "未设置快捷键: 可在 chrome://extensions/shortcuts 中设置"
   },
   "drawKeys": {
-    "message": "切换工具 1~6 · 更换颜色 Q~R"
+    "message": "切换工具 1~7 · 更换颜色 Q~R"
   }
 }

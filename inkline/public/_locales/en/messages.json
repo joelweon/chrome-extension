@@ -32,6 +32,9 @@
   "toolArrow": {
     "message": "Arrow · Switch tool (6) · Hold Shift or the right button to snap to 45°"
   },
+  "toolText": {
+    "message": "Text · Switch tool (7) · Click to type · Enter to finish, Shift+Enter for a new line"
+  },
   "undo": {
     "message": "Undo (Ctrl+Z)"
   },
@@ -78,6 +81,6 @@
     "message": "No shortcut: set one at chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Switch tool 1–6 · Change color Q–R"
+    "message": "Switch tool 1–7 · Change color Q–R"
   }
 }

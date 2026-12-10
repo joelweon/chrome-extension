@@ -32,6 +32,9 @@
   "toolArrow": {
     "message": "Flecha · Cambiar herramienta (6) · Mantén Mayús o el botón derecho para ajustar a 45°"
   },
+  "toolText": {
+    "message": "Texto · Cambiar herramienta (7) · Haz clic para escribir · Intro para terminar, Mayús+Intro para nueva línea"
+  },
   "undo": {
     "message": "Deshacer (Ctrl+Z)"
   },
@@ -78,6 +81,6 @@
     "message": "Sin atajo: configúralo en chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Cambiar herramienta 1–6 · Cambiar color Q–R"
+    "message": "Cambiar herramienta 1–7 · Cambiar color Q–R"
   }
 }

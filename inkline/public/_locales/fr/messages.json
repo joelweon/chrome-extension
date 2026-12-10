@@ -32,6 +32,9 @@
   "toolArrow": {
     "message": "Flèche · Changer d'outil (6) · Maintenez Maj ou le bouton droit pour des pas de 45°"
   },
+  "toolText": {
+    "message": "Texte · Changer d'outil (7) · Cliquez pour écrire · Entrée pour terminer, Maj+Entrée pour aller à la ligne"
+  },
   "undo": {
     "message": "Annuler (Ctrl+Z)"
   },
@@ -78,6 +81,6 @@
     "message": "Aucun raccourci : définissez-en un dans chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Changer d'outil 1–6 · Changer de couleur Q–R"
+    "message": "Changer d'outil 1–7 · Changer de couleur Q–R"
   }
 }

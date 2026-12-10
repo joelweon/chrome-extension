@@ -32,6 +32,9 @@
   "toolArrow": {
     "message": "화살표 · 도구 변경 (6) · Shift 나 오른쪽 버튼을 누른 채 끌면 45° 단위"
   },
+  "toolText": {
+    "message": "텍스트 · 도구 변경 (7) · 누른 곳에 글을 쓴다 · Enter 로 끝내기, Shift+Enter 줄바꿈"
+  },
   "undo": {
     "message": "되돌리기 (Ctrl+Z)"
   },
@@ -78,6 +81,6 @@
     "message": "단축키 없음: chrome://extensions/shortcuts 에서 지정"
   },
   "drawKeys": {
-    "message": "도구 변경 1~6 · 색 변경 Q~R"
+    "message": "도구 변경 1~7 · 색 변경 Q~R"
   }
 }
