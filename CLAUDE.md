@@ -36,7 +36,7 @@
   - `public/` 아이콘·깜빡임 방지 CSS (그대로 `dist/` 로 복사), `scripts/` 빌드·아이콘 생성, `e2e/` E2E 실행기와 테스트 페이지
 - `inkline/` 펜·형광펜 확장
   - `src/ink/` 선 다듬기·직선·도형·지우개 판정, 색 밝기, 도구·색 정의 (순수 함수, 단위 테스트 대상)
-  - `src/content/` content script: 그리기 본체(`app.ts`), SVG 선 층(`layer.ts`), 도구 막대·글 입력란(`toolbar.ts`), 페이지 밝기(`page.ts`)
+  - `src/content/` content script: 그리기 본체(`app.ts`), SVG 선 층(`layer.ts`), 도구 막대·글 입력란(`toolbar.ts`), 페이지 밝기(`page.ts`), 휠 넘기기(`scroll.ts`), 스크롤 영역에 선 붙이기(`anchor.ts`), 둘의 DOM 도우미(`dom.ts`)
   - `src/background/` service worker: 단축키·아이콘 → 현재 탭에 `content.js` 실행 (activeTab, 상주 content script 없음)
   - `src/shared/settings.ts` 마지막 도구·색 저장, `public/icons/` (`npm run icons -w inkline`), `e2e/`
 

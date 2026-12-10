@@ -59,6 +59,8 @@ flowchart LR
 | content 진입점 | `inkline/src/content/index.ts` | 실행될 때마다 켜기/끄기. 인스턴스는 isolated world 전역에 하나, 빌드 표시가 다르면(확장 다시 불러옴) 새로 만든다 | IIFE |
 | 그리기 본체 | `inkline/src/content/app.ts` | 도구 상태, 포인터로 선·도형 긋기·글 쓰기·지우기, 되돌리기, 키보드(1~7 도구, Q·W·E·R 색, Ctrl+Z, Esc 는 선이 있으면 모두 지우기·없으면 끄기) | Pointer Events, `getCoalescedEvents` |
 | 선 층 | `inkline/src/content/layer.ts` | 문서 원점의 0x0 요소 안 `overflow: visible` SVG. 형광펜 층(밝으면 밝은 색 multiply, 어두우면 짙은 색 lighten: 밝은 글자는 그대로)과 펜 층(선·도형·글, 글은 바탕색 테두리를 두른 `<text>`). shadow 안 `div[popover]` 로 최상위 층(top layer)에 올려 모달·전체 화면 위에도 보이고 `<html>` 의 filter 를 받지 않는다 | SVG, 닫힌 shadow root, popover |
+| 영역에 붙이기 | `inkline/src/content/anchor.ts` | 다 그은 선이 따로 스크롤되는 영역(본문 상자·body·열린 shadow root 안·같은 출처 iframe 문서) 안에 통째로 들어 있으면 그 영역에 붙인다. 선 층 안에 영역마다 보이는 상자 크기로 잘라 보이는 SVG 를 두고 영역 스크롤을 따라 옮긴다. 영역은 WeakRef, 붙은 선이 보일 때만 scroll·resize 를 듣는다 | SVG, WeakRef, requestAnimationFrame |
+| 휠 넘기기 | `inkline/src/content/scroll.ts`, 공용 `inkline/src/content/dom.ts` | 입력 판이 가로막은 휠을 그 아래 스크롤 상자(같은 영역들)로 대신 굴린다. 없으면 기본 동작(문서 스크롤) | `elementsFromPoint`, `scrollBy` |
 | 도구 막대 | `inkline/src/content/toolbar.ts` | 펜·형광펜·지우개, 도형(사각형·원·화살표)·텍스트, 색 4개, 글 입력란(쓰는 동안 키는 window capture 에서 멈춰 도구 키·페이지 단축키로 가지 않는다), 되돌리기·모두 지우기·닫기, 손잡이로 옮기기, 화면 전체 입력 판 | constructable stylesheet, innerHTML 없음 |
 | 페이지 밝기 | `inkline/src/content/page.ts`, `inkline/src/ink/color.ts` | 화면 세 지점 배경색 다수결로 어두운 페이지 판단 (Dusk 가 켜진 페이지 포함) | `elementFromPoint` |
 | 선 계산 | `inkline/src/ink/geometry.ts`, `inkline/src/ink/shapes.ts` | 점 거르기, 중점 2차 베지어, Shift 직선(±8° 수평·수직), 지우개 선분 거리 판정. 도형 path 와 테두리 꺾은선(지우개 판정), Shift 정사각형·정원·45° 화살표, 글 상자 지우개 판정 | 순수 함수, Vitest |
@@ -104,7 +106,8 @@ flowchart LR
 2. `content.js` 는 매번 다시 실행되지만 전역 `__inkline` 인스턴스가 있으면 `toggle()` 만 부른다 (`inkline/src/content/index.ts`).
 3. 켜질 때 페이지 밝기를 재고(`pageIsDark`: 배경 휘도, `<html>` 이 invert 필터로 뒤집혀 있으면 반대로), 선 층을 `<html>` 끝에 붙이고, 입력 판과 도구 막대를 최상위 층에 띄운다. 페이지 모달 대화상자에 막혀 눌리지 않으면 우리 대화상자를 모달로 띄워 그 위로 올라간다. 켜 있는 동안만 모달 열림·전체 화면·창 크기·화면 이동(Navigation API, 주소가 바뀌면 선을 지우고 Ctrl+Z 로 되살릴 수 있게)을 듣는다.
 4. 포인터를 누르면 `client 좌표 - 선 층 원점` 으로 문서 좌표를 얻어 path 를 만들고, 움직일 때마다 `smoothPath()` 로 `d` 를 다시 쓴다. Shift 를 누르고 있거나 오른쪽 버튼으로 그으면 `straighten()` (오른쪽 버튼은 판에서 `contextmenu` 를 막는다).
-5. 닫기 버튼·단축키를 다시 누르면(또는 선이 없을 때 Esc) 입력 판과 도구 막대만 숨긴다. 선이 있을 때 Esc 는 모두 지우기다. 선 층은 남아 스크롤을 따라가고 페이지는 다시 클릭할 수 있다. 새로고침하면 선은 사라진다.
+5. 다 그은 선이 따로 스크롤되는 영역 안에 통째로 들어 있으면 그 영역에 붙인다 (`anchor.ts`). 영역에 걸치거나 영역 밖이면 문서 좌표 그대로. 지우개는 영역이 스크롤한 만큼 점을 옮겨 판정한다.
+6. 닫기 버튼·단축키를 다시 누르면(또는 선이 없을 때 Esc) 입력 판과 도구 막대만 숨긴다. 선이 있을 때 Esc 는 모두 지우기다. 선 층은 남아 스크롤을 따라가고 페이지는 다시 클릭할 수 있다. 새로고침하면 선은 사라진다.
 
 ## 데이터
 - Dusk: `chrome.storage.local` 키 `settings` 하나 (`Settings`, `dusk/src/shared/settings.ts`): `enabled`, `automation`(always/system), `applyByDefault`, `sites`(호스트 → on/off), `detectDarkSites`, `theme`(mode, 기준 배경·글자색, 밝기·대비·세피아·흑백).
@@ -130,7 +133,7 @@ Inkline 은 외부 연동이 없다. 두 확장 모두 텔레메트리·원격 �
 - 페이지 CSP 가 content script 가 넣은 `<style>` 을 막는 사이트가 있는지 (테스트 페이지에서는 문제 없음)
 - 실제 대형 사이트에서의 첫 적용 시간: 개발 환경에서 외부 HTTPS 를 열 수 없어 미측정 (EXT-6)
 - `adoptedStyleSheets.push()` 처럼 대입 없이 배열을 바꾸는 경우는 훅이 알리지 못한다
-- Inkline: 본문이 문서가 아니라 안쪽 요소에서 스크롤되는 사이트에서는 선이 글자를 따라가지 않는다 (선 층이 문서 좌표 기준)
+- Inkline: 다른 출처 iframe 안, 스크롤을 직접 구현한 앱(지도·스프레드시트)에서는 켠 동안 휠이 먹지 않고 선이 글자를 따라가지 않는다. 영역 두 곳에 걸쳐 그은 선은 화면(문서)에 붙는다. 글(텍스트 도구)은 아직 영역에 붙지 않는다
 - Inkline: 실제 키보드 단축키 동작은 headless 에서 확인할 수 없어 사용자 확인이 필요하다 (같은 함수를 아이콘 경로로 E2E 확인)
 
 ## 메모

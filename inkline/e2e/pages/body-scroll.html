@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>body 가 스크롤 상자인 페이지</title>
+  <style>
+    /* html 이 overflow 를 막아 body 의 overflow 가 뷰포트로 넘어가지 않는다: body 자신이 스크롤 상자 */
+    html { overflow: hidden; height: 100%; }
+    body { margin: 0; height: 100%; overflow: auto; padding: 0 40px; background: #fff; color: #1f2328; font: 18px/1.7 "Noto Sans CJK KR", "Noto Sans KR", sans-serif; }
+    p { margin: 0 0 24px; }
+  </style>
+</head>
+<body>
+  <script>
+    for (let i = 0; i < 60; i++) document.body.insertAdjacentHTML('beforeend', `<p>본문 ${i + 1}번째 문단. body 가 스크롤된다.</p>`);
+  </script>
+</body>
+</html>

@@ -7,6 +7,7 @@ import { keyName } from '../ink/keys';
 import { ERASER_RADIUS, PALETTE, TOOLS, WIDTH, colorOf, haloOf, inkOf, isShape, swatchOf, type InkTool, type Swatch, type Tool } from '../ink/palette';
 import { shapeOutline, type Shape, type ShapeOutline } from '../ink/shapes';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, type Settings } from '../shared/settings';
+import { Anchors, type Pin } from './anchor';
 import { InkLayer } from './layer';
 import { pageIsDark } from './page';
 import { forwardWheel } from './scroll';
@@ -24,6 +25,8 @@ interface Stroke {
   points: Point[];
   width: number;
   el: SVGPathElement | SVGTextElement;
+  /** 따로 스크롤되는 영역에 붙었으면 그 영역 (points 는 그은 때의 선 층 좌표 그대로) */
+  pin?: Pin;
 }
 
 /** 되돌리기 단위: 선 하나 추가, 또는 지우개 한 번·모두 지우기로 사라진 선들 */
@@ -45,6 +48,7 @@ const routeOf = () => location.href.split('#')[0];
 export class Inkline {
   active = false;
   private readonly layer = new InkLayer();
+  private readonly anchors = new Anchors(this.layer);
   private readonly toolbar: Toolbar;
   private settings: Settings = DEFAULT_SETTINGS;
   private dark = false;
@@ -101,6 +105,7 @@ export class Inkline {
     this.layer.attach();
     this.layer.raise();
     this.layer.setDark(this.dark);
+    this.anchors.refresh();
     this.render();
     this.toolbar.show();
     addEventListener('keydown', this.onKey, true);
@@ -155,6 +160,7 @@ export class Inkline {
   /** 확장을 다시 불러온 뒤 새 버전이 옛 인스턴스를 걷어 낼 때 */
   destroy(): void {
     this.deactivate();
+    this.anchors.destroy();
     this.layer.destroy();
     this.toolbar.destroy();
   }
@@ -209,6 +215,7 @@ export class Inkline {
       return;
     }
     this.toolbar.surface.setPointerCapture(e.pointerId);
+    this.anchors.refresh();
     const [p] = this.toPoints(e);
     if (tool === 'eraser') {
       this.erasing = { pointerId: e.pointerId, last: p, removed: [] };
@@ -293,6 +300,8 @@ export class Inkline {
       return;
     }
     stroke.points = shown.points; // 지우개 판정도 보이는 모양으로
+    // 따로 스크롤되는 영역 안에 그었으면 그 영역의 글자에 붙인다
+    stroke.pin = this.anchors.pin(stroke.el, stroke.tool, stroke.points, stroke.width) ?? undefined;
     this.strokes.add(stroke);
     this.history.push({ kind: 'add', strokes: [stroke] });
     this.render();
@@ -325,12 +334,16 @@ export class Inkline {
   private eraseAlong(from: Point, to: Point): void {
     let changed = false;
     for (const s of this.strokes) {
+      // 영역에 붙은 선은 영역이 스크롤한 만큼 지우개 점을 옮겨 판정한다 (영역 밖으로 잘려 안 보이는 부분은 지우지 않는다)
+      const a = s.pin ? this.anchors.toStroke(s.pin, from) : from;
+      const b = s.pin ? this.anchors.toStroke(s.pin, to) : to;
+      if (!a || !b) continue;
       const hit = s.text
-        ? hitsBox(s.points[0], s.points[1], from, to, ERASER_RADIUS)
-        : hitsStroke(s.points, s.width, from, to, ERASER_RADIUS);
+        ? hitsBox(s.points[0], s.points[1], a, b, ERASER_RADIUS)
+        : hitsStroke(s.points, s.width, a, b, ERASER_RADIUS);
       if (!hit) continue;
       this.strokes.delete(s);
-      s.el.remove();
+      this.hide(s);
       this.erasing!.removed.push(s);
       changed = true;
     }
@@ -338,6 +351,16 @@ export class Inkline {
   }
 
   // ── 되돌리기·모두 지우기 ─────────────────────────────────────
+  private hide(s: Stroke): void {
+    if (s.pin) this.anchors.hide(s.el, s.tool, s.pin);
+    else s.el.remove();
+  }
+
+  private show(s: Stroke): void {
+    if (s.pin) this.anchors.show(s.el, s.tool, s.pin);
+    else this.layer.restore(s.tool, s.el);
+  }
+
   private paint(s: Stroke): void {
     const color = colorOf(s.swatch, this.dark);
     if (!s.text) return s.el.setAttribute('stroke', color);
@@ -365,11 +388,11 @@ export class Inkline {
     for (const s of action.strokes) {
       if (action.kind === 'add') {
         this.strokes.delete(s);
-        s.el.remove();
+        this.hide(s);
       } else {
         this.strokes.add(s);
         this.paint(s); // 지운 뒤 페이지 밝기가 바뀌었을 수 있다
-        this.layer.restore(s.tool, s.el);
+        this.show(s);
       }
     }
     this.render();
@@ -379,7 +402,7 @@ export class Inkline {
     this.finishText(); // 쓰던 글도 지울 대상에 넣는다
     if (!this.strokes.size) return;
     const all = [...this.strokes];
-    for (const s of all) s.el.remove();
+    for (const s of all) this.hide(s);
     this.strokes.clear();
     this.history.push({ kind: 'remove', strokes: all });
     this.render();

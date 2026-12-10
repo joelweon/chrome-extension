@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>머리말 아래 본문 상자만 스크롤되는 페이지</title>
+  <style>
+    /* 앱 형태 사이트: 문서는 고정, 머리말(150px) 아래 본문 상자만 스크롤. 상자 밖으로 나간 선은 머리말 위에 보이면 안 된다 */
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; color: #1f2328; font: 18px/1.7 "Noto Sans CJK KR", "Noto Sans KR", sans-serif; }
+    header { height: 150px; background: #dfe3e8; }
+    #box { position: absolute; top: 150px; left: 0; right: 0; bottom: 0; overflow: auto; padding: 0 40px; }
+    #box p { margin: 0 0 24px; }
+  </style>
+</head>
+<body>
+  <header></header>
+  <div id="box"></div>
+  <script>
+    const box = document.getElementById('box');
+    for (let i = 0; i < 80; i++) box.insertAdjacentHTML('beforeend', `<p>본문 ${i + 1}번째 문단.</p>`);
+  </script>
+</body>
+</html>

@@ -745,6 +745,92 @@ try {
   check('문서 스크롤 사이트: 켠 채로 휠을 굴리면 문서가 스크롤된다', docY >= 300, `scrollY=${docY}`);
   await clickUi(page, action('close'));
 
+  /** 켠 채로 (x, y) 에서 휠을 400px 굴린 뒤 페이지에서 read(arg) 값 */
+  const wheelOn = async (file, x, y, read, arg) => {
+    await page.goto(`${BASE}/${file}`);
+    await page.waitForTimeout(200);
+    await clickIcon(page);
+    await waitFor(page, (st) => st.visible);
+    await page.mouse.move(x, y);
+    await page.mouse.wheel(0, 400);
+    await page.waitForTimeout(300);
+    const v = await page.evaluate(read, arg);
+    await clickUi(page, action('close'));
+    return v;
+  };
+  // html 이 overflow 를 막고 body 가 스크롤 상자
+  const bodyY = await wheelOn('body-scroll.html', 700, 400, () => document.body.scrollTop);
+  check('body 스크롤 사이트: 켠 채로 휠을 굴리면 body 가 스크롤된다', bodyY >= 300, `scrollTop=${bodyY}`);
+  // 웹 컴포넌트: shadow root 안의 글, slot 으로 꽂힌 문서의 글
+  const paneY = (id) => document.querySelector('x-app').shadowRoot.getElementById(id).scrollTop;
+  const shadowIn = await wheelOn('shadow-scroll.html', 275, 400, paneY, 'inner');
+  check('웹 컴포넌트: shadow root 안의 상자가 스크롤된다', shadowIn >= 300, `scrollTop=${shadowIn}`);
+  const shadowSlot = await wheelOn('shadow-scroll.html', 825, 400, paneY, 'outer');
+  check('웹 컴포넌트: slot 으로 꽂힌 글을 감싼 상자가 스크롤된다', shadowSlot >= 300, `scrollTop=${shadowSlot}`);
+  // 본문이 같은 출처 iframe
+  const frameY = await wheelOn('frame-scroll.html', 700, 400, () => document.querySelector('iframe').contentWindow.scrollY);
+  check('본문 iframe 사이트: 켠 채로 휠을 굴리면 iframe 문서가 스크롤된다', frameY >= 300, `scrollY=${frameY}`);
+
+  // ── 따로 스크롤되는 영역에 그은 선 ──────────────────────────────
+  // 영역 안에 통째로 그은 선은 그 영역의 글자를 따라가고, 영역 밖(머리말)으로 나가면 잘려 안 보인다.
+  // 영역에 걸친 선은 문서에 붙어 화면에 남는다
+  const RED = '#e5484d';
+  const isRed = (c) => near(c, RED);
+  await page.goto(`${BASE}/pin-scroll.html`);
+  await page.waitForTimeout(200);
+  await clickIcon(page);
+  await waitFor(page, (x) => x.visible);
+  await page.keyboard.press('1');
+  await page.keyboard.press('q');
+  await drag(page, { x: 300, y: 400 }, { x: 700, y: 400 }, { shift: true }); // 본문 상자 안
+  await drag(page, { x: 900, y: 80 }, { x: 900, y: 300 }, { shift: true }); // 머리말 → 본문 상자에 걸침
+  s = await state(page);
+  check('영역: 선 두 개가 생긴다', s.pens === 2, `pens=${s.pens}`);
+  const boxTo = async (y) => {
+    await page.evaluate((v) => (document.getElementById('box').scrollTop = v), y);
+    await page.waitForTimeout(150);
+  };
+  await boxTo(120);
+  img = await shot(page, 'pin-1-scrolled');
+  check('영역: 본문 상자를 스크롤하면 그 안에 그은 선이 글자를 따라 올라간다', isRed(img.at(500, 280)) && !isRed(img.at(500, 400)), `${fmt(img.at(500, 280))} / ${fmt(img.at(500, 400))}`);
+  check('영역: 영역에 걸친 선은 화면에 그대로 남는다', isRed(img.at(900, 200)), fmt(img.at(900, 200)));
+  await boxTo(300);
+  img = await shot(page, 'pin-2-clipped');
+  check('영역: 영역 밖으로 나간 선은 머리말 위에 보이지 않는다', near(img.at(500, 100), '#dfe3e8', 10), fmt(img.at(500, 100)));
+  await boxTo(120);
+  await page.keyboard.press('3'); // 지우개
+  await drag(page, { x: 500, y: 260 }, { x: 500, y: 300 });
+  s = await state(page);
+  check('영역: 스크롤한 뒤 지금 보이는 자리에서 지우개로 지운다', s.pens === 1, `pens=${s.pens}`);
+  await page.keyboard.press('Control+z');
+  await boxTo(0);
+  s = await state(page);
+  img = await shot(page, 'pin-3-undo');
+  check('영역: 되돌린 선도 영역을 따라간다', s.pens === 2 && isRed(img.at(500, 400)), `pens=${s.pens} ${fmt(img.at(500, 400))}`);
+  await page.keyboard.press('2'); // 형광펜 (첫 색 노랑)
+  await page.keyboard.press('q');
+  await drag(page, { x: 300, y: 500 }, { x: 700, y: 500 }, { shift: true });
+  await boxTo(120);
+  img = await shot(page, 'pin-3-highlighter');
+  check('영역: 형광펜도 영역을 따라가고 곱하기로 섞인다', near(img.at(500, 380), '#ffe14d', 30) && !near(img.at(500, 500), '#ffe14d', 30), `${fmt(img.at(500, 380))} / ${fmt(img.at(500, 500))}`);
+  await clickUi(page, action('close'));
+  await boxTo(120);
+  img = await shot(page, 'pin-4-closed');
+  check('영역: 도구를 닫은 뒤에도 선이 영역을 따라간다', isRed(img.at(500, 280)), fmt(img.at(500, 280)));
+
+  // 본문이 같은 출처 iframe: iframe 문서를 스크롤하면 그 안에 그은 선이 따라간다
+  await page.goto(`${BASE}/frame-scroll.html`);
+  await page.waitForTimeout(300);
+  await clickIcon(page);
+  await waitFor(page, (x) => x.visible);
+  await page.keyboard.press('1');
+  await drag(page, { x: 500, y: 300 }, { x: 800, y: 300 }, { shift: true });
+  await page.evaluate(() => document.querySelector('iframe').contentWindow.scrollTo(0, 100));
+  await page.waitForTimeout(150);
+  img = await shot(page, 'pin-5-frame');
+  check('영역: iframe 문서를 스크롤하면 그 안에 그은 선이 따라간다', isRed(img.at(650, 200)) && !isRed(img.at(650, 300)), `${fmt(img.at(650, 200))} / ${fmt(img.at(650, 300))}`);
+  await clickUi(page, action('close'));
+
   // ── 들어갈 수 없는 페이지 ────────────────────────────────────
   await page.goto('chrome://version');
   await clickIcon(page);
