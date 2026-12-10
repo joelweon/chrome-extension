@@ -9,7 +9,7 @@
 // html 에 position·여백이 있는 페이지에서 선이 밀리고, html filter 를 다시 받아 색이 뒤집힌다).
 // popover 는 host 가 아니라 shadow 안 요소에 단다: 페이지 CSS 의 [popover]::backdrop 규칙이 닿지 않게.
 import { xy, type Point } from '../ink/geometry';
-import { TEXT_FONT, textMetrics, type InkTool } from '../ink/palette';
+import { HALO_OPACITY, TEXT_FONT, textMetrics, type InkTool } from '../ink/palette';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const Z_TOP = 2147483647;
@@ -115,6 +115,7 @@ export class InkLayer {
     text.setAttribute('fill', color);
     text.setAttribute('stroke', halo);
     text.setAttribute('stroke-width', String(m.halo));
+    text.setAttribute('stroke-opacity', String(HALO_OPACITY));
     text.setAttribute('paint-order', 'stroke');
     text.setAttribute('font-family', TEXT_FONT.family);
     text.setAttribute('font-size', String(m.size));

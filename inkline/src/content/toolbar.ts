@@ -7,6 +7,7 @@
 // 보통은 popover 로 올리고, 페이지의 모달 대화상자가 열려 있어 막혔으면(모달 밖은 inert) 감싼 <dialog> 를 모달로 띄워
 // 그 위로 간다. popover 를 <dialog> 에 바로 달지 않는 까닭: dialog 는 popover 로 열어도 초점을 가져가 페이지 입력란의 초점을 뺏는다.
 import {
+  HALO_OPACITY,
   PALETTE,
   SIZES,
   TEXT_FONT,
@@ -506,7 +507,7 @@ export class Toolbar {
     const pen = colorOf(swatchOf('pen', s.colorId, s.custom), s.dark);
     const e = this.editor.style;
     e.setProperty('--c', pen);
-    e.setProperty('--h', haloOf(pen, s.dark));
+    e.setProperty('--h', `color-mix(in srgb, ${haloOf(pen, s.dark)} ${HALO_OPACITY * 100}%, transparent)`);
     e.setProperty('--fs', `${text.size}px`);
     e.setProperty('--lh', `${text.line}px`);
     e.setProperty('--hb', `${text.halo / 2}px`);
