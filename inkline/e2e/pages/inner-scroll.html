@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>안쪽 상자만 스크롤되는 페이지</title>
+  <style>
+    /* 앱 형태 사이트(Gmail·Notion·Slack): 문서는 화면 높이에 고정, 본문 상자만 스크롤 */
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; color: #1f2328; }
+    body { font: 18px/1.7 "Noto Sans CJK KR", "Noto Sans KR", sans-serif; display: flex; }
+    nav { width: 360px; padding: 20px; background: #f3f4f6; }
+    #box { flex: 1; overflow: auto; padding: 20px 40px; }
+    #box p { margin: 0 0 24px; }
+  </style>
+</head>
+<body>
+  <nav>옆 메뉴 (스크롤 없음)</nav>
+  <div id="box"></div>
+  <script>
+    const box = document.getElementById('box');
+    for (let i = 0; i < 60; i++) box.insertAdjacentHTML('beforeend', `<p>본문 ${i + 1}번째 문단. 이 상자만 따로 스크롤된다.</p>`);
+  </script>
+</body>
+</html>

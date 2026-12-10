@@ -586,6 +586,36 @@ try {
   check('SPA: 꺼 둔 사이 주소가 바뀌었으면 켤 때 지운다', s.pens === 0, `pens=${s.pens}`);
   await clickUi(page, action('close'));
 
+  // ── 휠 스크롤 ────────────────────────────────────────────────
+  // 판이 화면을 덮어도 휠은 그 아래 스크롤 상자로 (앱 형태 사이트는 문서가 아니라 본문 상자가 스크롤된다)
+  await page.goto(`${BASE}/inner-scroll.html`);
+  await page.waitForTimeout(200);
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible);
+  const boxTop = () => page.evaluate(() => document.getElementById('box').scrollTop);
+  await page.mouse.move(800, 400);
+  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(300);
+  const down = await boxTop();
+  check('안쪽 상자 사이트: 켠 채로 휠을 굴리면 본문 상자가 스크롤된다', down >= 300, `scrollTop=${down}`);
+  await page.mouse.wheel(0, -200);
+  await page.waitForTimeout(300);
+  const up = await boxTop();
+  check('안쪽 상자 사이트: 위로 굴리면 다시 올라간다', up < down && up > 0, `scrollTop=${up}`);
+  check('안쪽 상자 사이트: 휠을 굴려도 그리기 모드는 그대로', (await state(page)).visible);
+  await clickUi(page, action('close'));
+
+  await page.goto(`${BASE}/light.html`);
+  await page.waitForTimeout(200);
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible);
+  await page.mouse.move(700, 400);
+  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(300);
+  const docY = await page.evaluate(() => scrollY);
+  check('문서 스크롤 사이트: 켠 채로 휠을 굴리면 문서가 스크롤된다', docY >= 300, `scrollY=${docY}`);
+  await clickUi(page, action('close'));
+
   // ── 들어갈 수 없는 페이지 ────────────────────────────────────
   await page.goto('chrome://version');
   await clickIcon(page);

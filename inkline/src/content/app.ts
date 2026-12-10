@@ -8,6 +8,7 @@ import { ERASER_RADIUS, PALETTE, WIDTH, colorOf, swatchOf, type InkTool, type Sw
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, type Settings } from '../shared/settings';
 import { InkLayer } from './layer';
 import { pageIsDark } from './page';
+import { forwardWheel } from './scroll';
 import { Toolbar } from './toolbar';
 
 interface Stroke {
@@ -64,6 +65,8 @@ export class Inkline {
     s.addEventListener('pointermove', this.onMove);
     s.addEventListener('pointerup', this.onUp);
     s.addEventListener('pointercancel', this.onUp);
+    // 판이 휠을 가로막으므로 안쪽 스크롤 상자에 대신 굴려 준다 (preventDefault 하려고 passive: false)
+    s.addEventListener('wheel', this.onWheel, { passive: false });
     s.addEventListener('lostpointercapture', this.onUp);
     // 오른쪽 버튼 직선을 긋고 뗄 때 페이지 메뉴가 뜨지 않게
     s.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -195,6 +198,10 @@ export class Inkline {
     const byButton = e.button === 2;
     this.drawing = { pointerId: e.pointerId, stroke, straight: byButton || e.shiftKey, byButton };
     this.redraw();
+  };
+
+  private readonly onWheel = (e: WheelEvent): void => {
+    if (e.isTrusted && forwardWheel(e)) e.preventDefault();
   };
 
   private readonly onMove = (e: PointerEvent): void => {
