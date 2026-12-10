@@ -272,35 +272,51 @@ async function main(): Promise<void> {
   const controller = new PageController(topSiteKey());
   // 설정 화면(툴바 아이콘·단축키). background 가 최상위 프레임에만 보낸다
   const panel = new PanelOverlay(() => controller.filterOn);
-  document.addEventListener(
-    'dusk:takeover',
-    () => {
-      controller.dispose();
-      panel.close();
-    },
-    { once: true },
-  );
+  const scheme = matchMedia('(prefers-color-scheme: dark)');
+  let retired = false;
 
-  chrome.runtime.onMessage.addListener((msg: Message, _sender, sendResponse) => {
+  const onMessage = (msg: Message, _sender: chrome.runtime.MessageSender, sendResponse: (r: unknown) => void) => {
     if (msg?.type === 'dusk:status') sendResponse(controller.status());
     else if (msg?.type === 'dusk:panel') sendResponse({ open: panel.toggle(msg.tabId) } satisfies PanelResponse);
     else if (msg?.type === 'dusk:panel-event') panel.handle(msg);
     return false;
-  });
-
-  let settings = await loadSettings();
+  };
+  const onStorage = (changes: Record<string, chrome.storage.StorageChange>, area: string) => {
+    if (area !== 'local' || !changes[STORAGE_KEY]) return;
+    settings = normalizeSettings(changes[STORAGE_KEY].newValue);
+    apply();
+  };
   const apply = () => {
     controller.apply(settings);
     panel.sync();
   };
-  apply();
 
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== 'local' || !changes[STORAGE_KEY]) return;
-    settings = normalizeSettings(changes[STORAGE_KEY].newValue);
-    apply();
-  });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', apply);
+  // 물러날 때 리스너도 모두 뗀다. 남겨 두면 같은 탭의 새 content script 와 함께 메시지에 답해
+  // 설정 화면이 두 개 뜨거나 상태가 "준비 중…"에 멈춘다 (설치 직후 두 번 들어간 경우)
+  document.addEventListener(
+    'dusk:takeover',
+    () => {
+      retired = true;
+      controller.dispose();
+      panel.close();
+      scheme.removeEventListener('change', apply);
+      try {
+        chrome.runtime.onMessage.removeListener(onMessage);
+        chrome.storage.onChanged.removeListener(onStorage);
+      } catch {
+        // 확장을 다시 불러와 이전 컨텍스트가 무효가 된 경우: 리스너는 이미 죽었다
+      }
+    },
+    { once: true },
+  );
+
+  chrome.runtime.onMessage.addListener(onMessage);
+
+  let settings = await loadSettings();
+  if (retired) return; // 설정을 읽는 사이 새 content script 가 들어왔다
+  apply();
+  chrome.storage.onChanged.addListener(onStorage);
+  scheme.addEventListener('change', apply);
 }
 
 void main();
