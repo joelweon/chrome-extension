@@ -23,6 +23,15 @@
   "toolEraser": {
     "message": "Borrador · Cambiar herramienta (3) · Borra las líneas que toca"
   },
+  "toolRect": {
+    "message": "Rectángulo · Cambiar herramienta (4) · Mantén Mayús o el botón derecho para un cuadrado"
+  },
+  "toolEllipse": {
+    "message": "Elipse · Cambiar herramienta (5) · Mantén Mayús o el botón derecho para un círculo"
+  },
+  "toolArrow": {
+    "message": "Flecha · Cambiar herramienta (6) · Mantén Mayús o el botón derecho para ajustar a 45°"
+  },
   "undo": {
     "message": "Deshacer (Ctrl+Z)"
   },
@@ -69,6 +78,6 @@
     "message": "Sin atajo: configúralo en chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Cambiar herramienta 1–3 · Cambiar color Q–R"
+    "message": "Cambiar herramienta 1–6 · Cambiar color Q–R"
   }
 }

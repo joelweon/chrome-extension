@@ -270,7 +270,7 @@ try {
   const iconTitle = await sw.evaluate(() => chrome.action.getTitle({}));
   check(
     '아이콘에 마우스를 올리면 단축키와 그리기 키가 보인다',
-    iconTitle === `Inkline 펜·형광펜 켜기/끄기 (${SHORTCUT}) · 도구 변경 1~3 · 색 변경 Q~R`,
+    iconTitle === `Inkline 펜·형광펜 켜기/끄기 (${SHORTCUT}) · 도구 변경 1~6 · 색 변경 Q~R`,
     iconTitle,
   );
   check('밝은 페이지: 형광펜 층은 곱하기', s.blend === 'multiply/1', s.blend);
@@ -584,6 +584,66 @@ try {
   await clickIcon(page);
   s = await waitFor(page, (x) => x.visible);
   check('SPA: 꺼 둔 사이 주소가 바뀌었으면 켤 때 지운다', s.pens === 0, `pens=${s.pens}`);
+  await clickUi(page, action('close'));
+
+  // ── 도형 ─────────────────────────────────────────────────────
+  // 4·5·6 = 사각형·원·화살표. 펜 색으로 펜 층에 테두리만 그린다 (안쪽 바탕·글자는 그대로)
+  await page.goto(`${BASE}/light.html`);
+  await page.waitForTimeout(200);
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible && !!x.tool);
+  const rectTitle = attr((await inspect(page)).find(action('rect')), 'title');
+  check('사각형 버튼에 마우스를 올리면 키 설명이 보인다', rectTitle?.startsWith('사각형 · 도구 변경 (4)'), rectTitle);
+  await page.keyboard.press('4');
+  await page.keyboard.press('w');
+  let sh = await inspect(page);
+  check('4 키로 사각형, 색 키(W)는 도구를 그대로 두고 색만 바꾼다', sh.tool === 'rect' && sh.color === 'blue', `${sh.tool}/${sh.color}`);
+  await page.keyboard.press('q');
+  await page.mouse.click(200, 300);
+  s = await state(page);
+  check('도형 도구로 누르기만 하면 아무것도 생기지 않는다', s.pens === 0, `pens=${s.pens}`);
+  const lastD = async () => {
+    const p = (await inspect(page)).pens;
+    return attr(p[p.length - 1], 'd');
+  };
+  await drag(page, { x: 60, y: 160 }, { x: 320, y: 260 });
+  s = await state(page);
+  const rectD = await lastD();
+  check('사각형: 끈 상자대로 그려진다', s.pens === 1 && rectD === 'M60 160L320 160L320 260L60 260Z', rectD);
+  await drag(page, { x: 60, y: 300 }, { x: 160, y: 340 }, { shift: true });
+  check('Shift 를 누르고 끌면 정사각형', (await lastD()) === 'M60 300L160 300L160 400L60 400Z', await lastD());
+  await clickUi(page, action('ellipse'));
+  await drag(page, { x: 60, y: 440 }, { x: 320, y: 540 });
+  const ellD = await lastD();
+  check('원 버튼으로 바꿔 끌면 상자에 내접하는 타원', ellD === 'M60 490A130 50 0 1 0 320 490A130 50 0 1 0 60 490Z', ellD);
+  await page.keyboard.press('6');
+  await drag(page, { x: 40, y: 600 }, { x: 340, y: 680 });
+  const arrD = await lastD();
+  check('6 키로 화살표: 몸통과 열린 화살촉', /^M40 600L340 680M[\d.]+ [\d.]+L340 680L[\d.]+ [\d.]+$/.test(arrD), arrD);
+  img = await shot(page, 'shapes-1');
+  const red = (x, y) => near(img.at(x, y), '#e5484d');
+  check('사각형 테두리는 빨강, 안쪽은 그대로 흰색', red(190, 160) && red(60, 210) && near(img.at(190, 210), '#ffffff', 6),
+    `${fmt(img.at(190, 160))} ${fmt(img.at(60, 210))} ${fmt(img.at(190, 210))}`);
+  check('타원 테두리는 빨강, 가운데는 흰색', red(60, 490) && red(320, 490) && near(img.at(190, 490), '#ffffff', 6),
+    `${fmt(img.at(60, 490))} ${fmt(img.at(320, 490))} ${fmt(img.at(190, 490))}`);
+  check('화살표 몸통이 빨강', red(190, 640), fmt(img.at(190, 640)));
+  // 지우개는 테두리에 닿은 도형만 지운다
+  await page.keyboard.press('3');
+  await drag(page, { x: 150, y: 200 }, { x: 230, y: 220 }, { steps: 4 });
+  s = await state(page);
+  check('지우개로 사각형 안쪽을 문지르면 지우지 않는다', s.pens === 4, `pens=${s.pens}`);
+  await drag(page, { x: 310, y: 210 }, { x: 330, y: 210 }, { steps: 4 });
+  s = await state(page);
+  const gone = !(await inspect(page)).pens.some((n) => attr(n, 'd') === rectD);
+  check('지우개가 테두리에 닿으면 그 도형만 지운다', s.pens === 3 && gone, `pens=${s.pens}`);
+  await page.keyboard.press('Control+z');
+  s = await state(page);
+  check('지운 도형도 Ctrl+Z 로 돌아온다', s.pens === 4, `pens=${s.pens}`);
+  await page.keyboard.press('Control+z');
+  s = await state(page);
+  const arrowGone = !(await inspect(page)).pens.some((n) => attr(n, 'd') === arrD);
+  check('그린 도형도 Ctrl+Z 로 하나씩 되돌린다 (마지막 화살표부터)', s.pens === 3 && arrowGone, `pens=${s.pens}`);
+  await page.keyboard.press('1');
   await clickUi(page, action('close'));
 
   // ── 휠 스크롤 ────────────────────────────────────────────────

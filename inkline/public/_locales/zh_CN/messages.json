@@ -23,6 +23,15 @@
   "toolEraser": {
     "message": "橡皮擦 · 切换工具 (3) · 擦除碰到的线"
   },
+  "toolRect": {
+    "message": "矩形 · 切换工具 (4) · 按住 Shift 或右键拖动可画正方形"
+  },
+  "toolEllipse": {
+    "message": "椭圆 · 切换工具 (5) · 按住 Shift 或右键拖动可画正圆"
+  },
+  "toolArrow": {
+    "message": "箭头 · 切换工具 (6) · 按住 Shift 或右键拖动以 45° 为单位"
+  },
   "undo": {
     "message": "撤销 (Ctrl+Z)"
   },
@@ -69,6 +78,6 @@
     "message": "未设置快捷键: 可在 chrome://extensions/shortcuts 中设置"
   },
   "drawKeys": {
-    "message": "切换工具 1~3 · 更换颜色 Q~R"
+    "message": "切换工具 1~6 · 更换颜色 Q~R"
   }
 }

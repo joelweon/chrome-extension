@@ -1,9 +1,9 @@
 // 마지막으로 고른 도구·색을 기억한다 (chrome.storage.local). 그린 선은 저장하지 않는다.
-import { PALETTE, type InkTool, type Tool } from '../ink/palette';
+import { PALETTE, TOOLS, inkOf, type InkTool, type Tool } from '../ink/palette';
 
 export interface Settings {
   tool: Tool;
-  /** 지우개를 고르기 전 마지막 그리기 도구 (색 버튼·숫자 키가 이 도구의 색을 바꾼다) */
+  /** 지금(지우개면 그 전) 도구의 색 묶음. 색 버튼·Q~R 키가 이 묶음의 색을 바꾼다 (도형은 펜) */
   inkTool: InkTool;
   colors: Record<InkTool, string>;
 }
@@ -15,13 +15,13 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 const KEY = 'inkline';
-const TOOLS: Tool[] = ['pen', 'highlighter', 'eraser'];
 
 /** 저장값이 깨졌거나 옛 형식이어도 쓸 수 있는 값으로 맞춘다 */
 export function normalizeSettings(raw: unknown): Settings {
   const r = (raw ?? {}) as Partial<Settings>;
   const tool = TOOLS.includes(r.tool as Tool) ? (r.tool as Tool) : DEFAULT_SETTINGS.tool;
-  const inkTool = r.inkTool === 'pen' || r.inkTool === 'highlighter' ? r.inkTool : tool === 'eraser' ? 'pen' : tool;
+  const last = r.inkTool === 'pen' || r.inkTool === 'highlighter' ? r.inkTool : 'pen';
+  const inkTool = inkOf(tool, last);
   const color = (t: InkTool) => {
     const id = r.colors?.[t];
     return PALETTE[t].some((s) => s.id === id) ? (id as string) : DEFAULT_SETTINGS.colors[t];

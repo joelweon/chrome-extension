@@ -4,9 +4,9 @@
 // 켜 있는 동안 판과 막대는 최상위 층(top layer)에 올린다: 모달 <dialog>·전체 화면 요소 위에서도 보이고 눌린다.
 // 보통은 popover 로 올리고, 페이지의 모달 대화상자가 열려 있어 막혔으면(모달 밖은 inert) 감싼 <dialog> 를 모달로 띄워
 // 그 위로 간다. popover 를 <dialog> 에 바로 달지 않는 까닭: dialog 는 popover 로 열어도 초점을 가져가 페이지 입력란의 초점을 뺏는다.
-import { ERASER_RADIUS, PALETTE, WIDTH, colorOf, type InkTool, type Tool } from '../ink/palette';
+import { ERASER_RADIUS, PALETTE, TOOLS, WIDTH, colorOf, isShape, swatchOf, type InkTool, type Tool } from '../ink/palette';
 import { setHostStyle } from './layer';
-import { t } from '../shared/i18n';
+import { t, type MessageKey } from '../shared/i18n';
 
 export interface ToolbarState {
   tool: Tool;
@@ -28,6 +28,14 @@ export interface ToolbarHandlers {
 const SVG_NS = 'http://www.w3.org/2000/svg';
 /** 색 버튼 순서대로의 키 (app.ts KEY_COLORS 와 같다) */
 const SWATCH_KEYS = ['Q', 'W', 'E', 'R'];
+const TOOL_TITLES: Record<Tool, MessageKey> = {
+  pen: 'toolPen',
+  highlighter: 'toolHighlighter',
+  eraser: 'toolEraser',
+  rect: 'toolRect',
+  ellipse: 'toolEllipse',
+  arrow: 'toolArrow',
+};
 
 // 24x24, 선 아이콘 (stroke=currentColor)
 const ICONS = {
@@ -35,6 +43,9 @@ const ICONS = {
   pen: 'M4 20l1.2-4.6L15.6 5a2.1 2.1 0 0 1 3 3L8.2 18.4zM13.5 7l3 3',
   highlighter: 'M14.5 4.5l5 5-7.5 7.5-5-5zM7 12l-2.5 2.5V18h3.5l2.5-2.5M4 21h7',
   eraser: 'M9 20h11M5.4 15.6l8.5-8.5a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 20H8.8zM9.5 11.5l5 5',
+  rect: 'M4 6h16v12H4z',
+  ellipse: 'M3 12a9 6.5 0 1 0 18 0a9 6.5 0 1 0-18 0',
+  arrow: 'M5 19L19 5M10 5h9v9',
   undo: 'M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
   clear: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   close: 'M6 6l12 12M18 6L6 18',
@@ -63,7 +74,7 @@ function button(name: string, title: string, iconPath: string, onClick: () => vo
   return b;
 }
 
-/** 커서: 펜·형광펜은 실제 굵기와 색의 점, 지우개는 지우는 범위의 원 */
+/** 커서: 펜·형광펜은 실제 굵기와 색의 점, 도형은 그 색의 십자, 지우개는 지우는 범위의 원 */
 function cursorFor(state: ToolbarState): string {
   const enc = (svg: string, half: number) =>
     `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${half} ${half}, crosshair`;
@@ -75,7 +86,15 @@ function cursorFor(state: ToolbarState): string {
       c,
     );
   }
-  const color = colorOf(PALETTE[state.tool].find((s) => s.id === state.colorId) ?? PALETTE[state.tool][0], state.dark);
+  const color = colorOf(swatchOf(state.inkTool, state.colorId), state.dark);
+  if (isShape(state.tool)) {
+    // 가운데를 비운 십자: 누를 곳이 가려지지 않는다. 흰 테두리로 어느 바탕에서나 보인다
+    const lines = 'M11 2v6M11 14v6M2 11h6M14 11h6';
+    return enc(
+      `<svg xmlns="${SVG_NS}" width="22" height="22" fill="none" stroke-linecap="round"><path d="${lines}" stroke="#fff" stroke-width="4"/><path d="${lines}" stroke="${color}" stroke-width="2"/></svg>`,
+      11,
+    );
+  }
   const r = Math.max(WIDTH[state.tool] / 2, 3);
   const s = Math.ceil(r * 2 + 4);
   const c = s / 2;
@@ -179,12 +198,9 @@ export class Toolbar {
     grip.append(icon(ICONS.grip));
     this.enableDrag(grip);
 
-    const tools: [Tool, string][] = [
-      ['pen', t('toolPen')],
-      ['highlighter', t('toolHighlighter')],
-      ['eraser', t('toolEraser')],
-    ];
-    for (const [t, title] of tools) this.toolButtons.set(t, button(t, title, ICONS[t], () => on.tool(t)));
+    for (const tool of TOOLS) this.toolButtons.set(tool, button(tool, t(TOOL_TITLES[tool]), ICONS[tool], () => on.tool(tool)));
+    /** 펜·형광펜·지우개 | 도형 */
+    const toolGroup = (shapes: boolean) => TOOLS.filter((x) => isShape(x) === shapes).map((x) => this.toolButtons.get(x)!);
 
     this.swatchBox = document.createElement('div');
     this.swatchBox.className = 'swatches';
@@ -195,7 +211,7 @@ export class Toolbar {
     const close = button('close', t('close'), ICONS.close, () => on.close());
 
     const sep = () => Object.assign(document.createElement('div'), { className: 'sep' });
-    this.bar.append(grip, ...this.toolButtons.values(), sep(), this.swatchBox, sep(), this.undoButton, this.clearButton, sep(), close);
+    this.bar.append(grip, ...toolGroup(false), sep(), ...toolGroup(true), sep(), this.swatchBox, sep(), this.undoButton, this.clearButton, sep(), close);
     this.top.append(this.surface, this.bar);
     this.modal.append(this.top);
     root.append(this.modal);

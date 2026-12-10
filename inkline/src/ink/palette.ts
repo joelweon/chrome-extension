@@ -1,8 +1,18 @@
 // 도구와 색 정의. 형광펜은 글자가 비치도록 밝은 페이지에서는 밝은 색(곱하기), 어두운 페이지에서는 짙은 색(밝게)을 쓴다.
 import type { MessageKey } from '../shared/i18n';
+import type { Shape } from './shapes';
 
+/** 색 묶음과 선 층. 도형은 펜 색으로 펜 층에 그린다 */
 export type InkTool = 'pen' | 'highlighter';
-export type Tool = InkTool | 'eraser';
+export type Tool = InkTool | 'eraser' | Shape;
+
+/** 도구 막대 순서 = 숫자 키 순서 (1~6) */
+export const TOOLS: Tool[] = ['pen', 'highlighter', 'eraser', 'rect', 'ellipse', 'arrow'];
+
+export const isShape = (t: Tool): t is Shape => t === 'rect' || t === 'ellipse' || t === 'arrow';
+
+/** 도구가 쓰는 색 묶음. 도형은 펜 색, 지우개는 직전 묶음(last) 그대로 */
+export const inkOf = (t: Tool, last: InkTool): InkTool => (t === 'eraser' ? last : isShape(t) ? 'pen' : t);
 
 export interface Swatch {
   id: string;

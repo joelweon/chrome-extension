@@ -1,10 +1,11 @@
-// 그리기 모드 본체: 도구 상태, 포인터로 선 긋기·지우기, 되돌리기, 키보드.
+// 그리기 모드 본체: 도구 상태, 포인터로 선·도형 긋기·지우기, 되돌리기, 키보드.
 // 켜면 도구 막대와 투명 판이 페이지를 덮고, 끄면(닫기 버튼·단축키, 또는 선이 없을 때 Esc) 판만 걷어
 // 페이지를 다시 쓸 수 있다. 그린 선은 남는다.
 // 켜 있는 동안만 듣는 이벤트: 키, 전체 화면·모달 열림(최상위 층에 다시 올리기), SPA 주소 바뀜. 끄면 모두 뗀다.
 import { addPoint, hitsStroke, smoothPath, straighten, type Point } from '../ink/geometry';
 import { keyName } from '../ink/keys';
-import { ERASER_RADIUS, PALETTE, WIDTH, colorOf, swatchOf, type InkTool, type Swatch, type Tool } from '../ink/palette';
+import { ERASER_RADIUS, PALETTE, TOOLS, WIDTH, colorOf, inkOf, isShape, swatchOf, type InkTool, type Swatch, type Tool } from '../ink/palette';
+import { shapeOutline, type Shape, type ShapeOutline } from '../ink/shapes';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, type Settings } from '../shared/settings';
 import { InkLayer } from './layer';
 import { pageIsDark } from './page';
@@ -12,7 +13,10 @@ import { forwardWheel } from './scroll';
 import { Toolbar } from './toolbar';
 
 interface Stroke {
+  /** 색 묶음과 층 (도형은 pen) */
   tool: InkTool;
+  /** 도형이면 종류. points 는 끄는 동안 [시작점, 지금 점], 끝나면 테두리 꺾은선 */
+  shape?: Shape;
   /** 고른 색. 페이지가 밝음↔어두움으로 바뀌면 이 색의 짝으로 다시 칠한다 */
   swatch: Swatch;
   points: Point[];
@@ -24,15 +28,13 @@ interface Stroke {
 type Action = { kind: 'add'; strokes: Stroke[] } | { kind: 'remove'; strokes: Stroke[] };
 
 // 키는 keyName(e) 로 본다: 영문·숫자는 적힌 글자(QWERTZ·AZERTY 에서도 Q·Z), 한글 입력 등은 자판 위치.
-// 숫자 줄 = 도구, 그 아래 줄 = 지금 도구의 색 1~4
-const KEY_TOOLS: Record<string, Tool> = {
-  Digit1: 'pen',
-  Digit2: 'highlighter',
-  Digit3: 'eraser',
-  Numpad1: 'pen',
-  Numpad2: 'highlighter',
-  Numpad3: 'eraser',
-};
+// 숫자 줄 = 도구 1~6 (막대 순서), 그 아래 줄 = 지금 도구의 색 1~4
+const KEY_TOOLS: Record<string, Tool> = Object.fromEntries(
+  TOOLS.flatMap((tool, i) => [
+    [`Digit${i + 1}`, tool],
+    [`Numpad${i + 1}`, tool],
+  ]),
+);
 const KEY_COLORS: Record<string, number> = { KeyQ: 0, KeyW: 1, KeyE: 2, KeyR: 3 };
 
 /** 선이 속한 페이지: # 뒤만 바뀐 것은 같은 페이지 */
@@ -46,7 +48,8 @@ export class Inkline {
   private dark = false;
   private readonly strokes = new Set<Stroke>();
   private readonly history: Action[] = [];
-  /** byButton: 오른쪽 버튼으로 시작한 선. Shift 와 무관하게 끝까지 직선 */
+  /** straight: Shift·오른쪽 버튼 (선은 직선, 도형은 정사각형·정원·45° 화살표).
+   *  byButton: 오른쪽 버튼으로 시작. Shift 와 무관하게 끝까지 straight */
   private drawing: { pointerId: number; stroke: Stroke; straight: boolean; byButton: boolean } | null = null;
   private erasing: { pointerId: number; last: Point; removed: Stroke[] } | null = null;
   /** 지금 선을 그린 페이지 주소 (routeOf) */
@@ -154,11 +157,14 @@ export class Inkline {
   }
 
   private setTool(tool: Tool): void {
-    this.update(tool === 'eraser' ? { tool } : { tool, inkTool: tool });
+    this.update({ tool, inkTool: inkOf(tool, this.settings.inkTool) });
   }
 
-  private setColor(tool: InkTool, id: string): void {
-    this.update({ tool, inkTool: tool, colors: { ...this.settings.colors, [tool]: id } });
+  /** 색을 고르면 그 색을 쓰는 도구로: 도형이면 도형 그대로, 지우개면 직전 묶음의 펜·형광펜으로 */
+  private setColor(ink: InkTool, id: string): void {
+    const { tool } = this.settings;
+    const keep = tool !== 'eraser' && inkOf(tool, ink) === ink;
+    this.update({ tool: keep ? tool : ink, inkTool: ink, colors: { ...this.settings.colors, [ink]: id } });
   }
 
   private render(): void {
@@ -192,9 +198,11 @@ export class Inkline {
       this.eraseAlong(p, p);
       return;
     }
-    const width = WIDTH[tool];
-    const swatch = swatchOf(tool, this.settings.colors[tool]);
-    const stroke: Stroke = { tool, swatch, width, points: [p], el: this.layer.createPath(tool, colorOf(swatch, this.dark), width) };
+    const ink = inkOf(tool, this.settings.inkTool);
+    const width = WIDTH[ink];
+    const swatch = swatchOf(ink, this.settings.colors[ink]);
+    const el = this.layer.createPath(ink, colorOf(swatch, this.dark), width);
+    const stroke: Stroke = { tool: ink, shape: isShape(tool) ? tool : undefined, swatch, width, points: [p], el };
     const byButton = e.button === 2;
     this.drawing = { pointerId: e.pointerId, stroke, straight: byButton || e.shiftKey, byButton };
     this.redraw();
@@ -206,7 +214,11 @@ export class Inkline {
 
   private readonly onMove = (e: PointerEvent): void => {
     if (this.drawing?.pointerId === e.pointerId) {
-      for (const p of this.toPoints(e)) addPoint(this.drawing.stroke.points, p);
+      const { stroke } = this.drawing;
+      const pts = this.toPoints(e);
+      // 도형은 시작점과 지금 점만 있으면 된다
+      if (stroke.shape) stroke.points = [stroke.points[0], pts[pts.length - 1]];
+      else for (const p of pts) addPoint(stroke.points, p);
       this.drawing.straight = this.drawing.byButton || e.shiftKey;
       this.redraw();
     } else if (this.erasing?.pointerId === e.pointerId) {
@@ -235,22 +247,33 @@ export class Inkline {
     this.erasing = null;
   }
 
-  /** Shift 를 누르고 있거나 오른쪽 버튼으로 그으면 시작점→현재 점 직선 (수평·수직 근처는 반듯하게) */
-  private shownPoints(): Point[] {
+  /** 지금 긋는 모양과 지우개가 판정할 점들.
+   *  선: 지나온 점. Shift 를 누르고 있거나 오른쪽 버튼이면 시작점→현재 점 직선 (수평·수직 근처는 반듯하게).
+   *  도형: 시작점과 현재 점으로 만든 모양. 아직 너무 작으면 null */
+  private shown(): ShapeOutline | null {
     const { stroke, straight } = this.drawing!;
     const pts = stroke.points;
-    return straight && pts.length > 1 ? straighten(pts[0], pts[pts.length - 1]) : pts;
+    const [a, b] = [pts[0], pts[pts.length - 1]];
+    if (stroke.shape) return shapeOutline(stroke.shape, a, b, straight);
+    const line = straight && pts.length > 1 ? straighten(a, b) : pts;
+    return { d: smoothPath(line), points: line };
   }
 
   private redraw(): void {
-    this.drawing!.stroke.el.setAttribute('d', smoothPath(this.shownPoints()));
+    this.drawing!.stroke.el.setAttribute('d', this.shown()?.d ?? '');
   }
 
   private finishStroke(): void {
     if (!this.drawing) return;
     const { stroke } = this.drawing;
-    stroke.points = this.shownPoints(); // 지우개 판정도 보이는 모양으로
+    const shown = this.shown();
     this.drawing = null;
+    // 도형 도구로 누르기만 했으면 아무것도 남기지 않는다
+    if (!shown) {
+      stroke.el.remove();
+      return;
+    }
+    stroke.points = shown.points; // 지우개 판정도 보이는 모양으로
     this.strokes.add(stroke);
     this.history.push({ kind: 'add', strokes: [stroke] });
     this.render();

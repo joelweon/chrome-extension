@@ -23,6 +23,15 @@
   "toolEraser": {
     "message": "Gomme · Changer d'outil (3) · Efface les lignes touchées"
   },
+  "toolRect": {
+    "message": "Rectangle · Changer d'outil (4) · Maintenez Maj ou le bouton droit pour un carré"
+  },
+  "toolEllipse": {
+    "message": "Ellipse · Changer d'outil (5) · Maintenez Maj ou le bouton droit pour un cercle"
+  },
+  "toolArrow": {
+    "message": "Flèche · Changer d'outil (6) · Maintenez Maj ou le bouton droit pour des pas de 45°"
+  },
   "undo": {
     "message": "Annuler (Ctrl+Z)"
   },
@@ -69,6 +78,6 @@
     "message": "Aucun raccourci : définissez-en un dans chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Changer d'outil 1–3 · Changer de couleur Q–R"
+    "message": "Changer d'outil 1–6 · Changer de couleur Q–R"
   }
 }
