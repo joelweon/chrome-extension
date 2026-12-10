@@ -1,4 +1,4 @@
-<!-- dev-studio:rules version=0.23.0 -->
+<!-- dev-studio:rules version=0.24.1 -->
 <!-- dev-studio 가 관리하는 파일이다. Studio 를 시작할 때 라이브러리 버전이 바뀌었으면 새 내용으로 덮어쓴다. 고치지 말고 프로젝트 규칙은 CLAUDE.md 에 쓴다. 관리를 그만두려면 첫 줄을 지운다. -->
 # DEV Studio 작업 규칙
 

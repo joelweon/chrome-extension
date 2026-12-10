@@ -1,3 +1,11 @@
 {
-  "port": 7702
+  "port": 7702,
+  "files": {
+    "extra": [
+      {
+        "name": "chrome-extension.wt",
+        "path": "../chrome-extension.wt"
+      }
+    ]
+  }
 }

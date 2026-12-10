@@ -1028,6 +1028,319 @@
         "Inkline 스토어 설명이 도형·텍스트 도구를 소개하지 않는다 (EXT-29)",
         "새 9개 언어는 원어민 검수 전"
       ]
+    },
+    {
+      "id": "W-25",
+      "date": "2026-12-10",
+      "epic": "E5",
+      "category": "문서",
+      "status": "완료",
+      "title": "Inkline 스토어 설명에 도형·텍스트 도구 반영 (18개 언어)",
+      "summary": "Inkline 스토어 상세 설명 18개 언어에 도형·텍스트 도구 절을 넣고, 스크롤 안내를 영역 따라가기 결과에 맞췄다",
+      "cause": "스토어 설명이 펜·형광펜·지우개(1~3)만 소개해 도형(4~6)·텍스트(7) 도구가 빠져 있었고, \"안쪽 패널만 스크롤되는 사이트에서는 선이 안 따라갈 수 있다\" 안내가 스크롤 영역에 선 붙이기(EXT-25) 뒤로는 기능을 실제보다 작게 말했다",
+      "result": "1) 도구 줄: 1~7 도구를 모두 나열\n2) 새 절 \"상자·원·화살표·메모\": 끌어서 도형 그리기와 Shift·오른쪽 버튼(정사각형·정원·45°), 텍스트 도구로 누른 곳에 메모 쓰기(Enter·Shift+Enter)\n3) 스크롤 절: 페이지든 안쪽 패널이든 선이 글자를 따라간다, 일부 사이트에서는 선·메모가 안 따라갈 수 있다\n4) 도구 이름과 Shift 안내는 각 언어 messages.json 의 도구 설명과 같은 말로 맞춤\n5) 18개 언어 모두 절 6개·항목 6개, 가장 긴 언어 1,585자 (스토어 한도 16,000자)",
+      "options": [
+        {
+          "name": "스크롤 안내를 고친다 (안쪽 패널도 따라감, 일부 사이트는 예외)",
+          "chosen": true,
+          "pros": [
+            "Gmail·Notion·Slack 처럼 패널이 스크롤되는 사이트에서 되는 기능을 제대로 알린다"
+          ],
+          "cons": [
+            "18개 언어 두 줄씩 더 번역"
+          ]
+        },
+        {
+          "name": "기존 문구 유지 (\"안쪽 패널만 스크롤되면 안 따라갈 수 있다\")",
+          "chosen": false,
+          "pros": [
+            "틀린 말은 아니다 (다른 출처 iframe·직접 만든 스크롤은 여전히 안 됨)"
+          ],
+          "cons": [
+            "대부분 되는 경우를 안 된다고 읽히게 한다"
+          ]
+        }
+      ],
+      "reason": "예외(다른 출처 iframe, 직접 만든 스크롤, 안쪽 패널의 메모)는 \"일부 사이트\"로 남겨 지나친 약속은 피하고, 실제로 되는 경우를 앞에 썼다",
+      "tests": [
+        {
+          "cmd": "Inkline 설명 18개 언어의 ■ 절·· 항목·1~7 도구 줄 개수를 영어와 비교 (node)",
+          "result": "18개 언어 모두 절 6·항목 6·도구 줄 1, 불일치 0",
+          "ok": true
+        },
+        {
+          "cmd": "git diff --stat docs/STORE_LISTING.md",
+          "result": "126 추가, 54 삭제 (18 × 새 절 4줄 + 고친 줄 3줄), Dusk 절 변경 없음",
+          "ok": true
+        }
+      ],
+      "issues": [
+        "새 문구 원어민 검수 전 (EXT-19)",
+        "확장 짧은 설명(extDescription)·첫 줄은 여전히 펜·형광펜만 말한다 (틀리지는 않아 그대로 둠)"
+      ],
+      "files": [
+        "docs/STORE_LISTING.md"
+      ]
+    },
+    {
+      "id": "W-26",
+      "date": "2026-12-10",
+      "epic": "E5",
+      "category": "설정",
+      "status": "완료",
+      "title": "병합·다국어 점검, 스토어 zip·스크린샷 18개 언어로 다시 만들기",
+      "summary": "inkline-text·inkline-wheel-frames·i18n-more 병합 뒤 코드·테스트를 확인하고, 병합 전에 만든 스토어 자료를 지금 코드로 다시 만들었다",
+      "cause": "병합한 코드가 제대로 맞물렸는지 확인 요청. 확인해 보니 release/ 의 zip·스크린샷이 병합 전(12-09) 것이었다:\n1) 두 zip 모두 9개 언어뿐\n2) inkline-1.0.0.zip 에 도형·텍스트 도구·영역 따라가기가 없음\n3) 스크린샷도 9개 언어, Inkline 도구 막대가 옛 모습\n4) EXT-5·EXT-6 안내가 \"아홉 언어\", EXT-6 제목이 0.1.0",
+      "result": "1) 코드: 병합 브랜치·워크트리 정리됨, 두 확장 18개 언어, 검사 모두 통과 (고친 코드 없음)\n2) release -- dusk current, release -- inkline current 로 zip 다시 만듦 (버전 그대로, 둘 다 18개 언어)\n3) npm run store-assets 로 스크린샷 18개 언어 × 2장씩 다시 만듦 (Inkline 막대에 도구 7개)\n4) EXT-5·EXT-6 안내의 언어를 18개로, EXT-6 제목을 Inkline 1.0.0 으로",
+      "tests": [
+        {
+          "cmd": "npm run typecheck",
+          "result": "dusk·inkline 오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm test",
+          "result": "dusk 196 passed, inkline 127 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build",
+          "result": "dist 둘 다 _locales 18개, default_locale en",
+          "ok": true
+        },
+        {
+          "cmd": "npm run e2e",
+          "result": "두 확장 통과 (inkline 120/120)",
+          "ok": true
+        },
+        {
+          "cmd": "npm run release -- dusk current / inkline current",
+          "result": "검사 통과, zip 각 18개 언어 (inkline en 문구 키 24 → 28)",
+          "ok": true
+        },
+        {
+          "cmd": "npm run store-assets",
+          "result": "release/store/dusk·inkline 각 18개 언어, pl·uk 스크린샷 글자 정상 확인",
+          "ok": true
+        }
+      ],
+      "issues": [
+        "main 이 origin 보다 10커밋 앞섬 (push 전)",
+        "EXT-29 스토어 설명 변경은 아직 커밋 전"
+      ],
+      "files": [
+        "docs/data/board.json"
+      ]
+    },
+    {
+      "id": "W-27",
+      "date": "2026-12-10",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline: 색 드롭다운(검정·흰색·색 고르기)과 크기 조절",
+      "summary": "색 버튼 4개를 드롭다운으로 바꾸고 검정·흰색·색 고르기를 넣고, 펜·도형·형광펜·글·지우개 크기를 6단계로 고르게 했다",
+      "cause": "사용자 요청: 색은 검정·흰색을 포함한 드롭다운으로, 맨 아래에 색 고르기, 기본색 옆에 단축키 표시. 크기 조절도 여러 단계로",
+      "result": "1) 색 드롭다운: 기본색 5개(펜 빨강·파랑·초록·검정·흰색, 형광펜에 주황 추가), 줄 끝에 키 Q~T\n2) 맨 아래 `다른 색 고르기…` = input type=color. 고른 색은 `내 색` 줄로 남고 설정에 저장\n3) 크기 드롭다운: 펜·도형 / 형광펜 / 글 / 지우개 각각 6단계, [ ] 키. 처음 단계는 예전 고정값(2.5·18·20·10)\n4) 검정은 어두운 페이지에서도 검정. 글 테두리는 글자 색이 바탕과 대비 3 미만이면 반대 색\n5) 형광펜 고른 색은 어두운 페이지에서 채널 비율을 두고 어둡게 눌러 밝은 글자 대비 4.5 이상\n6) 목록이 열려 있으면 Esc·페이지 누르기는 닫기만. 문구 7개를 18개 언어에 반영\n7) 워크트리 `inkline-color-size` 브랜치, 커밋 전",
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline",
+          "result": "오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm test -w inkline",
+          "result": "175 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run e2e -w inkline",
+          "result": "148/148 passed",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/content/toolbar.ts",
+        "inkline/src/content/app.ts",
+        "inkline/src/content/layer.ts",
+        "inkline/src/ink/palette.ts",
+        "inkline/src/ink/color.ts",
+        "inkline/src/shared/settings.ts",
+        "inkline/e2e/run.mjs",
+        "inkline/public/_locales/",
+        "docs/ARCHITECTURE.md"
+      ],
+      "options": [
+        {
+          "name": "어두운 페이지: 검정·흰색 모두 고른 그대로",
+          "chosen": true,
+          "pros": [
+            "목록의 색 점과 그려지는 색이 같다",
+            "검정·흰색이 구분된다"
+          ],
+          "cons": [
+            "밝은 페이지에서 그은 검정 선은 페이지가 어두워지면 잘 안 보인다"
+          ]
+        },
+        {
+          "name": "어두운 페이지: 검정을 흰색으로 바꾸기 (예전 방식)",
+          "chosen": false,
+          "pros": [
+            "Dusk 를 켜도 검정 선이 보인다"
+          ],
+          "cons": [
+            "흰색이 따로 생기면 어두운 페이지에서 두 색이 같아진다"
+          ]
+        },
+        {
+          "name": "색 고르기: 브라우저 input type=color",
+          "chosen": true,
+          "pros": [
+            "코드·메모리가 거의 들지 않는다",
+            "스포이트·HEX 입력이 함께 온다"
+          ],
+          "cons": [
+            "창 모양은 OS·Chrome 이 정한다",
+            "headless E2E 로는 창을 띄울 수 없다"
+          ]
+        },
+        {
+          "name": "색 고르기: 직접 만든 색상환",
+          "chosen": false,
+          "pros": [
+            "막대와 같은 모양"
+          ],
+          "cons": [
+            "코드가 커지고 가벼움 우선 원칙과 맞지 않는다"
+          ]
+        }
+      ],
+      "reason": "흰색을 기본색으로 넣는 순간 검정 바꾸기는 두 색을 겹치게 만든다. 색 고르기는 가벼움을 우선해 브라우저 기본을 썼다",
+      "issues": [
+        "실제 Chrome 에서 색 선택 창 열기 확인 필요 (headless 는 값 넣기로 판정)"
+      ]
+    },
+    {
+      "id": "W-28",
+      "date": "2026-12-10",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline: 글 둘레 테두리를 얇고 반투명하게",
+      "summary": "페이지에 남긴 글 둘레의 바탕색 테두리(halo)를 1/5 → 1/8 굵기, 불투명도 0.6 으로 줄였다.",
+      "cause": "글자 둘레 테두리가 테두리처럼 눈에 띈다는 의견. 특히 흰 바탕이 아닌 곳(회색 카드·배너)과 흰 글자에 진한 테두리를 두를 때 두드러졌다.",
+      "result": "1) 테두리 굵기: 글자 크기의 1/5(최소 2) → 1/8(최소 1.5). 20px 글자면 4px → 2.5px\n2) 테두리 불투명도 0.6 (`HALO_OPACITY`): 남긴 글은 `stroke-opacity`, 입력란은 `text-shadow` 색을 color-mix 로 반투명\n3) 바탕색으로 두르는 방식과 색 고르기(`haloOf`)는 그대로",
+      "tests": [
+        {
+          "cmd": "npm test -w inkline",
+          "result": "175 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run typecheck -w inkline",
+          "result": "오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm run e2e -w inkline",
+          "result": "148/148 passed",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/ink/palette.ts",
+        "inkline/src/ink/palette.test.ts",
+        "inkline/src/content/layer.ts",
+        "inkline/src/content/toolbar.ts"
+      ],
+      "options": [
+        {
+          "name": "얇고 반투명하게",
+          "chosen": true,
+          "pros": [
+            "본문 글자 위에 겹쳐 써도 읽히는 효과가 대부분 남는다",
+            "테두리가 덜 드러난다"
+          ],
+          "cons": [
+            "회색 바탕에서는 여전히 옅게 보일 수 있다"
+          ]
+        },
+        {
+          "name": "테두리 없애기",
+          "chosen": false,
+          "pros": [
+            "가장 깔끔하다"
+          ],
+          "cons": [
+            "본문 글자 위에 쓰면 읽기 어렵다",
+            "밝은 페이지의 흰 글자는 거의 안 보인다"
+          ]
+        }
+      ],
+      "reason": "테두리를 쓴 까닭(겹쳐 써도 읽힘)을 살리면서 보이는 정도만 줄이는 쪽을 골랐다."
+    },
+    {
+      "id": "W-29",
+      "date": "2026-12-10",
+      "epic": "E6",
+      "category": "버그",
+      "status": "완료",
+      "title": "Inkline: 글 둘레 테두리 없애기",
+      "summary": "글 둘레 테두리(halo)를 없앴다. 밝은 페이지 안의 어두운 영역에서 회색 띠로 드러났다.",
+      "cause": "EXT-32 로 테두리를 얇고 반투명하게 했지만, 밝은 페이지 안의 검은 영역에 쓴 글에 회색 테두리가 뚜렷하게 보였다.\n테두리 색을 페이지 전체 밝기로 정해서, 한 줄이 검은 곳과 흰 곳에 걸치면 어떤 색으로도 맞출 수 없다.",
+      "result": "1) 남긴 글(SVG `<text>`)에 `stroke`를 두르지 않는다\n2) 입력란의 `text-shadow` 테두리도 지웠다\n3) `haloOf`·`HALO_OPACITY`·`textMetrics().halo`와 그 테스트를 지우고, E2E 는 테두리 없음을 판정\n4) `docs/ARCHITECTURE.md` 선 층 설명 고침",
+      "tests": [
+        {
+          "cmd": "npm test -w inkline",
+          "result": "173 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run typecheck -w inkline",
+          "result": "오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm run e2e -w inkline",
+          "result": "148/148 passed",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/ink/palette.ts",
+        "inkline/src/ink/palette.test.ts",
+        "inkline/src/content/layer.ts",
+        "inkline/src/content/app.ts",
+        "inkline/src/content/toolbar.ts",
+        "inkline/e2e/run.mjs",
+        "docs/ARCHITECTURE.md"
+      ],
+      "options": [
+        {
+          "name": "테두리 없애기",
+          "chosen": true,
+          "pros": [
+            "어느 바탕에서도 띠가 생기지 않는다",
+            "코드가 줄어든다"
+          ],
+          "cons": [
+            "본문 글자 위에 겹쳐 쓰면 조금 덜 읽힌다",
+            "밝은 페이지의 흰 글자는 안 보인다 (색을 바꾸면 된다)"
+          ]
+        },
+        {
+          "name": "글 아래 바탕을 읽어 테두리 색 맞추기",
+          "chosen": false,
+          "pros": [
+            "겹쳐 써도 읽힘을 유지"
+          ],
+          "cons": [
+            "이미지·그라데이션 위에서 맞지 않는다",
+            "바탕이 둘에 걸친 글은 한 색으로 못 맞춘다"
+          ]
+        }
+      ],
+      "reason": "바탕이 어디든 어색한 띠가 생기지 않는 것을 겹쳐 쓸 때의 가독성보다 크게 봤다."
     }
   ]
 }

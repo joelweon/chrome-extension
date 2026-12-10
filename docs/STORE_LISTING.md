@@ -604,15 +604,19 @@ Pull out a pen or highlighter on any web page with a single shortcut.
 
 ■ Ready when you are
 · Press Ctrl+Shift+X or click the toolbar icon to show the toolbar on the page. Press it again to close.
-· 1 pen, 2 highlighter, 3 eraser. Q, W, E and R switch colors.
+· 1 pen, 2 highlighter, 3 eraser, 4 rectangle, 5 ellipse, 6 arrow, 7 text. Q, W, E and R switch colors.
 
 ■ Straight underlines
 · Hold Shift, or draw with the right mouse button, and even a shaky stroke becomes a straight line.
 · The highlighter never hides the text: words show through on both light and dark pages.
 
+■ Boxes, circles, arrows and notes
+· Drag to draw a rectangle, ellipse or arrow. Hold Shift or the right button for a square, a circle or 45° angles.
+· With the text tool, click anywhere and type a note. Enter finishes, Shift+Enter starts a new line.
+
 ■ Lines that stay with the page
-Lines are anchored to the document and follow the text as you scroll the page. Ctrl+Z undoes, and the trash button clears everything.
-(On sites where only an inner panel scrolls, lines may not follow.)
+Lines follow the text as you scroll the page or a panel inside it. Ctrl+Z undoes, and the trash button clears everything.
+(On some sites, lines and notes may not follow.)
 
 ■ Only the access it needs
 It runs only on the tab you click (activeTab). It doesn't ask for access to all sites and isn't present on any page until you call it.
@@ -630,15 +634,19 @@ Pak op elke webpagina een pen of markeerstift met één sneltoets.
 
 ■ Altijd bij de hand
 · Druk op Ctrl+Shift+X of klik op het pictogram in de werkbalk om de balk op de pagina te tonen. Druk nog een keer om hem te sluiten.
-· 1 pen, 2 markeerstift, 3 gum. Met Q, W, E en R wissel je van kleur.
+· 1 pen, 2 markeerstift, 3 gum, 4 rechthoek, 5 ellips, 6 pijl, 7 tekst. Met Q, W, E en R wissel je van kleur.
 
 ■ Rechte onderstrepingen
 · Houd Shift ingedrukt of teken met de rechtermuisknop, en zelfs een bibberige streep wordt een rechte lijn.
 · De markeerstift bedekt de tekst nooit: woorden blijven zichtbaar op lichte én donkere pagina's.
 
+■ Kaders, cirkels, pijlen en notities
+· Sleep om een rechthoek, ellips of pijl te tekenen. Houd Shift of de rechtermuisknop ingedrukt voor een vierkant, een cirkel of stappen van 45°.
+· Klik met het tekstgereedschap ergens en typ een notitie. Enter rondt af, Shift+Enter begint een nieuwe regel.
+
 ■ Lijnen die bij de pagina blijven
-Lijnen zijn verankerd aan het document en volgen de tekst als je door de pagina scrolt. Ctrl+Z maakt ongedaan en de prullenbakknop wist alles.
-(Op sites waar alleen een binnenpaneel scrolt, volgen de lijnen mogelijk niet.)
+Lijnen volgen de tekst als je door de pagina of door een paneel daarin scrolt. Ctrl+Z maakt ongedaan en de prullenbakknop wist alles.
+(Op sommige sites volgen lijnen en notities mogelijk niet.)
 
 ■ Alleen de toegang die nodig is
 Werkt alleen op het tabblad waarop je klikt (activeTab). Vraagt geen toegang tot alle sites en is op geen enkele pagina aanwezig totdat je het oproept.
@@ -656,15 +664,19 @@ Hol dir auf jeder Webseite mit einem Tastenkürzel Stift oder Textmarker.
 
 ■ Sofort bereit
 · Drücke Strg+Umschalt+X oder klicke auf das Symbol in der Symbolleiste, um die Werkzeugleiste auf der Seite einzublenden. Erneut drücken schließt sie.
-· 1 Stift, 2 Textmarker, 3 Radierer. Q, W, E und R wechseln die Farbe.
+· 1 Stift, 2 Textmarker, 3 Radierer, 4 Rechteck, 5 Ellipse, 6 Pfeil, 7 Text. Q, W, E und R wechseln die Farbe.
 
 ■ Gerade Unterstreichungen
 · Halte die Umschalttaste oder zeichne mit der rechten Maustaste, dann wird selbst ein zittriger Strich zur geraden Linie.
 · Der Textmarker verdeckt nie den Text: Wörter bleiben auf hellen und dunklen Seiten sichtbar.
 
+■ Rahmen, Kreise, Pfeile und Notizen
+· Ziehe, um ein Rechteck, eine Ellipse oder einen Pfeil zu zeichnen. Halte die Umschalttaste oder die rechte Maustaste für ein Quadrat, einen Kreis oder 45°-Schritte.
+· Klicke mit dem Textwerkzeug irgendwohin und tippe eine Notiz. Eingabe beendet, Umschalt+Eingabe beginnt eine neue Zeile.
+
 ■ Linien, die bei der Seite bleiben
-Linien sind am Dokument verankert und folgen dem Text, wenn du die Seite scrollst. Strg+Z macht rückgängig, der Papierkorb löscht alles.
-(Auf Websites, auf denen nur ein innerer Bereich scrollt, folgen die Linien eventuell nicht.)
+Linien folgen dem Text, wenn du die Seite oder einen Bereich darin scrollst. Strg+Z macht rückgängig, der Papierkorb löscht alles.
+(Auf manchen Websites folgen Linien und Notizen eventuell nicht.)
 
 ■ Nur der nötige Zugriff
 Läuft nur in dem Tab, in dem du klickst (activeTab). Kein Zugriff auf alle Websites, und auf keiner Seite aktiv, bis du es aufrufst.
@@ -682,15 +694,19 @@ Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 
 ■ Всегда под рукой
 · Нажмите Ctrl+Shift+X или значок на панели инструментов браузера, чтобы показать на странице панель Inkline. Повторное нажатие закрывает её.
-· 1 — ручка, 2 — маркер, 3 — ластик. Клавиши Q, W, E и R меняют цвет.
+· 1 — ручка, 2 — маркер, 3 — ластик, 4 — прямоугольник, 5 — эллипс, 6 — стрелка, 7 — текст. Клавиши Q, W, E и R меняют цвет.
 
 ■ Ровные подчёркивания
 · Удерживайте Shift или рисуйте правой кнопкой мыши — и даже неровный штрих станет прямой линией.
 · Маркер никогда не скрывает текст: слова видны и на светлых, и на тёмных страницах.
 
+■ Рамки, круги, стрелки и заметки
+· Потяните мышью, чтобы нарисовать прямоугольник, эллипс или стрелку. Удерживайте Shift или правую кнопку мыши, чтобы получить квадрат, круг или шаг 45°.
+· Выберите инструмент «Текст», нажмите в любом месте и напишите заметку. Enter завершает ввод, Shift+Enter — новая строка.
+
 ■ Линии остаются на странице
-Линии привязаны к документу и движутся вместе с текстом при прокрутке страницы. Ctrl+Z отменяет действие, а кнопка с корзиной стирает всё.
-(На сайтах, где прокручивается только внутренняя панель, линии могут не двигаться вместе с текстом.)
+Линии движутся вместе с текстом при прокрутке — и всей страницы, и панели внутри неё. Ctrl+Z отменяет действие, а кнопка с корзиной стирает всё.
+(На некоторых сайтах линии и заметки могут не двигаться вместе с текстом.)
 
 ■ Только необходимый доступ
 Расширение работает только во вкладке, где вы нажали его значок (activeTab). Оно не запрашивает доступ ко всем сайтам и не появляется ни на одной странице, пока вы его не вызовете.
@@ -708,15 +724,19 @@ Chỉ một phím tắt là có ngay bút hoặc bút dạ quang trên mọi tra
 
 ■ Sẵn sàng khi bạn cần
 · Nhấn Ctrl+Shift+X hoặc nhấp vào biểu tượng trên thanh công cụ để hiện thanh công cụ vẽ trên trang. Nhấn lần nữa để đóng.
-· 1 là bút, 2 là bút dạ quang, 3 là tẩy. Q, W, E và R để đổi màu.
+· 1 là bút, 2 là bút dạ quang, 3 là tẩy, 4 là hình chữ nhật, 5 là hình elip, 6 là mũi tên, 7 là văn bản. Q, W, E và R để đổi màu.
 
 ■ Gạch chân thẳng tắp
 · Giữ Shift hoặc vẽ bằng nút chuột phải, nét tay run đến mấy cũng thành đường thẳng.
 · Bút dạ quang không bao giờ che chữ: chữ vẫn hiện rõ trên cả trang sáng lẫn trang tối.
 
+■ Khung, hình tròn, mũi tên và ghi chú
+· Kéo chuột để vẽ hình chữ nhật, hình elip hoặc mũi tên. Giữ Shift hoặc nút chuột phải để vẽ hình vuông, hình tròn hoặc bắt theo từng góc 45°.
+· Với công cụ văn bản, nhấp vào bất kỳ đâu rồi gõ ghi chú. Enter để hoàn tất, Shift+Enter để xuống dòng.
+
 ■ Nét vẽ bám theo trang
-Nét vẽ được gắn vào tài liệu và đi theo văn bản khi bạn cuộn trang. Ctrl+Z để hoàn tác, nút thùng rác để xóa tất cả.
-(Trên những trang chỉ cuộn một khung bên trong, nét vẽ có thể không đi theo.)
+Nét vẽ đi theo văn bản khi bạn cuộn, dù là cả trang hay một khung bên trong. Ctrl+Z để hoàn tác, nút thùng rác để xóa tất cả.
+(Trên một số trang, nét vẽ và ghi chú có thể không đi theo.)
 
 ■ Chỉ dùng quyền cần thiết
 Chỉ chạy trên thẻ bạn nhấp (activeTab). Không xin quyền truy cập mọi trang web và không có mặt trên trang nào cho đến khi bạn gọi.
@@ -734,15 +754,19 @@ Saca un bolígrafo o un resaltador en cualquier página web con un solo atajo.
 
 ■ Listo cuando lo necesitas
 · Pulsa Ctrl+Shift+X o haz clic en el icono de la barra de herramientas para mostrar la barra en la página. Púlsalo otra vez para cerrarla.
-· 1 bolígrafo, 2 resaltador, 3 borrador. Q, W, E y R cambian el color.
+· 1 bolígrafo, 2 resaltador, 3 borrador, 4 rectángulo, 5 elipse, 6 flecha, 7 texto. Q, W, E y R cambian el color.
 
 ■ Subrayados rectos
 · Mantén Mayús o dibuja con el botón derecho del ratón, y hasta un trazo tembloroso se convierte en una línea recta.
 · El resaltador nunca tapa el texto: las palabras se ven tanto en páginas claras como oscuras.
 
+■ Recuadros, círculos, flechas y notas
+· Arrastra para dibujar un rectángulo, una elipse o una flecha. Mantén Mayús o el botón derecho para un cuadrado, un círculo o ángulos de 45°.
+· Con la herramienta de texto, haz clic en cualquier parte y escribe una nota. Intro termina y Mayús+Intro añade una línea nueva.
+
 ■ Líneas que siguen a la página
-Las líneas se anclan al documento y siguen al texto al desplazar la página. Ctrl+Z deshace y el botón de la papelera lo borra todo.
-(En sitios donde solo se desplaza un panel interior, las líneas pueden no seguirlo.)
+Las líneas siguen al texto al desplazar la página o un panel dentro de ella. Ctrl+Z deshace y el botón de la papelera lo borra todo.
+(En algunos sitios, es posible que las líneas y las notas no sigan al texto.)
 
 ■ Solo el acceso necesario
 Solo actúa en la pestaña en la que haces clic (activeTab). No pide acceso a todos los sitios y no está en ninguna página hasta que lo llamas.
@@ -760,15 +784,19 @@ Puedes cambiar el atajo en chrome://extensions/shortcuts.
 
 ■ Завжди напоготові
 · Натисніть Ctrl+Shift+X або значок на панелі інструментів браузера, щоб показати на сторінці панель Inkline. Повторне натискання закриває її.
-· 1 — ручка, 2 — маркер, 3 — гумка. Клавіші Q, W, E і R змінюють колір.
+· 1 — ручка, 2 — маркер, 3 — гумка, 4 — прямокутник, 5 — еліпс, 6 — стрілка, 7 — текст. Клавіші Q, W, E і R змінюють колір.
 
 ■ Рівні підкреслення
 · Утримуйте Shift або малюйте правою кнопкою миші — і навіть тремтливий штрих стане прямою лінією.
 · Маркер ніколи не закриває текст: слова видно і на світлих, і на темних сторінках.
 
+■ Рамки, кола, стрілки й нотатки
+· Потягніть мишею, щоб намалювати прямокутник, еліпс або стрілку. Утримуйте Shift або праву кнопку миші, щоб отримати квадрат, коло або крок 45°.
+· Виберіть інструмент «Текст», натисніть будь-де й напишіть нотатку. Enter завершує введення, Shift+Enter — новий рядок.
+
 ■ Лінії залишаються на сторінці
-Лінії прив’язані до документа й рухаються разом із текстом, коли ви прокручуєте сторінку. Ctrl+Z скасовує дію, а кнопка з кошиком стирає все.
-(На сайтах, де прокручується лише внутрішня панель, лінії можуть не рухатися разом із текстом.)
+Лінії рухаються разом із текстом під час прокручування — і всієї сторінки, і панелі всередині неї. Ctrl+Z скасовує дію, а кнопка з кошиком стирає все.
+(На деяких сайтах лінії й нотатки можуть не рухатися разом із текстом.)
 
 ■ Лише потрібний доступ
 Розширення працює лише у вкладці, де ви натиснули його значок (activeTab). Воно не запитує доступу до всіх сайтів і не з’являється на жодній сторінці, доки ви його не викличете.
@@ -786,15 +814,19 @@ Tira fuori una penna o un evidenziatore su qualsiasi pagina web con una sola sco
 
 ■ Pronto quando vuoi
 · Premi Ctrl+Maiusc+X o fai clic sull'icona nella barra degli strumenti per mostrare la barra sulla pagina. Premi di nuovo per chiuderla.
-· 1 penna, 2 evidenziatore, 3 gomma. Q, W, E e R cambiano colore.
+· 1 penna, 2 evidenziatore, 3 gomma, 4 rettangolo, 5 ellisse, 6 freccia, 7 testo. Q, W, E e R cambiano colore.
 
 ■ Sottolineature dritte
 · Tieni premuto Maiusc o disegna con il pulsante destro del mouse: anche un tratto tremolante diventa una linea retta.
 · L'evidenziatore non copre mai il testo: le parole restano leggibili sia sulle pagine chiare sia su quelle scure.
 
+■ Riquadri, cerchi, frecce e note
+· Trascina per disegnare un rettangolo, un'ellisse o una freccia. Tieni premuto Maiusc o il pulsante destro per un quadrato, un cerchio o angoli di 45°.
+· Con lo strumento testo, fai clic in un punto qualsiasi e scrivi una nota. Invio termina, Maiusc+Invio va a capo.
+
 ■ Linee che seguono la pagina
-Le linee sono ancorate al documento e seguono il testo mentre scorri la pagina. Ctrl+Z annulla e il pulsante del cestino cancella tutto.
-(Sui siti in cui scorre solo un pannello interno, le linee potrebbero non seguirlo.)
+Le linee seguono il testo mentre scorri la pagina o un pannello al suo interno. Ctrl+Z annulla e il pulsante del cestino cancella tutto.
+(Su alcuni siti, linee e note potrebbero non seguire il testo.)
 
 ■ Solo l'accesso necessario
 Funziona solo nella scheda in cui fai clic (activeTab). Non chiede l'accesso a tutti i siti e non è presente su nessuna pagina finché non lo richiami.
@@ -812,15 +844,19 @@ Keluarkan pena atau stabilo di halaman web mana pun hanya dengan satu pintasan.
 
 ■ Siap kapan saja
 · Tekan Ctrl+Shift+X atau klik ikon di toolbar untuk menampilkan bilah alat di halaman. Tekan sekali lagi untuk menutupnya.
-· 1 pena, 2 stabilo, 3 penghapus. Q, W, E, dan R untuk mengganti warna.
+· 1 pena, 2 stabilo, 3 penghapus, 4 persegi panjang, 5 elips, 6 panah, 7 teks. Q, W, E, dan R untuk mengganti warna.
 
 ■ Garis bawah yang lurus
 · Tahan Shift, atau gambar dengan tombol kanan mouse, dan goresan yang goyah pun menjadi garis lurus.
 · Stabilo tidak pernah menutupi teks: kata-kata tetap terlihat di halaman terang maupun gelap.
 
+■ Kotak, lingkaran, panah, dan catatan
+· Seret untuk menggambar persegi panjang, elips, atau panah. Tahan Shift atau tombol kanan untuk persegi, lingkaran, atau sudut kelipatan 45°.
+· Dengan alat teks, klik di mana saja lalu ketik catatan. Enter untuk selesai, Shift+Enter untuk baris baru.
+
 ■ Garis yang tetap menempel di halaman
-Garis ditambatkan pada dokumen dan mengikuti teks saat Anda menggulir halaman. Ctrl+Z untuk mengurungkan, dan tombol tempat sampah untuk menghapus semuanya.
-(Di situs yang hanya menggulir panel bagian dalam, garis mungkin tidak ikut bergerak.)
+Garis mengikuti teks saat Anda menggulir, baik seluruh halaman maupun panel di dalamnya. Ctrl+Z untuk mengurungkan, dan tombol tempat sampah untuk menghapus semuanya.
+(Di beberapa situs, garis dan catatan mungkin tidak ikut bergerak.)
 
 ■ Hanya akses yang diperlukan
 Hanya berjalan di tab yang Anda klik (activeTab). Tidak meminta akses ke semua situs dan tidak ada di halaman mana pun sampai Anda memanggilnya.
@@ -838,15 +874,19 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ すぐに使える
 · Ctrl+Shift+X またはツールバーのアイコンを押すと、ページ上にツールバーが表示されます。もう一度押すと閉じます。
-· 1 ペン、2 蛍光ペン、3 消しゴム。Q・W・E・R で色を変えます。
+· 1 ペン、2 蛍光ペン、3 消しゴム、4 四角形、5 楕円、6 矢印、7 テキスト。Q・W・E・R で色を変えます。
 
 ■ まっすぐな下線
 · Shift を押しながら、またはマウスの右ボタンで引くと、手がぶれてもまっすぐな線になります。
 · 蛍光ペンは文字を隠しません。明るいページでも暗いページでも文字が透けて見えます。
 
+■ 四角・丸・矢印・メモ
+· ドラッグで四角形・楕円・矢印を描けます。Shift か右ボタンを押したまま引くと、正方形・正円・45° 単位の矢印になります。
+· テキストツールでクリックした所にメモを書けます。Enter で確定、Shift+Enter で改行します。
+
 ■ ページと一緒に動く線
-引いた線は文書に固定され、ページをスクロールしても文字についていきます。Ctrl+Z で元に戻し、ゴミ箱ボタンですべて消せます。
-（ページ内の一部の領域だけがスクロールするサイトでは、線がついていかないことがあります。）
+引いた線は、ページ全体でもページ内の領域でも、スクロールすると文字についていきます。Ctrl+Z で元に戻し、ゴミ箱ボタンですべて消せます。
+（一部のサイトでは、線やメモがついていかないことがあります。）
 
 ■ 必要な権限だけ
 押したタブでのみ動作します（activeTab）。すべてのサイトへのアクセス権限は求めず、普段はどのページにも入っていません。
@@ -864,15 +904,19 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ 隨叫隨用
 · 按 Ctrl+Shift+X 或點選工具列圖示，頁面上會出現工具列。再按一次即可關閉。
-· 1 畫筆，2 螢光筆，3 橡皮擦。按 Q、W、E、R 切換顏色。
+· 1 畫筆，2 螢光筆，3 橡皮擦，4 矩形，5 橢圓，6 箭頭，7 文字。按 Q、W、E、R 切換顏色。
 
 ■ 筆直的底線
 · 按住 Shift 或用滑鼠右鍵拖曳，手抖也能畫出筆直的線。
 · 螢光筆不會遮住文字，無論淺色還是深色頁面，文字都清晰可見。
 
+■ 方框、圓圈、箭頭與註記
+· 拖曳即可畫出矩形、橢圓或箭頭。按住 Shift 或用右鍵拖曳，可畫正方形、正圓或以 45° 為單位的箭頭。
+· 用文字工具在任意處點一下，就能輸入註記。Enter 完成，Shift+Enter 換行。
+
 ■ 跟著頁面移動的線
-畫好的線固定在文件上，捲動頁面時會跟著文字移動。按 Ctrl+Z 復原，點垃圾桶按鈕全部清除。
-（在只有頁面內部區域單獨捲動的網站上，線可能不會跟著移動。）
+無論捲動整個頁面還是頁面內的區域，畫好的線都會跟著文字移動。按 Ctrl+Z 復原，點垃圾桶按鈕全部清除。
+（在部分網站上，線和註記可能不會跟著移動。）
 
 ■ 只要必要的權限
 只在你點選的分頁中執行（activeTab）。不需要存取所有網站的權限，平時不會進入任何頁面。
@@ -890,15 +934,19 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ 随用随取
 · 按 Ctrl+Shift+X 或点击工具栏图标，页面上会出现工具栏。再按一次即可关闭。
-· 1 画笔，2 荧光笔，3 橡皮擦。按 Q、W、E、R 切换颜色。
+· 1 画笔，2 荧光笔，3 橡皮擦，4 矩形，5 椭圆，6 箭头，7 文字。按 Q、W、E、R 切换颜色。
 
 ■ 笔直的下划线
 · 按住 Shift 或用鼠标右键拖动，手抖也能画出笔直的线。
 · 荧光笔不会遮住文字，无论浅色还是深色页面，文字都清晰可见。
 
+■ 方框、圆圈、箭头和批注
+· 拖动即可画出矩形、椭圆或箭头。按住 Shift 或右键拖动，可画正方形、正圆或以 45° 为单位的箭头。
+· 用文字工具在任意位置点一下，即可输入批注。Enter 完成，Shift+Enter 换行。
+
 ■ 随页面移动的线
-画好的线固定在文档上，滚动页面时会跟着文字移动。按 Ctrl+Z 撤销，点垃圾桶按钮全部清除。
-（在只有页面内部区域单独滚动的网站上，线可能不会跟着移动。）
+无论滚动整个页面还是页面内的区域，画好的线都会跟着文字移动。按 Ctrl+Z 撤销，点垃圾桶按钮全部清除。
+（在部分网站上，线和批注可能不会跟着移动。）
 
 ■ 只要必要的权限
 只在你点击的标签页中运行（activeTab）。不需要访问所有网站的权限，平时不会进入任何页面。
@@ -916,15 +964,19 @@ Tek bir kısayolla her web sayfasında kalem ya da vurgulayıcı elinizin altın
 
 ■ İstediğiniz an hazır
 · Sayfada araç çubuğunu göstermek için Ctrl+Shift+X tuşlarına basın veya tarayıcı araç çubuğundaki simgeyi tıklayın. Kapatmak için tekrar basın.
-· 1 kalem, 2 vurgulayıcı, 3 silgi. Q, W, E ve R renkleri değiştirir.
+· 1 kalem, 2 vurgulayıcı, 3 silgi, 4 dikdörtgen, 5 elips, 6 ok, 7 metin. Q, W, E ve R renkleri değiştirir.
 
 ■ Dümdüz alt çizgiler
 · Shift tuşunu basılı tutun ya da farenin sağ tuşuyla çizin; titrek bir çizim bile düz bir çizgiye dönüşür.
 · Vurgulayıcı metni asla kapatmaz: Sözcükler hem açık hem koyu sayfalarda görünmeye devam eder.
 
+■ Kutular, daireler, oklar ve notlar
+· Dikdörtgen, elips veya ok çizmek için sürükleyin. Kare, daire veya 45°'lik açılar için Shift tuşunu ya da sağ fare tuşunu basılı tutun.
+· Metin aracıyla herhangi bir yere tıklayıp not yazın. Enter bitirir, Shift+Enter yeni satır açar.
+
 ■ Sayfayla birlikte kalan çizgiler
-Çizgiler belgeye sabitlenir ve sayfayı kaydırdığınızda metni takip eder. Ctrl+Z geri alır, çöp kutusu düğmesi her şeyi temizler.
-(Yalnızca içteki bir panelin kaydığı sitelerde çizgiler metni takip etmeyebilir.)
+Çizgiler, ister sayfanın tamamını ister içindeki bir paneli kaydırın, metni takip eder. Ctrl+Z geri alır, çöp kutusu düğmesi her şeyi temizler.
+(Bazı sitelerde çizgiler ve notlar metni takip etmeyebilir.)
 
 ■ Yalnızca gereken erişim
 Yalnızca tıkladığınız sekmede çalışır (activeTab). Tüm sitelere erişim istemez ve siz çağırana kadar hiçbir sayfada bulunmaz.
@@ -942,15 +994,19 @@ Pegue uma caneta ou um marca-texto em qualquer página da web com um só atalho.
 
 ■ Pronto quando você quiser
 · Pressione Ctrl+Shift+X ou clique no ícone da barra de ferramentas para mostrar a barra na página. Pressione de novo para fechar.
-· 1 caneta, 2 marca-texto, 3 borracha. Q, W, E e R trocam a cor.
+· 1 caneta, 2 marca-texto, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto. Q, W, E e R trocam a cor.
 
 ■ Sublinhados retos
 · Segure Shift ou desenhe com o botão direito do mouse, e até um traço tremido vira uma linha reta.
 · O marca-texto nunca esconde o texto: as palavras aparecem em páginas claras e escuras.
 
+■ Caixas, círculos, setas e notas
+· Arraste para desenhar um retângulo, uma elipse ou uma seta. Segure Shift ou o botão direito para um quadrado, um círculo ou passos de 45°.
+· Com a ferramenta de texto, clique em qualquer lugar e digite uma nota. Enter conclui e Shift+Enter cria uma nova linha.
+
 ■ Linhas que acompanham a página
-As linhas ficam presas ao documento e acompanham o texto quando você rola a página. Ctrl+Z desfaz e o botão da lixeira apaga tudo.
-(Em sites onde só um painel interno rola, as linhas podem não acompanhar.)
+As linhas acompanham o texto quando você rola a página ou um painel dentro dela. Ctrl+Z desfaz e o botão da lixeira apaga tudo.
+(Em alguns sites, as linhas e as notas podem não acompanhar.)
 
 ■ Só o acesso necessário
 Funciona só na aba em que você clica (activeTab). Não pede acesso a todos os sites e não fica em nenhuma página até você chamar.
@@ -968,15 +1024,19 @@ Pegue numa caneta ou num marcador em qualquer página web com um só atalho.
 
 ■ Pronto quando precisar
 · Prima Ctrl+Shift+X ou clique no ícone da barra de ferramentas para mostrar a barra na página. Prima novamente para fechar.
-· 1 caneta, 2 marcador, 3 borracha. Q, W, E e R mudam a cor.
+· 1 caneta, 2 marcador, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto. Q, W, E e R mudam a cor.
 
 ■ Sublinhados retos
 · Mantenha premida a tecla Shift ou desenhe com o botão direito do rato e até um traço tremido se torna uma linha reta.
 · O marcador nunca tapa o texto: as palavras continuam visíveis em páginas claras e escuras.
 
+■ Caixas, círculos, setas e notas
+· Arraste para desenhar um retângulo, uma elipse ou uma seta. Mantenha Shift ou o botão direito premido para um quadrado, um círculo ou ângulos de 45°.
+· Com a ferramenta de texto, clique em qualquer sítio e escreva uma nota. Enter termina e Shift+Enter muda de linha.
+
 ■ Linhas que acompanham a página
-As linhas ficam presas ao documento e acompanham o texto quando desloca a página. Ctrl+Z anula e o botão do caixote do lixo apaga tudo.
-(Em sites onde só um painel interior se desloca, as linhas podem não acompanhar.)
+As linhas acompanham o texto quando desloca a página ou um painel dentro dela. Ctrl+Z anula e o botão do caixote do lixo apaga tudo.
+(Em alguns sites, as linhas e as notas podem não acompanhar.)
 
 ■ Só o acesso necessário
 Funciona apenas no separador em que clica (activeTab). Não pede acesso a todos os sites e não está presente em nenhuma página até o chamar.
@@ -994,15 +1054,19 @@ Pióro lub zakreślacz na każdej stronie internetowej – wystarczy jeden skró
 
 ■ Zawsze pod ręką
 · Naciśnij Ctrl+Shift+X lub kliknij ikonę na pasku narzędzi przeglądarki, aby wyświetlić na stronie pasek Inkline. Ponowne naciśnięcie go zamyka.
-· 1 – pióro, 2 – zakreślacz, 3 – gumka. Klawisze Q, W, E i R zmieniają kolor.
+· 1 – pióro, 2 – zakreślacz, 3 – gumka, 4 – prostokąt, 5 – elipsa, 6 – strzałka, 7 – tekst. Klawisze Q, W, E i R zmieniają kolor.
 
 ■ Proste podkreślenia
 · Przytrzymaj Shift lub rysuj prawym przyciskiem myszy, a nawet drżąca kreska stanie się prostą linią.
 · Zakreślacz nigdy nie zasłania tekstu: słowa są widoczne zarówno na jasnych, jak i na ciemnych stronach.
 
+■ Ramki, koła, strzałki i notatki
+· Przeciągnij, aby narysować prostokąt, elipsę lub strzałkę. Przytrzymaj Shift lub prawy przycisk myszy, aby uzyskać kwadrat, koło lub kąty co 45°.
+· Narzędziem tekstu kliknij w dowolnym miejscu i wpisz notatkę. Enter kończy, Shift+Enter dodaje nowy wiersz.
+
 ■ Linie, które zostają na stronie
-Linie są zakotwiczone w dokumencie i podążają za tekstem podczas przewijania strony. Ctrl+Z cofa, a przycisk kosza czyści wszystko.
-(Na witrynach, na których przewija się tylko wewnętrzny panel, linie mogą nie podążać za tekstem.)
+Linie podążają za tekstem podczas przewijania – zarówno całej strony, jak i panelu wewnątrz niej. Ctrl+Z cofa, a przycisk kosza czyści wszystko.
+(Na niektórych witrynach linie i notatki mogą nie podążać za tekstem.)
 
 ■ Tylko niezbędny dostęp
 Rozszerzenie działa tylko na karcie, na której klikniesz jego ikonę (activeTab). Nie prosi o dostęp do wszystkich witryn i nie pojawia się na żadnej stronie, dopóki go nie wywołasz.
@@ -1020,15 +1084,19 @@ Sortez un stylo ou un surligneur sur n'importe quelle page web d'un seul raccour
 
 ■ Prêt quand vous l'êtes
 · Appuyez sur Ctrl+Maj+X ou cliquez sur l'icône de la barre d'outils pour afficher la barre sur la page. Appuyez de nouveau pour la fermer.
-· 1 stylo, 2 surligneur, 3 gomme. Q, W, E et R changent la couleur.
+· 1 stylo, 2 surligneur, 3 gomme, 4 rectangle, 5 ellipse, 6 flèche, 7 texte. Q, W, E et R changent la couleur.
 
 ■ Des soulignements droits
 · Maintenez Maj, ou dessinez avec le bouton droit de la souris : même un trait tremblant devient une ligne droite.
 · Le surligneur ne cache jamais le texte : les mots restent lisibles sur les pages claires comme sombres.
 
+■ Cadres, cercles, flèches et notes
+· Faites glisser pour tracer un rectangle, une ellipse ou une flèche. Maintenez Maj ou le bouton droit pour un carré, un cercle ou des pas de 45°.
+· Avec l'outil texte, cliquez n'importe où et tapez une note. Entrée termine, Maj+Entrée va à la ligne.
+
 ■ Des lignes qui suivent la page
-Les lignes sont ancrées au document et suivent le texte quand vous faites défiler la page. Ctrl+Z annule, la corbeille efface tout.
-(Sur les sites où seul un panneau intérieur défile, les lignes peuvent ne pas suivre.)
+Les lignes suivent le texte quand vous faites défiler la page ou un panneau à l'intérieur. Ctrl+Z annule, la corbeille efface tout.
+(Sur certains sites, les lignes et les notes peuvent ne pas suivre.)
 
 ■ Seulement l'accès nécessaire
 Il n'agit que sur l'onglet où vous cliquez (activeTab). Il ne demande pas l'accès à tous les sites et n'est présent sur aucune page tant que vous ne l'appelez pas.
@@ -1046,15 +1114,19 @@ Vous pouvez modifier le raccourci dans chrome://extensions/shortcuts.
 
 ■ 바로 꺼내 쓰기
 · Ctrl+Shift+X 또는 툴바 아이콘을 누르면 페이지 위에 도구 막대가 뜹니다. 한 번 더 누르면 닫힙니다.
-· 1 펜, 2 형광펜, 3 지우개. Q·W·E·R 로 색을 바꿉니다.
+· 1 펜, 2 형광펜, 3 지우개, 4 사각형, 5 원, 6 화살표, 7 텍스트. Q·W·E·R 로 색을 바꿉니다.
 
 ■ 반듯한 밑줄
 · Shift 를 누른 채, 또는 마우스 오른쪽 버튼으로 그으면 손이 떨려도 반듯한 직선이 됩니다.
 · 형광펜은 글자를 가리지 않습니다. 밝은 페이지와 어두운 페이지 모두에서 글자가 비쳐 보입니다.
 
+■ 상자·원·화살표·메모
+· 끌어서 사각형·원·화살표를 그립니다. Shift 나 오른쪽 버튼을 누른 채 끌면 정사각형·정원·45° 단위 화살표가 됩니다.
+· 텍스트 도구로 아무 곳이나 누르고 메모를 씁니다. Enter 로 끝내고, Shift+Enter 로 줄을 바꿉니다.
+
 ■ 페이지와 함께 움직이는 선
-그은 선은 문서에 붙어 있어 페이지를 스크롤해도 글자를 따라갑니다. Ctrl+Z 로 되돌리고, 휴지통 버튼으로 모두 지웁니다.
-(페이지 안의 일부 영역만 따로 스크롤되는 사이트에서는 선이 따라가지 않을 수 있습니다.)
+그은 선은 페이지 전체든 페이지 안의 영역이든 스크롤하면 글자를 따라갑니다. Ctrl+Z 로 되돌리고, 휴지통 버튼으로 모두 지웁니다.
+(일부 사이트에서는 선이나 메모가 따라가지 않을 수 있습니다.)
 
 ■ 필요한 권한만
 누른 탭에만 들어갑니다(activeTab). 모든 사이트 접근 권한을 요구하지 않고, 평소에는 어떤 페이지에도 들어가 있지 않습니다.

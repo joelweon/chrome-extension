@@ -301,7 +301,7 @@
             "text": "올릴 파일: release/dusk-0.1.0.zip (Windows 탐색기에서 프로젝트 폴더 > release)"
           },
           {
-            "text": "스토어 등록정보 탭: 위쪽 언어 선택을 ko·en·ja·zh_CN·zh_TW·es·de·fr·pt_BR 아홉 언어로 바꿔 가며 상세 설명과 스크린샷(release/store/dusk/<언어>/)을 넣는다. 설명은 docs/STORE_LISTING.md 의 Dusk > 설명 절"
+            "text": "스토어 등록정보 탭: 위쪽 언어 선택을 18개 언어(영어 다음 대시보드 목록 순서, 튀르키예어는 \"터키어\")로 바꿔 가며 상세 설명과 스크린샷(release/store/dusk/<언어>/)을 넣는다. 설명은 docs/STORE_LISTING.md 의 Dusk > 설명 절"
           },
           {
             "text": "개인정보 보호 탭: STORE_LISTING.md 의 Dusk > 개인정보 보호 탭 절의 영어 문장을 넣는다. 개인정보처리방침 URL: https://github.com/joelweon/chrome-extension/blob/main/docs/privacy/dusk.md"
@@ -316,7 +316,7 @@
       },
       "reporter": "claude",
       "created": "2026-12-09T05:07:27.092Z",
-      "updated": "2026-12-09T06:17:13.992Z"
+      "updated": "2026-12-10T04:01:15.261Z"
     },
     {
       "key": "EXT-6",
@@ -327,7 +327,7 @@
       "points": 2,
       "epic": "E5",
       "assignee": "me",
-      "title": "Inkline 0.1.0 웹 스토어 제출",
+      "title": "Inkline 1.0.0 웹 스토어 제출",
       "desc": "개발자 대시보드에 Inkline 항목을 만들고 zip·등록 정보·개인정보 탭을 채워 심사에 보낸다. 칸마다 넣을 값은 `docs/STORE_LISTING.md` 의 Inkline 절에 있다.",
       "labels": [
         "store",
@@ -357,7 +357,7 @@
             "text": "올릴 파일: release/inkline-1.0.0.zip (Windows 탐색기에서 프로젝트 폴더 > release)"
           },
           {
-            "text": "스토어 등록정보 탭: 위쪽 언어 선택을 ko·en·ja·zh_CN·zh_TW·es·de·fr·pt_BR 아홉 언어로 바꿔 가며 상세 설명과 스크린샷(release/store/inkline/<언어>/)을 넣는다. 설명은 docs/STORE_LISTING.md 의 Inkline > 설명 절"
+            "text": "스토어 등록정보 탭: 위쪽 언어 선택을 18개 언어(영어 다음 대시보드 목록 순서, 튀르키예어는 \"터키어\")로 바꿔 가며 상세 설명과 스크린샷(release/store/inkline/<언어>/)을 넣는다. 설명은 docs/STORE_LISTING.md 의 Inkline > 설명 절"
           },
           {
             "text": "개인정보 보호 탭: STORE_LISTING.md 의 Inkline > 개인정보 보호 탭 절의 영어 문장을 넣는다. 개인정보처리방침 URL: https://github.com/joelweon/chrome-extension/blob/main/docs/privacy/inkline.md"
@@ -372,7 +372,10 @@
       },
       "reporter": "claude",
       "created": "2026-12-09T05:07:27.129Z",
-      "updated": "2026-12-09T07:57:23.120Z"
+      "updated": "2026-12-10T04:01:38.713Z",
+      "worklog": [
+        "W-26"
+      ]
     },
     {
       "key": "EXT-7",
@@ -423,18 +426,17 @@
       "epic": "E6",
       "assignee": "claude",
       "title": "Inkline: 새로고침 뒤 선 복원·굵기 조절",
-      "desc": "지금은 새로고침하면 선이 사라지고 굵기는 고정이다. 페이지별로 선을 저장해 다시 띄울 때 복원하고, 도구 막대에서 굵기를 고르게 한다.",
+      "desc": "지금은 새로고침하면 선이 사라진다. 페이지별로 선을 저장해 다시 띄울 때 복원한다. (굵기 조절은 EXT-30 에서 했다)",
       "labels": [
         "inkline"
       ],
       "criteria": [
         "E2E: 선을 긋고 새로고침한 뒤 다시 켜면 같은 선이 보인다",
-        "E2E: 굵기를 바꾸면 새 선의 stroke-width 가 바뀐다",
         "`npm test -w inkline` 통과"
       ],
       "reporter": "claude",
       "created": "2026-12-09T05:07:27.201Z",
-      "updated": "2026-12-09T05:07:27.201Z"
+      "updated": "2026-12-10T05:53:36.588Z"
     },
     {
       "key": "EXT-9",
@@ -1141,7 +1143,7 @@
       "key": "EXT-29",
       "type": "작업",
       "sprint": "S1",
-      "status": "진행 중",
+      "status": "완료",
       "priority": "보통",
       "points": 2,
       "epic": "E5",
@@ -1159,7 +1161,142 @@
       ],
       "reporter": "claude",
       "created": "2026-12-10T03:31:23.402Z",
-      "updated": "2026-12-10T03:45:43.853Z"
+      "updated": "2026-12-10T03:49:38.552Z",
+      "worklog": [
+        "W-25"
+      ],
+      "comments": [
+        {
+          "id": "mxh0qa8icf83",
+          "author": "claude",
+          "body": "원인: Inkline 스토어 설명이 펜·형광펜·지우개만 소개하고, 스크롤 안내가 영역 따라가기(EXT-25) 이전 기준이었다\n\n결과\n- 18개 언어 도구 줄에 1~7 도구 모두 나열\n- 새 절 \"상자·원·화살표·메모\": 끌어서 도형, Shift·오른쪽 버튼(정사각형·정원·45°), 누른 곳에 메모\n- 스크롤 절: 페이지든 안쪽 패널이든 글자를 따라간다, 일부 사이트는 예외로 고침\n- 도구 이름·Shift 안내는 언어별 `messages.json` 도구 설명과 같은 말\n- `docs/STORE_LISTING.md` (아직 커밋 전)\n\n효과\n- 스토어에서 도형·텍스트 도구를 보고 설치할 수 있다\n- Gmail·Notion 처럼 패널이 스크롤되는 사이트에서도 된다는 것이 설명과 맞는다\n\n테스트\n- 18개 언어 ■ 절·· 항목·도구 줄 개수를 영어와 비교 → 모두 6·6·1, 불일치 0\n- `git diff --stat` → Inkline 절만 바뀜, 가장 긴 언어 1,585자 (한도 16,000자)\n\n남은 일\n- 새 문구 원어민 검수: EXT-19\n- 커밋은 사용자 확인 뒤",
+          "created": "2026-12-10T03:49:38.514Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-30",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 5,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 색 드롭다운(검정·흰색·색 고르기)과 크기 조절",
+      "desc": "도구 막대의 색 버튼 4개를 드롭다운 하나로 바꾸고, 선·글 크기를 고를 수 있게 한다.\n\n**하는 것**\n- 색 드롭다운: 기본색에 검정·흰색 포함, 줄마다 단축키(Q~T) 표시, 맨 아래 색 고르기(picker)\n- 고른 사용자 색은 기억하고 목록에서 다시 고를 수 있다\n- 크기 드롭다운: 펜·도형, 형광펜, 글, 지우개를 각각 여러 단계로. `[` `]` 키로 한 단계씩\n- 흰 글자처럼 바탕과 비슷한 색의 글은 테두리를 반대 색으로 둘러 읽히게\n\n**범위 밖**\n- 새로고침 뒤 선 복원 (EXT-8 에 남김)",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "`npm test -w inkline` 통과",
+        "`npm run typecheck -w inkline` 오류 없음",
+        "E2E: 드롭다운에서 고른 색·흰색·사용자 색으로 선이 그려진다",
+        "E2E: 크기를 바꾸면 새 선의 stroke-width·글 font-size 가 바뀐다",
+        "`npm run e2e -w inkline` 전체 통과"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-10T04:02:45.198Z",
+      "updated": "2026-12-10T05:53:55.078Z",
+      "comments": [
+        {
+          "id": "mxh55pd2cfb1",
+          "author": "claude",
+          "body": "원인: 색 버튼 4개를 드롭다운으로 바꾸고 검정·흰색과 색 고르기를 넣고, 크기도 고를 수 있게 해 달라는 요청\n\n결과\n- 색 드롭다운: 기본색 5개(펜 빨강·파랑·초록·검정·흰색, 형광펜에 주황 추가), 줄 끝에 키 Q~T\n- 목록 맨 아래 `다른 색 고르기…`(브라우저 색 선택 창). 고른 색은 `내 색` 줄로 남고 새로고침 뒤에도 기억\n- 크기 드롭다운: 펜·도형 / 형광펜 / 글 / 지우개 각각 6단계, `[` `]` 키로 한 단계씩. 처음 값은 예전 고정값\n- 검정은 어두운 페이지에서도 검정 (흰색이 따로 생겨 바꾸지 않는다)\n- 글 테두리: 글자 색이 바탕과 비슷하면(흰 글자) 반대 색으로 두른다\n- 형광펜 고른 색은 어두운 페이지에서 색조를 두고 어둡게 눌러 글자를 가리지 않는다\n- 작업은 워크트리 `inkline-color-size` 브랜치 (커밋 전)\n\n효과\n- 막대가 짧아지고 색이 늘어도 자리를 차지하지 않는다\n- 발표·큰 제목·촘촘한 표 등 상황에 맞게 굵기와 글자 크기를 고른다\n\n테스트\n- `npm run typecheck -w inkline` → 오류 없음\n- `npm test -w inkline` → 175 passed\n- `npm run e2e -w inkline` → 148/148 passed (색 목록·고른 색·크기 판정 추가)\n\n남은 일\n- 실제 Chrome 에서 색 선택 창 열어 보기 (headless 는 창을 띄우지 못해 값 넣기로 판정)\n- 커밋·main 합치기는 사용자 확인 뒤",
+          "created": "2026-12-10T05:53:36.422Z"
+        }
+      ],
+      "worklog": [
+        "W-27"
+      ]
+    },
+    {
+      "key": "EXT-31",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "보통",
+      "points": 1,
+      "assignee": "me",
+      "title": "[Inkline] 클릭했을때 박스와 옮겼을때 반영 안됨",
+      "desc": "## 증상\n키보드를 누르거나 마우스 클릭시 포커싱이 같이 안따라가는 이슈\n\n## 재현 방법\n1. 마우스클릭 or 키보드 입력\n\n## 기대 동작\n포커싱이 같이 따라간다.\n\n## 환경\n크롬",
+      "descBy": "me",
+      "reporter": "me",
+      "created": "2026-12-10T04:57:11.088Z",
+      "updated": "2026-12-10T04:58:14.742Z",
+      "epic": "E4",
+      "labels": [
+        "inkline",
+        "bug"
+      ]
+    },
+    {
+      "key": "EXT-32",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 1,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 글 둘레 테두리를 얇고 반투명하게",
+      "desc": "페이지에 남긴 글 둘레의 바탕색 테두리(halo)가 테두리처럼 눈에 띈다. 겹쳐 써도 읽히는 효과는 두고 덜 보이게 한다.\n\n**고칠 방향**\n- 굵기를 글자 크기의 1/5 → 1/8 로\n- 테두리를 반투명하게 (남긴 글과 입력란 모두)",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "`npm test -w inkline` 통과 (textMetrics 기대값 갱신)",
+        "`npm run typecheck -w inkline` 통과",
+        "`npm run e2e -w inkline` 통과"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-10T06:06:22.918Z",
+      "updated": "2026-12-10T06:08:39.077Z",
+      "worklog": [
+        "W-28"
+      ],
+      "comments": [
+        {
+          "id": "mxh5p1tk936f",
+          "author": "claude",
+          "body": "원인: 글 둘레의 바탕색 테두리가 테두리처럼 눈에 띄었다\n\n결과\n- 테두리 굵기 1/5 → 1/8 (20px 글자면 4px → 2.5px, 최소 1.5px)\n- 테두리를 불투명도 0.6 으로 칠한다 (남긴 글·입력란 모두)\n- `inkline/src/ink/palette.ts` 굵기·`HALO_OPACITY`, `content/layer.ts`·`content/toolbar.ts` 반영\n\n효과\n- 글이 테두리 친 것처럼 보이지 않고, 본문 위에 겹쳐 써도 여전히 읽힌다\n\n테스트\n- `npm test -w inkline` → 175 passed\n- `npm run typecheck -w inkline` → 오류 없음\n- `npm run e2e -w inkline` → 148/148 passed\n\n남은 일\n- 브랜치 `inkline-text-halo` 커밋·머지 (사용자 요청 시)\n- 회색 바탕·흰 글자에서 실제로 덜 보이는지 사용자 확인",
+          "created": "2026-12-10T06:08:39.032Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-33",
+      "type": "버그",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 1,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 글 둘레 테두리 없애기",
+      "desc": "밝은 페이지 안의 어두운 영역(이미지·배너)에 쓴 글에 회색 테두리가 띠처럼 드러난다.\n\n**왜**\n- 테두리 색을 쓴 자리의 바탕이 아니라 페이지 전체 밝기로 정한다\n- 한 줄이 검은 곳과 흰 곳에 걸치면 어떤 색으로도 맞출 수 없다\n\n**고칠 방향**\n- 남긴 글과 입력란 모두 테두리를 두르지 않는다 (EXT-32 를 되돌림)",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "`npm test -w inkline` 통과",
+        "`npm run typecheck -w inkline` 통과",
+        "`npm run e2e -w inkline` 통과 (남긴 글에 `stroke` 없음)"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-10T06:17:56.874Z",
+      "updated": "2026-12-10T06:17:57.079Z",
+      "worklog": [
+        "W-29"
+      ],
+      "comments": [
+        {
+          "id": "mxh610do88bc",
+          "author": "claude",
+          "body": "원인: 밝은 페이지 안의 검은 영역에 쓴 글에 회색 테두리가 띠처럼 드러났다\n\n결과\n- 남긴 글과 입력란 모두 글자 둘레 테두리를 두르지 않는다\n- 테두리 색·굵기 계산과 그 테스트를 지웠다 (`inkline/src/ink/palette.ts`)\n- E2E 는 흰 글자·빨간 글자에 `stroke` 가 없는지 판정\n- `docs/ARCHITECTURE.md` 선 층 설명 고침\n\n효과\n- 어떤 바탕 위에 써도 글자만 깔끔하게 보인다\n\n테스트\n- `npm test -w inkline` → 173 passed\n- `npm run typecheck -w inkline` → 오류 없음\n- `npm run e2e -w inkline` → 148/148 passed\n\n남은 일\n- 브랜치 `inkline-text-no-halo` 커밋·머지 (사용자 요청 시)",
+          "created": "2026-12-10T06:17:57.036Z"
+        }
+      ]
     }
   ]
 }
