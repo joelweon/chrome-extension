@@ -1,5 +1,6 @@
 // 그린 선을 담는 SVG 층. 문서 원점(0,0)에 붙은 0x0 요소 안에 overflow: visible SVG 를 두어
 // 선이 페이지 좌표에 고정되고(스크롤을 따라감) 페이지의 스크롤 크기는 늘리지 않는다.
+// 따로 스크롤되는 영역(본문 상자·iframe)에 붙은 선은 그 안에 영역마다 둔 상자(createView)에 담는다 (anchor.ts).
 // 형광펜 층과 펜 층을 나눈다: 형광펜은 층 전체를 페이지와 곱하기(multiply)로 섞어 글자가 비치고,
 // 펜은 섞지 않아 선명하다. 펜이 항상 형광펜 위에 온다.
 // shadow root 는 닫아 둔다: 페이지 스크립트나 다크 모드 확장(Dusk 등)이 선 색(stroke)을 다시 바꾸지 못하게.
@@ -135,6 +136,16 @@ export class InkLayer {
   /** 되돌리기로 다시 보이게 */
   restore(tool: InkTool, el: SVGElement): void {
     this.groups[tool].append(el);
+  }
+
+  /** 따로 스크롤되는 영역 하나에 붙은 선을 담는 상자. 영역의 보이는 크기로 잘라 보인다 (anchor.ts 가 옮긴다) */
+  createView(tool: InkTool): { box: SVGSVGElement; group: SVGGElement } {
+    const box = document.createElementNS(SVG_NS, 'svg');
+    box.style.cssText = 'overflow:hidden';
+    const group = document.createElementNS(SVG_NS, 'g');
+    box.append(group);
+    this.groups[tool].append(box);
+    return { box, group };
   }
 
   /** host 를 떼면 최상위 층에서도 내려간다 */

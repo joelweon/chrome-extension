@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>웹 컴포넌트(열린 shadow root) 안의 스크롤 상자</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; color: #1f2328; font: 18px/1.7 "Noto Sans CJK KR", "Noto Sans KR", sans-serif; }
+    x-app { display: flex; height: 100%; }
+    p { margin: 0 0 24px; }
+  </style>
+</head>
+<body>
+  <!-- 왼쪽: shadow root 안의 글을 shadow root 안의 상자가 스크롤. 오른쪽: 문서의 글(slot 으로 꽂힘)을 shadow root 안의 상자가 스크롤 -->
+  <x-app><div id="slotted"></div></x-app>
+  <script>
+    const para = (s) => Array.from({ length: 60 }, (_, i) => `<p>${s} ${i + 1}번째 문단.</p>`).join('');
+    document.getElementById('slotted').innerHTML = para('slot 으로 꽂힌');
+    const root = document.querySelector('x-app').attachShadow({ mode: 'open' });
+    root.innerHTML = `<style>.pane { flex: 1; overflow: auto; padding: 0 30px; }</style>
+      <div class="pane" id="inner">${para('shadow root 안의')}</div>
+      <div class="pane" id="outer"><slot></slot></div>`;
+  </script>
+</body>
+</html>
