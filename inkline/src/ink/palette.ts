@@ -40,8 +40,11 @@ export const TEXT_FONT = {
   weight: 600,
   family: 'system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif',
 };
-/** 글자 크기에 따른 줄 높이와 둘레 테두리 굵기 (20px 이면 25px, 4px). 테두리는 바탕색으로 둘러 페이지 글자 위에 써도 읽힌다 */
-export const textMetrics = (size: number) => ({ size, line: Math.round(size * 1.25), halo: Math.max(2, Math.round(size / 5)) });
+/** 글자 크기에 따른 줄 높이와 둘레 테두리 굵기 (20px 이면 25px, 2.5px). 테두리는 바탕색으로 둘러 페이지 글자 위에 써도 읽힌다.
+ *  굵으면 테두리처럼 보여서 얇게(1/8) 두고 반투명(HALO_OPACITY)으로 칠한다 */
+export const textMetrics = (size: number) => ({ size, line: Math.round(size * 1.25), halo: Math.max(1.5, size / 8) });
+/** 글자 둘레 테두리 불투명도 */
+export const HALO_OPACITY = 0.6;
 
 const LIGHT_PAPER = '#ffffff';
 const DARK_PAPER = '#1f2328';
