@@ -63,7 +63,10 @@
     "message": "緑"
   },
   "colorInk": {
-    "message": "黒 (暗いページでは白)"
+    "message": "黒"
+  },
+  "colorWhite": {
+    "message": "白"
   },
   "colorYellow": {
     "message": "黄"
@@ -77,10 +80,25 @@
   "colorSky": {
     "message": "水色"
   },
+  "colorOrange": {
+    "message": "オレンジ"
+  },
+  "colorCustom": {
+    "message": "カスタム"
+  },
+  "pickColor": {
+    "message": "色を選ぶ…"
+  },
+  "colorMenu": {
+    "message": "$1 $2 · 色の一覧 (Q〜T)"
+  },
+  "sizeMenu": {
+    "message": "サイズ · [ 小さく · ] 大きく"
+  },
   "noShortcut": {
     "message": "ショートカットなし: chrome://extensions/shortcuts で設定"
   },
   "drawKeys": {
-    "message": "ツール切り替え 1〜7 · 色の変更 Q〜R"
+    "message": "ツール切り替え 1〜7 · 色の変更 Q〜T · サイズ [ ]"
   }
 }

@@ -63,7 +63,10 @@
     "message": "Зелёный"
   },
   "colorInk": {
-    "message": "Чёрный (белый на тёмных страницах)"
+    "message": "Чёрный"
+  },
+  "colorWhite": {
+    "message": "Белый"
   },
   "colorYellow": {
     "message": "Жёлтый"
@@ -77,10 +80,25 @@
   "colorSky": {
     "message": "Голубой"
   },
+  "colorOrange": {
+    "message": "Оранжевый"
+  },
+  "colorCustom": {
+    "message": "Свой цвет"
+  },
+  "pickColor": {
+    "message": "Выбрать цвет…"
+  },
+  "colorMenu": {
+    "message": "$1: $2 · Цвета (Q–T)"
+  },
+  "sizeMenu": {
+    "message": "Размер · [ меньше · ] больше"
+  },
   "noShortcut": {
     "message": "Быстрая клавиша не назначена: задайте её в chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Сменить инструмент 1–7 · Сменить цвет Q–R"
+    "message": "Сменить инструмент 1–7 · Сменить цвет Q–T · Размер [ ]"
   }
 }

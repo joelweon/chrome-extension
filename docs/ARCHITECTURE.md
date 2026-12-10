@@ -61,7 +61,7 @@ flowchart LR
 | 선 층 | `inkline/src/content/layer.ts` | 문서 원점의 0x0 요소 안 `overflow: visible` SVG. 형광펜 층(밝으면 밝은 색 multiply, 어두우면 짙은 색 lighten: 밝은 글자는 그대로)과 펜 층(선·도형·글, 글은 바탕색 테두리를 두른 `<text>`). shadow 안 `div[popover]` 로 최상위 층(top layer)에 올려 모달·전체 화면 위에도 보이고 `<html>` 의 filter 를 받지 않는다 | SVG, 닫힌 shadow root, popover |
 | 영역에 붙이기 | `inkline/src/content/anchor.ts` | 다 그은 선이 따로 스크롤되는 영역(본문 상자·body·열린 shadow root 안·같은 출처 iframe 문서) 안에 통째로 들어 있으면 그 영역에 붙인다. 선 층 안에 영역마다 보이는 상자 크기로 잘라 보이는 SVG 를 두고 영역 스크롤을 따라 옮긴다. 영역은 WeakRef, 붙은 선이 보일 때만 scroll·resize 를 듣는다 | SVG, WeakRef, requestAnimationFrame |
 | 휠 넘기기 | `inkline/src/content/scroll.ts`, 공용 `inkline/src/content/dom.ts` | 입력 판이 가로막은 휠을 그 아래 스크롤 상자(같은 영역들)로 대신 굴린다. 없으면 기본 동작(문서 스크롤) | `elementsFromPoint`, `scrollBy` |
-| 도구 막대 | `inkline/src/content/toolbar.ts` | 펜·형광펜·지우개, 도형(사각형·원·화살표)·텍스트, 색 4개, 글 입력란(쓰는 동안 키는 window capture 에서 멈춰 도구 키·페이지 단축키로 가지 않는다), 되돌리기·모두 지우기·닫기, 손잡이로 옮기기, 화면 전체 입력 판 | constructable stylesheet, innerHTML 없음 |
+| 도구 막대 | `inkline/src/content/toolbar.ts` | 펜·형광펜·지우개, 도형(사각형·원·화살표)·텍스트, 색 드롭다운(기본색 5개 Q~T·고른 색·색 고르기 input type=color), 크기 드롭다운(펜·도형/형광펜/글/지우개 6단계, [ ] 키), 글 입력란(쓰는 동안 키는 window capture 에서 멈춰 도구 키·페이지 단축키로 가지 않는다), 되돌리기·모두 지우기·닫기, 손잡이로 옮기기, 화면 전체 입력 판 | constructable stylesheet, innerHTML 없음 |
 | 페이지 밝기 | `inkline/src/content/page.ts`, `inkline/src/ink/color.ts` | 화면 세 지점 배경색 다수결로 어두운 페이지 판단 (Dusk 가 켜진 페이지 포함) | `elementFromPoint` |
 | 선 계산 | `inkline/src/ink/geometry.ts`, `inkline/src/ink/shapes.ts` | 점 거르기, 중점 2차 베지어, Shift 직선(±8° 수평·수직), 지우개 선분 거리 판정. 도형 path 와 테두리 꺾은선(지우개 판정), Shift 정사각형·정원·45° 화살표, 글 상자 지우개 판정 | 순수 함수, Vitest |
 

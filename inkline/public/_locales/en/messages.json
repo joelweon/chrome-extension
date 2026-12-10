@@ -63,7 +63,10 @@
     "message": "Green"
   },
   "colorInk": {
-    "message": "Black (white on dark pages)"
+    "message": "Black"
+  },
+  "colorWhite": {
+    "message": "White"
   },
   "colorYellow": {
     "message": "Yellow"
@@ -77,10 +80,25 @@
   "colorSky": {
     "message": "Sky blue"
   },
+  "colorOrange": {
+    "message": "Orange"
+  },
+  "colorCustom": {
+    "message": "Custom"
+  },
+  "pickColor": {
+    "message": "Pick a color…"
+  },
+  "colorMenu": {
+    "message": "$1: $2 · Colors (Q–T)"
+  },
+  "sizeMenu": {
+    "message": "Size · [ smaller · ] larger"
+  },
   "noShortcut": {
     "message": "No shortcut: set one at chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Switch tool 1–7 · Change color Q–R"
+    "message": "Switch tool 1–7 · Change color Q–T · Size [ ]"
   }
 }

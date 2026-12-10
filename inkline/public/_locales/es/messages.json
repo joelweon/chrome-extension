@@ -63,7 +63,10 @@
     "message": "Verde"
   },
   "colorInk": {
-    "message": "Negro (blanco en páginas oscuras)"
+    "message": "Negro"
+  },
+  "colorWhite": {
+    "message": "Blanco"
   },
   "colorYellow": {
     "message": "Amarillo"
@@ -77,10 +80,25 @@
   "colorSky": {
     "message": "Celeste"
   },
+  "colorOrange": {
+    "message": "Naranja"
+  },
+  "colorCustom": {
+    "message": "Personalizado"
+  },
+  "pickColor": {
+    "message": "Elegir color…"
+  },
+  "colorMenu": {
+    "message": "$1: $2 · Colores (Q–T)"
+  },
+  "sizeMenu": {
+    "message": "Tamaño · [ menor · ] mayor"
+  },
   "noShortcut": {
     "message": "Sin atajo: configúralo en chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Cambiar herramienta 1–7 · Cambiar color Q–R"
+    "message": "Cambiar herramienta 1–7 · Cambiar color Q–T · Tamaño [ ]"
   }
 }

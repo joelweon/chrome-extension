@@ -1,10 +1,29 @@
 // 그리기 모드 화면: 페이지 전체를 덮어 포인터를 받는 투명 판(surface)과 도구 막대, 글 입력란.
+// 막대의 색·크기는 드롭다운: 버튼을 누르면 목록이 막대 아래(막대가 화면 아래쪽이면 위)에 열린다.
+// 색 목록 맨 아래는 색 고르기(input type=color, 브라우저의 색 선택 창)다.
 // 닫힌 shadow DOM 안에 두어 페이지 CSS·스크립트, 다른 확장의 색 바꾸기와 섞이지 않는다. DOM 은 문자열(innerHTML) 없이 만든다
 // (Trusted Types 를 쓰는 페이지에서도 동작).
 // 켜 있는 동안 판과 막대는 최상위 층(top layer)에 올린다: 모달 <dialog>·전체 화면 요소 위에서도 보이고 눌린다.
 // 보통은 popover 로 올리고, 페이지의 모달 대화상자가 열려 있어 막혔으면(모달 밖은 inert) 감싼 <dialog> 를 모달로 띄워
 // 그 위로 간다. popover 를 <dialog> 에 바로 달지 않는 까닭: dialog 는 popover 로 열어도 초점을 가져가 페이지 입력란의 초점을 뺏는다.
-import { ERASER_RADIUS, PALETTE, TEXT, TOOLS, WIDTH, colorOf, haloOf, isShape, swatchOf, type InkTool, type Tool } from '../ink/palette';
+import {
+  PALETTE,
+  SIZES,
+  TEXT_FONT,
+  TOOLS,
+  colorOf,
+  customSwatch,
+  haloOf,
+  isShape,
+  sizeKindOf,
+  sizeOf,
+  swatchOf,
+  textMetrics,
+  type InkTool,
+  type SizeKind,
+  type Swatch,
+  type Tool,
+} from '../ink/palette';
 import { setHostStyle } from './layer';
 import { t, type MessageKey } from '../shared/i18n';
 
@@ -12,6 +31,10 @@ export interface ToolbarState {
   tool: Tool;
   inkTool: InkTool;
   colorId: string;
+  /** 지금 색 묶음에서 색 고르기로 고른 색 (없으면 null) */
+  custom: string | null;
+  /** 크기 묶음마다 고른 단계 */
+  sizes: Record<SizeKind, number>;
   dark: boolean;
   canUndo: boolean;
   hasInk: boolean;
@@ -20,14 +43,25 @@ export interface ToolbarState {
 export interface ToolbarHandlers {
   tool(t: Tool): void;
   color(tool: InkTool, id: string): void;
+  /** 색 고르기로 고른 색 (#rrggbb) */
+  pick(tool: InkTool, hex: string): void;
+  size(kind: SizeKind, step: number): void;
   undo(): void;
   clear(): void;
   close(): void;
 }
 
+interface Drop {
+  wrap: HTMLDivElement;
+  button: HTMLButtonElement;
+  menu: HTMLDivElement;
+  /** 버튼 안 얼굴 (지금 색 점, 지금 크기 견본) */
+  face: HTMLSpanElement;
+}
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
-/** 색 버튼 순서대로의 키 (app.ts KEY_COLORS 와 같다) */
-const SWATCH_KEYS = ['Q', 'W', 'E', 'R'];
+/** 기본색 순서대로의 키 (app.ts KEY_COLORS 와 같다) */
+const SWATCH_KEYS = ['Q', 'W', 'E', 'R', 'T'];
 const TOOL_TITLES: Record<Tool, MessageKey> = {
   pen: 'toolPen',
   highlighter: 'toolHighlighter',
@@ -55,13 +89,14 @@ const ICONS = {
   undo: 'M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
   clear: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   close: 'M6 6l12 12M18 6L6 18',
+  chevron: 'M7 10l5 5 5-5',
 };
 
-function icon(d: string): SVGSVGElement {
+function icon(d: string, size = 18): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('width', '18');
-  svg.setAttribute('height', '18');
+  svg.setAttribute('width', String(size));
+  svg.setAttribute('height', String(size));
   svg.setAttribute('aria-hidden', 'true');
   const path = document.createElementNS(SVG_NS, 'path');
   path.setAttribute('d', d);
@@ -80,20 +115,24 @@ function button(name: string, title: string, iconPath: string, onClick: () => vo
   return b;
 }
 
+const currentSwatch = (s: ToolbarState): Swatch => swatchOf(s.inkTool, s.colorId, s.custom);
+
 /** 커서: 펜·형광펜은 실제 굵기와 색의 점, 도형은 그 색의 십자, 글은 I 자, 지우개는 지우는 범위의 원 */
 function cursorFor(state: ToolbarState): string {
   const enc = (svg: string, half: number) =>
     `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${half} ${half}, crosshair`;
+  const kind = sizeKindOf(state.tool);
+  const size = sizeOf(kind, state.sizes[kind]);
   if (state.tool === 'eraser') {
-    const s = ERASER_RADIUS * 2 + 4;
+    const s = size * 2 + 4;
     const c = s / 2;
     return enc(
-      `<svg xmlns="${SVG_NS}" width="${s}" height="${s}"><circle cx="${c}" cy="${c}" r="${ERASER_RADIUS}" fill="rgba(255,255,255,.5)" stroke="#555" stroke-width="1.5"/></svg>`,
+      `<svg xmlns="${SVG_NS}" width="${s}" height="${s}"><circle cx="${c}" cy="${c}" r="${size}" fill="rgba(255,255,255,.5)" stroke="#555" stroke-width="1.5"/></svg>`,
       c,
     );
   }
   if (state.tool === 'text') return 'text';
-  const color = colorOf(swatchOf(state.inkTool, state.colorId), state.dark);
+  const color = colorOf(currentSwatch(state), state.dark);
   if (isShape(state.tool)) {
     // 가운데를 비운 십자: 누를 곳이 가려지지 않는다. 흰 테두리로 어느 바탕에서나 보인다
     const lines = 'M11 2v6M11 14v6M2 11h6M14 11h6';
@@ -102,7 +141,7 @@ function cursorFor(state: ToolbarState): string {
       11,
     );
   }
-  const r = Math.max(WIDTH[state.tool] / 2, 3);
+  const r = Math.max(size / 2, 3);
   const s = Math.ceil(r * 2 + 4);
   const c = s / 2;
   const fillOpacity = state.tool === 'highlighter' ? 0.55 : 1;
@@ -110,6 +149,38 @@ function cursorFor(state: ToolbarState): string {
     `<svg xmlns="${SVG_NS}" width="${s}" height="${s}"><circle cx="${c}" cy="${c}" r="${r}" fill="${color}" fill-opacity="${fillOpacity}" stroke="#fff" stroke-width="1"/></svg>`,
     c,
   );
+}
+
+/** 크기 목록 한 줄의 견본. 펜은 실제 굵기, 나머지는 단계만큼 커진다 (형광펜·큰 글은 줄에 다 들어가지 않는다) */
+function sizePreview(kind: SizeKind, step: number, value: number): Element {
+  if (kind === 'text') return icon(ICONS.text, 10 + step * 2.8);
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('width', '44');
+  svg.setAttribute('height', '24');
+  const el = document.createElementNS(SVG_NS, kind === 'eraser' ? 'circle' : 'line');
+  if (kind === 'eraser') {
+    el.setAttribute('cx', '22');
+    el.setAttribute('cy', '12');
+    el.setAttribute('r', String(3 + step * 1.8));
+    el.setAttribute('stroke-width', '1.5');
+  } else {
+    for (const [k, v] of Object.entries({ x1: 8, y1: 12, x2: 36, y2: 12 })) el.setAttribute(k, String(v));
+    el.setAttribute('stroke-width', String(kind === 'pen' ? value : 4 + step * 3.6));
+    (el as SVGElement).style.stroke = 'var(--c)';
+    if (kind === 'highlighter') el.setAttribute('stroke-opacity', '.55');
+  }
+  svg.append(el);
+  return svg;
+}
+
+/** 크기 버튼 얼굴: 글은 단계만큼 큰 T, 지우개는 원, 나머지는 색 점 */
+function sizeFace(kind: SizeKind, step: number): Element {
+  if (kind === 'text') return icon(ICONS.text, 10 + step * 1.6);
+  const dot = document.createElement('span');
+  dot.className = kind === 'eraser' ? 'dot ring' : 'dot';
+  const d = 4 + step * 2.4;
+  dot.style.width = dot.style.height = `${d}px`;
+  return dot;
 }
 
 const CSS = `
@@ -149,22 +220,55 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .grip svg { stroke-width: 2.6; }
 .grip:active { cursor: grabbing; }
 .sep { width: 1px; height: 20px; margin: 0 4px; background: rgba(128,128,128,.3); }
-.swatch span {
-  width: 16px; height: 16px; border-radius: 50%; background: var(--c);
+.dot {
+  flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--c);
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.18);
 }
-.swatch[aria-pressed="true"] { background: none; }
-.swatch[aria-pressed="true"] span { outline: 2px solid currentColor; outline-offset: 2px; }
-.dark .swatch[aria-pressed="true"] span { outline-color: #e6e6e6; }
-.swatches.dim { opacity: .5; }
+.dark .dot { box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+.dot.ring { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
+.rainbow { background: conic-gradient(#f44, #fc3, #4c6, #3cf, #46f, #c4f, #f44); }
+/* 드롭다운: 버튼(얼굴 + 꺾쇠)과 그 아래 목록 */
+.drop { position: relative; display: flex; }
+.drop > button { width: 42px; display: flex; justify-content: center; gap: 3px; }
+.drop > button[aria-expanded="true"] { background: rgba(128,128,128,.16); }
+.drop > button .chev { flex: none; opacity: .6; stroke-width: 2.4; }
+.drop.dim > button { opacity: .5; }
+.menu {
+  position: absolute; top: calc(100% + 8px); left: 0; min-width: 172px; z-index: 1;
+  display: flex; flex-direction: column; gap: 1px; padding: 4px; border-radius: 10px;
+  background: #ffffff; color: #1f2328; font-size: 13px; line-height: 1.2;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.08);
+}
+.dark .menu { background: #26282c; color: #e6e6e6; box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.12); }
+.menu[hidden] { display: none; }
+.menu.up { top: auto; bottom: calc(100% + 8px); }
+.menu.end { left: auto; right: 0; }
+.menu .item { width: auto; height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+.menu .item[aria-checked="true"] { background: rgba(47,111,235,.16); }
+.dark .menu .item[aria-checked="true"] { background: rgba(106,161,255,.2); }
+.menu .name { flex: 1; white-space: nowrap; }
+.menu .size .name { text-align: right; font-variant-numeric: tabular-nums; opacity: .8; }
+.menu .size svg { flex: none; }
+.menu kbd {
+  font: inherit; font-size: 11px; min-width: 12px; padding: 2px 4px; border-radius: 4px; text-align: center;
+  background: rgba(128,128,128,.16); opacity: .85;
+}
+.menu hr { all: unset; display: block; height: 1px; margin: 3px 2px; background: rgba(128,128,128,.3); }
+.menu .hint { padding: 5px 8px 4px; font-size: 11px; opacity: .65; white-space: nowrap; }
+/* 색 고르기: 투명한 input 이 줄 전체를 덮는다 (누르면 브라우저의 색 선택 창) */
+.pick { position: relative; cursor: pointer; border-radius: 8px; }
+.pick:hover { background: rgba(128,128,128,.16); }
+.pick input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer;
+}
 /* 글 입력란: 쓴 만큼 늘어난다 (fit). 남길 글과 같은 글꼴·색, 둘레는 바탕색 그림자 */
 .editor {
   position: fixed; box-sizing: border-box; margin: 0; border: 0; border-radius: 4px;
   padding: ${EDITOR_PAD.y}px ${EDITOR_PAD.x}px; resize: none; overflow: hidden; white-space: pre;
   pointer-events: auto; background: transparent; color: var(--c); caret-color: var(--c);
   outline: 1.5px dashed var(--c); outline-offset: 1px;
-  font: ${TEXT.weight} ${TEXT.size}px/${TEXT.line}px ${TEXT.font};
-  text-shadow: 0 0 2px var(--h), 0 0 2px var(--h), 0 0 2px var(--h);
+  font: ${TEXT_FONT.weight} var(--fs)/var(--lh) ${TEXT_FONT.family};
+  text-shadow: 0 0 var(--hb) var(--h), 0 0 var(--hb) var(--h), 0 0 var(--hb) var(--h);
 }
 `;
 
@@ -177,12 +281,26 @@ export class Toolbar {
   private readonly modal: HTMLDialogElement;
   private readonly bar: HTMLDivElement;
   private readonly toolButtons = new Map<Tool, HTMLButtonElement>();
-  private readonly swatchBox: HTMLDivElement;
+  private readonly colorDrop: Drop;
+  private readonly sizeDrop: Drop;
+  /** 색 목록의 기본색·고른 색 줄과 그 색 */
+  private readonly colorItems = new Map<HTMLButtonElement, Swatch>();
+  /** 색 목록을 만든 묶음·고른 색 (바뀌면 다시 만든다) */
+  private colorsFor = '';
+  /** 색 목록 맨 아래 색 고르기 (input type=color) */
+  private readonly picker: HTMLInputElement;
+  private readonly pickRow: HTMLLabelElement;
+  private sizesFor: SizeKind | null = null;
+  private faceFor = '';
   private readonly undoButton: HTMLButtonElement;
   private readonly clearButton: HTMLButtonElement;
-  private swatchTool: InkTool | null = null;
+  /** 마지막으로 그린 상태 (목록을 누를 때 지금 묶음을 안다) */
+  private state: ToolbarState | null = null;
   /** 글 입력란. 쓰는 동안만 보인다 */
   private readonly editor: HTMLTextAreaElement;
+  /** 입력란 첫 줄 왼쪽 가운데의 화면 좌표 (글자 크기가 바뀌면 이 점에 맞춰 다시 놓는다) */
+  private editorAt = { x: 0, y: 0 };
+  private textLine = textMetrics(sizeOf('text', 0)).line;
 
   constructor(private readonly on: ToolbarHandlers) {
     this.host = document.createElement('inkline-ui');
@@ -219,18 +337,44 @@ export class Toolbar {
     for (const tool of TOOLS) this.toolButtons.set(tool, button(tool, t(TOOL_TITLES[tool]), ICONS[tool], () => on.tool(tool)));
     const toolGroup = (marks: boolean) => TOOLS.filter((x) => isMarkTool(x) === marks).map((x) => this.toolButtons.get(x)!);
 
-    this.swatchBox = document.createElement('div');
-    this.swatchBox.className = 'swatches';
-    this.swatchBox.style.display = 'flex';
+    this.colorDrop = this.makeDrop('color', Object.assign(document.createElement('span'), { className: 'dot' }));
+    this.sizeDrop = this.makeDrop('size');
+    this.picker = document.createElement('input');
+    this.picker.type = 'color';
+    this.picker.setAttribute('aria-label', t('pickColor'));
+    // 색 선택 창을 닫을 때(고른 값이 바뀌었으면) 한 번. 끄는 동안 input 마다 저장하지 않는다
+    this.picker.addEventListener('change', () => {
+      if (this.state) on.pick(this.state.inkTool, this.picker.value.toLowerCase());
+      this.closeMenus();
+      if (!this.editor.hidden) this.editor.focus({ preventScroll: true }); // 색 선택 창이 가져간 초점을 입력란으로
+    });
+    this.pickRow = document.createElement('label');
+    this.pickRow.className = 'item pick';
+    this.pickRow.dataset.action = 'pick';
+    this.pickRow.append(
+      Object.assign(document.createElement('span'), { className: 'dot rainbow' }),
+      Object.assign(document.createElement('span'), { className: 'name', textContent: t('pickColor') }),
+      this.picker,
+    );
 
     this.undoButton = button('undo', t('undo'), ICONS.undo, () => on.undo());
     this.clearButton = button('clear', t('clearAll'), ICONS.clear, () => on.clear());
     const close = button('close', t('close'), ICONS.close, () => on.close());
 
     const sep = () => Object.assign(document.createElement('div'), { className: 'sep' });
-    this.bar.append(grip, ...toolGroup(true), sep(), ...toolGroup(false), sep(), this.swatchBox, sep(), this.undoButton, this.clearButton, sep(), close);
-    // 막대를 눌러도 초점을 가져가지 않는다: 쓰는 중에 색을 바꿔도 입력란에 계속 쓴다
-    this.bar.addEventListener('mousedown', (e) => e.preventDefault());
+    this.bar.append(
+      grip, ...toolGroup(true), sep(), ...toolGroup(false), sep(),
+      this.colorDrop.wrap, this.sizeDrop.wrap, sep(), this.undoButton, this.clearButton, sep(), close,
+    );
+    // 막대를 눌러도 초점을 가져가지 않는다: 쓰는 중에 색을 바꿔도 입력란에 계속 쓴다.
+    // 색 고르기만 예외 (초점이 없으면 색 선택 창이 열리지 않는다)
+    this.bar.addEventListener('mousedown', (e) => {
+      if (e.target !== this.picker) e.preventDefault();
+    });
+    // 열린 목록 밖(막대의 다른 버튼)을 누르면 목록을 닫는다
+    this.bar.addEventListener('pointerdown', (e) => {
+      for (const d of [this.colorDrop, this.sizeDrop]) if (!d.menu.hidden && !d.wrap.contains(e.target as Node)) this.closeDrop(d);
+    });
 
     this.editor = document.createElement('textarea');
     this.editor.className = 'editor';
@@ -258,6 +402,7 @@ export class Toolbar {
   }
 
   hide(): void {
+    this.closeMenus();
     removeEventListener('resize', this.clamp);
     this.lower();
     this.host.style.setProperty('display', 'none', 'important');
@@ -281,10 +426,17 @@ export class Toolbar {
     const e = this.editor;
     e.value = '';
     e.hidden = false;
-    e.style.left = `${x - EDITOR_PAD.x}px`;
-    e.style.top = `${y - TEXT.line / 2 - EDITOR_PAD.y}px`;
-    this.fitEditor();
+    this.editorAt = { x, y };
+    this.placeEditor();
     e.focus({ preventScroll: true });
+  }
+
+  /** 입력란을 첫 줄 가운데가 editorAt 에 오게 놓고 쓴 글 크기에 맞춘다 */
+  private placeEditor(): void {
+    const { x, y } = this.editorAt;
+    this.editor.style.left = `${x - EDITOR_PAD.x}px`;
+    this.editor.style.top = `${y - this.textLine / 2 - EDITOR_PAD.y}px`;
+    this.fitEditor();
   }
 
   /** 입력란을 닫고 쓴 글을 돌려준다 */
@@ -315,42 +467,159 @@ export class Toolbar {
   }
 
   render(s: ToolbarState): void {
+    this.state = s;
     for (const [t, b] of this.toolButtons) b.setAttribute('aria-pressed', String(s.tool === t));
-    if (this.swatchTool !== s.inkTool) this.buildSwatches(s.inkTool);
-    for (const b of this.swatchBox.querySelectorAll<HTMLButtonElement>('button')) {
-      const sw = PALETTE[s.inkTool].find((x) => x.id === b.dataset.color)!;
-      b.style.setProperty('--c', colorOf(sw, s.dark));
-      b.setAttribute('aria-pressed', String(s.tool !== 'eraser' && sw.id === s.colorId));
+    const sw = currentSwatch(s);
+    const color = colorOf(sw, s.dark);
+    const eraser = s.tool === 'eraser';
+    // 색
+    if (this.colorsFor !== `${s.inkTool}|${s.custom}`) this.buildColors(s.inkTool, s.custom);
+    for (const [b, item] of this.colorItems) {
+      b.style.setProperty('--c', colorOf(item, s.dark));
+      b.setAttribute('aria-checked', String(!eraser && item.id === sw.id));
     }
-    this.swatchBox.classList.toggle('dim', s.tool === 'eraser');
+    const label = t(s.inkTool === 'pen' ? 'pen' : 'highlighter');
+    this.colorDrop.button.style.setProperty('--c', color);
+    this.colorDrop.button.title = t('colorMenu', label, t(sw.name));
+    this.colorDrop.wrap.classList.toggle('dim', eraser);
+    // 크기
+    const kind = sizeKindOf(s.tool);
+    const step = s.sizes[kind];
+    if (this.sizesFor !== kind) this.buildSizes(kind);
+    for (const b of this.sizeDrop.menu.querySelectorAll<HTMLButtonElement>('.size')) {
+      b.setAttribute('aria-checked', String(Number(b.dataset.size) === step));
+    }
+    this.sizeDrop.menu.style.setProperty('--c', color);
+    if (this.faceFor !== `${kind}|${step}`) {
+      this.faceFor = `${kind}|${step}`;
+      this.sizeDrop.face.replaceChildren(sizeFace(kind, step));
+    }
+    this.sizeDrop.button.style.setProperty('--c', color);
+    this.sizeDrop.button.title = `${t('sizeMenu')} · ${sizeOf(kind, step)}px`;
+
     this.undoButton.disabled = !s.canUndo;
     this.clearButton.disabled = !s.hasInk;
     this.bar.classList.toggle('dark', s.dark);
     this.surface.style.cursor = cursorFor(s);
-    this.editor.style.setProperty('--c', colorOf(swatchOf(s.inkTool, s.colorId), s.dark));
-    this.editor.style.setProperty('--h', haloOf(s.dark));
+    // 글 입력란: 남길 글과 같은 색·크기 (쓰는 중에 크기를 바꾸면 첫 줄 자리에 맞춰 다시 놓는다)
+    const text = textMetrics(sizeOf('text', s.sizes.text));
+    const pen = colorOf(swatchOf('pen', s.colorId, s.custom), s.dark);
+    const e = this.editor.style;
+    e.setProperty('--c', pen);
+    e.setProperty('--h', haloOf(pen, s.dark));
+    e.setProperty('--fs', `${text.size}px`);
+    e.setProperty('--lh', `${text.line}px`);
+    e.setProperty('--hb', `${text.halo / 2}px`);
+    if (this.textLine !== text.line) {
+      this.textLine = text.line;
+      if (!this.editor.hidden) this.placeEditor();
+    }
+  }
+
+  /** 열린 목록을 닫는다. 열려 있었으면 true (Esc·판 누르기가 닫기만 하고 끝나게) */
+  closeMenus(): boolean {
+    let was = false;
+    for (const d of [this.colorDrop, this.sizeDrop]) {
+      if (!d.menu.hidden) was = true;
+      this.closeDrop(d);
+    }
+    return was;
   }
 
   destroy(): void {
     this.host.remove();
   }
 
-  private buildSwatches(tool: InkTool): void {
-    this.swatchTool = tool;
+  /** 드롭다운 하나: 버튼(얼굴 + 꺾쇠)을 누르면 목록을 열고 닫는다 */
+  private makeDrop(name: string, ...face: Element[]): Drop {
+    const wrap = document.createElement('div');
+    wrap.className = 'drop';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.action = name;
+    button.setAttribute('aria-haspopup', 'menu');
+    button.setAttribute('aria-expanded', 'false');
+    const faceBox = document.createElement('span');
+    faceBox.style.display = 'contents';
+    faceBox.append(...face);
+    const chev = icon(ICONS.chevron, 10);
+    chev.classList.add('chev');
+    button.append(faceBox, chev);
+    const menu = document.createElement('div');
+    menu.className = 'menu';
+    menu.setAttribute('role', 'menu');
+    menu.hidden = true;
+    const drop = { wrap, button, menu, face: faceBox };
+    button.addEventListener('click', () => (menu.hidden ? this.openDrop(drop) : this.closeDrop(drop)));
+    wrap.append(button, menu);
+    return drop;
+  }
+
+  /** 목록은 막대 아래로 연다. 막대가 화면 아래쪽에 있으면 위로, 오른쪽 끝에 걸리면 오른쪽에 맞춘다 */
+  private openDrop(d: Drop): void {
+    this.closeMenus();
+    if (d === this.colorDrop && this.state) this.picker.value = currentSwatch(this.state).color; // 색 선택 창은 지금 색에서 시작
+    d.menu.hidden = false;
+    d.button.setAttribute('aria-expanded', 'true');
+    const bar = this.bar.getBoundingClientRect();
+    d.menu.classList.toggle('up', bar.top + bar.height / 2 > innerHeight / 2);
+    d.menu.classList.remove('end');
+    if (d.menu.getBoundingClientRect().right > innerWidth - 4) d.menu.classList.add('end');
+  }
+
+  private closeDrop(d: Drop): void {
+    d.menu.hidden = true;
+    d.button.setAttribute('aria-expanded', 'false');
+  }
+
+  /** 색 목록: 기본색(줄 끝에 키), 고른 색(있으면), 색 고르기 */
+  private buildColors(tool: InkTool, custom: string | null): void {
+    this.colorsFor = `${tool}|${custom}`;
+    this.colorItems.clear();
     const label = t(tool === 'pen' ? 'pen' : 'highlighter');
-    this.swatchBox.replaceChildren(
-      ...PALETTE[tool].map((sw, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'swatch';
-        b.dataset.color = sw.id;
-        b.title = t('swatchTitle', label, t(sw.name), SWATCH_KEYS[i]);
-        b.setAttribute('aria-label', b.title);
-        b.append(document.createElement('span'));
-        b.addEventListener('click', () => this.on.color(tool, sw.id));
-        return b;
-      }),
-    );
+    const row = (sw: Swatch, key?: string) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'item swatch';
+      b.dataset.color = sw.id;
+      b.setAttribute('role', 'menuitemradio');
+      b.title = key ? t('swatchTitle', label, t(sw.name), key) : t(sw.name);
+      b.append(
+        Object.assign(document.createElement('span'), { className: 'dot' }),
+        Object.assign(document.createElement('span'), { className: 'name', textContent: t(sw.name) }),
+      );
+      if (key) b.append(Object.assign(document.createElement('kbd'), { textContent: key }));
+      b.addEventListener('click', () => {
+        this.closeMenus();
+        this.on.color(tool, sw.id);
+      });
+      this.colorItems.set(b, sw);
+      return b;
+    };
+    const rows: Element[] = PALETTE[tool].map((sw, i) => row(sw, SWATCH_KEYS[i]));
+    if (custom) rows.push(row(customSwatch(tool, custom)));
+    rows.push(document.createElement('hr'), this.pickRow);
+    this.colorDrop.menu.replaceChildren(...rows);
+  }
+
+  /** 크기 목록: 위에 [ ] 키 안내, 단계마다 견본과 px */
+  private buildSizes(kind: SizeKind): void {
+    this.sizesFor = kind;
+    const hint = Object.assign(document.createElement('div'), { className: 'hint', textContent: t('sizeMenu') });
+    const rows = SIZES[kind].map((value, step) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'item size';
+      b.dataset.size = String(step);
+      b.setAttribute('role', 'menuitemradio');
+      b.append(sizePreview(kind, step, value), Object.assign(document.createElement('span'), { className: 'name', textContent: `${value}px` }));
+      b.addEventListener('click', () => {
+        this.closeMenus();
+        this.on.size(kind, step);
+      });
+      return b;
+    });
+    this.sizeDrop.menu.replaceChildren(hint, ...rows);
   }
 
   /** 옮긴 막대를 화면 안에 둔다 */

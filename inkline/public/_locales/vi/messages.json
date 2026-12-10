@@ -63,7 +63,10 @@
     "message": "Xanh lá"
   },
   "colorInk": {
-    "message": "Đen (trắng trên trang tối)"
+    "message": "Đen"
+  },
+  "colorWhite": {
+    "message": "Trắng"
   },
   "colorYellow": {
     "message": "Vàng"
@@ -77,10 +80,25 @@
   "colorSky": {
     "message": "Xanh da trời"
   },
+  "colorOrange": {
+    "message": "Cam"
+  },
+  "colorCustom": {
+    "message": "Tùy chỉnh"
+  },
+  "pickColor": {
+    "message": "Chọn màu…"
+  },
+  "colorMenu": {
+    "message": "$1: $2 · Bảng màu (Q–T)"
+  },
+  "sizeMenu": {
+    "message": "Cỡ · [ nhỏ hơn · ] lớn hơn"
+  },
   "noShortcut": {
     "message": "Chưa có phím tắt: hãy đặt tại chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Đổi công cụ 1–7 · Đổi màu Q–R"
+    "message": "Đổi công cụ 1–7 · Đổi màu Q–T · Cỡ [ ]"
   }
 }
