@@ -7,14 +7,12 @@
 // 보통은 popover 로 올리고, 페이지의 모달 대화상자가 열려 있어 막혔으면(모달 밖은 inert) 감싼 <dialog> 를 모달로 띄워
 // 그 위로 간다. popover 를 <dialog> 에 바로 달지 않는 까닭: dialog 는 popover 로 열어도 초점을 가져가 페이지 입력란의 초점을 뺏는다.
 import {
-  HALO_OPACITY,
   PALETTE,
   SIZES,
   TEXT_FONT,
   TOOLS,
   colorOf,
   customSwatch,
-  haloOf,
   isShape,
   sizeKindOf,
   sizeOf,
@@ -262,14 +260,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .pick input {
   position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer;
 }
-/* 글 입력란: 쓴 만큼 늘어난다 (fit). 남길 글과 같은 글꼴·색, 둘레는 바탕색 그림자 */
+/* 글 입력란: 쓴 만큼 늘어난다 (fit). 남길 글과 같은 글꼴·색 */
 .editor {
   position: fixed; box-sizing: border-box; margin: 0; border: 0; border-radius: 4px;
   padding: ${EDITOR_PAD.y}px ${EDITOR_PAD.x}px; resize: none; overflow: hidden; white-space: pre;
   pointer-events: auto; background: transparent; color: var(--c); caret-color: var(--c);
   outline: 1.5px dashed var(--c); outline-offset: 1px;
   font: ${TEXT_FONT.weight} var(--fs)/var(--lh) ${TEXT_FONT.family};
-  text-shadow: 0 0 var(--hb) var(--h), 0 0 var(--hb) var(--h), 0 0 var(--hb) var(--h);
 }
 `;
 
@@ -507,10 +504,8 @@ export class Toolbar {
     const pen = colorOf(swatchOf('pen', s.colorId, s.custom), s.dark);
     const e = this.editor.style;
     e.setProperty('--c', pen);
-    e.setProperty('--h', `color-mix(in srgb, ${haloOf(pen, s.dark)} ${HALO_OPACITY * 100}%, transparent)`);
     e.setProperty('--fs', `${text.size}px`);
     e.setProperty('--lh', `${text.line}px`);
-    e.setProperty('--hb', `${text.halo / 2}px`);
     if (this.textLine !== text.line) {
       this.textLine = text.line;
       if (!this.editor.hidden) this.placeEditor();

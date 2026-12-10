@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CUSTOM, DEFAULT_SIZES, PALETTE, SIZES, SIZE_KINDS, colorOf, customSwatch, darkHighlight, haloOf, sizeKindOf, sizeOf, swatchOf, textMetrics } from './palette';
+import { CUSTOM, DEFAULT_SIZES, PALETTE, SIZES, SIZE_KINDS, colorOf, customSwatch, darkHighlight, sizeKindOf, sizeOf, swatchOf, textMetrics } from './palette';
 
 // 어두운 페이지의 형광펜은 짙은 색을 mix-blend-mode: lighten 으로 섞는다 (layer.ts).
 // 채널마다 밝은 쪽이 남으므로 칠한 곳의 바탕 = max(형광색, 바탕), 글자 = max(형광색, 글자)
@@ -55,18 +55,6 @@ describe('고른 색', () => {
   });
 });
 
-describe('글자 테두리 색', () => {
-  it('보통은 페이지 바탕색', () => {
-    expect(haloOf('#e5484d', false)).toBe('#ffffff');
-    expect(haloOf('#ff6b70', true)).toBe('#1f2328');
-  });
-  it('글자가 바탕과 비슷하면 반대 색 (밝은 페이지의 흰 글자, 어두운 페이지의 검정 글자)', () => {
-    expect(haloOf('#ffffff', false)).toBe('#1f2328');
-    expect(haloOf('#ffe14d', false)).toBe('#1f2328');
-    expect(haloOf('#1f2328', true)).toBe('#ffffff');
-  });
-});
-
 describe('크기', () => {
   it('단계는 작은 것부터 커지고, 처음 단계는 예전 고정값', () => {
     for (const k of SIZE_KINDS) expect([...SIZES[k]].sort((a, b) => a - b)).toEqual(SIZES[k]);
@@ -80,8 +68,7 @@ describe('크기', () => {
     expect(['pen', 'rect', 'ellipse', 'arrow'].map((t) => sizeKindOf(t as never))).toEqual(['pen', 'pen', 'pen', 'pen']);
     expect(sizeKindOf('text')).toBe('text');
   });
-  it('글: 20px 이면 줄 높이 25, 테두리 2.5. 작은 글자도 테두리 1.5 는 둔다', () => {
-    expect(textMetrics(20)).toEqual({ size: 20, line: 25, halo: 2.5 });
-    expect(textMetrics(12).halo).toBe(1.5);
+  it('글: 20px 이면 줄 높이 25', () => {
+    expect(textMetrics(20)).toEqual({ size: 20, line: 25 });
   });
 });

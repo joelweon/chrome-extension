@@ -40,19 +40,9 @@ export const TEXT_FONT = {
   weight: 600,
   family: 'system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif',
 };
-/** 글자 크기에 따른 줄 높이와 둘레 테두리 굵기 (20px 이면 25px, 2.5px). 테두리는 바탕색으로 둘러 페이지 글자 위에 써도 읽힌다.
- *  굵으면 테두리처럼 보여서 얇게(1/8) 두고 반투명(HALO_OPACITY)으로 칠한다 */
-export const textMetrics = (size: number) => ({ size, line: Math.round(size * 1.25), halo: Math.max(1.5, size / 8) });
-/** 글자 둘레 테두리 불투명도 */
-export const HALO_OPACITY = 0.6;
-
-const LIGHT_PAPER = '#ffffff';
-const DARK_PAPER = '#1f2328';
-/** 글자 둘레 테두리 색: 페이지 바탕색. 글자 색이 그 바탕과 비슷하면(밝은 페이지의 흰 글자) 반대 색으로 둘러 읽히게 한다 */
-export function haloOf(color: string, dark: boolean): string {
-  const [paper, other] = dark ? [DARK_PAPER, LIGHT_PAPER] : [LIGHT_PAPER, DARK_PAPER];
-  return contrastRatio(hexRgb(color), hexRgb(paper)) < 3 ? other : paper;
-}
+/** 글자 크기에 따른 줄 높이 (20px 이면 25px).
+ *  글자 둘레에 테두리를 두르지 않는다: 색을 페이지 밝기로 정하면 밝은 페이지 안의 어두운 영역(이미지·배너)에서 띠로 드러난다 */
+export const textMetrics = (size: number) => ({ size, line: Math.round(size * 1.25) });
 
 // ── 색 ──────────────────────────────────────────────────────────
 export interface Swatch {

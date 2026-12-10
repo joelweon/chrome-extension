@@ -10,7 +10,6 @@ import {
   SIZES,
   TOOLS,
   colorOf,
-  haloOf,
   inkOf,
   isShape,
   sizeKindOf,
@@ -364,7 +363,7 @@ export class Inkline {
     if (!lines.join('').trim()) return;
     const swatch = this.swatch('pen');
     const color = colorOf(swatch, this.dark);
-    const el = this.layer.createText(lines, at, color, haloOf(color, this.dark), this.size('text'));
+    const el = this.layer.createText(lines, at, color, this.size('text'));
     const b = el.getBBox();
     const points = [{ x: b.x, y: b.y }, { x: b.x + b.width, y: b.y + b.height }];
     const stroke: Stroke = { tool: 'pen', text: true, swatch, width: 0, points, el };
@@ -406,9 +405,7 @@ export class Inkline {
 
   private paint(s: Stroke): void {
     const color = colorOf(s.swatch, this.dark);
-    if (!s.text) return s.el.setAttribute('stroke', color);
-    s.el.setAttribute('fill', color);
-    s.el.setAttribute('stroke', haloOf(color, this.dark));
+    s.el.setAttribute(s.text ? 'fill' : 'stroke', color);
   }
 
   /** 보이는 선과 되돌리기로 살아날 수 있는 선 */
