@@ -829,7 +829,7 @@ try {
   check('형광펜 크기는 따로 (18 → 26)', (await widthOf('marks')) === 26, String(await widthOf('marks')));
   img = await shot(page, 'size-1-lines');
 
-  // 글자 크기와 흰 글자 테두리
+  // 글자 크기와 색 (글자 둘레에 테두리는 두르지 않는다)
   await page.keyboard.press('7');
   await clickUi(page, action('size'));
   await clickUi(page, sizeRow(4));
@@ -840,13 +840,13 @@ try {
   cm = await inspect(page);
   let big = cm.texts[cm.texts.length - 1]?.node;
   check('글자 크기 목록에서 고른 크기 (40)', attr(big, 'font-size') === '40', attr(big, 'font-size'));
-  check('밝은 페이지의 흰 글자는 어두운 테두리', attr(big, 'fill') === '#ffffff' && attr(big, 'stroke') === '#1f2328', `${attr(big, 'fill')} ${attr(big, 'stroke')}`);
+  check('흰 글자는 흰색 그대로, 테두리 없음', attr(big, 'fill') === '#ffffff' && attr(big, 'stroke') == null, `${attr(big, 'fill')} ${attr(big, 'stroke')}`);
   await page.keyboard.press('q');
   await page.mouse.click(400, 500);
   await page.keyboard.type('red');
   await page.keyboard.press('Enter');
   big = (await inspect(page)).texts.at(-1).node;
-  check('빨간 글자는 바탕색(흰) 테두리', attr(big, 'stroke') === '#ffffff', attr(big, 'stroke'));
+  check('빨간 글자도 테두리 없음', attr(big, 'fill') === '#e5484d' && attr(big, 'stroke') == null, `${attr(big, 'fill')} ${attr(big, 'stroke')}`);
   img = await shot(page, 'size-2-text');
 
   // 지우개 크기: 선에서 25px 떨어진 곳을 문지르면 반지름 10 은 못 닿고 36 은 닿는다
