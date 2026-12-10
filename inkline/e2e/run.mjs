@@ -127,6 +127,10 @@ async function inspect(page) {
   return {
     pens: ink('pen'),
     marks: ink('highlighter'),
+    /** 글 (펜 층의 text). lines: 줄마다 글자 */
+    texts: layer('pen')
+      .filter((n) => n.localName === 'text')
+      .map((n) => ({ node: n, lines: (n.children ?? []).map((sp) => (sp.children ?? []).map((c) => c.nodeValue).join('')) })),
     /** 형광펜 층에서 최상위 층에 올라가는 판 (popover). 섞기·불투명도가 여기 달린다 */
     markTop: layer('highlighter').find((n) => attr(n, 'popover') === 'manual') ?? null,
     find,
@@ -270,7 +274,7 @@ try {
   const iconTitle = await sw.evaluate(() => chrome.action.getTitle({}));
   check(
     '아이콘에 마우스를 올리면 단축키와 그리기 키가 보인다',
-    iconTitle === `Inkline 펜·형광펜 켜기/끄기 (${SHORTCUT}) · 도구 변경 1~6 · 색 변경 Q~R`,
+    iconTitle === `Inkline 펜·형광펜 켜기/끄기 (${SHORTCUT}) · 도구 변경 1~7 · 색 변경 Q~R`,
     iconTitle,
   );
   check('밝은 페이지: 형광펜 층은 곱하기', s.blend === 'multiply/1', s.blend);
@@ -643,6 +647,71 @@ try {
   s = await state(page);
   const arrowGone = !(await inspect(page)).pens.some((n) => attr(n, 'd') === arrD);
   check('그린 도형도 Ctrl+Z 로 하나씩 되돌린다 (마지막 화살표부터)', s.pens === 3 && arrowGone, `pens=${s.pens}`);
+  await page.keyboard.press('1');
+  await clickUi(page, action('close'));
+
+  // ── 글 ──────────────────────────────────────────────────────
+  // 7 = 텍스트. 누른 곳에 입력란, Enter 로 끝내기·Shift+Enter 줄바꿈. 쓰는 동안 키는 입력란 몫
+  await page.goto(`${BASE}/light.html`);
+  await page.waitForTimeout(200);
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible && !!x.tool);
+  const textTitle = attr((await inspect(page)).find(action('text')), 'title');
+  check('텍스트 버튼에 마우스를 올리면 키 설명이 보인다', textTitle?.startsWith('텍스트 · 도구 변경 (7)'), textTitle);
+  await page.keyboard.press('7');
+  check('7 키로 텍스트', (await state(page)).tool === 'text', (await state(page)).tool);
+  await page.mouse.click(60, 200);
+  await page.keyboard.press('Enter');
+  check('아무것도 안 쓰고 Enter 면 글이 생기지 않는다', (await inspect(page)).texts.length === 0);
+  await page.mouse.click(60, 200);
+  const keysBefore = await page.evaluate(() => pageKeys);
+  await page.keyboard.type('메모 123 qwer');
+  await page.keyboard.press('Shift+Enter');
+  await page.keyboard.type('둘째 줄');
+  const keysAfter = await page.evaluate(() => pageKeys);
+  let tx = await inspect(page);
+  check('쓰는 동안 숫자·Q~R 은 글자로 들어간다 (도구·색 그대로)', tx.tool === 'text' && tx.color === 'red' && tx.texts.length === 0, `${tx.tool}/${tx.color}`);
+  check('쓰는 동안 키가 페이지로 새지 않는다 (페이지 단축키 보호)', keysAfter === keysBefore, `${keysBefore} → ${keysAfter}`);
+  img = await shot(page, 'text-1-editing');
+  await page.keyboard.press('Enter');
+  tx = await inspect(page);
+  check('Enter 로 끝내면 두 줄 글이 남는다', tx.texts.length === 1 && tx.texts[0].lines.join('|') === '메모 123 qwer|둘째 줄', JSON.stringify(tx.texts.map((x) => x.lines)));
+  check('글은 펜 색 (빨강)', attr(tx.texts[0].node, 'fill') === '#e5484d', attr(tx.texts[0].node, 'fill'));
+  img = await shot(page, 'text-2-done');
+  let redPx = 0;
+  for (let x = 60; x < 220; x += 1) for (let y = 188; y < 238; y += 2) if (near(img.at(x, y), '#e5484d', 50)) redPx++;
+  check('누른 자리에 빨간 글자가 보인다', redPx > 40, `빨간 픽셀 ${redPx}`);
+  // 쓰는 중에 다른 곳을 누르면 끝내기만 한다 (새 입력란을 열지 않는다)
+  await page.mouse.click(60, 400);
+  await page.keyboard.type('abc');
+  await page.mouse.click(60, 500);
+  await page.keyboard.press('1');
+  tx = await inspect(page);
+  check('쓰는 중 다른 곳을 누르면 글을 남기고 입력란을 닫는다', tx.texts.length === 2 && tx.tool === 'pen', `texts=${tx.texts.length} tool=${tx.tool}`);
+  // Esc 도 쓴 글을 남기고 끝낸다 (막대는 그대로)
+  await page.keyboard.press('7');
+  await page.mouse.click(60, 600);
+  await page.keyboard.type('esc');
+  await page.keyboard.press('Escape');
+  s = await state(page);
+  tx = await inspect(page);
+  check('쓰는 중 Esc 는 글을 남기고 끝낸다 (모두 지우기 아님)', s.visible && tx.texts.length === 3, `texts=${tx.texts.length}`);
+  await page.mouse.click(60, 650);
+  await page.keyboard.type('x');
+  await clickUi(page, action('undo'));
+  await page.keyboard.press('1');
+  tx = await inspect(page);
+  check('쓰는 중 되돌리기 버튼은 쓰던 글만 버린다', tx.texts.length === 3 && tx.tool === 'pen', `texts=${tx.texts.length} tool=${tx.tool}`);
+  // 지우개: 글 상자 안을 지나가면 지운다, Ctrl+Z 로 돌아온다
+  await page.keyboard.press('3');
+  await drag(page, { x: 100, y: 205 }, { x: 110, y: 215 }, { steps: 2 });
+  tx = await inspect(page);
+  const firstGone = !tx.texts.some((x) => x.lines[0] === '메모 123 qwer');
+  check('지우개가 글 상자에 닿으면 그 글을 지운다', tx.texts.length === 2 && firstGone, `texts=${tx.texts.length}`);
+  await page.keyboard.press('Control+z');
+  check('지운 글도 Ctrl+Z 로 돌아온다', (await inspect(page)).texts.length === 3);
+  await page.keyboard.press('Escape');
+  check('Esc 로 모두 지우면 글도 지운다', (await inspect(page)).texts.length === 0);
   await page.keyboard.press('1');
   await clickUi(page, action('close'));
 

@@ -2,17 +2,28 @@
 import type { MessageKey } from '../shared/i18n';
 import type { Shape } from './shapes';
 
-/** 색 묶음과 선 층. 도형은 펜 색으로 펜 층에 그린다 */
+/** 색 묶음과 선 층. 도형·글은 펜 색으로 펜 층에 그린다 */
 export type InkTool = 'pen' | 'highlighter';
-export type Tool = InkTool | 'eraser' | Shape;
+export type Tool = InkTool | 'eraser' | Shape | 'text';
 
-/** 도구 막대 순서 = 숫자 키 순서 (1~6) */
-export const TOOLS: Tool[] = ['pen', 'highlighter', 'eraser', 'rect', 'ellipse', 'arrow'];
+/** 도구 막대 순서 = 숫자 키 순서 (1~7) */
+export const TOOLS: Tool[] = ['pen', 'highlighter', 'eraser', 'rect', 'ellipse', 'arrow', 'text'];
 
 export const isShape = (t: Tool): t is Shape => t === 'rect' || t === 'ellipse' || t === 'arrow';
 
-/** 도구가 쓰는 색 묶음. 도형은 펜 색, 지우개는 직전 묶음(last) 그대로 */
-export const inkOf = (t: Tool, last: InkTool): InkTool => (t === 'eraser' ? last : isShape(t) ? 'pen' : t);
+/** 도구가 쓰는 색 묶음. 형광펜만 형광펜 색, 도형·글은 펜 색, 지우개는 직전 묶음(last) 그대로 */
+export const inkOf = (t: Tool, last: InkTool): InkTool => (t === 'eraser' ? last : t === 'highlighter' ? 'highlighter' : 'pen');
+
+/** 글: 크기·줄 높이(CSS px)와 글꼴. 입력란과 페이지에 남긴 글이 같은 값을 쓴다 */
+export const TEXT = {
+  size: 20,
+  line: 25,
+  weight: 600,
+  font: 'system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif',
+};
+/** 글자 둘레 테두리 굵기: 바탕색으로 둘러 페이지 글자 위에 써도 읽힌다 */
+export const TEXT_HALO = 4;
+export const haloOf = (dark: boolean) => (dark ? '#1f2328' : '#ffffff');
 
 export interface Swatch {
   id: string;

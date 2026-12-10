@@ -7,7 +7,8 @@
 // <html> 의 filter(필터 방식 다크 모드)도 받지 않는다. 끈 뒤에도 내리지 않는다 (내리면 기준 상자가 바뀌어
 // html 에 position·여백이 있는 페이지에서 선이 밀리고, html filter 를 다시 받아 색이 뒤집힌다).
 // popover 는 host 가 아니라 shadow 안 요소에 단다: 페이지 CSS 의 [popover]::backdrop 규칙이 닿지 않게.
-import type { InkTool } from '../ink/palette';
+import { xy, type Point } from '../ink/geometry';
+import { TEXT, TEXT_HALO, type InkTool } from '../ink/palette';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const Z_TOP = 2147483647;
@@ -105,9 +106,35 @@ export class InkLayer {
     return path;
   }
 
+  /** 글 (펜 층). at 은 첫 줄 왼쪽 가운데 (문서 좌표), 줄마다 tspan.
+   *  글자 둘레를 halo 색으로 먼저 칠하고(paint-order) 그 위에 글자를 칠한다 */
+  createText(lines: string[], at: Point, color: string, halo: string): SVGTextElement {
+    const text = document.createElementNS(SVG_NS, 'text');
+    text.setAttribute('fill', color);
+    text.setAttribute('stroke', halo);
+    text.setAttribute('stroke-width', String(TEXT_HALO));
+    text.setAttribute('paint-order', 'stroke');
+    text.setAttribute('font-family', TEXT.font);
+    text.setAttribute('font-size', String(TEXT.size));
+    text.setAttribute('font-weight', String(TEXT.weight));
+    text.style.whiteSpace = 'pre'; // 이어진 빈칸도 그대로
+    const [x, y] = xy(at).split(' ');
+    lines.forEach((line, i) => {
+      const span = document.createElementNS(SVG_NS, 'tspan');
+      span.setAttribute('x', x);
+      if (i === 0) span.setAttribute('y', y);
+      else span.setAttribute('dy', String(TEXT.line));
+      span.setAttribute('dominant-baseline', 'central');
+      span.textContent = line || ' '; // 빈 줄도 줄 높이를 차지하게
+      text.append(span);
+    });
+    this.groups.pen.append(text);
+    return text;
+  }
+
   /** 되돌리기로 다시 보이게 */
-  restore(tool: InkTool, path: SVGPathElement): void {
-    this.groups[tool].append(path);
+  restore(tool: InkTool, el: SVGElement): void {
+    this.groups[tool].append(el);
   }
 
   /** host 를 떼면 최상위 층에서도 내려간다 */

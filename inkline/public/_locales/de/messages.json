@@ -32,6 +32,9 @@
   "toolArrow": {
     "message": "Pfeil · Werkzeug wechseln (6) · Umschalt oder rechte Maustaste halten für 45°-Schritte"
   },
+  "toolText": {
+    "message": "Text · Werkzeug wechseln (7) · Klicken zum Schreiben · Eingabe zum Beenden, Umschalt+Eingabe für neue Zeile"
+  },
   "undo": {
     "message": "Rückgängig (Strg+Z)"
   },
@@ -78,6 +81,6 @@
     "message": "Kein Tastenkürzel: unter chrome://extensions/shortcuts festlegen"
   },
   "drawKeys": {
-    "message": "Werkzeug wechseln 1–6 · Farbe wechseln Q–R"
+    "message": "Werkzeug wechseln 1–7 · Farbe wechseln Q–R"
   }
 }

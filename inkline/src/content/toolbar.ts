@@ -1,10 +1,10 @@
-// 그리기 모드 화면: 페이지 전체를 덮어 포인터를 받는 투명 판(surface)과 도구 막대.
+// 그리기 모드 화면: 페이지 전체를 덮어 포인터를 받는 투명 판(surface)과 도구 막대, 글 입력란.
 // 닫힌 shadow DOM 안에 두어 페이지 CSS·스크립트, 다른 확장의 색 바꾸기와 섞이지 않는다. DOM 은 문자열(innerHTML) 없이 만든다
 // (Trusted Types 를 쓰는 페이지에서도 동작).
 // 켜 있는 동안 판과 막대는 최상위 층(top layer)에 올린다: 모달 <dialog>·전체 화면 요소 위에서도 보이고 눌린다.
 // 보통은 popover 로 올리고, 페이지의 모달 대화상자가 열려 있어 막혔으면(모달 밖은 inert) 감싼 <dialog> 를 모달로 띄워
 // 그 위로 간다. popover 를 <dialog> 에 바로 달지 않는 까닭: dialog 는 popover 로 열어도 초점을 가져가 페이지 입력란의 초점을 뺏는다.
-import { ERASER_RADIUS, PALETTE, TOOLS, WIDTH, colorOf, isShape, swatchOf, type InkTool, type Tool } from '../ink/palette';
+import { ERASER_RADIUS, PALETTE, TEXT, TOOLS, WIDTH, colorOf, haloOf, isShape, swatchOf, type InkTool, type Tool } from '../ink/palette';
 import { setHostStyle } from './layer';
 import { t, type MessageKey } from '../shared/i18n';
 
@@ -35,7 +35,12 @@ const TOOL_TITLES: Record<Tool, MessageKey> = {
   rect: 'toolRect',
   ellipse: 'toolEllipse',
   arrow: 'toolArrow',
+  text: 'toolText',
 };
+/** 펜·형광펜·지우개 | 도형·글 */
+const isMarkTool = (x: Tool) => x === 'pen' || x === 'highlighter' || x === 'eraser';
+/** 글 입력란 안쪽 여백 (CSS px). 입력란 글자와 남긴 글이 같은 자리에 오게 위치를 이만큼 당긴다 */
+const EDITOR_PAD = { x: 4, y: 2 };
 
 // 24x24, 선 아이콘 (stroke=currentColor)
 const ICONS = {
@@ -46,6 +51,7 @@ const ICONS = {
   rect: 'M4 6h16v12H4z',
   ellipse: 'M3 12a9 6.5 0 1 0 18 0a9 6.5 0 1 0-18 0',
   arrow: 'M5 19L19 5M10 5h9v9',
+  text: 'M5 7V5h14v2M12 5v14M9 19h6',
   undo: 'M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
   clear: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   close: 'M6 6l12 12M18 6L6 18',
@@ -74,7 +80,7 @@ function button(name: string, title: string, iconPath: string, onClick: () => vo
   return b;
 }
 
-/** 커서: 펜·형광펜은 실제 굵기와 색의 점, 도형은 그 색의 십자, 지우개는 지우는 범위의 원 */
+/** 커서: 펜·형광펜은 실제 굵기와 색의 점, 도형은 그 색의 십자, 글은 I 자, 지우개는 지우는 범위의 원 */
 function cursorFor(state: ToolbarState): string {
   const enc = (svg: string, half: number) =>
     `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${half} ${half}, crosshair`;
@@ -86,6 +92,7 @@ function cursorFor(state: ToolbarState): string {
       c,
     );
   }
+  if (state.tool === 'text') return 'text';
   const color = colorOf(swatchOf(state.inkTool, state.colorId), state.dark);
   if (isShape(state.tool)) {
     // 가운데를 비운 십자: 누를 곳이 가려지지 않는다. 흰 테두리로 어느 바탕에서나 보인다
@@ -150,6 +157,15 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .swatch[aria-pressed="true"] span { outline: 2px solid currentColor; outline-offset: 2px; }
 .dark .swatch[aria-pressed="true"] span { outline-color: #e6e6e6; }
 .swatches.dim { opacity: .5; }
+/* 글 입력란: 쓴 만큼 늘어난다 (fit). 남길 글과 같은 글꼴·색, 둘레는 바탕색 그림자 */
+.editor {
+  position: fixed; box-sizing: border-box; margin: 0; border: 0; border-radius: 4px;
+  padding: ${EDITOR_PAD.y}px ${EDITOR_PAD.x}px; resize: none; overflow: hidden; white-space: pre;
+  pointer-events: auto; background: transparent; color: var(--c); caret-color: var(--c);
+  outline: 1.5px dashed var(--c); outline-offset: 1px;
+  font: ${TEXT.weight} ${TEXT.size}px/${TEXT.line}px ${TEXT.font};
+  text-shadow: 0 0 2px var(--h), 0 0 2px var(--h), 0 0 2px var(--h);
+}
 `;
 
 export class Toolbar {
@@ -165,6 +181,8 @@ export class Toolbar {
   private readonly undoButton: HTMLButtonElement;
   private readonly clearButton: HTMLButtonElement;
   private swatchTool: InkTool | null = null;
+  /** 글 입력란. 쓰는 동안만 보인다 */
+  private readonly editor: HTMLTextAreaElement;
 
   constructor(private readonly on: ToolbarHandlers) {
     this.host = document.createElement('inkline-ui');
@@ -199,8 +217,7 @@ export class Toolbar {
     this.enableDrag(grip);
 
     for (const tool of TOOLS) this.toolButtons.set(tool, button(tool, t(TOOL_TITLES[tool]), ICONS[tool], () => on.tool(tool)));
-    /** 펜·형광펜·지우개 | 도형 */
-    const toolGroup = (shapes: boolean) => TOOLS.filter((x) => isShape(x) === shapes).map((x) => this.toolButtons.get(x)!);
+    const toolGroup = (marks: boolean) => TOOLS.filter((x) => isMarkTool(x) === marks).map((x) => this.toolButtons.get(x)!);
 
     this.swatchBox = document.createElement('div');
     this.swatchBox.className = 'swatches';
@@ -211,8 +228,19 @@ export class Toolbar {
     const close = button('close', t('close'), ICONS.close, () => on.close());
 
     const sep = () => Object.assign(document.createElement('div'), { className: 'sep' });
-    this.bar.append(grip, ...toolGroup(false), sep(), ...toolGroup(true), sep(), this.swatchBox, sep(), this.undoButton, this.clearButton, sep(), close);
-    this.top.append(this.surface, this.bar);
+    this.bar.append(grip, ...toolGroup(true), sep(), ...toolGroup(false), sep(), this.swatchBox, sep(), this.undoButton, this.clearButton, sep(), close);
+    // 막대를 눌러도 초점을 가져가지 않는다: 쓰는 중에 색을 바꿔도 입력란에 계속 쓴다
+    this.bar.addEventListener('mousedown', (e) => e.preventDefault());
+
+    this.editor = document.createElement('textarea');
+    this.editor.className = 'editor';
+    this.editor.hidden = true;
+    this.editor.rows = 1;
+    this.editor.wrap = 'off';
+    this.editor.spellcheck = false;
+    this.editor.setAttribute('aria-label', t('toolText'));
+    this.editor.addEventListener('input', () => this.fitEditor());
+    this.top.append(this.surface, this.editor, this.bar);
     this.modal.append(this.top);
     root.append(this.modal);
   }
@@ -239,10 +267,41 @@ export class Toolbar {
   raise(): void {
     this.lower();
     this.top.showPopover();
-    if (!this.blocked()) return;
-    this.top.hidePopover();
-    this.modal.showModal();
-    this.top.showPopover();
+    if (this.blocked()) {
+      this.top.hidePopover();
+      this.modal.showModal();
+      this.top.showPopover();
+    }
+    // 판을 내렸다 올리면 초점이 빠진다
+    if (!this.editor.hidden) this.editor.focus({ preventScroll: true });
+  }
+
+  /** 글 입력란을 띄운다. x·y 는 첫 줄 왼쪽 가운데의 화면 좌표 */
+  openEditor(x: number, y: number): void {
+    const e = this.editor;
+    e.value = '';
+    e.hidden = false;
+    e.style.left = `${x - EDITOR_PAD.x}px`;
+    e.style.top = `${y - TEXT.line / 2 - EDITOR_PAD.y}px`;
+    this.fitEditor();
+    e.focus({ preventScroll: true });
+  }
+
+  /** 입력란을 닫고 쓴 글을 돌려준다 */
+  closeEditor(): string {
+    const text = this.editor.value;
+    this.editor.hidden = true;
+    this.editor.value = '';
+    return text;
+  }
+
+  /** 쓴 글 크기에 맞춘다 (최소 Chrome 120 이라 field-sizing 대신 잰다). 끝에 커서 자리 2px */
+  private fitEditor(): void {
+    const e = this.editor;
+    e.style.width = '0';
+    e.style.height = '0';
+    e.style.width = `${e.scrollWidth + 2}px`;
+    e.style.height = `${e.scrollHeight}px`;
   }
 
   private lower(): void {
@@ -268,6 +327,8 @@ export class Toolbar {
     this.clearButton.disabled = !s.hasInk;
     this.bar.classList.toggle('dark', s.dark);
     this.surface.style.cursor = cursorFor(s);
+    this.editor.style.setProperty('--c', colorOf(swatchOf(s.inkTool, s.colorId), s.dark));
+    this.editor.style.setProperty('--h', haloOf(s.dark));
   }
 
   destroy(): void {

@@ -32,6 +32,9 @@
   "toolArrow": {
     "message": "矢印 · ツール切り替え (6) · Shift か右ボタンを押したまま引くと 45° 単位"
   },
+  "toolText": {
+    "message": "テキスト · ツール切り替え (7) · クリックした所に文字を書く · Enter で確定、Shift+Enter で改行"
+  },
   "undo": {
     "message": "元に戻す (Ctrl+Z)"
   },
@@ -78,6 +81,6 @@
     "message": "ショートカットなし: chrome://extensions/shortcuts で設定"
   },
   "drawKeys": {
-    "message": "ツール切り替え 1〜6 · 色の変更 Q〜R"
+    "message": "ツール切り替え 1〜7 · 色の変更 Q〜R"
   }
 }

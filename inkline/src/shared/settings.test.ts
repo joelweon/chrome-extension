@@ -16,7 +16,8 @@ describe('normalizeSettings', () => {
     expect(normalizeSettings({ tool: 'highlighter' }).inkTool).toBe('highlighter');
     expect(normalizeSettings({ tool: 'eraser', inkTool: 'highlighter' })).toMatchObject({ tool: 'eraser', inkTool: 'highlighter' });
   });
-  it('도형 도구는 그대로, 색 묶음은 펜', () => {
+  it('도형·글 도구는 그대로, 색 묶음은 펜', () => {
     expect(normalizeSettings({ tool: 'arrow', inkTool: 'highlighter' })).toMatchObject({ tool: 'arrow', inkTool: 'pen' });
+    expect(normalizeSettings({ tool: 'text', inkTool: 'highlighter' })).toMatchObject({ tool: 'text', inkTool: 'pen' });
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addPoint, hitsStroke, pointSegmentDistance, segmentDistance, smoothPath, straighten } from './geometry';
+import { addPoint, hitsBox, hitsStroke, pointSegmentDistance, segmentDistance, smoothPath, straighten } from './geometry';
 
 describe('addPoint', () => {
   it('직전 점과 너무 가까운 점은 버린다', () => {
@@ -76,5 +76,23 @@ describe('hitsStroke (지우개)', () => {
   });
   it('점 하나짜리 선', () => {
     expect(hitsStroke([{ x: 10, y: 10 }], 3, { x: 0, y: 10 }, { x: 0, y: 10 }, 10)).toBe(true);
+  });
+});
+
+describe('hitsBox (글 상자 지우개)', () => {
+  const a = { x: 100, y: 100 };
+  const b = { x: 200, y: 140 };
+  it('상자 안쪽을 지나면 닿는다', () => {
+    expect(hitsBox(a, b, { x: 150, y: 120 }, { x: 150, y: 120 }, 10)).toBe(true);
+  });
+  it('테두리에서 반지름 안이면 닿는다', () => {
+    expect(hitsBox(a, b, { x: 150, y: 148 }, { x: 160, y: 148 }, 10)).toBe(true);
+    expect(hitsBox(a, b, { x: 150, y: 160 }, { x: 160, y: 160 }, 10)).toBe(false);
+  });
+  it('빠르게 상자를 가로질러 이벤트가 양쪽 밖에만 있어도 닿는다', () => {
+    expect(hitsBox(a, b, { x: 150, y: 50 }, { x: 150, y: 200 }, 10)).toBe(true);
+  });
+  it('모서리 순서가 거꾸로여도 같다', () => {
+    expect(hitsBox(b, a, { x: 150, y: 120 }, { x: 150, y: 120 }, 10)).toBe(true);
   });
 });

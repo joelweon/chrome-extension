@@ -1,10 +1,10 @@
-// 그리기 모드 본체: 도구 상태, 포인터로 선·도형 긋기·지우기, 되돌리기, 키보드.
+// 그리기 모드 본체: 도구 상태, 포인터로 선·도형 긋기·글 쓰기·지우기, 되돌리기, 키보드.
 // 켜면 도구 막대와 투명 판이 페이지를 덮고, 끄면(닫기 버튼·단축키, 또는 선이 없을 때 Esc) 판만 걷어
 // 페이지를 다시 쓸 수 있다. 그린 선은 남는다.
 // 켜 있는 동안만 듣는 이벤트: 키, 전체 화면·모달 열림(최상위 층에 다시 올리기), SPA 주소 바뀜. 끄면 모두 뗀다.
-import { addPoint, hitsStroke, smoothPath, straighten, type Point } from '../ink/geometry';
+import { addPoint, hitsBox, hitsStroke, smoothPath, straighten, type Point } from '../ink/geometry';
 import { keyName } from '../ink/keys';
-import { ERASER_RADIUS, PALETTE, TOOLS, WIDTH, colorOf, inkOf, isShape, swatchOf, type InkTool, type Swatch, type Tool } from '../ink/palette';
+import { ERASER_RADIUS, PALETTE, TOOLS, WIDTH, colorOf, haloOf, inkOf, isShape, swatchOf, type InkTool, type Swatch, type Tool } from '../ink/palette';
 import { shapeOutline, type Shape, type ShapeOutline } from '../ink/shapes';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, type Settings } from '../shared/settings';
 import { InkLayer } from './layer';
@@ -17,11 +17,13 @@ interface Stroke {
   tool: InkTool;
   /** 도형이면 종류. points 는 끄는 동안 [시작점, 지금 점], 끝나면 테두리 꺾은선 */
   shape?: Shape;
+  /** 글이면 true. points 는 글 상자의 두 모서리 (지우개는 상자 안쪽도 지운다), 색은 stroke 대신 fill */
+  text?: boolean;
   /** 고른 색. 페이지가 밝음↔어두움으로 바뀌면 이 색의 짝으로 다시 칠한다 */
   swatch: Swatch;
   points: Point[];
   width: number;
-  el: SVGPathElement;
+  el: SVGPathElement | SVGTextElement;
 }
 
 /** 되돌리기 단위: 선 하나 추가, 또는 지우개 한 번·모두 지우기로 사라진 선들 */
@@ -52,6 +54,8 @@ export class Inkline {
    *  byButton: 오른쪽 버튼으로 시작. Shift 와 무관하게 끝까지 straight */
   private drawing: { pointerId: number; stroke: Stroke; straight: boolean; byButton: boolean } | null = null;
   private erasing: { pointerId: number; last: Point; removed: Stroke[] } | null = null;
+  /** 글 입력란이 열려 있다. at: 첫 줄 왼쪽 가운데 (문서 좌표) */
+  private writing: { at: Point } | null = null;
   /** 지금 선을 그린 페이지 주소 (routeOf) */
   private route = '';
 
@@ -100,6 +104,8 @@ export class Inkline {
     this.render();
     this.toolbar.show();
     addEventListener('keydown', this.onKey, true);
+    addEventListener('keyup', this.onKeyQuiet, true);
+    addEventListener('keypress', this.onKeyQuiet, true);
     addEventListener('toggle', this.onToggle, true);
     document.addEventListener('fullscreenchange', this.raise);
     navigation.addEventListener('currententrychange', this.onRoute);
@@ -110,8 +116,11 @@ export class Inkline {
     if (!this.active) return;
     this.finishStroke();
     this.finishErase();
+    this.finishText();
     this.toolbar.hide();
     removeEventListener('keydown', this.onKey, true);
+    removeEventListener('keyup', this.onKeyQuiet, true);
+    removeEventListener('keypress', this.onKeyQuiet, true);
     removeEventListener('toggle', this.onToggle, true);
     document.removeEventListener('fullscreenchange', this.raise);
     navigation.removeEventListener('currententrychange', this.onRoute);
@@ -139,6 +148,7 @@ export class Inkline {
     this.route = route;
     this.finishStroke();
     this.finishErase();
+    this.finishText();
     this.clear();
   };
 
@@ -157,6 +167,7 @@ export class Inkline {
   }
 
   private setTool(tool: Tool): void {
+    this.finishText();
     this.update({ tool, inkTool: inkOf(tool, this.settings.inkTool) });
   }
 
@@ -190,9 +201,15 @@ export class Inkline {
     // 왼쪽: 보통 긋기(Shift 면 직선), 오른쪽: 직선. 지우개는 둘 다 지우기
     if ((e.button !== 0 && e.button !== 2) || this.drawing || this.erasing) return;
     e.preventDefault();
+    const { tool } = this.settings;
+    if (tool === 'text') {
+      // 쓰는 중에 판을 누르면 끝내기만, 아니면 누른 곳에 입력란
+      if (this.writing) this.finishText();
+      else if (e.button === 0) this.startText(e);
+      return;
+    }
     this.toolbar.surface.setPointerCapture(e.pointerId);
     const [p] = this.toPoints(e);
-    const { tool } = this.settings;
     if (tool === 'eraser') {
       this.erasing = { pointerId: e.pointerId, last: p, removed: [] };
       this.eraseAlong(p, p);
@@ -209,7 +226,9 @@ export class Inkline {
   };
 
   private readonly onWheel = (e: WheelEvent): void => {
-    if (e.isTrusted && forwardWheel(e)) e.preventDefault();
+    if (!e.isTrusted) return;
+    this.finishText(); // 입력란은 화면에 붙어 있어 스크롤을 따라가지 못한다: 쓴 데까지 남긴다
+    if (forwardWheel(e)) e.preventDefault();
   };
 
   private readonly onMove = (e: PointerEvent): void => {
@@ -279,10 +298,37 @@ export class Inkline {
     this.render();
   }
 
+  // ── 글 ──────────────────────────────────────────────────────
+  private startText(e: PointerEvent): void {
+    const [at] = this.toPoints(e);
+    this.writing = { at };
+    this.toolbar.openEditor(e.clientX, e.clientY);
+  }
+
+  /** 입력란의 글을 페이지에 남긴다 (되돌리기 한 단위). 비었으면 닫기만 */
+  private finishText(): void {
+    if (!this.writing) return;
+    const { at } = this.writing;
+    this.writing = null;
+    const lines = this.toolbar.closeEditor().trimEnd().split('\n');
+    if (!lines.join('').trim()) return;
+    const swatch = swatchOf('pen', this.settings.colors.pen);
+    const el = this.layer.createText(lines, at, colorOf(swatch, this.dark), haloOf(this.dark));
+    const b = el.getBBox();
+    const points = [{ x: b.x, y: b.y }, { x: b.x + b.width, y: b.y + b.height }];
+    const stroke: Stroke = { tool: 'pen', text: true, swatch, width: 0, points, el };
+    this.strokes.add(stroke);
+    this.history.push({ kind: 'add', strokes: [stroke] });
+    this.render();
+  }
+
   private eraseAlong(from: Point, to: Point): void {
     let changed = false;
     for (const s of this.strokes) {
-      if (!hitsStroke(s.points, s.width, from, to, ERASER_RADIUS)) continue;
+      const hit = s.text
+        ? hitsBox(s.points[0], s.points[1], from, to, ERASER_RADIUS)
+        : hitsStroke(s.points, s.width, from, to, ERASER_RADIUS);
+      if (!hit) continue;
       this.strokes.delete(s);
       s.el.remove();
       this.erasing!.removed.push(s);
@@ -293,7 +339,10 @@ export class Inkline {
 
   // ── 되돌리기·모두 지우기 ─────────────────────────────────────
   private paint(s: Stroke): void {
-    s.el.setAttribute('stroke', colorOf(s.swatch, this.dark));
+    const color = colorOf(s.swatch, this.dark);
+    if (!s.text) return s.el.setAttribute('stroke', color);
+    s.el.setAttribute('fill', color);
+    s.el.setAttribute('stroke', haloOf(this.dark));
   }
 
   /** 보이는 선과 되돌리기로 살아날 수 있는 선 */
@@ -303,8 +352,14 @@ export class Inkline {
     return all;
   }
 
+  /** 쓰는 중이면 쓰던 글만 버린다 (입력란 안의 Ctrl+Z 는 입력란이 받아 글자를 되돌린다) */
   private undo(): void {
     if (this.drawing || this.erasing) return;
+    if (this.writing) {
+      this.writing = null;
+      this.toolbar.closeEditor();
+      return;
+    }
     const action = this.history.pop();
     if (!action) return;
     for (const s of action.strokes) {
@@ -321,6 +376,7 @@ export class Inkline {
   }
 
   private clear(): void {
+    this.finishText(); // 쓰던 글도 지울 대상에 넣는다
     if (!this.strokes.size) return;
     const all = [...this.strokes];
     for (const s of all) s.el.remove();
@@ -337,11 +393,30 @@ export class Inkline {
   }
 
   // ── 키보드 (그리기 모드일 때만) ──────────────────────────────
+  /** 쓰는 동안 키는 입력란 몫: 도구 키로 쓰지 않고 페이지 단축키(동영상 k·f 같은)에도 넘기지 않는다.
+   *  window capture 에서 멈춰도 글자 입력·줄바꿈·Ctrl+Z(기본 동작)는 그대로 된다.
+   *  Enter·Esc 는 끝내기 (쓴 글은 남긴다), Shift+Enter 는 줄바꿈. 한글 조합 중 Enter 는 조합을 끝내는 키라 두고 본다 */
+  private onWritingKey(e: KeyboardEvent): void {
+    e.stopImmediatePropagation();
+    if (e.isComposing) return;
+    if ((e.key === 'Enter' && !e.shiftKey) || e.key === 'Escape') {
+      e.preventDefault();
+      this.finishText();
+    }
+  }
+
+  /** 쓰는 동안 keyup·keypress 도 페이지로 보내지 않는다 */
+  private readonly onKeyQuiet = (e: KeyboardEvent): void => {
+    if (this.writing && e.isTrusted) e.stopImmediatePropagation();
+  };
+
   private readonly onKey = (e: KeyboardEvent): void => {
     // 페이지 스크립트가 만든 가짜 키(dispatchEvent)로 선을 지우거나 도구를 바꾸지 못하게
-    if (!e.isTrusted || e.isComposing) return;
+    if (!e.isTrusted) return;
     // 나중에 열린 모달 대화상자가 판을 덮고 있으면(올리지 못한 경우) 키는 그 대화상자 몫: Esc 로 닫고 입력란에 글자를 친다
     if (this.toolbar.blocked()) return;
+    if (this.writing) return this.onWritingKey(e);
+    if (e.isComposing) return;
     const mod = e.ctrlKey || e.metaKey;
     const k = keyName(e);
     let handled = true;
