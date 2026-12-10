@@ -63,7 +63,10 @@
     "message": "초록"
   },
   "colorInk": {
-    "message": "검정 (어두운 페이지에서는 흰색)"
+    "message": "검정"
+  },
+  "colorWhite": {
+    "message": "흰색"
   },
   "colorYellow": {
     "message": "노랑"
@@ -77,10 +80,25 @@
   "colorSky": {
     "message": "하늘"
   },
+  "colorOrange": {
+    "message": "주황"
+  },
+  "colorCustom": {
+    "message": "내 색"
+  },
+  "pickColor": {
+    "message": "다른 색 고르기…"
+  },
+  "colorMenu": {
+    "message": "$1 $2 · 색 목록 (Q~T)"
+  },
+  "sizeMenu": {
+    "message": "크기 · [ 작게 · ] 크게"
+  },
   "noShortcut": {
     "message": "단축키 없음: chrome://extensions/shortcuts 에서 지정"
   },
   "drawKeys": {
-    "message": "도구 변경 1~7 · 색 변경 Q~R"
+    "message": "도구 변경 1~7 · 색 변경 Q~T · 크기 [ ]"
   }
 }

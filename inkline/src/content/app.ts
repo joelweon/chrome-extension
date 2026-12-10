@@ -4,7 +4,23 @@
 // 켜 있는 동안만 듣는 이벤트: 키, 전체 화면·모달 열림(최상위 층에 다시 올리기), SPA 주소 바뀜. 끄면 모두 뗀다.
 import { addPoint, hitsBox, hitsStroke, smoothPath, straighten, type Point } from '../ink/geometry';
 import { keyName } from '../ink/keys';
-import { ERASER_RADIUS, PALETTE, TOOLS, WIDTH, colorOf, haloOf, inkOf, isShape, swatchOf, type InkTool, type Swatch, type Tool } from '../ink/palette';
+import {
+  CUSTOM,
+  PALETTE,
+  SIZES,
+  TOOLS,
+  colorOf,
+  haloOf,
+  inkOf,
+  isShape,
+  sizeKindOf,
+  sizeOf,
+  swatchOf,
+  type InkTool,
+  type SizeKind,
+  type Swatch,
+  type Tool,
+} from '../ink/palette';
 import { shapeOutline, type Shape, type ShapeOutline } from '../ink/shapes';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, type Settings } from '../shared/settings';
 import { Anchors, type Pin } from './anchor';
@@ -33,14 +49,15 @@ interface Stroke {
 type Action = { kind: 'add'; strokes: Stroke[] } | { kind: 'remove'; strokes: Stroke[] };
 
 // 키는 keyName(e) 로 본다: 영문·숫자는 적힌 글자(QWERTZ·AZERTY 에서도 Q·Z), 한글 입력 등은 자판 위치.
-// 숫자 줄 = 도구 1~6 (막대 순서), 그 아래 줄 = 지금 도구의 색 1~4
+// 숫자 줄 = 도구 1~7 (막대 순서), 그 아래 줄 = 지금 도구의 기본색 1~5, [ ] = 지금 도구의 크기 한 단계 작게·크게
 const KEY_TOOLS: Record<string, Tool> = Object.fromEntries(
   TOOLS.flatMap((tool, i) => [
     [`Digit${i + 1}`, tool],
     [`Numpad${i + 1}`, tool],
   ]),
 );
-const KEY_COLORS: Record<string, number> = { KeyQ: 0, KeyW: 1, KeyE: 2, KeyR: 3 };
+const KEY_COLORS: Record<string, number> = { KeyQ: 0, KeyW: 1, KeyE: 2, KeyR: 3, KeyT: 4 };
+const KEY_SIZES: Record<string, number> = { BracketLeft: -1, BracketRight: 1 };
 
 /** 선이 속한 페이지: # 뒤만 바뀐 것은 같은 페이지 */
 const routeOf = () => location.href.split('#')[0];
@@ -67,6 +84,8 @@ export class Inkline {
     this.toolbar = new Toolbar({
       tool: (t) => this.setTool(t),
       color: (t, id) => this.setColor(t, id),
+      pick: (t, hex) => this.setColor(t, CUSTOM, hex),
+      size: (k, step) => this.setSize(k, step),
       undo: () => this.undo(),
       clear: () => this.clear(),
       close: () => this.deactivate(),
@@ -177,19 +196,40 @@ export class Inkline {
     this.update({ tool, inkTool: inkOf(tool, this.settings.inkTool) });
   }
 
-  /** 색을 고르면 그 색을 쓰는 도구로: 도형이면 도형 그대로, 지우개면 직전 묶음의 펜·형광펜으로 */
-  private setColor(ink: InkTool, id: string): void {
+  /** 색을 고르면 그 색을 쓰는 도구로: 도형·글이면 그대로, 지우개면 직전 묶음의 펜·형광펜으로.
+   *  custom: 색 고르기로 고른 색 (id 는 CUSTOM) */
+  private setColor(ink: InkTool, id: string, custom?: string): void {
     const { tool } = this.settings;
     const keep = tool !== 'eraser' && inkOf(tool, ink) === ink;
-    this.update({ tool: keep ? tool : ink, inkTool: ink, colors: { ...this.settings.colors, [ink]: id } });
+    this.update({
+      tool: keep ? tool : ink,
+      inkTool: ink,
+      colors: { ...this.settings.colors, [ink]: id },
+      ...(custom ? { custom: { ...this.settings.custom, [ink]: custom } } : {}),
+    });
+  }
+
+  private setSize(kind: SizeKind, step: number): void {
+    this.update({ sizes: { ...this.settings.sizes, [kind]: Math.max(0, Math.min(SIZES[kind].length - 1, step)) } });
+  }
+
+  /** 지금 도구의 크기 (선 굵기·글자 크기·지우개 반지름) */
+  private size(kind: SizeKind): number {
+    return sizeOf(kind, this.settings.sizes[kind]);
+  }
+
+  private swatch(ink: InkTool): Swatch {
+    return swatchOf(ink, this.settings.colors[ink], this.settings.custom[ink]);
   }
 
   private render(): void {
-    const { tool, inkTool, colors } = this.settings;
+    const { tool, inkTool, colors, custom, sizes } = this.settings;
     this.toolbar.render({
       tool,
       inkTool,
       colorId: colors[inkTool],
+      custom: custom[inkTool],
+      sizes,
       dark: this.dark,
       canUndo: this.history.length > 0,
       hasInk: this.strokes.size > 0,
@@ -207,6 +247,7 @@ export class Inkline {
     // 왼쪽: 보통 긋기(Shift 면 직선), 오른쪽: 직선. 지우개는 둘 다 지우기
     if ((e.button !== 0 && e.button !== 2) || this.drawing || this.erasing) return;
     e.preventDefault();
+    if (this.toolbar.closeMenus()) return; // 열린 색·크기 목록 밖을 누르면 닫기만
     const { tool } = this.settings;
     if (tool === 'text') {
       // 쓰는 중에 판을 누르면 끝내기만, 아니면 누른 곳에 입력란
@@ -223,8 +264,8 @@ export class Inkline {
       return;
     }
     const ink = inkOf(tool, this.settings.inkTool);
-    const width = WIDTH[ink];
-    const swatch = swatchOf(ink, this.settings.colors[ink]);
+    const width = this.size(sizeKindOf(tool));
+    const swatch = this.swatch(ink);
     const el = this.layer.createPath(ink, colorOf(swatch, this.dark), width);
     const stroke: Stroke = { tool: ink, shape: isShape(tool) ? tool : undefined, swatch, width, points: [p], el };
     const byButton = e.button === 2;
@@ -321,8 +362,9 @@ export class Inkline {
     this.writing = null;
     const lines = this.toolbar.closeEditor().trimEnd().split('\n');
     if (!lines.join('').trim()) return;
-    const swatch = swatchOf('pen', this.settings.colors.pen);
-    const el = this.layer.createText(lines, at, colorOf(swatch, this.dark), haloOf(this.dark));
+    const swatch = this.swatch('pen');
+    const color = colorOf(swatch, this.dark);
+    const el = this.layer.createText(lines, at, color, haloOf(color, this.dark), this.size('text'));
     const b = el.getBBox();
     const points = [{ x: b.x, y: b.y }, { x: b.x + b.width, y: b.y + b.height }];
     const stroke: Stroke = { tool: 'pen', text: true, swatch, width: 0, points, el };
@@ -333,14 +375,15 @@ export class Inkline {
 
   private eraseAlong(from: Point, to: Point): void {
     let changed = false;
+    const radius = this.size('eraser');
     for (const s of this.strokes) {
       // 영역에 붙은 선은 영역이 스크롤한 만큼 지우개 점을 옮겨 판정한다 (영역 밖으로 잘려 안 보이는 부분은 지우지 않는다)
       const a = s.pin ? this.anchors.toStroke(s.pin, from) : from;
       const b = s.pin ? this.anchors.toStroke(s.pin, to) : to;
       if (!a || !b) continue;
       const hit = s.text
-        ? hitsBox(s.points[0], s.points[1], a, b, ERASER_RADIUS)
-        : hitsStroke(s.points, s.width, a, b, ERASER_RADIUS);
+        ? hitsBox(s.points[0], s.points[1], a, b, radius)
+        : hitsStroke(s.points, s.width, a, b, radius);
       if (!hit) continue;
       this.strokes.delete(s);
       this.hide(s);
@@ -365,7 +408,7 @@ export class Inkline {
     const color = colorOf(s.swatch, this.dark);
     if (!s.text) return s.el.setAttribute('stroke', color);
     s.el.setAttribute('fill', color);
-    s.el.setAttribute('stroke', haloOf(this.dark));
+    s.el.setAttribute('stroke', haloOf(color, this.dark));
   }
 
   /** 보이는 선과 되돌리기로 살아날 수 있는 선 */
@@ -443,13 +486,19 @@ export class Inkline {
     const mod = e.ctrlKey || e.metaKey;
     const k = keyName(e);
     let handled = true;
-    if (e.key === 'Escape') this.escape();
+    if (e.key === 'Escape') {
+      if (!this.toolbar.closeMenus()) this.escape(); // 열린 목록이 있으면 닫기만
+    }
     else if (mod && !e.shiftKey && !e.altKey && k === 'KeyZ') this.undo();
     else if (mod || e.altKey) handled = false;
     else if (k in KEY_TOOLS) this.setTool(KEY_TOOLS[k]);
     else if (k in KEY_COLORS) {
       const tool = this.settings.inkTool;
-      this.setColor(tool, PALETTE[tool][KEY_COLORS[k]].id);
+      const sw = PALETTE[tool][KEY_COLORS[k]];
+      if (sw) this.setColor(tool, sw.id);
+    } else if (k in KEY_SIZES) {
+      const kind = sizeKindOf(this.settings.tool);
+      this.setSize(kind, this.settings.sizes[kind] + KEY_SIZES[k]);
     } else handled = false;
     if (handled) {
       e.preventDefault();

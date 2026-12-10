@@ -134,8 +134,9 @@ async function inspect(page) {
     /** 형광펜 층에서 최상위 층에 올라가는 판 (popover). 섞기·불투명도가 여기 달린다 */
     markTop: layer('highlighter').find((n) => attr(n, 'popover') === 'manual') ?? null,
     find,
+    all: (pred) => ui.filter(pred),
     tool: attr(find((n) => attr(n, 'data-action') && attr(n, 'aria-pressed') === 'true'), 'data-action'),
-    color: attr(find((n) => attr(n, 'data-color') && attr(n, 'aria-pressed') === 'true'), 'data-color'),
+    color: attr(find((n) => attr(n, 'data-color') && attr(n, 'aria-checked') === 'true'), 'data-color'),
     barDark: hasClass(find((n) => hasClass(n, 'bar')), 'dark'),
   };
 }
@@ -174,7 +175,27 @@ async function clickUi(page, pred) {
 }
 const action = (name) => (n) => attr(n, 'data-action') === name;
 const swatch = (id) => (n) => hasClass(n, 'swatch') && attr(n, 'data-color') === id;
+const sizeRow = (step) => (n) => hasClass(n, 'size') && attr(n, 'data-size') === String(step);
 const isBar = (n) => hasClass(n, 'bar');
+const textOf = (n) => (n?.children ?? []).map((c) => c.nodeValue ?? textOf(c)).join('');
+/** 색 목록을 열고 색을 고른다 */
+async function pickSwatch(page, id) {
+  await clickUi(page, action('color'));
+  await clickUi(page, swatch(id));
+}
+/** 드롭다운(color·size) 목록이 열려 있는지 */
+const menuOpen = async (page, name) => attr((await inspect(page)).find(action(name)), 'aria-expanded') === 'true';
+/** 색 고르기: 브라우저의 색 선택 창은 headless 에서 다룰 수 없어, 고른 값을 넣고 창을 닫을 때처럼 change 를 보낸다 */
+async function choosePicked(page, hex) {
+  const input = (await inspect(page)).find((n) => n.localName === 'input' && attr(n, 'type') === 'color');
+  const cdp = await cdpOf(page);
+  const { object } = await cdp.send('DOM.resolveNode', { nodeId: input.nodeId });
+  await cdp.send('Runtime.callFunctionOn', {
+    objectId: object.objectId,
+    functionDeclaration: 'function (v) { this.value = v; this.dispatchEvent(new Event("change", { bubbles: true })); }',
+    arguments: [{ value: hex }],
+  });
+}
 
 async function waitFor(page, pred, ms = 3000) {
   const end = Date.now() + ms;
@@ -274,7 +295,7 @@ try {
   const iconTitle = await sw.evaluate(() => chrome.action.getTitle({}));
   check(
     '아이콘에 마우스를 올리면 단축키와 그리기 키가 보인다',
-    iconTitle === `Inkline 펜·형광펜 켜기/끄기 (${SHORTCUT}) · 도구 변경 1~7 · 색 변경 Q~R`,
+    iconTitle === `Inkline 펜·형광펜 켜기/끄기 (${SHORTCUT}) · 도구 변경 1~7 · 색 변경 Q~T · 크기 [ ]`,
     iconTitle,
   );
   check('밝은 페이지: 형광펜 층은 곱하기', s.blend === 'multiply/1', s.blend);
@@ -362,12 +383,12 @@ try {
   s = await state(page);
   check('모두 지우기도 되돌린다', s.pens === 2 && s.marks === 1, JSON.stringify(s));
 
-  // 색 버튼: 펜 파랑
+  // 색 목록: 펜 파랑
   await clickUi(page, action('pen'));
-  await clickUi(page, swatch('blue'));
+  await pickSwatch(page, 'blue');
   await drag(page, { x: 60, y: 560 }, { x: 320, y: 560 });
   img = await shot(page, 'light-5-blue');
-  check('색 버튼으로 바꾼 펜 색 (파랑)', near(img.at(190, 560), '#2f6feb'), fmt(img.at(190, 560)));
+  check('색 목록에서 고른 펜 색 (파랑)', near(img.at(190, 560), '#2f6feb'), fmt(img.at(190, 560)));
 
   // 도구 막대 끌어 옮기기
   const before = await boxOf(page, isBar);
@@ -436,8 +457,8 @@ try {
   const dl = await lineOf(page, 'p1');
   await drag(page, { x: dl.left + 4, y: dl.mid }, { x: dl.left + 300, y: dl.mid }, { shift: true });
   await page.keyboard.press('1');
-  await page.keyboard.press('r'); // 4번째 색(검정) → 어두운 페이지에서는 흰색
-  check('R 키로 4번째 색', (await inspect(page)).color === 'ink', (await inspect(page)).color);
+  await page.keyboard.press('t'); // 5번째 색 (흰색)
+  check('T 키로 5번째 색 (흰색)', (await inspect(page)).color === 'white', (await inspect(page)).color);
   await drag(page, { x: 60, y: 260 }, { x: 320, y: 260 });
   img = await shot(page, 'dark-1');
   brightest = null;
@@ -451,7 +472,10 @@ try {
   check('어두운 페이지: 형광펜 아래 글자가 밝게 보인다', lum(brightest) > 0.6, fmt(brightest));
   // 반투명으로 덮던 때는 글자가 노랗게 물들었다. 밝게 섞으면 글자 색(#e6e6e6)이 그대로 남는다
   check('어두운 페이지: 형광펜 아래 글자 색이 바뀌지 않는다', near(brightest, '#e6e6e6', 10), fmt(brightest));
-  check('어두운 페이지: 4번(검정) 펜은 흰색으로', near(img.at(190, 260), '#f2f2f2', 20), fmt(img.at(190, 260)));
+  check('어두운 페이지: 흰색 펜', near(img.at(190, 260), '#ffffff', 20), fmt(img.at(190, 260)));
+  await page.keyboard.press('r');
+  const inkDot = (await inspect(page)).find(swatch('ink'));
+  check('어두운 페이지: 검정은 검정 그대로 (흰색과 따로)', attr(inkDot, 'style')?.includes('#1f2328'), attr(inkDot, 'style'));
   await page.keyboard.press('q');
   check('Q 키로 1번째 색', (await inspect(page)).color === 'red', (await inspect(page)).color);
   check('어두운 페이지: 형광펜 선은 짙은 노랑', attr((await inspect(page)).marks[0], 'stroke') === '#5c4c00', attr((await inspect(page)).marks[0], 'stroke'));
@@ -670,7 +694,7 @@ try {
   await page.keyboard.type('둘째 줄');
   const keysAfter = await page.evaluate(() => pageKeys);
   let tx = await inspect(page);
-  check('쓰는 동안 숫자·Q~R 은 글자로 들어간다 (도구·색 그대로)', tx.tool === 'text' && tx.color === 'red' && tx.texts.length === 0, `${tx.tool}/${tx.color}`);
+  check('쓰는 동안 숫자·Q~T 는 글자로 들어간다 (도구·색 그대로)', tx.tool === 'text' && tx.color === 'red' && tx.texts.length === 0, `${tx.tool}/${tx.color}`);
   check('쓰는 동안 키가 페이지로 새지 않는다 (페이지 단축키 보호)', keysAfter === keysBefore, `${keysBefore} → ${keysAfter}`);
   img = await shot(page, 'text-1-editing');
   await page.keyboard.press('Enter');
@@ -712,6 +736,148 @@ try {
   check('지운 글도 Ctrl+Z 로 돌아온다', (await inspect(page)).texts.length === 3);
   await page.keyboard.press('Escape');
   check('Esc 로 모두 지우면 글도 지운다', (await inspect(page)).texts.length === 0);
+  await page.keyboard.press('1');
+  await clickUi(page, action('close'));
+
+  // ── 색 목록·크기 ─────────────────────────────────────────────
+  // 색은 드롭다운: 기본색(줄 끝에 Q~T), 고른 색, 맨 아래 색 고르기. 크기는 드롭다운과 [ ] 키, 도구 묶음마다 따로
+  await page.goto(`${BASE}/light.html`);
+  await page.waitForTimeout(200);
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible && !!x.tool);
+  await page.keyboard.press('1');
+  await page.keyboard.press('q');
+  check('색 목록은 닫혀 있다가 버튼을 누르면 열린다', !(await menuOpen(page, 'color')));
+  await clickUi(page, action('color'));
+  let cm = await inspect(page);
+  const rows = cm.all((n) => hasClass(n, 'swatch'));
+  const rowKeys = rows.map((r) => textOf((r.children ?? []).find((c) => c.localName === 'kbd'))).join(',');
+  check(
+    '색 목록: 펜 기본색 다섯 (검정·흰색 포함), 줄마다 키 Q~T',
+    (await menuOpen(page, 'color')) && rows.map((r) => attr(r, 'data-color')).join(',') === 'red,blue,green,ink,white' && rowKeys === 'Q,W,E,R,T',
+    `${rows.map((r) => attr(r, 'data-color'))} / ${rowKeys}`,
+  );
+  const menu = cm.find((n) => hasClass(n, 'menu') && (n.children ?? []).some(swatch('red')));
+  const last = menu.children[menu.children.length - 1];
+  check('색 목록 맨 아래는 색 고르기', hasClass(last, 'pick') && (last.children ?? []).some((c) => attr(c, 'type') === 'color'), attr(last, 'class'));
+  img = await shot(page, 'menu-1-colors');
+  await clickUi(page, swatch('white'));
+  check('색을 고르면 목록이 닫힌다', !(await menuOpen(page, 'color')));
+  await drag(page, { x: 60, y: 200 }, { x: 320, y: 200 });
+  cm = await inspect(page);
+  check('흰색 펜', attr(cm.pens[0], 'stroke') === '#ffffff', attr(cm.pens[0], 'stroke'));
+  await clickUi(page, action('color'));
+  await page.keyboard.press('Escape');
+  s = await state(page);
+  check('목록이 열려 있으면 Esc 는 닫기만 (선은 그대로)', !(await menuOpen(page, 'color')) && s.visible && s.pens === 1, JSON.stringify(s));
+  await clickUi(page, action('size'));
+  await page.mouse.click(600, 400);
+  s = await state(page);
+  check('목록이 열려 있을 때 페이지를 누르면 닫기만 (점이 찍히지 않는다)', !(await menuOpen(page, 'size')) && s.pens === 1, `pens=${s.pens}`);
+  await clickUi(page, action('color'));
+  await clickUi(page, action('size'));
+  check('다른 목록 버튼을 누르면 앞 목록은 닫힌다', !(await menuOpen(page, 'color')) && (await menuOpen(page, 'size')));
+  await page.keyboard.press('Escape');
+
+  // 색 고르기
+  await clickUi(page, action('color'));
+  await choosePicked(page, '#FF8800');
+  cm = await inspect(page);
+  check('색 고르기로 고른 색이 지금 색이 되고 목록이 닫힌다', cm.color === 'custom' && !(await menuOpen(page, 'color')), cm.color);
+  await drag(page, { x: 60, y: 240 }, { x: 320, y: 240 });
+  cm = await inspect(page);
+  check('고른 색으로 그린다', attr(cm.pens[1], 'stroke') === '#ff8800', attr(cm.pens[1], 'stroke'));
+  await page.keyboard.press('q');
+  await pickSwatch(page, 'custom');
+  check('고른 색은 목록에 남아 다시 고를 수 있다', (await inspect(page)).color === 'custom', (await inspect(page)).color);
+  await page.keyboard.press('2');
+  cm = await inspect(page);
+  check('형광펜 목록에는 펜의 고른 색이 없다 (묶음마다 따로)', !cm.find(swatch('custom')) && cm.color === 'yellow', cm.color);
+  await page.keyboard.press('1');
+
+  // 크기: [ ] 키와 목록
+  await page.keyboard.press('q');
+  const widthOf = async (kind) => {
+    const list = (await inspect(page))[kind];
+    return Number(attr(list[list.length - 1], 'stroke-width'));
+  };
+  await drag(page, { x: 60, y: 280 }, { x: 320, y: 280 });
+  check('처음 펜 굵기는 2.5', (await widthOf('pens')) === 2.5, String(await widthOf('pens')));
+  await page.keyboard.press(']');
+  await drag(page, { x: 60, y: 310 }, { x: 320, y: 310 });
+  check('] 키로 한 단계 굵게 (4)', (await widthOf('pens')) === 4, String(await widthOf('pens')));
+  await clickUi(page, action('size'));
+  cm = await inspect(page);
+  const hint = textOf(cm.find((n) => hasClass(n, 'hint')));
+  check('크기 목록 위에 [ ] 키 안내', hint === '크기 · [ 작게 · ] 크게', hint);
+  check('크기 목록에 지금 단계가 표시된다', attr(cm.find(sizeRow(2)), 'aria-checked') === 'true');
+  img = await shot(page, 'menu-2-sizes');
+  await clickUi(page, sizeRow(5));
+  await drag(page, { x: 60, y: 350 }, { x: 320, y: 350 });
+  check('크기 목록에서 가장 굵게 (14)', (await widthOf('pens')) === 14, String(await widthOf('pens')));
+  for (let i = 0; i < 8; i++) await page.keyboard.press('[');
+  await drag(page, { x: 60, y: 390 }, { x: 320, y: 390 });
+  check('[ 키는 가장 가는 단계(1.5)에서 멈춘다', (await widthOf('pens')) === 1.5, String(await widthOf('pens')));
+  await page.keyboard.press('4');
+  await page.keyboard.press(']');
+  await page.keyboard.press(']');
+  await drag(page, { x: 400, y: 160 }, { x: 600, y: 260 });
+  check('도형은 펜 굵기를 함께 쓴다 (2단계 → 4)', (await widthOf('pens')) === 4, String(await widthOf('pens')));
+  await page.keyboard.press('2');
+  await page.keyboard.press(']');
+  await drag(page, { x: 400, y: 320 }, { x: 600, y: 320 });
+  check('형광펜 크기는 따로 (18 → 26)', (await widthOf('marks')) === 26, String(await widthOf('marks')));
+  img = await shot(page, 'size-1-lines');
+
+  // 글자 크기와 흰 글자 테두리
+  await page.keyboard.press('7');
+  await clickUi(page, action('size'));
+  await clickUi(page, sizeRow(4));
+  await page.keyboard.press('t');
+  await page.mouse.click(400, 420);
+  await page.keyboard.type('Big');
+  await page.keyboard.press('Enter');
+  cm = await inspect(page);
+  let big = cm.texts[cm.texts.length - 1]?.node;
+  check('글자 크기 목록에서 고른 크기 (40)', attr(big, 'font-size') === '40', attr(big, 'font-size'));
+  check('밝은 페이지의 흰 글자는 어두운 테두리', attr(big, 'fill') === '#ffffff' && attr(big, 'stroke') === '#1f2328', `${attr(big, 'fill')} ${attr(big, 'stroke')}`);
+  await page.keyboard.press('q');
+  await page.mouse.click(400, 500);
+  await page.keyboard.type('red');
+  await page.keyboard.press('Enter');
+  big = (await inspect(page)).texts.at(-1).node;
+  check('빨간 글자는 바탕색(흰) 테두리', attr(big, 'stroke') === '#ffffff', attr(big, 'stroke'));
+  img = await shot(page, 'size-2-text');
+
+  // 지우개 크기: 선에서 25px 떨어진 곳을 문지르면 반지름 10 은 못 닿고 36 은 닿는다
+  await page.keyboard.press('1');
+  await drag(page, { x: 60, y: 620 }, { x: 320, y: 620 });
+  const before2 = (await state(page)).pens;
+  await page.keyboard.press('3');
+  await drag(page, { x: 100, y: 645 }, { x: 280, y: 645 }, { steps: 6 });
+  check('지우개 반지름 10: 25px 떨어진 선은 남는다', (await state(page)).pens === before2, `pens=${(await state(page)).pens}`);
+  for (let i = 0; i < 3; i++) await page.keyboard.press(']');
+  await drag(page, { x: 100, y: 645 }, { x: 280, y: 645 }, { steps: 6 });
+  check('지우개를 키우면(36) 닿아서 지운다', (await state(page)).pens === before2 - 1, `pens=${(await state(page)).pens}`);
+
+  // 새로고침 뒤에도 고른 색·크기를 기억한다
+  await page.reload();
+  await page.waitForTimeout(200);
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible && !!x.tool);
+  await page.keyboard.press('1');
+  cm = await inspect(page);
+  check('새로고침 뒤에도 고른 색이 목록에 남는다', !!cm.find(swatch('custom')));
+  check('새로고침 뒤에도 펜 크기 단계를 기억한다 (2단계)', attr(cm.find(sizeRow(2)), 'aria-checked') === 'true');
+  await page.keyboard.press('3');
+  for (let i = 0; i < 3; i++) await page.keyboard.press('[');
+  await page.keyboard.press('7');
+  await clickUi(page, action('size'));
+  await clickUi(page, sizeRow(2));
+  await page.keyboard.press('1');
+  await page.keyboard.press('[');
+  await page.keyboard.press('2');
+  await page.keyboard.press('[');
   await page.keyboard.press('1');
   await clickUi(page, action('close'));
 

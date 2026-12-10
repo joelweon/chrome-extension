@@ -63,7 +63,10 @@
     "message": "Зелений"
   },
   "colorInk": {
-    "message": "Чорний (білий на темних сторінках)"
+    "message": "Чорний"
+  },
+  "colorWhite": {
+    "message": "Білий"
   },
   "colorYellow": {
     "message": "Жовтий"
@@ -77,10 +80,25 @@
   "colorSky": {
     "message": "Блакитний"
   },
+  "colorOrange": {
+    "message": "Помаранчевий"
+  },
+  "colorCustom": {
+    "message": "Власний колір"
+  },
+  "pickColor": {
+    "message": "Вибрати колір…"
+  },
+  "colorMenu": {
+    "message": "$1: $2 · Кольори (Q–T)"
+  },
+  "sizeMenu": {
+    "message": "Розмір · [ менше · ] більше"
+  },
   "noShortcut": {
     "message": "Комбінацію клавіш не призначено: задайте її в chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Змінити інструмент 1–7 · Змінити колір Q–R"
+    "message": "Змінити інструмент 1–7 · Змінити колір Q–T · Розмір [ ]"
   }
 }

@@ -63,7 +63,10 @@
     "message": "Groen"
   },
   "colorInk": {
-    "message": "Zwart (wit op donkere pagina's)"
+    "message": "Zwart"
+  },
+  "colorWhite": {
+    "message": "Wit"
   },
   "colorYellow": {
     "message": "Geel"
@@ -77,10 +80,25 @@
   "colorSky": {
     "message": "Hemelsblauw"
   },
+  "colorOrange": {
+    "message": "Oranje"
+  },
+  "colorCustom": {
+    "message": "Eigen kleur"
+  },
+  "pickColor": {
+    "message": "Kleur kiezen…"
+  },
+  "colorMenu": {
+    "message": "$1: $2 · Kleuren (Q–T)"
+  },
+  "sizeMenu": {
+    "message": "Grootte · [ kleiner · ] groter"
+  },
   "noShortcut": {
     "message": "Geen sneltoets: stel er een in via chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Gereedschap wisselen 1–7 · Kleur wijzigen Q–R"
+    "message": "Gereedschap wisselen 1–7 · Kleur wijzigen Q–T · Grootte [ ]"
   }
 }

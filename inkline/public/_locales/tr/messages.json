@@ -63,7 +63,10 @@
     "message": "Yeşil"
   },
   "colorInk": {
-    "message": "Siyah (koyu sayfalarda beyaz)"
+    "message": "Siyah"
+  },
+  "colorWhite": {
+    "message": "Beyaz"
   },
   "colorYellow": {
     "message": "Sarı"
@@ -77,10 +80,25 @@
   "colorSky": {
     "message": "Gök mavisi"
   },
+  "colorOrange": {
+    "message": "Turuncu"
+  },
+  "colorCustom": {
+    "message": "Özel"
+  },
+  "pickColor": {
+    "message": "Renk seç…"
+  },
+  "colorMenu": {
+    "message": "$1: $2 · Renkler (Q–T)"
+  },
+  "sizeMenu": {
+    "message": "Boyut · [ küçült · ] büyüt"
+  },
   "noShortcut": {
     "message": "Kısayol yok: chrome://extensions/shortcuts adresinden ayarlayın"
   },
   "drawKeys": {
-    "message": "Araç değiştir 1–7 · Renk değiştir Q–R"
+    "message": "Araç değiştir 1–7 · Renk değiştir Q–T · Boyut [ ]"
   }
 }

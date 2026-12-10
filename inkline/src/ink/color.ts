@@ -67,3 +67,19 @@ export function invertsColors(filter: string): boolean {
   }
   return flips % 2 === 1;
 }
+
+// ── #rrggbb 색 (도구 색·고른 색) ─────────────────────────────────
+/** 색 고르기(input type=color)가 주는 꼴 */
+export const isHexColor = (s: unknown): s is string => typeof s === 'string' && /^#[0-9a-f]{6}$/i.test(s);
+
+/** `#rrggbb` → [r, g, b] (0~1) */
+export const hexRgb = (hex: string): number[] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+
+export const rgbHex = (c: number[]): string =>
+  `#${c.map((v) => Math.round(Math.min(1, Math.max(0, v)) * 255).toString(16).padStart(2, '0')).join('')}`;
+
+/** WCAG 대비 (1~21) */
+export function contrastRatio(a: number[], b: number[]): number {
+  const [x, y] = [relLum(a[0], a[1], a[2]), relLum(b[0], b[1], b[2])];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}

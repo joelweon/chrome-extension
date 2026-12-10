@@ -63,7 +63,10 @@
     "message": "Hijau"
   },
   "colorInk": {
-    "message": "Hitam (putih di halaman gelap)"
+    "message": "Hitam"
+  },
+  "colorWhite": {
+    "message": "Putih"
   },
   "colorYellow": {
     "message": "Kuning"
@@ -77,10 +80,25 @@
   "colorSky": {
     "message": "Biru langit"
   },
+  "colorOrange": {
+    "message": "Oranye"
+  },
+  "colorCustom": {
+    "message": "Kustom"
+  },
+  "pickColor": {
+    "message": "Pilih warna…"
+  },
+  "colorMenu": {
+    "message": "$1: $2 · Warna (Q–T)"
+  },
+  "sizeMenu": {
+    "message": "Ukuran · [ kecilkan · ] besarkan"
+  },
   "noShortcut": {
     "message": "Tidak ada pintasan: atur di chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Ganti alat 1–7 · Ganti warna Q–R"
+    "message": "Ganti alat 1–7 · Ganti warna Q–T · Ukuran [ ]"
   }
 }

@@ -63,7 +63,10 @@
     "message": "Grün"
   },
   "colorInk": {
-    "message": "Schwarz (weiß auf dunklen Seiten)"
+    "message": "Schwarz"
+  },
+  "colorWhite": {
+    "message": "Weiß"
   },
   "colorYellow": {
     "message": "Gelb"
@@ -77,10 +80,25 @@
   "colorSky": {
     "message": "Himmelblau"
   },
+  "colorOrange": {
+    "message": "Orange"
+  },
+  "colorCustom": {
+    "message": "Eigene Farbe"
+  },
+  "pickColor": {
+    "message": "Farbe wählen…"
+  },
+  "colorMenu": {
+    "message": "$1: $2 · Farben (Q–T)"
+  },
+  "sizeMenu": {
+    "message": "Größe · [ kleiner · ] größer"
+  },
   "noShortcut": {
     "message": "Kein Tastenkürzel: unter chrome://extensions/shortcuts festlegen"
   },
   "drawKeys": {
-    "message": "Werkzeug wechseln 1–7 · Farbe wechseln Q–R"
+    "message": "Werkzeug wechseln 1–7 · Farbe wechseln Q–T · Größe [ ]"
   }
 }

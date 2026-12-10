@@ -63,7 +63,10 @@
     "message": "綠色"
   },
   "colorInk": {
-    "message": "黑色 (深色頁面上為白色)"
+    "message": "黑色"
+  },
+  "colorWhite": {
+    "message": "白色"
   },
   "colorYellow": {
     "message": "黃色"
@@ -77,10 +80,25 @@
   "colorSky": {
     "message": "天藍"
   },
+  "colorOrange": {
+    "message": "橘色"
+  },
+  "colorCustom": {
+    "message": "自訂"
+  },
+  "pickColor": {
+    "message": "選擇顏色…"
+  },
+  "colorMenu": {
+    "message": "$1 $2 · 顏色清單 (Q~T)"
+  },
+  "sizeMenu": {
+    "message": "大小 · [ 縮小 · ] 放大"
+  },
   "noShortcut": {
     "message": "未設定快速鍵: 可在 chrome://extensions/shortcuts 設定"
   },
   "drawKeys": {
-    "message": "切換工具 1~7 · 更換顏色 Q~R"
+    "message": "切換工具 1~7 · 更換顏色 Q~T · 大小 [ ]"
   }
 }
