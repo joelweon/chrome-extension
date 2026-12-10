@@ -638,6 +638,142 @@
         "docs/data/worklog.json"
       ],
       "updated": "2026-12-10"
+    },
+    {
+      "id": "W-18",
+      "date": "2026-12-10",
+      "epic": "E6",
+      "category": "실험",
+      "status": "완료",
+      "title": "Inkline 휠 스크롤 점검: 구조별로 켠 채 스크롤되는지",
+      "summary": "\"스크롤 작업이 멈춘 것 같다\"는 말에 EXT-24 상태와 실제 동작을 확인했다",
+      "cause": "사용자가 Inkline 을 켠 채 스크롤이 안 되는 사이트를 보고 작업이 멈춘 것으로 여겼다",
+      "result": "1) EXT-24 휠 넘기기는 끝까지 커밋돼 있었다. 다만 브랜치에만 있어서, 프로젝트 폴더 inkline/dist 에는 오늘 병합 후 빌드(12-10 11:04)부터 들어갔다\n2) 임시 점검(Playwright, 휠 400px): 안쪽 상자가 끝에 닿으면 문서로 넘어가는 경우는 된다(400)\n3) 안 되는 구조(켬 0, 끔 400): body 스크롤 상자, 열린 shadow root 안 상자, 같은 출처 iframe 문서, 스크롤을 직접 구현한 앱\n4) 후속 이슈 EXT-25 (백로그)",
+      "tests": [
+        {
+          "cmd": "node probe.mjs inkline/dist (scratchpad 임시 점검, 5개 구조 × 켬/끔)",
+          "result": "chain 켬 400 / body·shadow·iframe·custom 켬 0, 끔은 모두 400",
+          "ok": true
+        }
+      ],
+      "issues": [
+        "body·shadow root·iframe·직접 구현 스크롤에서 휠이 먹지 않음 (EXT-25)"
+      ],
+      "files": [
+        "inkline/src/content/scroll.ts"
+      ]
+    },
+    {
+      "id": "W-19",
+      "date": "2026-12-10",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline: body 스크롤·shadow DOM·같은 출처 iframe 에서도 휠 스크롤",
+      "summary": "휠 넘기기가 문서 안의 일반 스크롤 상자만 찾던 것을 body 스크롤 상자, 열린 shadow root, 같은 출처 iframe 까지 넓혔다",
+      "cause": "W-18 점검에서 body 스크롤 상자, 열린 shadow root 안 상자, 본문 iframe 페이지는 Inkline 을 켜면 휠이 먹지 않았다 (끔 400px / 켬 0px)",
+      "result": "1) scroll.ts: 열린 shadow root 는 그 root 의 elementsFromPoint 로 안까지 내려가고, 올라올 때는 assignedSlot → 부모 → host 순으로 나온다\n2) 같은 출처 iframe 은 좌표를 iframe 안쪽으로 옮겨 그 문서에서 찾고, 없으면 iframe 문서(뷰포트)를 굴린다. scrolling=\"no\" 와 overflow hidden 뷰포트는 건너뛴다\n3) html overflow 가 visible 이 아니면 body 를 스크롤 상자 후보에 넣는다\n4) E2E 페이지 4개(body-scroll, shadow-scroll, frame-scroll, frame-inner)와 검사 4개\n5) 범위 밖: 다른 출처 iframe, 스크롤을 직접 구현한 앱(합성 wheel 이벤트)",
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline && npm test -w inkline",
+          "result": "오류 없음, 단위 83/83",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build -w inkline && npm run e2e -w inkline",
+          "result": "83/83 (새 검사 4개 포함)",
+          "ok": true
+        },
+        {
+          "cmd": "수정 전 scroll.ts 로 빌드해 E2E",
+          "result": "새 검사 4개 실패 (scrollTop/scrollY=0), 79/83",
+          "ok": true
+        },
+        {
+          "cmd": "node probe.mjs (scratchpad 임시 점검)",
+          "result": "body·shadow·iframe·chain 켬 400, custom 켬 0 (범위 밖)",
+          "ok": true
+        }
+      ],
+      "issues": [
+        "다른 출처 iframe 안, 스크롤을 직접 구현한 앱(지도·스프레드시트)은 켠 동안 휠이 먹지 않는다"
+      ],
+      "files": [
+        "inkline/src/content/scroll.ts",
+        "inkline/e2e/run.mjs",
+        "inkline/e2e/pages/body-scroll.html",
+        "inkline/e2e/pages/shadow-scroll.html",
+        "inkline/e2e/pages/frame-scroll.html",
+        "inkline/e2e/pages/frame-inner.html"
+      ]
+    },
+    {
+      "id": "W-20",
+      "date": "2026-12-10",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline: 도형 그리기 (사각형·원·화살표)",
+      "summary": "도구 막대에 사각형·원·화살표 도구를 더해 끌어서 도형을 그린다.",
+      "cause": "사용자 요청: 펜·형광펜 말고 도형으로도 페이지의 한 곳을 표시하고 싶다.",
+      "result": "1) 도구 막대 [펜 형광펜 지우개 | 사각형 원 화살표], 키 4·5·6. 아이콘 툴팁 `도구 변경 1~6`\n2) 색은 펜 색 4개를 함께 쓴다 (Q~R). 도형 도구에서 색을 바꿔도 도구는 그대로\n3) Shift·오른쪽 버튼: 정사각형·정원·45° 화살표. 화살표는 펜 직선처럼 수평·수직 ±8° 를 반듯하게\n4) 누르기만 하면(4px 미만) 아무것도 남기지 않는다. 도형은 시작점·현재 점 두 개만 들고 있다\n5) 지우개는 테두리에 닿을 때만 지운다 (안쪽은 그대로). 되돌리기·모두 지우기·어두운 페이지 색 바꾸기는 선과 같다\n6) 커서: 도형 도구는 고른 색의 십자\n7) 문구 3개(toolRect·toolEllipse·toolArrow)와 drawKeys 를 9개 언어에 반영",
+      "tests": [
+        {
+          "cmd": "npm test -w inkline",
+          "result": "7 files, 96 passed (도형 좌표 shapes.test.ts 포함)",
+          "ok": true
+        },
+        {
+          "cmd": "npm run typecheck -w inkline",
+          "result": "오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build -w inkline && npm run e2e -w inkline",
+          "result": "93/93 passed (도형 14개 판정 추가)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/ink/shapes.ts",
+        "inkline/src/ink/shapes.test.ts",
+        "inkline/src/ink/palette.ts",
+        "inkline/src/ink/geometry.ts",
+        "inkline/src/content/app.ts",
+        "inkline/src/content/toolbar.ts",
+        "inkline/src/shared/settings.ts",
+        "inkline/src/shared/settings.test.ts",
+        "inkline/public/_locales/",
+        "inkline/e2e/run.mjs",
+        "docs/ARCHITECTURE.md",
+        "CLAUDE.md"
+      ],
+      "options": [
+        {
+          "name": "도형마다 도구 버튼 (4·5·6)",
+          "chosen": true,
+          "pros": [
+            "한 번 누르면 바로 그 도형",
+            "숨은 상태가 없다",
+            "숫자 키 규칙(도구 = 숫자 줄) 그대로"
+          ],
+          "cons": [
+            "막대가 약 510px 로 넓어진다"
+          ]
+        },
+        {
+          "name": "도형 도구 하나 + 종류 고르기",
+          "chosen": false,
+          "pros": [
+            "막대가 짧다"
+          ],
+          "cons": [
+            "종류를 바꾸려면 한 번 더 눌러야 한다",
+            "도구에 따라 막대 폭이 바뀌어 가운데 막대가 흔들린다"
+          ]
+        }
+      ],
+      "reason": "막대 폭보다 한 번에 고르는 쪽을 더 크게 봤다. 3 = 지우개는 이미 쓰는 사람이 있어 번호를 바꾸지 않았다."
     }
   ]
 }

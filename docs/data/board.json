@@ -965,6 +965,77 @@
         "W-15",
         "W-17"
       ]
+    },
+    {
+      "key": "EXT-25",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "검토",
+      "priority": "높음",
+      "points": 3,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: body 스크롤·shadow DOM·iframe 안에서도 휠 스크롤",
+      "desc": "EXT-24 의 휠 넘기기는 문서 안의 일반 스크롤 상자(overflow auto)만 찾는다. 아래 구조에서는 켜 둔 동안 휠이 먹지 않는다 (임시 점검, 끔 400px / 켬 0px).\n\n**안 되는 구조**\n- html 은 숨기고 body 가 스크롤 상자\n- 열린 shadow root 안의 스크롤 상자 (웹 컴포넌트 앱)\n- 본문이 iframe 인 사이트 (예: 네이버 블로그·카페처럼 본문을 iframe 에 넣는 사이트)\n- 스크롤을 직접 구현한 앱 (overflow hidden + wheel 리스너: 지도·스프레드시트·가상 목록)\n\n**하는 것**\n- body 가 자기 스크롤 상자이면(html overflow 가 visible 이 아님) 후보에 넣는다\n- 열린 shadow root 는 그 root 의 elementsFromPoint 로 안까지 내려간다\n- 같은 출처 iframe 은 좌표를 옮겨 그 문서 안에서 찾고, 없으면 그 iframe 문서를 굴린다\n\n**범위 밖**\n- 다른 출처 iframe 안 (top 프레임에서 손댈 수 없음)\n- 직접 구현한 스크롤 (합성 wheel 이벤트를 보낼지는 따로 정한다)\n- 선이 따라가기 (EXT-7)",
+      "descBy": "me",
+      "labels": [
+        "inkline"
+      ],
+      "reporter": "me",
+      "created": "2026-12-10T02:17:58.807Z",
+      "updated": "2026-12-10T02:24:10.427Z",
+      "worklog": [
+        "W-18",
+        "W-19"
+      ],
+      "comments": [
+        {
+          "id": "mxgxoddnd4f2",
+          "author": "claude",
+          "body": "구현과 테스트는 끝났고 커밋 전이라 검토로 옮긴다.\n\n원인: 휠 넘기기(EXT-24)가 문서 안의 일반 스크롤 상자만 찾아, body 스크롤 상자·열린 shadow root·본문 iframe 페이지에서는 켠 동안 휠이 먹지 않았다 (W-18)\n\n결과\n- `inkline/src/content/scroll.ts`: 열린 shadow root 안까지 찾고 slot·host 로 올라옴, 같은 출처 iframe 은 그 문서 안 → iframe 문서 순서로, html overflow 가 막혀 있으면 body 도 후보\n- E2E 페이지 4개, 검사 4개\n- 워크트리 브랜치 `inkline-wheel-frames` (`../chrome-extension.wt/inkline-wheel-frames`), 커밋 전\n\n효과\n- 웹 컴포넌트 앱, 본문을 같은 출처 iframe 에 넣는 사이트, body 가 스크롤되는 페이지에서도 켠 채 스크롤된다\n\n테스트\n- `npm run typecheck -w inkline` 오류 없음, 단위 83/83, E2E 83/83\n- 수정 전 코드로 돌리면 새 검사 4개 실패 (0px)\n\n남은 일\n- 커밋·main 병합·push (요청 시)\n- Inkline 1.0.0 zip 을 대시보드에 아직 안 올렸으면 병합 뒤 다시 만든다\n- 범위 밖: 다른 출처 iframe, 스크롤을 직접 구현한 앱",
+          "created": "2026-12-10T02:24:10.427Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-26",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 3,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 도형 그리기 (사각형·원·화살표)",
+      "desc": "펜·형광펜 말고도 사각형·원·화살표로 페이지의 한 곳을 표시할 수 있게 한다.\n\n**하는 것**\n- 도구 막대에 사각형(4)·원(5)·화살표(6) 도구, 끌어서 그린다\n- 색은 펜 색 4개를 함께 쓴다 (Q~R)\n- Shift 나 오른쪽 버튼: 정사각형·정원, 화살표는 45° 단위\n- 지우개·되돌리기·모두 지우기·어두운 페이지 색 바꾸기는 선과 같게\n\n**범위 밖**\n- 채운 도형·형광펜 상자, 그린 도형 옮기기·크기 바꾸기\n- 확장 이름·스토어 문구 변경",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "`npm test -w inkline` 통과 (도형 좌표 단위 테스트 포함)",
+        "`npm run typecheck -w inkline` 통과",
+        "`npm run build -w inkline && npm run e2e -w inkline` 통과 (도형 그리기·Shift·지우개·되돌리기 판정 포함)"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-10T02:22:55.040Z",
+      "updated": "2026-12-10T03:05:01.608Z",
+      "worklog": [
+        "W-20"
+      ],
+      "comments": [
+        {
+          "id": "mxgxti3f06a0",
+          "author": "claude",
+          "body": "원인: 펜·형광펜 말고 도형으로도 페이지의 한 곳을 표시하고 싶다는 요청\n\n결과\n- 도구 막대에 사각형·원·화살표 버튼, 키 4·5·6 (1~3 은 그대로)\n- 색은 펜 색 4개를 함께 쓴다. 도형 도구에서 Q~R 을 눌러도 도구는 그대로\n- Shift·오른쪽 버튼: 정사각형·정원·45° 화살표\n- 지우개는 테두리에 닿을 때만 지운다. 되돌리기·모두 지우기·어두운 페이지 색은 선과 같다\n- 새 파일 `inkline/src/ink/shapes.ts` (도형 좌표), 문구는 9개 언어에 추가\n- 작업은 워크트리 `inkline-shapes` 브랜치에 있다 (아직 커밋 전)\n\n효과\n- 강조할 곳을 상자·동그라미·화살표로 바로 가리킬 수 있다\n- 도형은 점 두 개만 들고 있어 메모리 부담이 거의 없다\n\n테스트\n- `npm test -w inkline` → 96 passed\n- `npm run typecheck -w inkline` → 오류 없음\n- `npm run e2e -w inkline` → 93/93 passed (도형 14개 판정 추가)\n\n남은 일\n- 실제 Chrome 에서 손으로 그려 보기 (headless 에서는 커서 모양을 못 본다)\n- 커밋·main 합치기는 사용자 확인 뒤\n- 확장 이름·스토어 문구에 도형을 넣을지는 따로 정한다",
+          "created": "2026-12-10T02:28:09.819Z"
+        },
+        {
+          "id": "mxgz4wq03c3f",
+          "author": "claude",
+          "body": "원인: 사용자 확인을 받아 main 에 합침\n\n결과\n- `inkline-shapes` 커밋 193d3bb, main 병합 f3ccfeb\n- main 의 `inkline/dist/` 를 새로 빌드\n\n효과\n- 평소 로드하던 `inkline/dist/` 에서 확장 카드만 새로고침하면 도형을 쓸 수 있다\n\n테스트\n- main 에서 `npm test -w inkline` → 96 passed, `npm run typecheck -w inkline` → 오류 없음, `npm run build -w inkline` 성공\n\n남은 일\n- 실제 Chrome 에서 손으로 그려 보기",
+          "created": "2026-12-10T03:05:01.608Z"
+        }
+      ]
     }
   ]
 }
