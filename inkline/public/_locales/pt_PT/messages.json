@@ -1,0 +1,86 @@
+{
+  "extName": {
+    "message": "Inkline Caneta e marcador"
+  },
+  "extDescription": {
+    "message": "Sublinhe qualquer página com caneta ou marcador através de um atalho. Só no separador escolhido, sem acesso a todos os sites."
+  },
+  "actionTitle": {
+    "message": "Ativar/desativar Inkline caneta e marcador"
+  },
+  "cmdToggle": {
+    "message": "Ativar/desativar caneta e marcador"
+  },
+  "grip": {
+    "message": "Arraste para mover"
+  },
+  "toolPen": {
+    "message": "Caneta · Mudar de ferramenta (1) · Mantenha Shift ou o botão direito premido para uma linha reta"
+  },
+  "toolHighlighter": {
+    "message": "Marcador · Mudar de ferramenta (2) · Mantenha Shift ou o botão direito premido para uma linha reta"
+  },
+  "toolEraser": {
+    "message": "Borracha · Mudar de ferramenta (3) · Apaga as linhas em que tocar"
+  },
+  "toolRect": {
+    "message": "Retângulo · Mudar de ferramenta (4) · Mantenha Shift ou o botão direito premido para um quadrado"
+  },
+  "toolEllipse": {
+    "message": "Elipse · Mudar de ferramenta (5) · Mantenha Shift ou o botão direito premido para um círculo"
+  },
+  "toolArrow": {
+    "message": "Seta · Mudar de ferramenta (6) · Mantenha Shift ou o botão direito premido para ângulos de 45°"
+  },
+  "toolText": {
+    "message": "Texto · Mudar de ferramenta (7) · Clique para escrever · Enter para terminar, Shift+Enter para nova linha"
+  },
+  "undo": {
+    "message": "Anular (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "Limpar tudo (Esc)"
+  },
+  "close": {
+    "message": "Concluir · As linhas ficam (Esc se não houver linhas)"
+  },
+  "pen": {
+    "message": "Caneta"
+  },
+  "highlighter": {
+    "message": "Marcador"
+  },
+  "swatchTitle": {
+    "message": "$1: $2 · Mudar de cor ($3)"
+  },
+  "colorRed": {
+    "message": "Vermelho"
+  },
+  "colorBlue": {
+    "message": "Azul"
+  },
+  "colorGreen": {
+    "message": "Verde"
+  },
+  "colorInk": {
+    "message": "Preto (branco em páginas escuras)"
+  },
+  "colorYellow": {
+    "message": "Amarelo"
+  },
+  "colorLime": {
+    "message": "Verde-lima"
+  },
+  "colorPink": {
+    "message": "Cor-de-rosa"
+  },
+  "colorSky": {
+    "message": "Azul-celeste"
+  },
+  "noShortcut": {
+    "message": "Sem atalho: defina um em chrome://extensions/shortcuts"
+  },
+  "drawKeys": {
+    "message": "Mudar de ferramenta 1–7 · Mudar de cor Q–R"
+  }
+}

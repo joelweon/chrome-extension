@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk Koyu Mod"
+  },
+  "extDescription": {
+    "message": "Her web sitesini göz yormayan koyu bir temaya çevirir. Site başına açma/kapatma, parlaklık ve kontrast, beyaz parlama yok."
+  },
+  "cmdSettings": {
+    "message": "Ayarları aç/kapat"
+  },
+  "cmdToggleGlobal": {
+    "message": "Koyu modu her yerde aç/kapat"
+  },
+  "cmdToggleSite": {
+    "message": "Geçerli sitede aç/kapat"
+  },
+  "tagline": {
+    "message": "Site site koyu mod"
+  },
+  "toggleAll": {
+    "message": "Her yerde aç/kapat"
+  },
+  "close": {
+    "message": "Kapat (Esc)"
+  },
+  "toggleSite": {
+    "message": "Bu sitede aç/kapat"
+  },
+  "forceApply": {
+    "message": "Yine de bu siteye uygula"
+  },
+  "mode": {
+    "message": "Mod"
+  },
+  "modeDynamic": {
+    "message": "Dinamik"
+  },
+  "modeFilter": {
+    "message": "Filtre"
+  },
+  "hintDynamic": {
+    "message": "Sayfadaki her rengi analiz edip yeniden renklendirir. Çoğu site için önerilir."
+  },
+  "hintFilter": {
+    "message": "Tüm ekranın renklerini tersine çevirir. Hızlıdır ve her sitede çalışır, ancak arka plan resimleri de tersine dönebilir."
+  },
+  "brightness": {
+    "message": "Parlaklık"
+  },
+  "contrast": {
+    "message": "Kontrast"
+  },
+  "sepia": {
+    "message": "Sepya"
+  },
+  "grayscale": {
+    "message": "Gri tonlama"
+  },
+  "automation": {
+    "message": "Otomatik"
+  },
+  "automationAlways": {
+    "message": "Her zaman"
+  },
+  "automationSystem": {
+    "message": "Sisteme göre"
+  },
+  "detectDark": {
+    "message": "Zaten koyu olan sitelere dokunma"
+  },
+  "shortcuts": {
+    "message": "Kısayollar"
+  },
+  "statusBlocked": {
+    "message": "Tarayıcı bu sayfada uzantıları engelliyor"
+  },
+  "statusGlobalOff": {
+    "message": "Her yerde kapalı"
+  },
+  "statusSiteOff": {
+    "message": "Bu sitede kapalı"
+  },
+  "statusNotListed": {
+    "message": "Kapalı · Açtığınızda bu site kaydedilir"
+  },
+  "statusSystemLight": {
+    "message": "Duraklatıldı: Sistem açık modda"
+  },
+  "statusChecking": {
+    "message": "Kontrol ediliyor…"
+  },
+  "statusReload": {
+    "message": "Uygulamak için sayfayı yeniden yükleyin"
+  },
+  "statusDarkSite": {
+    "message": "Zaten koyu, olduğu gibi bırakıldı"
+  },
+  "statusOnDynamic": {
+    "message": "Açık · Dinamik mod"
+  },
+  "statusOnFilter": {
+    "message": "Açık · Filtre modu"
+  },
+  "statusPreparing": {
+    "message": "Hazırlanıyor…"
+  },
+  "thisPage": {
+    "message": "Bu sayfa"
+  },
+  "resetSite": {
+    "message": "Bu sitenin temasını sıfırla"
+  },
+  "resetDefault": {
+    "message": "Varsayılan temayı sıfırla"
+  },
+  "keySite": {
+    "message": "Bu site"
+  },
+  "keyAll": {
+    "message": "Tümü"
+  },
+  "keySettings": {
+    "message": "Ayarlar"
+  },
+  "shortcutsUnset": {
+    "message": "Kısayollar: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Dusk ayarları"
+  },
+  "titleSite": {
+    "message": "Bu sitede aç/kapat"
+  },
+  "titleSettings": {
+    "message": "Ayarları aç/kapat"
+  },
+  "noShortcut": {
+    "message": "Kısayol yok: chrome://extensions/shortcuts adresinden ayarlayın"
+  }
+}

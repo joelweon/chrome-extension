@@ -41,7 +41,7 @@
   - `src/shared/settings.ts` 마지막 도구·색 저장, `public/icons/` (`npm run icons -w inkline`), `e2e/`
 
 ## 코드 규칙
-- 화면 문구는 코드에 쓰지 않고 `<폴더>/public/_locales/<언어>/messages.json` (en 기본, ko, ja, zh_CN, zh_TW, es, de, fr, pt_BR) 에 넣고 `src/shared/i18n.ts` 의 `t()` 로 읽는다. 키를 더하면 아홉 언어 모두에 넣는다 (`i18n.test.ts` 가 맞춰 본다). 매니페스트는 `__MSG_키__`
+- 화면 문구는 코드에 쓰지 않고 `<폴더>/public/_locales/<언어>/messages.json` (en 기본, ko, ja, zh_CN, zh_TW, es, de, fr, pt_BR, ru, uk, pl, it, nl, pt_PT, id, vi, tr) 에 넣고 `src/shared/i18n.ts` 의 `t()` 로 읽는다. 키를 더하면 18개 언어 모두에 넣는다 (`i18n.test.ts` 가 맞춰 본다). 매니페스트는 `__MSG_키__`
   - E2E 는 `LANGUAGE=ko` 로 띄워 한국어 문구로 판정한다 (Linux Chromium 은 `--lang` 을 무시한다)
 - content script 에는 U+FFFF 같은 유니코드 비문자를 넣지 않는다 (Chrome 이 확장 로드를 거부). 빌드가 검사해 실패시킨다
 - 다른 확장(Dark Reader 등)의 코드를 옮기지 않는다. 기법만 참고한다

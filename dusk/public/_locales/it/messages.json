@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk Modalità scura"
+  },
+  "extDescription": {
+    "message": "Un tema scuro che riposa la vista, su qualsiasi sito. Attivazione per sito, luminosità e contrasto, senza lampi bianchi."
+  },
+  "cmdSettings": {
+    "message": "Apri/chiudi impostazioni"
+  },
+  "cmdToggleGlobal": {
+    "message": "Attiva/disattiva la modalità scura ovunque"
+  },
+  "cmdToggleSite": {
+    "message": "Attiva/disattiva sul sito attuale"
+  },
+  "tagline": {
+    "message": "Modalità scura, sito per sito"
+  },
+  "toggleAll": {
+    "message": "Attiva/disattiva ovunque"
+  },
+  "close": {
+    "message": "Chiudi (Esc)"
+  },
+  "toggleSite": {
+    "message": "Attiva/disattiva su questo sito"
+  },
+  "forceApply": {
+    "message": "Applica comunque a questo sito"
+  },
+  "mode": {
+    "message": "Modalità"
+  },
+  "modeDynamic": {
+    "message": "Dinamica"
+  },
+  "modeFilter": {
+    "message": "Filtro"
+  },
+  "hintDynamic": {
+    "message": "Analizza ogni colore della pagina e lo sostituisce. Consigliata per la maggior parte dei siti."
+  },
+  "hintFilter": {
+    "message": "Inverte l'intero schermo. È veloce e funziona su qualsiasi sito, ma anche le immagini di sfondo potrebbero risultare invertite."
+  },
+  "brightness": {
+    "message": "Luminosità"
+  },
+  "contrast": {
+    "message": "Contrasto"
+  },
+  "sepia": {
+    "message": "Seppia"
+  },
+  "grayscale": {
+    "message": "Scala di grigi"
+  },
+  "automation": {
+    "message": "Automatico"
+  },
+  "automationAlways": {
+    "message": "Sempre"
+  },
+  "automationSystem": {
+    "message": "Segui il sistema"
+  },
+  "detectDark": {
+    "message": "Non modificare i siti già scuri"
+  },
+  "shortcuts": {
+    "message": "Scorciatoie"
+  },
+  "statusBlocked": {
+    "message": "Il browser blocca le estensioni su questa pagina"
+  },
+  "statusGlobalOff": {
+    "message": "Disattivato ovunque"
+  },
+  "statusSiteOff": {
+    "message": "Disattivato su questo sito"
+  },
+  "statusNotListed": {
+    "message": "Disattivato · Se lo attivi, questo sito viene salvato"
+  },
+  "statusSystemLight": {
+    "message": "In pausa: il sistema è in modalità chiara"
+  },
+  "statusChecking": {
+    "message": "Verifica in corso…"
+  },
+  "statusReload": {
+    "message": "Ricarica la pagina per applicare"
+  },
+  "statusDarkSite": {
+    "message": "Già scuro, lasciato com'è"
+  },
+  "statusOnDynamic": {
+    "message": "Attivo · Modalità dinamica"
+  },
+  "statusOnFilter": {
+    "message": "Attivo · Modalità filtro"
+  },
+  "statusPreparing": {
+    "message": "Preparazione…"
+  },
+  "thisPage": {
+    "message": "Questa pagina"
+  },
+  "resetSite": {
+    "message": "Reimposta il tema di questo sito"
+  },
+  "resetDefault": {
+    "message": "Reimposta il tema predefinito"
+  },
+  "keySite": {
+    "message": "Questo sito"
+  },
+  "keyAll": {
+    "message": "Tutti"
+  },
+  "keySettings": {
+    "message": "Impostazioni"
+  },
+  "shortcutsUnset": {
+    "message": "Scorciatoie: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Impostazioni di Dusk"
+  },
+  "titleSite": {
+    "message": "Attiva/disattiva su questo sito"
+  },
+  "titleSettings": {
+    "message": "Apri/chiudi impostazioni"
+  },
+  "noShortcut": {
+    "message": "Nessuna scorciatoia: impostala in chrome://extensions/shortcuts"
+  }
+}

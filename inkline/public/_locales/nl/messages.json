@@ -1,0 +1,86 @@
+{
+  "extName": {
+    "message": "Inkline Pen & markeerstift"
+  },
+  "extDescription": {
+    "message": "Onderstreep elke pagina met pen of markeerstift via een sneltoets. Alleen op het gekozen tabblad, geen toegang tot alle sites."
+  },
+  "actionTitle": {
+    "message": "Inkline pen & markeerstift aan/uit"
+  },
+  "cmdToggle": {
+    "message": "Pen & markeerstift aan/uit"
+  },
+  "grip": {
+    "message": "Sleep om te verplaatsen"
+  },
+  "toolPen": {
+    "message": "Pen · Gereedschap wisselen (1) · Houd Shift of de rechtermuisknop ingedrukt voor een rechte lijn"
+  },
+  "toolHighlighter": {
+    "message": "Markeerstift · Gereedschap wisselen (2) · Houd Shift of de rechtermuisknop ingedrukt voor een rechte lijn"
+  },
+  "toolEraser": {
+    "message": "Gum · Gereedschap wisselen (3) · Wist de lijnen die hij raakt"
+  },
+  "toolRect": {
+    "message": "Rechthoek · Gereedschap wisselen (4) · Houd Shift of de rechtermuisknop ingedrukt voor een vierkant"
+  },
+  "toolEllipse": {
+    "message": "Ellips · Gereedschap wisselen (5) · Houd Shift of de rechtermuisknop ingedrukt voor een cirkel"
+  },
+  "toolArrow": {
+    "message": "Pijl · Gereedschap wisselen (6) · Houd Shift of de rechtermuisknop ingedrukt voor stappen van 45°"
+  },
+  "toolText": {
+    "message": "Tekst · Gereedschap wisselen (7) · Klik om te typen · Enter om af te ronden, Shift+Enter voor een nieuwe regel"
+  },
+  "undo": {
+    "message": "Ongedaan maken (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "Alles wissen (Esc)"
+  },
+  "close": {
+    "message": "Klaar · Lijnen blijven staan (Esc als er geen lijnen zijn)"
+  },
+  "pen": {
+    "message": "Pen"
+  },
+  "highlighter": {
+    "message": "Markeerstift"
+  },
+  "swatchTitle": {
+    "message": "$1: $2 · Kleur wijzigen ($3)"
+  },
+  "colorRed": {
+    "message": "Rood"
+  },
+  "colorBlue": {
+    "message": "Blauw"
+  },
+  "colorGreen": {
+    "message": "Groen"
+  },
+  "colorInk": {
+    "message": "Zwart (wit op donkere pagina's)"
+  },
+  "colorYellow": {
+    "message": "Geel"
+  },
+  "colorLime": {
+    "message": "Limoengroen"
+  },
+  "colorPink": {
+    "message": "Roze"
+  },
+  "colorSky": {
+    "message": "Hemelsblauw"
+  },
+  "noShortcut": {
+    "message": "Geen sneltoets: stel er een in via chrome://extensions/shortcuts"
+  },
+  "drawKeys": {
+    "message": "Gereedschap wisselen 1–7 · Kleur wijzigen Q–R"
+  }
+}

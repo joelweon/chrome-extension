@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk Tryb ciemny"
+  },
+  "extDescription": {
+    "message": "Zmienia każdą witrynę w ciemny motyw przyjazny oczom. Wł./wył. dla witryny, jasność i kontrast, bez białych błysków."
+  },
+  "cmdSettings": {
+    "message": "Otwórz/zamknij ustawienia"
+  },
+  "cmdToggleGlobal": {
+    "message": "Włącz/wyłącz tryb ciemny wszędzie"
+  },
+  "cmdToggleSite": {
+    "message": "Włącz/wyłącz dla bieżącej witryny"
+  },
+  "tagline": {
+    "message": "Tryb ciemny dla każdej witryny"
+  },
+  "toggleAll": {
+    "message": "Włącz/wyłącz wszędzie"
+  },
+  "close": {
+    "message": "Zamknij (Esc)"
+  },
+  "toggleSite": {
+    "message": "Włącz/wyłącz dla tej witryny"
+  },
+  "forceApply": {
+    "message": "Mimo to zastosuj na tej witrynie"
+  },
+  "mode": {
+    "message": "Tryb"
+  },
+  "modeDynamic": {
+    "message": "Dynamiczny"
+  },
+  "modeFilter": {
+    "message": "Filtr"
+  },
+  "hintDynamic": {
+    "message": "Analizuje i zmienia każdy kolor na stronie. Zalecany dla większości witryn."
+  },
+  "hintFilter": {
+    "message": "Odwraca kolory całego ekranu. Działa szybko i na każdej witrynie, ale obrazy w tle też mogą zostać odwrócone."
+  },
+  "brightness": {
+    "message": "Jasność"
+  },
+  "contrast": {
+    "message": "Kontrast"
+  },
+  "sepia": {
+    "message": "Sepia"
+  },
+  "grayscale": {
+    "message": "Skala szarości"
+  },
+  "automation": {
+    "message": "Auto"
+  },
+  "automationAlways": {
+    "message": "Zawsze"
+  },
+  "automationSystem": {
+    "message": "Jak w systemie"
+  },
+  "detectDark": {
+    "message": "Nie zmieniaj już ciemnych witryn"
+  },
+  "shortcuts": {
+    "message": "Skróty klawiszowe"
+  },
+  "statusBlocked": {
+    "message": "Przeglądarka blokuje rozszerzenia na tej stronie"
+  },
+  "statusGlobalOff": {
+    "message": "Wyłączone wszędzie"
+  },
+  "statusSiteOff": {
+    "message": "Wyłączone na tej witrynie"
+  },
+  "statusNotListed": {
+    "message": "Wyłączone · Włączenie zapisze tę witrynę"
+  },
+  "statusSystemLight": {
+    "message": "Wstrzymano: system jest w trybie jasnym"
+  },
+  "statusChecking": {
+    "message": "Sprawdzanie…"
+  },
+  "statusReload": {
+    "message": "Odśwież stronę, aby zastosować"
+  },
+  "statusDarkSite": {
+    "message": "Witryna jest już ciemna, bez zmian"
+  },
+  "statusOnDynamic": {
+    "message": "Włączone · Tryb dynamiczny"
+  },
+  "statusOnFilter": {
+    "message": "Włączone · Tryb filtra"
+  },
+  "statusPreparing": {
+    "message": "Przygotowywanie…"
+  },
+  "thisPage": {
+    "message": "Ta strona"
+  },
+  "resetSite": {
+    "message": "Resetuj motyw tej witryny"
+  },
+  "resetDefault": {
+    "message": "Resetuj motyw domyślny"
+  },
+  "keySite": {
+    "message": "Ta witryna"
+  },
+  "keyAll": {
+    "message": "Wszędzie"
+  },
+  "keySettings": {
+    "message": "Ustawienia"
+  },
+  "shortcutsUnset": {
+    "message": "Skróty klawiszowe: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Ustawienia Dusk"
+  },
+  "titleSite": {
+    "message": "Włącz/wyłącz dla tej witryny"
+  },
+  "titleSettings": {
+    "message": "Otwórz/zamknij ustawienia"
+  },
+  "noShortcut": {
+    "message": "Brak skrótu: ustaw go w chrome://extensions/shortcuts"
+  }
+}

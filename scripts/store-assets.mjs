@@ -17,7 +17,12 @@ const outRoot = join(root, 'release', 'store');
 const W = 1280;
 const H = 800;
 
-/** 스토어 언어 → 브라우저 언어(LANGUAGE), <html lang>, 글꼴 */
+/**
+ * 스토어 언어 → 브라우저 언어(LANGUAGE), <html lang>, 글꼴.
+ * latin: 데모 페이지 글꼴(Noto Sans CJK)에 없는 글자가 있는 언어만, 그 앞에 둘 글꼴. Noto Sans CJK 는 ć·ş·і 같은 글자가 없어
+ * Chromium 이 c + 결합 부호로 쪼개 찍으면서 부호가 옆 글자로 밀려난다. Ubuntu Sans 가 없으면 DejaVu Sans
+ */
+const LATIN_EXT = "'Ubuntu Sans', 'DejaVu Sans'";
 const LOCALES = {
   ko: { env: 'ko', html: 'ko', cjk: 'KR' },
   en: { env: 'en_US', html: 'en', cjk: 'KR' },
@@ -28,6 +33,15 @@ const LOCALES = {
   de: { env: 'de', html: 'de', cjk: 'KR' },
   fr: { env: 'fr', html: 'fr', cjk: 'KR' },
   pt_BR: { env: 'pt_BR', html: 'pt-BR', cjk: 'KR' },
+  ru: { env: 'ru', html: 'ru', cjk: 'KR' },
+  id: { env: 'id', html: 'id', cjk: 'KR' },
+  it: { env: 'it', html: 'it', cjk: 'KR' },
+  pl: { env: 'pl', html: 'pl', cjk: 'KR', latin: LATIN_EXT },
+  tr: { env: 'tr', html: 'tr', cjk: 'KR', latin: LATIN_EXT },
+  vi: { env: 'vi', html: 'vi', cjk: 'KR' },
+  uk: { env: 'uk', html: 'uk', cjk: 'KR', latin: LATIN_EXT },
+  nl: { env: 'nl', html: 'nl', cjk: 'KR' },
+  pt_PT: { env: 'pt_PT', html: 'pt-PT', cjk: 'KR' },
 };
 const picked = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const langs = picked.length ? picked : Object.keys(LOCALES);
@@ -37,7 +51,8 @@ for (const l of langs) {
     process.exit(1);
   }
 }
-const fontOf = (lang) => `'Noto Sans CJK ${LOCALES[lang].cjk}', 'Noto Sans KR', 'Malgun Gothic', sans-serif`;
+const cjkFont = (lang) => [LOCALES[lang].latin, `'Noto Sans CJK ${LOCALES[lang].cjk}'`].filter(Boolean).join(', ');
+const fontOf = (lang) => `${cjkFont(lang)}, 'Noto Sans KR', 'Malgun Gothic', sans-serif`;
 
 for (const name of ['dusk', 'inkline']) {
   if (!existsSync(join(root, name, 'dist', 'manifest.json'))) {
@@ -54,7 +69,7 @@ function translate(html, lang) {
   if (lang !== 'ko') for (const e of TEXT) html = html.replaceAll(e.ko, e[lang]);
   return html
     .replace('<html lang="ko">', `<html lang="${LOCALES[lang].html}">`)
-    .replaceAll("'Noto Sans CJK KR'", `'Noto Sans CJK ${LOCALES[lang].cjk}'`)
+    .replaceAll("'Noto Sans CJK KR'", cjkFont(lang))
     // sample.html 은 한글 글꼴(NanumGothic)이 먼저라 일본어·중국어 한자 일부만 그 글꼴로 섞여 나온다. 그 언어 글꼴을 앞에 둔다
     .replace("system-ui, 'NanumGothic'", LOCALES[lang].cjk === 'KR' ? "system-ui, 'NanumGothic'" : `'Noto Sans CJK ${LOCALES[lang].cjk}', system-ui, 'NanumGothic'`);
 }

@@ -1,0 +1,86 @@
+{
+  "extName": {
+    "message": "Inkline Kalem ve Vurgulayıcı"
+  },
+  "extDescription": {
+    "message": "Tek kısayolla her sayfada kalem veya vurgulayıcıyla altını çizin. Yalnızca tıklanan sekmede çalışır, tüm sitelere erişmez."
+  },
+  "actionTitle": {
+    "message": "Inkline kalem ve vurgulayıcıyı aç/kapat"
+  },
+  "cmdToggle": {
+    "message": "Kalem ve vurgulayıcıyı aç/kapat"
+  },
+  "grip": {
+    "message": "Taşımak için sürükleyin"
+  },
+  "toolPen": {
+    "message": "Kalem · Araç değiştir (1) · Düz çizgi için Shift tuşunu veya sağ fare tuşunu basılı tutun"
+  },
+  "toolHighlighter": {
+    "message": "Vurgulayıcı · Araç değiştir (2) · Düz çizgi için Shift tuşunu veya sağ fare tuşunu basılı tutun"
+  },
+  "toolEraser": {
+    "message": "Silgi · Araç değiştir (3) · Dokunduğu çizgileri siler"
+  },
+  "toolRect": {
+    "message": "Dikdörtgen · Araç değiştir (4) · Kare için Shift tuşunu veya sağ fare tuşunu basılı tutun"
+  },
+  "toolEllipse": {
+    "message": "Elips · Araç değiştir (5) · Daire için Shift tuşunu veya sağ fare tuşunu basılı tutun"
+  },
+  "toolArrow": {
+    "message": "Ok · Araç değiştir (6) · 45°'lik açılara hizalamak için Shift tuşunu veya sağ fare tuşunu basılı tutun"
+  },
+  "toolText": {
+    "message": "Metin · Araç değiştir (7) · Yazmak için tıklayın · Bitirmek için Enter, yeni satır için Shift+Enter"
+  },
+  "undo": {
+    "message": "Geri al (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "Tümünü temizle (Esc)"
+  },
+  "close": {
+    "message": "Bitti · Çizgiler kalır (çizgi yokken Esc)"
+  },
+  "pen": {
+    "message": "Kalem"
+  },
+  "highlighter": {
+    "message": "Vurgulayıcı"
+  },
+  "swatchTitle": {
+    "message": "$1: $2 · Rengi değiştir ($3)"
+  },
+  "colorRed": {
+    "message": "Kırmızı"
+  },
+  "colorBlue": {
+    "message": "Mavi"
+  },
+  "colorGreen": {
+    "message": "Yeşil"
+  },
+  "colorInk": {
+    "message": "Siyah (koyu sayfalarda beyaz)"
+  },
+  "colorYellow": {
+    "message": "Sarı"
+  },
+  "colorLime": {
+    "message": "Limon yeşili"
+  },
+  "colorPink": {
+    "message": "Pembe"
+  },
+  "colorSky": {
+    "message": "Gök mavisi"
+  },
+  "noShortcut": {
+    "message": "Kısayol yok: chrome://extensions/shortcuts adresinden ayarlayın"
+  },
+  "drawKeys": {
+    "message": "Araç değiştir 1–7 · Renk değiştir Q–R"
+  }
+}

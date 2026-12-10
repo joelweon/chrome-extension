@@ -9,9 +9,21 @@ import es from '../../public/_locales/es/messages.json';
 import de from '../../public/_locales/de/messages.json';
 import fr from '../../public/_locales/fr/messages.json';
 import pt_BR from '../../public/_locales/pt_BR/messages.json';
+import ru from '../../public/_locales/ru/messages.json';
+import id from '../../public/_locales/id/messages.json';
+import it_IT from '../../public/_locales/it/messages.json'; // `it` 은 vitest 이름
+import pl from '../../public/_locales/pl/messages.json';
+import tr from '../../public/_locales/tr/messages.json';
+import vi from '../../public/_locales/vi/messages.json';
+import uk from '../../public/_locales/uk/messages.json';
+import nl from '../../public/_locales/nl/messages.json';
+import pt_PT from '../../public/_locales/pt_PT/messages.json';
 
 type Messages = Record<string, { message: string }>;
-const LOCALES: Record<string, Messages> = { en, ko, ja, zh_CN, zh_TW, es, de, fr, pt_BR };
+const LOCALES: Record<string, Messages> = {
+  en, ko, ja, zh_CN, zh_TW, es, de, fr, pt_BR,
+  ru, id, it: it_IT, pl, tr, vi, uk, nl, pt_PT,
+};
 const base: Messages = en;
 const placeholders = (m: string) => [...m.matchAll(/\$(\d)/g)].map((x) => x[1]).sort().join(',');
 

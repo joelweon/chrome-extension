@@ -1,0 +1,86 @@
+{
+  "extName": {
+    "message": "Inkline Pena & Stabilo"
+  },
+  "extDescription": {
+    "message": "Garis bawahi halaman web dengan pena atau stabilo lewat satu pintasan. Hanya di tab yang Anda klik, tanpa akses semua situs."
+  },
+  "actionTitle": {
+    "message": "Inkline pena & stabilo aktif/nonaktif"
+  },
+  "cmdToggle": {
+    "message": "Pena & stabilo aktif/nonaktif"
+  },
+  "grip": {
+    "message": "Seret untuk memindahkan"
+  },
+  "toolPen": {
+    "message": "Pena · Ganti alat (1) · Tahan Shift atau tombol kanan untuk garis lurus"
+  },
+  "toolHighlighter": {
+    "message": "Stabilo · Ganti alat (2) · Tahan Shift atau tombol kanan untuk garis lurus"
+  },
+  "toolEraser": {
+    "message": "Penghapus · Ganti alat (3) · Menghapus garis yang disentuhnya"
+  },
+  "toolRect": {
+    "message": "Persegi panjang · Ganti alat (4) · Tahan Shift atau tombol kanan untuk persegi"
+  },
+  "toolEllipse": {
+    "message": "Elips · Ganti alat (5) · Tahan Shift atau tombol kanan untuk lingkaran"
+  },
+  "toolArrow": {
+    "message": "Panah · Ganti alat (6) · Tahan Shift atau tombol kanan untuk sudut kelipatan 45°"
+  },
+  "toolText": {
+    "message": "Teks · Ganti alat (7) · Klik untuk mengetik · Enter untuk selesai, Shift+Enter untuk baris baru"
+  },
+  "undo": {
+    "message": "Urungkan (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "Hapus semua (Esc)"
+  },
+  "close": {
+    "message": "Selesai · Garis tetap ada (Esc jika tidak ada garis)"
+  },
+  "pen": {
+    "message": "Pena"
+  },
+  "highlighter": {
+    "message": "Stabilo"
+  },
+  "swatchTitle": {
+    "message": "$1: $2 · Ganti warna ($3)"
+  },
+  "colorRed": {
+    "message": "Merah"
+  },
+  "colorBlue": {
+    "message": "Biru"
+  },
+  "colorGreen": {
+    "message": "Hijau"
+  },
+  "colorInk": {
+    "message": "Hitam (putih di halaman gelap)"
+  },
+  "colorYellow": {
+    "message": "Kuning"
+  },
+  "colorLime": {
+    "message": "Hijau limau"
+  },
+  "colorPink": {
+    "message": "Merah muda"
+  },
+  "colorSky": {
+    "message": "Biru langit"
+  },
+  "noShortcut": {
+    "message": "Tidak ada pintasan: atur di chrome://extensions/shortcuts"
+  },
+  "drawKeys": {
+    "message": "Ganti alat 1–7 · Ganti warna Q–R"
+  }
+}
