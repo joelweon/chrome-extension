@@ -168,9 +168,6 @@ async function dusk(lang) {
       s = await getSettings();
       if (!s) await new Promise((r) => setTimeout(r, 100));
     }
-    // 설치 직후 background 가 열린 탭에 content script 를 넣는다(injectIntoOpenTabs). 그 전에 페이지를 열면
-    // 같은 탭에 두 번 들어가 설정 화면이 겹쳐 뜬다. 설치 처리가 끝나도록 잠깐 기다린다
-    await new Promise((r) => setTimeout(r, 1000));
     const page = ctx.pages()[0] ?? (await ctx.newPage());
     const url = `${BASE}/${lang}/sample.html`;
 

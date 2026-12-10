@@ -700,6 +700,19 @@ try {
   await panelOpen(page);
   await clickIcon('light.html');
   check('패널: 아이콘을 다시 누르면 닫힌다', await panelClosed(page));
+  {
+    // 설치 직후처럼 같은 탭에 content script 가 한 번 더 들어온다: 물러난 쪽은 메시지에 답하지 않아야 한다 (EXT-20)
+    const tabId = (await sw.evaluate(() => chrome.tabs.query({}))).find((t) => t.url?.startsWith(BASE) && t.url.endsWith('light.html'))?.id;
+    await sw.evaluate((id) => chrome.scripting.executeScript({ target: { tabId: id }, files: ['content.js'] }), tabId);
+    await page.waitForTimeout(300);
+    await clickIcon('light.html');
+    const text = await waitValue(() => panelStatus(page), (v) => v?.includes('적용 중'), 5000);
+    await page.waitForTimeout(300);
+    const panels = await page.evaluate(() => document.querySelectorAll('dusk-panel').length);
+    check('패널: content script 가 두 번 들어와도 설정 화면은 하나만 뜨고 상태가 나온다', panels === 1 && !!text?.includes('적용 중'), `패널 ${panels}개, "${text}"`);
+    await clickIcon('light.html');
+    check('패널: 두 번 들어온 뒤에도 아이콘을 다시 누르면 닫힌다', await panelClosed(page));
+  }
 
   // 6) 테마 변경: 밝기 슬라이더 값이 즉시 반영
   const before = lum(onBg);
