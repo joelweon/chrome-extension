@@ -83,4 +83,4 @@ console.log(`
 다음 할 일
   1) 커밋·태그: git add ${name}/package.json package-lock.json && git commit -m "${name} ${next}" && git tag ${tag}
   2) push:       git push && git push origin ${tag}
-  3) 개발자 대시보드 > 패키지 > 새 패키지 업로드 > 심사 제출 (docs/STORE_LISTING.md)`);
+  3) 개발자 대시보드 > 패키지 > 새 패키지 업로드 > 심사 제출 (docs/STORE_LISTING.md, 문구는 docs/store/${name}.md)`);

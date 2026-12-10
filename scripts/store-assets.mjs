@@ -1,7 +1,7 @@
 // 웹 스토어 등록 이미지를 만든다: 빌드한 dist/ 를 Chromium 에 올려 데모 페이지를 찍는다.
 // 사용: npm run build && npm run store-assets            (모든 언어)
 //       npm run store-assets -- en ja                       (고른 언어만)
-// 결과: release/store/<폴더>/<언어>/screenshot-*.png (1280x800), release/store/<폴더>/promo-small.png (440x280)
+// 결과: release/store/<폴더>/<언어 이름 – 코드>/screenshot-*.png (1280x800), release/store/<폴더>/promo-small.png (440x280)
 // 실행 환경은 E2E 와 같다 (~/.cache/dusk-e2e-libs, Extensions.loadUnpacked, Extensions.triggerAction).
 // 확장 화면 언어는 LANGUAGE 환경변수로 바꾸고(Linux Chromium 은 --lang 을 무시한다), 데모 페이지 글은
 // scripts/store/text.json 의 번역으로 바꿔 내보낸다. 일본어·중국어는 Noto Sans CJK 글꼴이 있어야 제대로 찍힌다.
@@ -24,25 +24,27 @@ const H = 800;
  */
 const LATIN_EXT = "'Ubuntu Sans', 'DejaVu Sans'";
 const LOCALES = {
-  ko: { env: 'ko', html: 'ko', cjk: 'KR' },
-  en: { env: 'en_US', html: 'en', cjk: 'KR' },
-  ja: { env: 'ja', html: 'ja', cjk: 'JP' },
-  zh_CN: { env: 'zh_CN', html: 'zh-CN', cjk: 'SC' },
-  zh_TW: { env: 'zh_TW', html: 'zh-TW', cjk: 'TC' },
-  es: { env: 'es', html: 'es', cjk: 'KR' },
-  de: { env: 'de', html: 'de', cjk: 'KR' },
-  fr: { env: 'fr', html: 'fr', cjk: 'KR' },
-  pt_BR: { env: 'pt_BR', html: 'pt-BR', cjk: 'KR' },
-  ru: { env: 'ru', html: 'ru', cjk: 'KR' },
-  id: { env: 'id', html: 'id', cjk: 'KR' },
-  it: { env: 'it', html: 'it', cjk: 'KR' },
-  pl: { env: 'pl', html: 'pl', cjk: 'KR', latin: LATIN_EXT },
-  tr: { env: 'tr', html: 'tr', cjk: 'KR', latin: LATIN_EXT },
-  vi: { env: 'vi', html: 'vi', cjk: 'KR' },
-  uk: { env: 'uk', html: 'uk', cjk: 'KR', latin: LATIN_EXT },
-  nl: { env: 'nl', html: 'nl', cjk: 'KR' },
-  pt_PT: { env: 'pt_PT', html: 'pt-PT', cjk: 'KR' },
+  ko: { name: '한국어', env: 'ko', html: 'ko', cjk: 'KR' },
+  en: { name: '영어', env: 'en_US', html: 'en', cjk: 'KR' },
+  ja: { name: '일본어', env: 'ja', html: 'ja', cjk: 'JP' },
+  zh_CN: { name: '중국어(중국)', env: 'zh_CN', html: 'zh-CN', cjk: 'SC' },
+  zh_TW: { name: '중국어(대만)', env: 'zh_TW', html: 'zh-TW', cjk: 'TC' },
+  es: { name: '스페인어', env: 'es', html: 'es', cjk: 'KR' },
+  de: { name: '독일어', env: 'de', html: 'de', cjk: 'KR' },
+  fr: { name: '프랑스어', env: 'fr', html: 'fr', cjk: 'KR' },
+  pt_BR: { name: '포르투갈어(브라질)', env: 'pt_BR', html: 'pt-BR', cjk: 'KR' },
+  ru: { name: '러시아어', env: 'ru', html: 'ru', cjk: 'KR' },
+  id: { name: '인도네시아어', env: 'id', html: 'id', cjk: 'KR' },
+  it: { name: '이탈리아어', env: 'it', html: 'it', cjk: 'KR' },
+  pl: { name: '폴란드어', env: 'pl', html: 'pl', cjk: 'KR', latin: LATIN_EXT },
+  tr: { name: '튀르키예어', env: 'tr', html: 'tr', cjk: 'KR', latin: LATIN_EXT },
+  vi: { name: '베트남어', env: 'vi', html: 'vi', cjk: 'KR' },
+  uk: { name: '우크라이나어', env: 'uk', html: 'uk', cjk: 'KR', latin: LATIN_EXT },
+  nl: { name: '네덜란드어', env: 'nl', html: 'nl', cjk: 'KR' },
+  pt_PT: { name: '포르투갈어(포르투갈)', env: 'pt_PT', html: 'pt-PT', cjk: 'KR' },
 };
+/** 언어 폴더 이름: 개발자 대시보드 언어 목록과 같게 쓴다 (예: 네덜란드어 – nl). 기본 언어(en)는 뒤에 (기본 언어) */
+const dirOf = (lang) => `${LOCALES[lang].name} – ${lang}${lang === 'en' ? ' (기본 언어)' : ''}`;
 const picked = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const langs = picked.length ? picked : Object.keys(LOCALES);
 for (const l of langs) {
@@ -150,7 +152,7 @@ const fresh = async (dir) => {
 
 // ── Dusk ────────────────────────────────────────────────────────
 async function dusk(lang) {
-  const out = join(outRoot, 'dusk', lang);
+  const out = join(outRoot, 'dusk', dirOf(lang));
   await fresh(out);
   const { ctx, sw, clickIcon, close } = await launch('dusk', lang);
   try {
@@ -230,7 +232,7 @@ async function dusk(lang) {
 
 // ── Inkline ─────────────────────────────────────────────────────
 async function inkline(lang) {
-  const out = join(outRoot, 'inkline', lang);
+  const out = join(outRoot, 'inkline', dirOf(lang));
   await fresh(out);
   const { ctx, clickIcon, close } = await launch('inkline', lang);
   try {

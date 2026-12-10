@@ -10,7 +10,7 @@
 - 머지 뒤 빌드: 브랜치를 main 에 합쳤으면(사용자가 "머지했어"라고 하거나 Claude 가 합쳤을 때) 묻지 않고 프로젝트 폴더에서 바로 빌드한다. 사용자는 늘 프로젝트 폴더의 `<폴더>/dist/` 를 Chrome 에 올려 쓰므로, 빌드하지 않으면 합친 기능이 보이지 않는다
   - 먼저 `git log -1` 로 머지 커밋이 main 에 있는지 확인하고, `git diff --name-only HEAD^1 HEAD` 에 바뀐 확장 폴더(`dusk/`·`inkline/`)만 `npm run build -w <폴더>` (둘 다 바뀌었거나 루트 `package.json`·`scripts/` 가 바뀌었으면 루트 `npm run build`)
   - 이어서 같은 범위로 `npm test`·`npm run e2e` 를 돌려 결과를 알리고, 사용자에게 `chrome://extensions` 에서 그 확장 카드를 새로고침하라고 안내한다
-- 배포: 새 버전은 루트 `npm run release -- <폴더> <patch|minor|major|x.y.z|current>` (검사·E2E 통과 뒤 버전 올리고 zip, git 은 안 건드림). `npm run pack` → `release/<폴더>-<버전>.zip` (웹 스토어용), `npm run store-assets` → `release/store/<폴더>/<언어>/` 스크린샷 (일본어·중국어는 `~/.local/share/fonts` 의 Noto Sans CJK 필요). 등록 문구 `docs/STORE_LISTING.md`, 개인정보처리방침 `docs/privacy/`
+- 배포: 새 버전은 루트 `npm run release -- <폴더> <patch|minor|major|x.y.z|current>` (검사·E2E 통과 뒤 버전 올리고 zip, git 은 안 건드림). `npm run pack` → `release/<폴더>-<버전>.zip` (웹 스토어용), `npm run store-assets` → `release/store/<폴더>/<언어 이름 – 코드>/` 스크린샷 (폴더 이름은 대시보드 언어 목록과 같게, 예 `네덜란드어 – nl`) (일본어·중국어는 `~/.local/share/fonts` 의 Noto Sans CJK 필요). 등록 안내 `docs/STORE_LISTING.md`(공통), 확장별 등록 문구 `docs/store/<폴더>.md`, 개인정보처리방침 `docs/privacy/<폴더>.md`
 - 테스트: 루트에서 `npm test`·`npm run typecheck`·`npm run e2e` 는 두 확장 모두, 하나만은 `-w dusk` / `-w inkline`
   - E2E 는 빌드한 `<폴더>/dist/` 를 Playwright Chromium 에 올려 `<폴더>/e2e/pages/` 를 판정, 스크린샷 `<폴더>/e2e/out/`
   - E2E 의 Chromium 은 WSL 에 없는 라이브러리(libnss3 등)를 `~/.cache/dusk-e2e-libs` 에서 읽는다 (root 없이 `apt-get download` 로 풀어 둠, 두 확장 공용). 한글 글꼴은 `~/.local/share/fonts`
@@ -46,6 +46,7 @@
 ## 코드 규칙
 - 화면 문구는 코드에 쓰지 않고 `<폴더>/public/_locales/<언어>/messages.json` (en 기본, ko, ja, zh_CN, zh_TW, es, de, fr, pt_BR, ru, uk, pl, it, nl, pt_PT, id, vi, tr) 에 넣고 `src/shared/i18n.ts` 의 `t()` 로 읽는다. 키를 더하면 18개 언어 모두에 넣는다 (`i18n.test.ts` 가 맞춰 본다). 매니페스트는 `__MSG_키__`
   - E2E 는 `LANGUAGE=ko` 로 띄워 한국어 문구로 판정한다 (Linux Chromium 은 `--lang` 을 무시한다)
+- 스토어 스크린샷 언어 폴더(`release/store/<폴더>/<언어>/`) 이름은 개발자 대시보드 언어 목록처럼 한글 이름을 먼저 쓴다: `<언어 이름> – <코드>` (예 `네덜란드어 – nl`, 기본 언어는 `영어 – en (기본 언어)`). 튀르키예는 대시보드의 "터키어" 대신 `튀르키예어 – tr`. 이름은 `scripts/store-assets.mjs` 의 `LOCALES.name` 한곳에서 정하고, 언어를 더하면 거기에 넣는다
 - content script 에는 U+FFFF 같은 유니코드 비문자를 넣지 않는다 (Chrome 이 확장 로드를 거부). 빌드가 검사해 실패시킨다
 - 다른 확장(Dark Reader 등)의 코드를 옮기지 않는다. 기법만 참고한다
 - 페이지 원본 스타일·인라인 값은 바꾸지 않는다. 덮어쓰기 스타일·`data-dusk*` 표시·`--dusk-*` 변수만 더하고, 끄면 모두 걷어 낸다. 설정 화면을 띄울 때만 `<html>` 끝에 `dusk-panel`(닫힌 shadow root + 확장 페이지 iframe)을 붙이고 닫으면 걷는다

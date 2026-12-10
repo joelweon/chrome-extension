@@ -57,10 +57,10 @@ zip 으로 묶지 않고 빌드된 폴더를 그대로 올린다.
 ```bash
 npm run pack           # release/<폴더>-<버전>.zip (스토어에 올릴 패키지)
 npm run release -- dusk patch   # 새 버전: 검사·E2E 통과 → 버전 올림(patch|minor|major|x.y.z) → zip. 첫 출시는 current
-npm run store-assets   # release/store/<폴더>/<언어>/ 스크린샷 1280x800, 프로모션 타일 440x280
+npm run store-assets   # release/store/<폴더>/<언어 이름 – 코드>/ 스크린샷 1280x800, 프로모션 타일 440x280
 ```
 
-확장 화면은 영어(기본)·한국어·일본어·중국어 간체·중국어 번체·스페인어·독일어·프랑스어·포르투갈어(브라질)·러시아어·우크라이나어·폴란드어·이탈리아어·네덜란드어·포르투갈어(포르투갈)·인도네시아어·베트남어·튀르키예어로 나온다 (`<폴더>/public/_locales/`). 대시보드 칸마다 넣을 언어별 설명·권한 사유·개인정보 답은 [docs/STORE_LISTING.md](docs/STORE_LISTING.md), 개인정보처리방침은 [docs/privacy/](docs/privacy/) 에 있다.
+확장 화면은 영어(기본)·한국어·일본어·중국어 간체·중국어 번체·스페인어·독일어·프랑스어·포르투갈어(브라질)·러시아어·우크라이나어·폴란드어·이탈리아어·네덜란드어·포르투갈어(포르투갈)·인도네시아어·베트남어·튀르키예어로 나온다 (`<폴더>/public/_locales/`). 올릴 파일·심사 등 공통 안내는 [docs/STORE_LISTING.md](docs/STORE_LISTING.md), 대시보드 칸마다 넣을 언어별 설명·권한 사유·개인정보 답은 확장별로 [docs/store/](docs/store/), 개인정보처리방침은 [docs/privacy/](docs/privacy/) 에 있다.
 
 ## 구조
 

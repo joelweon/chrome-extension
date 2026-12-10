@@ -1,12 +1,12 @@
 # Inkline 펜·형광펜 개인정보처리방침
 
-시행일: 2026-12-09
+시행일: 2026-12-10
 
 Inkline 펜·형광펜(이하 "확장")은 사용자의 개인정보를 수집하지 않습니다.
 
 ## 저장하는 정보
 
-확장은 마지막으로 고른 도구(펜·형광펜·지우개)와 색만 사용자 브라우저 안(`chrome.storage.local`)에 저장합니다. 이 정보는 사용자의 기기를 떠나지 않으며 개발자를 포함한 누구에게도 전송되지 않습니다. 확장을 삭제하면 함께 지워집니다.
+확장은 마지막으로 고른 도구(펜·형광펜·지우개·도형·텍스트), 색(직접 고른 색 포함), 크기만 사용자 브라우저 안(`chrome.storage.local`)에 저장합니다. 이 정보는 사용자의 기기를 떠나지 않으며 개발자를 포함한 누구에게도 전송되지 않습니다. 확장을 삭제하면 함께 지워집니다.
 
 ## 페이지 접근
 
@@ -24,13 +24,13 @@ https://github.com/joelweon/chrome-extension/issues
 
 # Inkline Pen & Highlighter Privacy Policy
 
-Effective date: 2026-12-09
+Effective date: 2026-12-10
 
 Inkline Pen & Highlighter ("the extension") does not collect any personal information.
 
 ## What is stored
 
-The extension stores only the last tool (pen, highlighter, eraser) and color the user chose, inside the user's browser (`chrome.storage.local`). This information never leaves the user's device and is not sent to anyone, including the developer. Removing the extension deletes it.
+The extension stores only the last tool (pen, highlighter, eraser, shapes, text), colors (including a custom color the user picked) and sizes the user chose, inside the user's browser (`chrome.storage.local`). This information never leaves the user's device and is not sent to anyone, including the developer. Removing the extension deletes it.
 
 ## Page access
 

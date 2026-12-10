@@ -1341,6 +1341,133 @@
         }
       ],
       "reason": "바탕이 어디든 어색한 띠가 생기지 않는 것을 겹쳐 쓸 때의 가독성보다 크게 봤다."
+    },
+    {
+      "id": "W-30",
+      "date": "2026-12-10",
+      "category": "문서",
+      "status": "완료",
+      "title": "Inkline 1.0.0 출시 준비: 스토어 이미지·설명·개인정보 문구 갱신, zip 재생성",
+      "summary": "색·크기 기능을 합친 뒤 스토어 이미지와 18개 언어 설명, 개인정보 문구를 맞추고 1.0.0 zip 을 다시 만들었다",
+      "cause": "1) 12:57 에 만든 스토어 이미지·release zip 에 색·크기 목록, [ ] 크기 키, 글자 테두리 제거가 빠져 있었다\n2) 스토어 설명은 'Q~R 로 색 바꾸기'라고 되어 있고, 개인정보 문구는 '도구와 색만 기억'이라 실제 저장값(크기·직접 고른 색)과 달랐다. 심사 반려 사유가 될 수 있다",
+      "result": "1) npm run store-assets 로 18개 언어 스토어 이미지와 promo-small 을 다시 찍었다 (Dusk 도 함께, 3분 18초)\n2) STORE_LISTING.md Inkline 설명 18개 언어: 색 키 Q~T 와 [ ] 크기 키, 5색·직접 고른 색·6단계 크기 안내 줄, 개인정보 문장에 크기 추가\n3) 개인정보 보호 탭 storage 권한 사유와 docs/privacy/inkline.md(한·영)에 색·크기 저장을 반영하고 시행일을 2026-12-10 으로\n4) npm run release -- inkline current 로 release/inkline-1.0.0.zip 재생성 (버전 그대로, 아직 스토어 미업로드)",
+      "tests": [
+        {
+          "cmd": "npm run store-assets",
+          "result": "18개 언어 이미지 저장, ko 밝은 화면·en 어두운 화면 눈으로 확인",
+          "ok": true
+        },
+        {
+          "cmd": "npm run release -- inkline current",
+          "result": "타입 검사·단위 테스트·빌드 통과, E2E 148/148 passed, zip 46 KB",
+          "ok": true
+        },
+        {
+          "cmd": "python zipfile 로 zip 확인",
+          "result": "content.js 에 BracketLeft, ko messages 에 sizeMenu 있음",
+          "ok": true
+        }
+      ],
+      "files": [
+        "docs/STORE_LISTING.md",
+        "docs/privacy/inkline.md"
+      ],
+      "issues": [
+        "영어 어두운 스크린샷에서 넓어진 도구 막대가 데모 페이지 메뉴 'Newsletter' 를 가린다",
+        "개인정보처리방침은 GitHub main 의 파일을 링크하므로 push 해야 바뀐 문구가 보인다"
+      ]
+    },
+    {
+      "id": "W-31",
+      "date": "2026-12-10",
+      "category": "문서",
+      "status": "완료",
+      "title": "스토어 등록 문서를 확장별로 분리",
+      "summary": "1,210줄 STORE_LISTING.md 를 공통 안내와 docs/store/dusk.md·inkline.md 로 나눴다",
+      "cause": "한 파일에 두 확장의 18개 언어 설명이 모두 있어 1,210줄이 됐다. 대시보드에는 확장을 하나씩 올리므로 확장 하나만 보고 고치기 어렵다",
+      "result": "1) docs/STORE_LISTING.md: 공통 안내(올릴 파일·개발자 계정·언어·배포 범위·심사·사용량)와 확장별 문서 링크 표, 68줄\n2) docs/store/dusk.md(549줄)·docs/store/inkline.md(596줄): 카테고리·18개 언어 설명·개인정보 보호 탭\n3) README·CLAUDE.md·scripts/release.mjs 안내 문구를 새 경로로\n4) 보드 EXT-5·EXT-6·EXT-19 설명·안내의 경로를 새 문서로",
+      "options": [
+        {
+          "name": "확장별 분리 (docs/store/<폴더>.md)",
+          "chosen": true,
+          "pros": [
+            "확장 하나만 열어 대시보드에 복사",
+            "한 확장 문구를 고칠 때 다른 확장을 건드리지 않음",
+            "docs/privacy/<폴더>.md 와 같은 모양"
+          ],
+          "cons": [
+            "문서가 셋으로 늘어 공통 안내와 오가야 함"
+          ]
+        },
+        {
+          "name": "한 파일 유지",
+          "chosen": false,
+          "pros": [
+            "한곳에서 다 찾음"
+          ],
+          "cons": [
+            "1,210줄로 길고 두 확장이 섞임"
+          ]
+        }
+      ],
+      "reason": "제출과 문구 수정이 확장 단위로 일어나서, 한곳에 모으는 것보다 확장 하나만 보는 편의를 더 크게 봤다",
+      "tests": [
+        {
+          "cmd": "분리 전후 줄 비교 (python Counter)",
+          "result": "빠진 줄 없음, 달라진 줄은 제목·안내 문장뿐",
+          "ok": true
+        },
+        {
+          "cmd": "node --check scripts/release.mjs",
+          "result": "문법 오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "board.json 에서 'STORE_LISTING.md 의' 검색",
+          "result": "0건 (열린 이슈 3개 새 경로로)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "docs/STORE_LISTING.md",
+        "docs/store/dusk.md",
+        "docs/store/inkline.md",
+        "README.md",
+        "CLAUDE.md",
+        "scripts/release.mjs"
+      ]
+    },
+    {
+      "id": "W-32",
+      "date": "2026-12-10",
+      "category": "설정",
+      "status": "완료",
+      "title": "스토어 스크린샷 언어 폴더 이름을 대시보드 언어 목록과 같게",
+      "summary": "release/store/<폴더>/<코드> 를 '<언어 이름> – <코드>' (예: 네덜란드어 – nl) 로 바꿨다",
+      "cause": "대시보드 언어 선택은 '네덜란드어 – nl' 처럼 한글 이름이 먼저 나오는데, 폴더는 nl·pt_PT 같은 코드만 있어 언어마다 맞는 폴더를 찾기 번거로웠다",
+      "result": "1) scripts/store-assets.mjs: LOCALES 에 대시보드 한글 이름(name), 폴더 이름 '<이름> – <코드>', en 은 '영어 – en (기본 언어)', 튀르키예는 대시보드의 '터키어' 대신 '튀르키예어 – tr' (사용자 요청)\n2) 기존 release/store/dusk·inkline 언어 폴더 36개 이름 변경 (다시 찍지 않음)\n3) STORE_LISTING.md·README 에 폴더 이름 규칙, CLAUDE.md 코드 규칙에 같은 규칙 추가",
+      "tests": [
+        {
+          "cmd": "node --check scripts/store-assets.mjs",
+          "result": "문법 오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm run store-assets -- nl",
+          "result": "release/store/*/네덜란드어 – nl/ 에 저장, 확장마다 폴더 18개 + promo-small 만 남음",
+          "ok": true
+        }
+      ],
+      "files": [
+        "scripts/store-assets.mjs",
+        "docs/STORE_LISTING.md",
+        "README.md",
+        "CLAUDE.md"
+      ],
+      "issues": [
+        "중국어(중국)·중국어(대만)·포르투갈어 두 개 이름은 문서의 대시보드 순서로 맞춘 추정. 대시보드 표기와 다르면 LOCALES name 만 고친다"
+      ],
+      "updated": "2026-12-10"
     }
   ]
 }
