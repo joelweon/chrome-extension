@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk Mode Gelap"
+  },
+  "extDescription": {
+    "message": "Tema gelap yang nyaman di mata untuk situs apa pun. Aktif/nonaktif per situs, kecerahan dan kontras, tanpa kilatan putih."
+  },
+  "cmdSettings": {
+    "message": "Buka/tutup setelan"
+  },
+  "cmdToggleGlobal": {
+    "message": "Aktifkan/nonaktifkan mode gelap di semua situs"
+  },
+  "cmdToggleSite": {
+    "message": "Aktifkan/nonaktifkan untuk situs saat ini"
+  },
+  "tagline": {
+    "message": "Mode gelap, situs demi situs"
+  },
+  "toggleAll": {
+    "message": "Aktif/nonaktif di semua situs"
+  },
+  "close": {
+    "message": "Tutup (Esc)"
+  },
+  "toggleSite": {
+    "message": "Aktif/nonaktif untuk situs ini"
+  },
+  "forceApply": {
+    "message": "Tetap terapkan ke situs ini"
+  },
+  "mode": {
+    "message": "Mode"
+  },
+  "modeDynamic": {
+    "message": "Dinamis"
+  },
+  "modeFilter": {
+    "message": "Filter"
+  },
+  "hintDynamic": {
+    "message": "Menganalisis dan mewarnai ulang setiap warna di halaman. Disarankan untuk sebagian besar situs."
+  },
+  "hintFilter": {
+    "message": "Membalik warna seluruh layar. Cepat dan berfungsi di situs apa pun, tetapi gambar latar juga bisa ikut terbalik."
+  },
+  "brightness": {
+    "message": "Kecerahan"
+  },
+  "contrast": {
+    "message": "Kontras"
+  },
+  "sepia": {
+    "message": "Sepia"
+  },
+  "grayscale": {
+    "message": "Skala abu-abu"
+  },
+  "automation": {
+    "message": "Otomatis"
+  },
+  "automationAlways": {
+    "message": "Selalu"
+  },
+  "automationSystem": {
+    "message": "Ikuti sistem"
+  },
+  "detectDark": {
+    "message": "Biarkan situs yang sudah gelap"
+  },
+  "shortcuts": {
+    "message": "Pintasan"
+  },
+  "statusBlocked": {
+    "message": "Browser memblokir ekstensi di halaman ini"
+  },
+  "statusGlobalOff": {
+    "message": "Nonaktif di semua situs"
+  },
+  "statusSiteOff": {
+    "message": "Nonaktif di situs ini"
+  },
+  "statusNotListed": {
+    "message": "Nonaktif · Mengaktifkannya akan menyimpan situs ini"
+  },
+  "statusSystemLight": {
+    "message": "Dijeda: sistem dalam mode terang"
+  },
+  "statusChecking": {
+    "message": "Memeriksa…"
+  },
+  "statusReload": {
+    "message": "Muat ulang halaman untuk menerapkan"
+  },
+  "statusDarkSite": {
+    "message": "Sudah gelap, dibiarkan apa adanya"
+  },
+  "statusOnDynamic": {
+    "message": "Aktif · Mode dinamis"
+  },
+  "statusOnFilter": {
+    "message": "Aktif · Mode filter"
+  },
+  "statusPreparing": {
+    "message": "Menyiapkan…"
+  },
+  "thisPage": {
+    "message": "Halaman ini"
+  },
+  "resetSite": {
+    "message": "Setel ulang tema situs ini"
+  },
+  "resetDefault": {
+    "message": "Setel ulang tema default"
+  },
+  "keySite": {
+    "message": "Situs ini"
+  },
+  "keyAll": {
+    "message": "Semua"
+  },
+  "keySettings": {
+    "message": "Setelan"
+  },
+  "shortcutsUnset": {
+    "message": "Pintasan: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Setelan Dusk"
+  },
+  "titleSite": {
+    "message": "Aktif/nonaktif untuk situs ini"
+  },
+  "titleSettings": {
+    "message": "Buka/tutup setelan"
+  },
+  "noShortcut": {
+    "message": "Tidak ada pintasan: atur di chrome://extensions/shortcuts"
+  }
+}

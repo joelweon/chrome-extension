@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk Темний режим"
+  },
+  "extDescription": {
+    "message": "Робить будь-який сайт темним і приємним для очей. Вмикання по сайтах, яскравість і контрастність, без білих спалахів."
+  },
+  "cmdSettings": {
+    "message": "Відкрити/закрити налаштування"
+  },
+  "cmdToggleGlobal": {
+    "message": "Увімкнути/вимкнути темний режим скрізь"
+  },
+  "cmdToggleSite": {
+    "message": "Увімкнути/вимкнути для поточного сайту"
+  },
+  "tagline": {
+    "message": "Темний режим для кожного сайту"
+  },
+  "toggleAll": {
+    "message": "Увімкнути/вимкнути скрізь"
+  },
+  "close": {
+    "message": "Закрити (Esc)"
+  },
+  "toggleSite": {
+    "message": "Увімкнути/вимкнути для цього сайту"
+  },
+  "forceApply": {
+    "message": "Усе одно застосувати до цього сайту"
+  },
+  "mode": {
+    "message": "Режим"
+  },
+  "modeDynamic": {
+    "message": "Динамічний"
+  },
+  "modeFilter": {
+    "message": "Фільтр"
+  },
+  "hintDynamic": {
+    "message": "Аналізує й перефарбовує кожен колір на сторінці. Рекомендовано для більшості сайтів."
+  },
+  "hintFilter": {
+    "message": "Інвертує весь екран. Працює швидко й на будь-якому сайті, але фонові зображення теж можуть інвертуватися."
+  },
+  "brightness": {
+    "message": "Яскравість"
+  },
+  "contrast": {
+    "message": "Контрастність"
+  },
+  "sepia": {
+    "message": "Сепія"
+  },
+  "grayscale": {
+    "message": "Відтінки сірого"
+  },
+  "automation": {
+    "message": "Авто"
+  },
+  "automationAlways": {
+    "message": "Завжди"
+  },
+  "automationSystem": {
+    "message": "Як у системі"
+  },
+  "detectDark": {
+    "message": "Не змінювати вже темні сайти"
+  },
+  "shortcuts": {
+    "message": "Комбінації клавіш"
+  },
+  "statusBlocked": {
+    "message": "Браузер блокує розширення на цій сторінці"
+  },
+  "statusGlobalOff": {
+    "message": "Вимкнено скрізь"
+  },
+  "statusSiteOff": {
+    "message": "Вимкнено на цьому сайті"
+  },
+  "statusNotListed": {
+    "message": "Вимкнено · Після ввімкнення сайт буде збережено"
+  },
+  "statusSystemLight": {
+    "message": "Призупинено: у системі світлий режим"
+  },
+  "statusChecking": {
+    "message": "Перевірка…"
+  },
+  "statusReload": {
+    "message": "Перезавантажте сторінку, щоб застосувати"
+  },
+  "statusDarkSite": {
+    "message": "Сайт уже темний, залишено як є"
+  },
+  "statusOnDynamic": {
+    "message": "Увімкнено · Динамічний режим"
+  },
+  "statusOnFilter": {
+    "message": "Увімкнено · Режим фільтра"
+  },
+  "statusPreparing": {
+    "message": "Підготовка…"
+  },
+  "thisPage": {
+    "message": "Ця сторінка"
+  },
+  "resetSite": {
+    "message": "Скинути тему цього сайту"
+  },
+  "resetDefault": {
+    "message": "Скинути тему за умовчанням"
+  },
+  "keySite": {
+    "message": "Цей сайт"
+  },
+  "keyAll": {
+    "message": "Скрізь"
+  },
+  "keySettings": {
+    "message": "Налаштування"
+  },
+  "shortcutsUnset": {
+    "message": "Комбінації клавіш: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Налаштування Dusk"
+  },
+  "titleSite": {
+    "message": "Увімкнути/вимкнути для цього сайту"
+  },
+  "titleSettings": {
+    "message": "Відкрити/закрити налаштування"
+  },
+  "noShortcut": {
+    "message": "Комбінацію клавіш не призначено: задайте її в chrome://extensions/shortcuts"
+  }
+}

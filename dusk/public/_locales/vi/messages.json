@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk Chế độ tối"
+  },
+  "extDescription": {
+    "message": "Biến mọi trang web thành giao diện tối dịu mắt. Bật/tắt theo từng trang, độ sáng và độ tương phản, không nháy trắng."
+  },
+  "cmdSettings": {
+    "message": "Mở/đóng cài đặt"
+  },
+  "cmdToggleGlobal": {
+    "message": "Bật/tắt chế độ tối trên mọi trang web"
+  },
+  "cmdToggleSite": {
+    "message": "Bật/tắt cho trang web hiện tại"
+  },
+  "tagline": {
+    "message": "Chế độ tối cho từng trang web"
+  },
+  "toggleAll": {
+    "message": "Bật/tắt trên mọi trang"
+  },
+  "close": {
+    "message": "Đóng (Esc)"
+  },
+  "toggleSite": {
+    "message": "Bật/tắt cho trang web này"
+  },
+  "forceApply": {
+    "message": "Vẫn áp dụng cho trang web này"
+  },
+  "mode": {
+    "message": "Chế độ"
+  },
+  "modeDynamic": {
+    "message": "Động"
+  },
+  "modeFilter": {
+    "message": "Bộ lọc"
+  },
+  "hintDynamic": {
+    "message": "Phân tích và tô lại từng màu trên trang. Nên dùng cho hầu hết các trang web."
+  },
+  "hintFilter": {
+    "message": "Đảo màu toàn bộ màn hình. Nhanh và dùng được trên mọi trang, nhưng ảnh nền cũng có thể bị đảo màu."
+  },
+  "brightness": {
+    "message": "Độ sáng"
+  },
+  "contrast": {
+    "message": "Độ tương phản"
+  },
+  "sepia": {
+    "message": "Sepia"
+  },
+  "grayscale": {
+    "message": "Thang độ xám"
+  },
+  "automation": {
+    "message": "Tự động"
+  },
+  "automationAlways": {
+    "message": "Luôn bật"
+  },
+  "automationSystem": {
+    "message": "Theo hệ thống"
+  },
+  "detectDark": {
+    "message": "Giữ nguyên trang web vốn đã tối"
+  },
+  "shortcuts": {
+    "message": "Phím tắt"
+  },
+  "statusBlocked": {
+    "message": "Trình duyệt chặn tiện ích trên trang này"
+  },
+  "statusGlobalOff": {
+    "message": "Đã tắt trên mọi trang"
+  },
+  "statusSiteOff": {
+    "message": "Đã tắt trên trang web này"
+  },
+  "statusNotListed": {
+    "message": "Tắt · Khi bật, trang web này sẽ được lưu lại"
+  },
+  "statusSystemLight": {
+    "message": "Tạm dừng: hệ thống đang ở chế độ sáng"
+  },
+  "statusChecking": {
+    "message": "Đang kiểm tra…"
+  },
+  "statusReload": {
+    "message": "Tải lại trang để áp dụng"
+  },
+  "statusDarkSite": {
+    "message": "Vốn đã tối, giữ nguyên"
+  },
+  "statusOnDynamic": {
+    "message": "Bật · Chế độ động"
+  },
+  "statusOnFilter": {
+    "message": "Bật · Chế độ bộ lọc"
+  },
+  "statusPreparing": {
+    "message": "Đang chuẩn bị…"
+  },
+  "thisPage": {
+    "message": "Trang này"
+  },
+  "resetSite": {
+    "message": "Đặt lại giao diện của trang web này"
+  },
+  "resetDefault": {
+    "message": "Đặt lại giao diện mặc định"
+  },
+  "keySite": {
+    "message": "Trang web này"
+  },
+  "keyAll": {
+    "message": "Tất cả"
+  },
+  "keySettings": {
+    "message": "Cài đặt"
+  },
+  "shortcutsUnset": {
+    "message": "Phím tắt: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Cài đặt Dusk"
+  },
+  "titleSite": {
+    "message": "Bật/tắt cho trang web này"
+  },
+  "titleSettings": {
+    "message": "Mở/đóng cài đặt"
+  },
+  "noShortcut": {
+    "message": "Chưa có phím tắt: hãy đặt tại chrome://extensions/shortcuts"
+  }
+}

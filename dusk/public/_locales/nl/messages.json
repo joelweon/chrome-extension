@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk Donkere modus"
+  },
+  "extDescription": {
+    "message": "Een donker thema voor elke website, prettig voor je ogen. Per site aan/uit, helderheid en contrast, geen witte flits."
+  },
+  "cmdSettings": {
+    "message": "Instellingen openen/sluiten"
+  },
+  "cmdToggleGlobal": {
+    "message": "Donkere modus overal aan/uit"
+  },
+  "cmdToggleSite": {
+    "message": "Aan/uit voor de huidige site"
+  },
+  "tagline": {
+    "message": "Donkere modus, site voor site"
+  },
+  "toggleAll": {
+    "message": "Overal aan/uit"
+  },
+  "close": {
+    "message": "Sluiten (Esc)"
+  },
+  "toggleSite": {
+    "message": "Aan/uit voor deze site"
+  },
+  "forceApply": {
+    "message": "Toch toepassen op deze site"
+  },
+  "mode": {
+    "message": "Modus"
+  },
+  "modeDynamic": {
+    "message": "Dynamisch"
+  },
+  "modeFilter": {
+    "message": "Filter"
+  },
+  "hintDynamic": {
+    "message": "Analyseert elke kleur op de pagina en past die aan. Aanbevolen voor de meeste sites."
+  },
+  "hintFilter": {
+    "message": "Inverteert het hele scherm. Snel en werkt op elke site, maar ook achtergrondafbeeldingen kunnen geïnverteerd worden."
+  },
+  "brightness": {
+    "message": "Helderheid"
+  },
+  "contrast": {
+    "message": "Contrast"
+  },
+  "sepia": {
+    "message": "Sepia"
+  },
+  "grayscale": {
+    "message": "Grijstinten"
+  },
+  "automation": {
+    "message": "Automatisch"
+  },
+  "automationAlways": {
+    "message": "Altijd"
+  },
+  "automationSystem": {
+    "message": "Systeem volgen"
+  },
+  "detectDark": {
+    "message": "Al donkere sites niet aanpassen"
+  },
+  "shortcuts": {
+    "message": "Sneltoetsen"
+  },
+  "statusBlocked": {
+    "message": "De browser blokkeert extensies op deze pagina"
+  },
+  "statusGlobalOff": {
+    "message": "Overal uit"
+  },
+  "statusSiteOff": {
+    "message": "Uit op deze site"
+  },
+  "statusNotListed": {
+    "message": "Uit · Bij inschakelen wordt deze site opgeslagen"
+  },
+  "statusSystemLight": {
+    "message": "Gepauzeerd: het systeem staat in de lichte modus"
+  },
+  "statusChecking": {
+    "message": "Controleren…"
+  },
+  "statusReload": {
+    "message": "Laad de pagina opnieuw om toe te passen"
+  },
+  "statusDarkSite": {
+    "message": "Al donker, ongewijzigd gelaten"
+  },
+  "statusOnDynamic": {
+    "message": "Aan · Dynamische modus"
+  },
+  "statusOnFilter": {
+    "message": "Aan · Filtermodus"
+  },
+  "statusPreparing": {
+    "message": "Voorbereiden…"
+  },
+  "thisPage": {
+    "message": "Deze pagina"
+  },
+  "resetSite": {
+    "message": "Thema van deze site resetten"
+  },
+  "resetDefault": {
+    "message": "Standaardthema resetten"
+  },
+  "keySite": {
+    "message": "Deze site"
+  },
+  "keyAll": {
+    "message": "Alles"
+  },
+  "keySettings": {
+    "message": "Instellingen"
+  },
+  "shortcutsUnset": {
+    "message": "Sneltoetsen: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Dusk-instellingen"
+  },
+  "titleSite": {
+    "message": "Aan/uit voor deze site"
+  },
+  "titleSettings": {
+    "message": "Instellingen openen/sluiten"
+  },
+  "noShortcut": {
+    "message": "Geen sneltoets: stel er een in via chrome://extensions/shortcuts"
+  }
+}

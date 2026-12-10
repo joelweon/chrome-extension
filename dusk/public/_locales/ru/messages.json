@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk Тёмный режим"
+  },
+  "extDescription": {
+    "message": "Делает любой сайт тёмным и приятным для глаз. Включение по сайтам, яркость и контрастность, без белых вспышек."
+  },
+  "cmdSettings": {
+    "message": "Открыть/закрыть настройки"
+  },
+  "cmdToggleGlobal": {
+    "message": "Включить/выключить тёмный режим везде"
+  },
+  "cmdToggleSite": {
+    "message": "Включить/выключить для текущего сайта"
+  },
+  "tagline": {
+    "message": "Тёмный режим для каждого сайта"
+  },
+  "toggleAll": {
+    "message": "Включить/выключить везде"
+  },
+  "close": {
+    "message": "Закрыть (Esc)"
+  },
+  "toggleSite": {
+    "message": "Включить/выключить для этого сайта"
+  },
+  "forceApply": {
+    "message": "Всё равно применить к этому сайту"
+  },
+  "mode": {
+    "message": "Режим"
+  },
+  "modeDynamic": {
+    "message": "Динамический"
+  },
+  "modeFilter": {
+    "message": "Фильтр"
+  },
+  "hintDynamic": {
+    "message": "Анализирует и перекрашивает каждый цвет на странице. Рекомендуется для большинства сайтов."
+  },
+  "hintFilter": {
+    "message": "Инвертирует весь экран. Работает быстро и на любом сайте, но фоновые изображения тоже могут инвертироваться."
+  },
+  "brightness": {
+    "message": "Яркость"
+  },
+  "contrast": {
+    "message": "Контрастность"
+  },
+  "sepia": {
+    "message": "Сепия"
+  },
+  "grayscale": {
+    "message": "Оттенки серого"
+  },
+  "automation": {
+    "message": "Авто"
+  },
+  "automationAlways": {
+    "message": "Всегда"
+  },
+  "automationSystem": {
+    "message": "Как в системе"
+  },
+  "detectDark": {
+    "message": "Не менять уже тёмные сайты"
+  },
+  "shortcuts": {
+    "message": "Быстрые клавиши"
+  },
+  "statusBlocked": {
+    "message": "Браузер блокирует расширения на этой странице"
+  },
+  "statusGlobalOff": {
+    "message": "Выключено везде"
+  },
+  "statusSiteOff": {
+    "message": "Выключено на этом сайте"
+  },
+  "statusNotListed": {
+    "message": "Выключено · При включении сайт будет сохранён"
+  },
+  "statusSystemLight": {
+    "message": "Приостановлено: в системе светлый режим"
+  },
+  "statusChecking": {
+    "message": "Проверка…"
+  },
+  "statusReload": {
+    "message": "Перезагрузите страницу, чтобы применить"
+  },
+  "statusDarkSite": {
+    "message": "Сайт уже тёмный, оставлен как есть"
+  },
+  "statusOnDynamic": {
+    "message": "Включено · Динамический режим"
+  },
+  "statusOnFilter": {
+    "message": "Включено · Режим фильтра"
+  },
+  "statusPreparing": {
+    "message": "Подготовка…"
+  },
+  "thisPage": {
+    "message": "Эта страница"
+  },
+  "resetSite": {
+    "message": "Сбросить тему этого сайта"
+  },
+  "resetDefault": {
+    "message": "Сбросить тему по умолчанию"
+  },
+  "keySite": {
+    "message": "Этот сайт"
+  },
+  "keyAll": {
+    "message": "Везде"
+  },
+  "keySettings": {
+    "message": "Настройки"
+  },
+  "shortcutsUnset": {
+    "message": "Быстрые клавиши: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Настройки Dusk"
+  },
+  "titleSite": {
+    "message": "Включить/выключить для этого сайта"
+  },
+  "titleSettings": {
+    "message": "Открыть/закрыть настройки"
+  },
+  "noShortcut": {
+    "message": "Быстрая клавиша не назначена: задайте её в chrome://extensions/shortcuts"
+  }
+}

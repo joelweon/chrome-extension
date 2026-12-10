@@ -1,0 +1,86 @@
+{
+  "extName": {
+    "message": "Inkline Pióro i zakreślacz"
+  },
+  "extDescription": {
+    "message": "Podkreślaj strony piórem lub zakreślaczem jednym skrótem. Działa tylko na bieżącej karcie, bez dostępu do wszystkich witryn."
+  },
+  "actionTitle": {
+    "message": "Włącz/wyłącz pióro i zakreślacz Inkline"
+  },
+  "cmdToggle": {
+    "message": "Włącz/wyłącz pióro i zakreślacz"
+  },
+  "grip": {
+    "message": "Przeciągnij, aby przesunąć"
+  },
+  "toolPen": {
+    "message": "Pióro · Zmień narzędzie (1) · Przytrzymaj Shift lub prawy przycisk myszy, aby narysować prostą linię"
+  },
+  "toolHighlighter": {
+    "message": "Zakreślacz · Zmień narzędzie (2) · Przytrzymaj Shift lub prawy przycisk myszy, aby narysować prostą linię"
+  },
+  "toolEraser": {
+    "message": "Gumka · Zmień narzędzie (3) · Usuwa linie, których dotknie"
+  },
+  "toolRect": {
+    "message": "Prostokąt · Zmień narzędzie (4) · Przytrzymaj Shift lub prawy przycisk myszy, aby narysować kwadrat"
+  },
+  "toolEllipse": {
+    "message": "Elipsa · Zmień narzędzie (5) · Przytrzymaj Shift lub prawy przycisk myszy, aby narysować koło"
+  },
+  "toolArrow": {
+    "message": "Strzałka · Zmień narzędzie (6) · Przytrzymaj Shift lub prawy przycisk myszy, aby rysować co 45°"
+  },
+  "toolText": {
+    "message": "Tekst · Zmień narzędzie (7) · Kliknij, aby pisać · Enter – zakończ, Shift+Enter – nowy wiersz"
+  },
+  "undo": {
+    "message": "Cofnij (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "Wyczyść wszystko (Esc)"
+  },
+  "close": {
+    "message": "Gotowe · Linie zostaną (Esc, gdy nie ma linii)"
+  },
+  "pen": {
+    "message": "Pióro"
+  },
+  "highlighter": {
+    "message": "Zakreślacz"
+  },
+  "swatchTitle": {
+    "message": "$1: $2 · Zmień kolor ($3)"
+  },
+  "colorRed": {
+    "message": "Czerwony"
+  },
+  "colorBlue": {
+    "message": "Niebieski"
+  },
+  "colorGreen": {
+    "message": "Zielony"
+  },
+  "colorInk": {
+    "message": "Czarny (biały na ciemnych stronach)"
+  },
+  "colorYellow": {
+    "message": "Żółty"
+  },
+  "colorLime": {
+    "message": "Limonkowy"
+  },
+  "colorPink": {
+    "message": "Różowy"
+  },
+  "colorSky": {
+    "message": "Błękitny"
+  },
+  "noShortcut": {
+    "message": "Brak skrótu: ustaw go w chrome://extensions/shortcuts"
+  },
+  "drawKeys": {
+    "message": "Zmień narzędzie 1–7 · Zmień kolor Q–R"
+  }
+}

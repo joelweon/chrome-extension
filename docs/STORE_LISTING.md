@@ -12,6 +12,7 @@ npm run store-assets   # 스크린샷 (언어별) · 프로모션 타일 → rel
 - 버전은 `<폴더>/package.json` 의 `version` 을 따른다. 스토어는 이미 올린 버전보다 높은 번호만 받으므로, 다시 올릴 때는 먼저 올린다
 - `release/` 는 커밋하지 않는다 (`.gitignore`)
 - 일본어·중국어 스크린샷은 Noto Sans CJK 글꼴이 있어야 글자가 제대로 나온다 (`~/.local/share/fonts/NotoSansCJK-*.ttc`)
+- 폴란드어·튀르키예어·우크라이나어 데모 페이지는 Noto Sans CJK 에 없는 글자(ć·ş·і 등)가 있어 Ubuntu Sans(없으면 DejaVu Sans)로 찍는다
 
 | 대시보드 칸 | Dusk | Inkline |
 |---|---|---|
@@ -20,7 +21,7 @@ npm run store-assets   # 스크린샷 (언어별) · 프로모션 타일 → rel
 | 스크린샷 1280x800 (언어마다) | `release/store/dusk/<언어>/screenshot-1~2.png` (적용 전후 비교, 설정 화면) | `release/store/inkline/<언어>/screenshot-1~2.png` |
 | 작은 프로모션 타일 440x280 (선택, 언어 공통) | `release/store/dusk/promo-small.png` | `release/store/inkline/promo-small.png` |
 
-`<언어>` 는 `ko`, `en`, `ja`, `zh_CN`, `zh_TW`, `es`, `de`, `fr`, `pt_BR` 이다. 프로모션 타일은 스토어가 언어별로 받지 않아 영어 하나만 만든다.
+`<언어>` 는 `ko`, `en`, `ja`, `zh_CN`, `zh_TW`, `es`, `de`, `fr`, `pt_BR`, `ru`, `uk`, `pl`, `it`, `nl`, `pt_PT`, `id`, `vi`, `tr` 이다. 프로모션 타일은 스토어가 언어별로 받지 않아 영어 하나만 만든다.
 
 ## 처음 한 번: 개발자 계정
 
@@ -30,12 +31,12 @@ npm run store-assets   # 스크린샷 (언어별) · 프로모션 타일 → rel
 
 ## 언어
 
-확장은 영어(기본), 한국어, 일본어, 중국어 간체, 중국어 번체, 스페인어, 독일어, 프랑스어, 포르투갈어(브라질)를 지원한다. 브라우저 언어에 맞춰 확장 이름·설명·설정 화면·도구 막대·단축키 설명이 바뀌고, 목록에 없는 언어는 영어로 보인다. 문구는 `<폴더>/public/_locales/<언어>/messages.json` 에 있다.
+확장은 영어(기본), 한국어, 일본어, 중국어 간체, 중국어 번체, 스페인어, 독일어, 프랑스어, 포르투갈어(브라질), 러시아어, 우크라이나어, 폴란드어, 이탈리아어, 네덜란드어, 포르투갈어(포르투갈), 인도네시아어, 베트남어, 튀르키예어 18개 언어를 지원한다. 브라우저 언어에 맞춰 확장 이름·설명·설정 화면·도구 막대·단축키 설명이 바뀌고, 목록에 없는 언어는 영어로 보인다. 문구는 `<폴더>/public/_locales/<언어>/messages.json` 에 있다.
 
 스토어에서는 이렇게 맞춘다.
 
 - 이름과 요약은 zip 의 `_locales` 에서 언어별로 자동으로 가져온다. 따로 넣지 않는다
-- **상세 설명과 스크린샷**은 "스토어 등록정보" 탭 위쪽의 언어 선택에서 언어를 바꿔 가며 언어마다 넣는다. 아래 각 확장의 "설명" 절에 아홉 언어를 모았다 (대시보드 언어 목록과 같은 순서: 영어(기본) 다음 가나다순)
+- **상세 설명과 스크린샷**은 "스토어 등록정보" 탭 위쪽의 언어 선택에서 언어를 바꿔 가며 언어마다 넣는다. 아래 각 확장의 "설명" 절에 18개 언어를 모았다 (대시보드 언어 목록과 같은 순서: 영어(기본) 다음 가나다순. 튀르키예어는 대시보드에 "터키어"로 나온다)
 - 개인정보 탭(단일 목적·권한 사유)은 언어가 하나뿐이다. 심사자가 읽기 쉽게 영어 문장을 넣는다
 
 ---
@@ -74,6 +75,34 @@ Settings are stored only in this browser (chrome.storage.local). Nothing about y
 You can change the shortcuts at chrome://extensions/shortcuts.
 ```
 
+**Nederlands (nl)**
+
+```
+Geeft elke website een donker thema dat prettig is voor je ogen.
+
+■ Aan of uit, site voor site
+· Klik op het pictogram in de werkbalk om het instellingenpaneel rechtsboven op de pagina te openen.
+· Druk op Ctrl+Shift+S om de donkere modus aan of uit te zetten voor de site waarop je bent.
+· Zet 'toepassen op alle sites' aan om alles donker te maken, behalve de sites die je hebt uitgezet.
+
+■ Twee manieren om donker te maken
+· De dynamische modus analyseert elke kleur op de pagina en vervangt die door een donkere kleur die bij de rol past: achtergrond, tekst of rand. Aanbevolen voor de meeste sites.
+· De filtermodus inverteert de hele pagina. Gebruik deze op sites waar de dynamische modus er niet goed uitziet.
+
+■ Per site afstellen
+· Helderheid, contrast, sepia en grijstinten worden per site opgeslagen.
+· Sites die al donker zijn, worden herkend en met rust gelaten.
+· Je kunt desgewenst de donkere-modusinstelling van je systeem volgen.
+
+■ Geen witte flits
+Er wordt een donkere achtergrond neergezet voordat de pagina wordt getekend, zodat nieuwe pagina's niet wit oplichten.
+
+■ Privacy
+Instellingen worden alleen in deze browser opgeslagen (chrome.storage.local). Er wordt niets over je surfgedrag of de pagina-inhoud verstuurd, en er zijn geen analyses of advertenties.
+
+Je kunt de sneltoetsen wijzigen via chrome://extensions/shortcuts.
+```
+
 **Deutsch (de)**
 
 ```
@@ -102,6 +131,62 @@ Einstellungen werden nur in diesem Browser gespeichert (chrome.storage.local). N
 Die Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 ```
 
+**Русский (ru)**
+
+```
+Делает любой сайт тёмным и приятным для глаз.
+
+■ Включайте и выключайте для каждого сайта
+· Нажмите на значок на панели инструментов, чтобы открыть панель настроек в правом верхнем углу страницы.
+· Нажмите Ctrl+Shift+S, чтобы включить или выключить тёмный режим для открытого сайта.
+· Включите «Применять ко всем сайтам», чтобы затемнить всё, кроме сайтов, на которых вы его выключили.
+
+■ Два способа затемнения
+· Динамический режим анализирует каждый цвет на странице и заменяет его тёмным цветом, подходящим по роли: фон, текст или рамка. Рекомендуется для большинства сайтов.
+· Режим фильтра инвертирует всю страницу. Используйте его на сайтах, где динамический режим выглядит неправильно.
+
+■ Настройка для каждого сайта
+· Яркость, контрастность, сепия и оттенки серого сохраняются отдельно для каждого сайта.
+· Сайты, которые уже тёмные, распознаются и остаются без изменений.
+· По желанию Dusk может следовать настройке тёмного режима в системе.
+
+■ Без белых вспышек
+Тёмный фон появляется ещё до отрисовки страницы, поэтому новые страницы не вспыхивают белым.
+
+■ Конфиденциальность
+Настройки хранятся только в этом браузере (chrome.storage.local). Никакие данные о посещённых страницах и их содержимом никуда не отправляются, аналитики и рекламы нет.
+
+Быстрые клавиши можно изменить на странице chrome://extensions/shortcuts.
+```
+
+**Tiếng Việt (vi)**
+
+```
+Biến mọi trang web thành giao diện tối dễ chịu cho mắt.
+
+■ Bật hoặc tắt theo từng trang web
+· Nhấp vào biểu tượng trên thanh công cụ để mở bảng cài đặt ở góc trên bên phải trang.
+· Nhấn Ctrl+Shift+S để bật hoặc tắt chế độ tối cho trang web bạn đang xem.
+· Bật “áp dụng cho mọi trang web” để làm tối tất cả, trừ những trang bạn đã tắt.
+
+■ Hai cách làm tối
+· Chế độ động phân tích từng màu trên trang và thay bằng một màu tối hợp với vai trò của nó: nền, chữ hoặc đường viền. Nên dùng cho hầu hết các trang web.
+· Chế độ bộ lọc đảo màu toàn bộ trang. Hãy dùng trên những trang mà chế độ động hiển thị chưa ổn.
+
+■ Tinh chỉnh từng trang web
+· Độ sáng, độ tương phản, sepia và thang độ xám được lưu riêng cho từng trang web.
+· Những trang vốn đã tối sẽ được phát hiện và giữ nguyên.
+· Có thể tùy chọn làm theo cài đặt chế độ tối của hệ thống.
+
+■ Không nháy trắng
+Nền tối được phủ sẵn trước khi trang hiển thị, nên trang mới không bị nháy trắng.
+
+■ Quyền riêng tư
+Cài đặt chỉ được lưu trong trình duyệt này (chrome.storage.local). Không có thông tin nào về hoạt động duyệt web hay nội dung trang được gửi đi đâu cả, và không có công cụ phân tích hay quảng cáo.
+
+Bạn có thể thay đổi phím tắt tại chrome://extensions/shortcuts.
+```
+
 **Español (es)**
 
 ```
@@ -128,6 +213,90 @@ Se pone un fondo oscuro antes de que la página se dibuje, así que las páginas
 Los ajustes se guardan solo en este navegador (chrome.storage.local). No se envía nada sobre tu navegación ni el contenido de las páginas, y no hay analíticas ni anuncios.
 
 Puedes cambiar los atajos en chrome://extensions/shortcuts.
+```
+
+**Українська (uk)**
+
+```
+Робить будь-який сайт темним і приємним для очей.
+
+■ Вмикайте й вимикайте для кожного сайту
+· Натисніть значок на панелі інструментів, щоб відкрити панель налаштувань у правому верхньому куті сторінки.
+· Натисніть Ctrl+Shift+S, щоб увімкнути або вимкнути темний режим для відкритого сайту.
+· Увімкніть «Застосовувати до всіх сайтів», щоб затемнити все, крім сайтів, на яких ви його вимкнули.
+
+■ Два способи затемнення
+· Динамічний режим аналізує кожен колір на сторінці й замінює його темним кольором відповідно до ролі: фон, текст чи рамка. Рекомендовано для більшості сайтів.
+· Режим фільтра інвертує всю сторінку. Використовуйте його на сайтах, де динамічний режим виглядає неправильно.
+
+■ Налаштування для кожного сайту
+· Яскравість, контрастність, сепія й відтінки сірого зберігаються окремо для кожного сайту.
+· Сайти, які вже темні, розпізнаються й залишаються без змін.
+· За бажання Dusk може враховувати налаштування темного режиму в системі.
+
+■ Без білих спалахів
+Темний фон з’являється ще до того, як сторінка відобразиться, тож нові сторінки не спалахують білим.
+
+■ Конфіденційність
+Налаштування зберігаються лише в цьому браузері (chrome.storage.local). Жодні дані про ваш перегляд чи вміст сторінок нікуди не надсилаються, аналітики й реклами немає.
+
+Комбінації клавіш можна змінити на сторінці chrome://extensions/shortcuts.
+```
+
+**Italiano (it)**
+
+```
+Un tema scuro che riposa la vista, su qualsiasi sito.
+
+■ Attiva o disattiva, sito per sito
+· Fai clic sull'icona nella barra degli strumenti per aprire il pannello delle impostazioni in alto a destra nella pagina.
+· Premi Ctrl+Maiusc+S per attivare o disattivare la modalità scura sul sito in cui ti trovi.
+· Attiva «applica a tutti i siti» per scurire tutto tranne i siti che hai disattivato.
+
+■ Due modi per scurire le pagine
+· La modalità dinamica analizza ogni colore della pagina e lo sostituisce con un colore scuro adatto al suo ruolo: sfondo, testo o bordo. Consigliata per la maggior parte dei siti.
+· La modalità filtro inverte l'intera pagina. Usala sui siti in cui la modalità dinamica non rende bene.
+
+■ Regola ogni sito
+· Luminosità, contrasto, seppia e scala di grigi vengono salvati per ogni sito.
+· I siti già scuri vengono rilevati e lasciati com'erano.
+· Se vuoi, puoi seguire l'impostazione della modalità scura del sistema.
+
+■ Niente lampi bianchi
+Uno sfondo scuro viene steso prima che la pagina venga disegnata, così le nuove pagine non lampeggiano di bianco.
+
+■ Privacy
+Le impostazioni vengono salvate solo in questo browser (chrome.storage.local). Nessuna informazione sulla tua navigazione o sui contenuti delle pagine viene inviata altrove, e non ci sono statistiche né pubblicità.
+
+Puoi modificare le scorciatoie in chrome://extensions/shortcuts.
+```
+
+**Bahasa Indonesia (id)**
+
+```
+Ubah situs web apa pun menjadi tema gelap yang nyaman di mata.
+
+■ Aktif atau nonaktif, situs demi situs
+· Klik ikon di toolbar untuk membuka panel setelan di kanan atas halaman.
+· Tekan Ctrl+Shift+S untuk mengaktifkan atau menonaktifkan mode gelap di situs yang sedang Anda buka.
+· Aktifkan “terapkan ke semua situs” untuk menggelapkan semua situs, kecuali situs yang telah Anda nonaktifkan.
+
+■ Dua cara menggelapkan halaman
+· Mode dinamis menganalisis setiap warna di halaman dan menggantinya dengan warna gelap yang sesuai perannya: latar belakang, teks, atau garis tepi. Disarankan untuk sebagian besar situs.
+· Mode filter membalik warna seluruh halaman. Gunakan di situs yang tampilannya kurang pas dengan mode dinamis.
+
+■ Atur setiap situs
+· Kecerahan, kontras, sepia, dan skala abu-abu disimpan per situs.
+· Situs yang sudah gelap dikenali dan dibiarkan apa adanya.
+· Opsional: ikuti setelan mode gelap sistem Anda.
+
+■ Tanpa kilatan putih
+Latar gelap dipasang sebelum halaman ditampilkan, jadi halaman baru tidak berkedip putih.
+
+■ Privasi
+Setelan hanya disimpan di browser ini (chrome.storage.local). Tidak ada data penjelajahan atau konten halaman yang dikirim ke mana pun, dan tidak ada analitik maupun iklan.
+
+Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 ```
 
 **日本語 (ja)**
@@ -214,6 +383,34 @@ Puedes cambiar los atajos en chrome://extensions/shortcuts.
 可在 chrome://extensions/shortcuts 中修改快捷键。
 ```
 
+**Türkçe (tr)**
+
+```
+Her web sitesini göz yormayan koyu bir temaya çevirir.
+
+■ Site site açın veya kapatın
+· Sayfanın sağ üstünde ayarlar panelini açmak için araç çubuğundaki simgeyi tıklayın.
+· Bulunduğunuz sitede koyu modu açmak veya kapatmak için Ctrl+Shift+S tuşlarına basın.
+· Kapattığınız siteler dışında her şeyi koyulaştırmak için “tüm sitelere uygula” seçeneğini açın.
+
+■ Koyulaştırmanın iki yolu
+· Dinamik mod sayfadaki her rengi analiz eder ve rolüne uygun koyu bir renkle değiştirir: arka plan, metin veya kenarlık. Çoğu site için önerilir.
+· Filtre modu tüm sayfanın renklerini tersine çevirir. Dinamik modun iyi görünmediği sitelerde kullanın.
+
+■ Her siteyi ayrı ayarlayın
+· Parlaklık, kontrast, sepya ve gri tonlama site başına kaydedilir.
+· Zaten koyu olan siteler algılanır ve olduğu gibi bırakılır.
+· İsteğe bağlı olarak sisteminizin koyu mod ayarını takip edebilir.
+
+■ Beyaz parlama yok
+Sayfa çizilmeden önce koyu bir arka plan yerleştirilir; böylece yeni sayfalar açılırken beyaz parlama olmaz.
+
+■ Gizlilik
+Ayarlar yalnızca bu tarayıcıda saklanır (chrome.storage.local). Gezinmeniz veya sayfa içerikleri hakkında hiçbir bilgi hiçbir yere gönderilmez; analiz aracı veya reklam da yoktur.
+
+Kısayolları chrome://extensions/shortcuts adresinden değiştirebilirsiniz.
+```
+
 **Português – Brasil (pt_BR)**
 
 ```
@@ -240,6 +437,62 @@ Um fundo escuro é aplicado antes de a página ser desenhada, então páginas no
 As configurações ficam salvas só neste navegador (chrome.storage.local). Nada sobre sua navegação ou o conteúdo das páginas é enviado, e não há análises nem anúncios.
 
 Você pode mudar os atalhos em chrome://extensions/shortcuts.
+```
+
+**Português – Portugal (pt_PT)**
+
+```
+Aplica a qualquer site um tema escuro confortável para os olhos.
+
+■ Ativar ou desativar, site a site
+· Clique no ícone da barra de ferramentas para abrir o painel de definições no canto superior direito da página.
+· Prima Ctrl+Shift+S para ativar ou desativar o modo escuro no site em que se encontra.
+· Ative «aplicar a todos os sites» para escurecer tudo, exceto os sites que desativou.
+
+■ Duas formas de escurecer
+· O modo dinâmico analisa cada cor da página e substitui-a por uma cor escura adequada à sua função: fundo, texto ou contorno. Recomendado para a maioria dos sites.
+· O modo filtro inverte a página inteira. Utilize-o nos sites em que o modo dinâmico não fica bem.
+
+■ Ajuste cada site
+· O brilho, o contraste, o sépia e a escala de cinzentos são guardados por site.
+· Os sites que já são escuros são detetados e mantidos como estão.
+· Opcionalmente, pode seguir a definição de modo escuro do sistema.
+
+■ Sem clarão branco
+É aplicado um fundo escuro antes de a página ser desenhada, para que as novas páginas não pisquem a branco.
+
+■ Privacidade
+As definições são guardadas apenas neste navegador (chrome.storage.local). Nada sobre a sua navegação ou o conteúdo das páginas é enviado, e não há estatísticas nem anúncios.
+
+Pode alterar os atalhos em chrome://extensions/shortcuts.
+```
+
+**Polski (pl)**
+
+```
+Zmienia każdą witrynę w ciemny motyw przyjazny dla oczu.
+
+■ Włączaj i wyłączaj osobno dla każdej witryny
+· Kliknij ikonę na pasku narzędzi, aby otworzyć panel ustawień w prawym górnym rogu strony.
+· Naciśnij Ctrl+Shift+S, aby włączyć lub wyłączyć tryb ciemny na bieżącej witrynie.
+· Włącz „Stosuj do wszystkich witryn”, aby przyciemnić wszystko oprócz witryn, na których go wyłączono.
+
+■ Dwa sposoby na ciemny motyw
+· Tryb dynamiczny analizuje każdy kolor na stronie i zastępuje go ciemnym kolorem pasującym do jego roli: tła, tekstu lub obramowania. Zalecany dla większości witryn.
+· Tryb filtra odwraca kolory całej strony. Używaj go na witrynach, na których tryb dynamiczny nie wygląda dobrze.
+
+■ Ustawienia dla każdej witryny
+· Jasność, kontrast, sepia i skala szarości są zapisywane osobno dla każdej witryny.
+· Witryny, które już są ciemne, są wykrywane i pozostawiane bez zmian.
+· Opcjonalnie Dusk może działać zgodnie z ustawieniem trybu ciemnego w systemie.
+
+■ Bez białego błysku
+Ciemne tło pojawia się, zanim strona zostanie wyświetlona, więc nowe strony nie błyskają na biało.
+
+■ Prywatność
+Ustawienia są przechowywane tylko w tej przeglądarce (chrome.storage.local). Żadne informacje o przeglądaniu ani o zawartości stron nie są nigdzie wysyłane, nie ma też analityki ani reklam.
+
+Skróty klawiszowe możesz zmienić na stronie chrome://extensions/shortcuts.
 ```
 
 **Français (fr)**
@@ -370,6 +623,32 @@ Only your last tool and color are remembered, in this browser. Your lines and pa
 You can change the shortcut at chrome://extensions/shortcuts.
 ```
 
+**Nederlands (nl)**
+
+```
+Pak op elke webpagina een pen of markeerstift met één sneltoets.
+
+■ Altijd bij de hand
+· Druk op Ctrl+Shift+X of klik op het pictogram in de werkbalk om de balk op de pagina te tonen. Druk nog een keer om hem te sluiten.
+· 1 pen, 2 markeerstift, 3 gum. Met Q, W, E en R wissel je van kleur.
+
+■ Rechte onderstrepingen
+· Houd Shift ingedrukt of teken met de rechtermuisknop, en zelfs een bibberige streep wordt een rechte lijn.
+· De markeerstift bedekt de tekst nooit: woorden blijven zichtbaar op lichte én donkere pagina's.
+
+■ Lijnen die bij de pagina blijven
+Lijnen zijn verankerd aan het document en volgen de tekst als je door de pagina scrolt. Ctrl+Z maakt ongedaan en de prullenbakknop wist alles.
+(Op sites waar alleen een binnenpaneel scrolt, volgen de lijnen mogelijk niet.)
+
+■ Alleen de toegang die nodig is
+Werkt alleen op het tabblad waarop je klikt (activeTab). Vraagt geen toegang tot alle sites en is op geen enkele pagina aanwezig totdat je het oproept.
+
+■ Privacy
+Alleen je laatste gereedschap en kleur worden onthouden, in deze browser. Je lijnen en de pagina-inhoud worden nooit opgeslagen of verstuurd.
+
+Je kunt de sneltoets wijzigen via chrome://extensions/shortcuts.
+```
+
 **Deutsch (de)**
 
 ```
@@ -396,6 +675,58 @@ Nur dein letztes Werkzeug und deine letzte Farbe werden in diesem Browser gespei
 Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 ```
 
+**Русский (ru)**
+
+```
+Ручка или маркер на любой веб-странице — по одному сочетанию клавиш.
+
+■ Всегда под рукой
+· Нажмите Ctrl+Shift+X или значок на панели инструментов браузера, чтобы показать на странице панель Inkline. Повторное нажатие закрывает её.
+· 1 — ручка, 2 — маркер, 3 — ластик. Клавиши Q, W, E и R меняют цвет.
+
+■ Ровные подчёркивания
+· Удерживайте Shift или рисуйте правой кнопкой мыши — и даже неровный штрих станет прямой линией.
+· Маркер никогда не скрывает текст: слова видны и на светлых, и на тёмных страницах.
+
+■ Линии остаются на странице
+Линии привязаны к документу и движутся вместе с текстом при прокрутке страницы. Ctrl+Z отменяет действие, а кнопка с корзиной стирает всё.
+(На сайтах, где прокручивается только внутренняя панель, линии могут не двигаться вместе с текстом.)
+
+■ Только необходимый доступ
+Расширение работает только во вкладке, где вы нажали его значок (activeTab). Оно не запрашивает доступ ко всем сайтам и не появляется ни на одной странице, пока вы его не вызовете.
+
+■ Конфиденциальность
+В этом браузере запоминаются только последние выбранные инструмент и цвет. Ваши линии и содержимое страниц никогда не сохраняются и никуда не отправляются.
+
+Быструю клавишу можно изменить на странице chrome://extensions/shortcuts.
+```
+
+**Tiếng Việt (vi)**
+
+```
+Chỉ một phím tắt là có ngay bút hoặc bút dạ quang trên mọi trang web.
+
+■ Sẵn sàng khi bạn cần
+· Nhấn Ctrl+Shift+X hoặc nhấp vào biểu tượng trên thanh công cụ để hiện thanh công cụ vẽ trên trang. Nhấn lần nữa để đóng.
+· 1 là bút, 2 là bút dạ quang, 3 là tẩy. Q, W, E và R để đổi màu.
+
+■ Gạch chân thẳng tắp
+· Giữ Shift hoặc vẽ bằng nút chuột phải, nét tay run đến mấy cũng thành đường thẳng.
+· Bút dạ quang không bao giờ che chữ: chữ vẫn hiện rõ trên cả trang sáng lẫn trang tối.
+
+■ Nét vẽ bám theo trang
+Nét vẽ được gắn vào tài liệu và đi theo văn bản khi bạn cuộn trang. Ctrl+Z để hoàn tác, nút thùng rác để xóa tất cả.
+(Trên những trang chỉ cuộn một khung bên trong, nét vẽ có thể không đi theo.)
+
+■ Chỉ dùng quyền cần thiết
+Chỉ chạy trên thẻ bạn nhấp (activeTab). Không xin quyền truy cập mọi trang web và không có mặt trên trang nào cho đến khi bạn gọi.
+
+■ Quyền riêng tư
+Chỉ công cụ và màu bạn dùng gần nhất được ghi nhớ, trong trình duyệt này. Nét vẽ và nội dung trang của bạn không bao giờ được lưu hay gửi đi đâu cả.
+
+Bạn có thể thay đổi phím tắt tại chrome://extensions/shortcuts.
+```
+
 **Español (es)**
 
 ```
@@ -420,6 +751,84 @@ Solo actúa en la pestaña en la que haces clic (activeTab). No pide acceso a to
 Solo se recuerdan tu última herramienta y color, en este navegador. Tus líneas y el contenido de las páginas nunca se guardan ni se envían.
 
 Puedes cambiar el atajo en chrome://extensions/shortcuts.
+```
+
+**Українська (uk)**
+
+```
+Ручка або маркер на будь-якій веб-сторінці — однією комбінацією клавіш.
+
+■ Завжди напоготові
+· Натисніть Ctrl+Shift+X або значок на панелі інструментів браузера, щоб показати на сторінці панель Inkline. Повторне натискання закриває її.
+· 1 — ручка, 2 — маркер, 3 — гумка. Клавіші Q, W, E і R змінюють колір.
+
+■ Рівні підкреслення
+· Утримуйте Shift або малюйте правою кнопкою миші — і навіть тремтливий штрих стане прямою лінією.
+· Маркер ніколи не закриває текст: слова видно і на світлих, і на темних сторінках.
+
+■ Лінії залишаються на сторінці
+Лінії прив’язані до документа й рухаються разом із текстом, коли ви прокручуєте сторінку. Ctrl+Z скасовує дію, а кнопка з кошиком стирає все.
+(На сайтах, де прокручується лише внутрішня панель, лінії можуть не рухатися разом із текстом.)
+
+■ Лише потрібний доступ
+Розширення працює лише у вкладці, де ви натиснули його значок (activeTab). Воно не запитує доступу до всіх сайтів і не з’являється на жодній сторінці, доки ви його не викличете.
+
+■ Конфіденційність
+У цьому браузері запам’ятовуються лише останні вибрані інструмент і колір. Ваші лінії та вміст сторінок ніколи не зберігаються й нікуди не надсилаються.
+
+Комбінацію клавіш можна змінити на сторінці chrome://extensions/shortcuts.
+```
+
+**Italiano (it)**
+
+```
+Tira fuori una penna o un evidenziatore su qualsiasi pagina web con una sola scorciatoia.
+
+■ Pronto quando vuoi
+· Premi Ctrl+Maiusc+X o fai clic sull'icona nella barra degli strumenti per mostrare la barra sulla pagina. Premi di nuovo per chiuderla.
+· 1 penna, 2 evidenziatore, 3 gomma. Q, W, E e R cambiano colore.
+
+■ Sottolineature dritte
+· Tieni premuto Maiusc o disegna con il pulsante destro del mouse: anche un tratto tremolante diventa una linea retta.
+· L'evidenziatore non copre mai il testo: le parole restano leggibili sia sulle pagine chiare sia su quelle scure.
+
+■ Linee che seguono la pagina
+Le linee sono ancorate al documento e seguono il testo mentre scorri la pagina. Ctrl+Z annulla e il pulsante del cestino cancella tutto.
+(Sui siti in cui scorre solo un pannello interno, le linee potrebbero non seguirlo.)
+
+■ Solo l'accesso necessario
+Funziona solo nella scheda in cui fai clic (activeTab). Non chiede l'accesso a tutti i siti e non è presente su nessuna pagina finché non lo richiami.
+
+■ Privacy
+Vengono ricordati solo l'ultimo strumento e l'ultimo colore, in questo browser. Le tue linee e i contenuti delle pagine non vengono mai salvati né inviati.
+
+Puoi modificare la scorciatoia in chrome://extensions/shortcuts.
+```
+
+**Bahasa Indonesia (id)**
+
+```
+Keluarkan pena atau stabilo di halaman web mana pun hanya dengan satu pintasan.
+
+■ Siap kapan saja
+· Tekan Ctrl+Shift+X atau klik ikon di toolbar untuk menampilkan bilah alat di halaman. Tekan sekali lagi untuk menutupnya.
+· 1 pena, 2 stabilo, 3 penghapus. Q, W, E, dan R untuk mengganti warna.
+
+■ Garis bawah yang lurus
+· Tahan Shift, atau gambar dengan tombol kanan mouse, dan goresan yang goyah pun menjadi garis lurus.
+· Stabilo tidak pernah menutupi teks: kata-kata tetap terlihat di halaman terang maupun gelap.
+
+■ Garis yang tetap menempel di halaman
+Garis ditambatkan pada dokumen dan mengikuti teks saat Anda menggulir halaman. Ctrl+Z untuk mengurungkan, dan tombol tempat sampah untuk menghapus semuanya.
+(Di situs yang hanya menggulir panel bagian dalam, garis mungkin tidak ikut bergerak.)
+
+■ Hanya akses yang diperlukan
+Hanya berjalan di tab yang Anda klik (activeTab). Tidak meminta akses ke semua situs dan tidak ada di halaman mana pun sampai Anda memanggilnya.
+
+■ Privasi
+Hanya alat dan warna terakhir Anda yang diingat, di browser ini. Garis dan konten halaman Anda tidak pernah disimpan atau dikirim ke mana pun.
+
+Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 ```
 
 **日本語 (ja)**
@@ -500,6 +909,32 @@ Puedes cambiar el atajo en chrome://extensions/shortcuts.
 可在 chrome://extensions/shortcuts 中修改快捷键。
 ```
 
+**Türkçe (tr)**
+
+```
+Tek bir kısayolla her web sayfasında kalem ya da vurgulayıcı elinizin altında.
+
+■ İstediğiniz an hazır
+· Sayfada araç çubuğunu göstermek için Ctrl+Shift+X tuşlarına basın veya tarayıcı araç çubuğundaki simgeyi tıklayın. Kapatmak için tekrar basın.
+· 1 kalem, 2 vurgulayıcı, 3 silgi. Q, W, E ve R renkleri değiştirir.
+
+■ Dümdüz alt çizgiler
+· Shift tuşunu basılı tutun ya da farenin sağ tuşuyla çizin; titrek bir çizim bile düz bir çizgiye dönüşür.
+· Vurgulayıcı metni asla kapatmaz: Sözcükler hem açık hem koyu sayfalarda görünmeye devam eder.
+
+■ Sayfayla birlikte kalan çizgiler
+Çizgiler belgeye sabitlenir ve sayfayı kaydırdığınızda metni takip eder. Ctrl+Z geri alır, çöp kutusu düğmesi her şeyi temizler.
+(Yalnızca içteki bir panelin kaydığı sitelerde çizgiler metni takip etmeyebilir.)
+
+■ Yalnızca gereken erişim
+Yalnızca tıkladığınız sekmede çalışır (activeTab). Tüm sitelere erişim istemez ve siz çağırana kadar hiçbir sayfada bulunmaz.
+
+■ Gizlilik
+Bu tarayıcıda yalnızca son kullandığınız araç ve renk hatırlanır. Çizgileriniz ve sayfa içerikleriniz asla saklanmaz veya hiçbir yere gönderilmez.
+
+Kısayolu chrome://extensions/shortcuts adresinden değiştirebilirsiniz.
+```
+
 **Português – Brasil (pt_BR)**
 
 ```
@@ -524,6 +959,58 @@ Funciona só na aba em que você clica (activeTab). Não pede acesso a todos os 
 Só a última ferramenta e a última cor são lembradas, neste navegador. Suas linhas e o conteúdo das páginas nunca são salvos nem enviados.
 
 Você pode mudar o atalho em chrome://extensions/shortcuts.
+```
+
+**Português – Portugal (pt_PT)**
+
+```
+Pegue numa caneta ou num marcador em qualquer página web com um só atalho.
+
+■ Pronto quando precisar
+· Prima Ctrl+Shift+X ou clique no ícone da barra de ferramentas para mostrar a barra na página. Prima novamente para fechar.
+· 1 caneta, 2 marcador, 3 borracha. Q, W, E e R mudam a cor.
+
+■ Sublinhados retos
+· Mantenha premida a tecla Shift ou desenhe com o botão direito do rato e até um traço tremido se torna uma linha reta.
+· O marcador nunca tapa o texto: as palavras continuam visíveis em páginas claras e escuras.
+
+■ Linhas que acompanham a página
+As linhas ficam presas ao documento e acompanham o texto quando desloca a página. Ctrl+Z anula e o botão do caixote do lixo apaga tudo.
+(Em sites onde só um painel interior se desloca, as linhas podem não acompanhar.)
+
+■ Só o acesso necessário
+Funciona apenas no separador em que clica (activeTab). Não pede acesso a todos os sites e não está presente em nenhuma página até o chamar.
+
+■ Privacidade
+Só a última ferramenta e a última cor são memorizadas, neste navegador. As suas linhas e o conteúdo das páginas nunca são guardados nem enviados.
+
+Pode alterar o atalho em chrome://extensions/shortcuts.
+```
+
+**Polski (pl)**
+
+```
+Pióro lub zakreślacz na każdej stronie internetowej – wystarczy jeden skrót klawiszowy.
+
+■ Zawsze pod ręką
+· Naciśnij Ctrl+Shift+X lub kliknij ikonę na pasku narzędzi przeglądarki, aby wyświetlić na stronie pasek Inkline. Ponowne naciśnięcie go zamyka.
+· 1 – pióro, 2 – zakreślacz, 3 – gumka. Klawisze Q, W, E i R zmieniają kolor.
+
+■ Proste podkreślenia
+· Przytrzymaj Shift lub rysuj prawym przyciskiem myszy, a nawet drżąca kreska stanie się prostą linią.
+· Zakreślacz nigdy nie zasłania tekstu: słowa są widoczne zarówno na jasnych, jak i na ciemnych stronach.
+
+■ Linie, które zostają na stronie
+Linie są zakotwiczone w dokumencie i podążają za tekstem podczas przewijania strony. Ctrl+Z cofa, a przycisk kosza czyści wszystko.
+(Na witrynach, na których przewija się tylko wewnętrzny panel, linie mogą nie podążać za tekstem.)
+
+■ Tylko niezbędny dostęp
+Rozszerzenie działa tylko na karcie, na której klikniesz jego ikonę (activeTab). Nie prosi o dostęp do wszystkich witryn i nie pojawia się na żadnej stronie, dopóki go nie wywołasz.
+
+■ Prywatność
+W tej przeglądarce zapamiętywane są tylko ostatnio używane narzędzie i kolor. Twoje linie i zawartość stron nigdy nie są zapisywane ani nigdzie wysyłane.
+
+Skrót klawiszowy możesz zmienić na stronie chrome://extensions/shortcuts.
 ```
 
 **Français (fr)**

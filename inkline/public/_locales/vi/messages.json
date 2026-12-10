@@ -1,0 +1,86 @@
+{
+  "extName": {
+    "message": "Inkline Bút & bút dạ quang"
+  },
+  "extDescription": {
+    "message": "Gạch chân mọi trang web bằng bút hoặc bút dạ quang với một phím tắt. Chỉ chạy ở thẻ bạn nhấp, không truy cập mọi trang."
+  },
+  "actionTitle": {
+    "message": "Bật/tắt bút & bút dạ quang Inkline"
+  },
+  "cmdToggle": {
+    "message": "Bật/tắt bút & bút dạ quang"
+  },
+  "grip": {
+    "message": "Kéo để di chuyển"
+  },
+  "toolPen": {
+    "message": "Bút · Đổi công cụ (1) · Giữ Shift hoặc nút chuột phải để vẽ đường thẳng"
+  },
+  "toolHighlighter": {
+    "message": "Bút dạ quang · Đổi công cụ (2) · Giữ Shift hoặc nút chuột phải để vẽ đường thẳng"
+  },
+  "toolEraser": {
+    "message": "Tẩy · Đổi công cụ (3) · Xóa những nét mà nó chạm vào"
+  },
+  "toolRect": {
+    "message": "Hình chữ nhật · Đổi công cụ (4) · Giữ Shift hoặc nút chuột phải để vẽ hình vuông"
+  },
+  "toolEllipse": {
+    "message": "Hình elip · Đổi công cụ (5) · Giữ Shift hoặc nút chuột phải để vẽ hình tròn"
+  },
+  "toolArrow": {
+    "message": "Mũi tên · Đổi công cụ (6) · Giữ Shift hoặc nút chuột phải để bắt theo từng góc 45°"
+  },
+  "toolText": {
+    "message": "Văn bản · Đổi công cụ (7) · Nhấp để nhập chữ · Enter để hoàn tất, Shift+Enter để xuống dòng"
+  },
+  "undo": {
+    "message": "Hoàn tác (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "Xóa tất cả (Esc)"
+  },
+  "close": {
+    "message": "Xong · Giữ lại các nét (Esc khi không có nét nào)"
+  },
+  "pen": {
+    "message": "Bút"
+  },
+  "highlighter": {
+    "message": "Bút dạ quang"
+  },
+  "swatchTitle": {
+    "message": "$1: $2 · Đổi màu ($3)"
+  },
+  "colorRed": {
+    "message": "Đỏ"
+  },
+  "colorBlue": {
+    "message": "Xanh dương"
+  },
+  "colorGreen": {
+    "message": "Xanh lá"
+  },
+  "colorInk": {
+    "message": "Đen (trắng trên trang tối)"
+  },
+  "colorYellow": {
+    "message": "Vàng"
+  },
+  "colorLime": {
+    "message": "Xanh nõn chuối"
+  },
+  "colorPink": {
+    "message": "Hồng"
+  },
+  "colorSky": {
+    "message": "Xanh da trời"
+  },
+  "noShortcut": {
+    "message": "Chưa có phím tắt: hãy đặt tại chrome://extensions/shortcuts"
+  },
+  "drawKeys": {
+    "message": "Đổi công cụ 1–7 · Đổi màu Q–R"
+  }
+}

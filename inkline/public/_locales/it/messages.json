@@ -1,0 +1,86 @@
+{
+  "extName": {
+    "message": "Inkline Penna ed evidenziatore"
+  },
+  "extDescription": {
+    "message": "Sottolinea le pagine con penna o evidenziatore, con una scorciatoia. Solo nella scheda scelta, senza accesso a tutti i siti."
+  },
+  "actionTitle": {
+    "message": "Attiva/disattiva Inkline penna ed evidenziatore"
+  },
+  "cmdToggle": {
+    "message": "Attiva/disattiva penna ed evidenziatore"
+  },
+  "grip": {
+    "message": "Trascina per spostare"
+  },
+  "toolPen": {
+    "message": "Penna · Cambia strumento (1) · Tieni premuto Maiusc o il pulsante destro per una linea retta"
+  },
+  "toolHighlighter": {
+    "message": "Evidenziatore · Cambia strumento (2) · Tieni premuto Maiusc o il pulsante destro per una linea retta"
+  },
+  "toolEraser": {
+    "message": "Gomma · Cambia strumento (3) · Cancella le linee che tocca"
+  },
+  "toolRect": {
+    "message": "Rettangolo · Cambia strumento (4) · Tieni premuto Maiusc o il pulsante destro per un quadrato"
+  },
+  "toolEllipse": {
+    "message": "Ellisse · Cambia strumento (5) · Tieni premuto Maiusc o il pulsante destro per un cerchio"
+  },
+  "toolArrow": {
+    "message": "Freccia · Cambia strumento (6) · Tieni premuto Maiusc o il pulsante destro per vincolare a 45°"
+  },
+  "toolText": {
+    "message": "Testo · Cambia strumento (7) · Fai clic per scrivere · Invio per terminare, Maiusc+Invio per andare a capo"
+  },
+  "undo": {
+    "message": "Annulla (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "Cancella tutto (Esc)"
+  },
+  "close": {
+    "message": "Fine · Le linee restano (Esc se non ci sono linee)"
+  },
+  "pen": {
+    "message": "Penna"
+  },
+  "highlighter": {
+    "message": "Evidenziatore"
+  },
+  "swatchTitle": {
+    "message": "$1: $2 · Cambia colore ($3)"
+  },
+  "colorRed": {
+    "message": "Rosso"
+  },
+  "colorBlue": {
+    "message": "Blu"
+  },
+  "colorGreen": {
+    "message": "Verde"
+  },
+  "colorInk": {
+    "message": "Nero (bianco sulle pagine scure)"
+  },
+  "colorYellow": {
+    "message": "Giallo"
+  },
+  "colorLime": {
+    "message": "Verde lime"
+  },
+  "colorPink": {
+    "message": "Rosa"
+  },
+  "colorSky": {
+    "message": "Azzurro"
+  },
+  "noShortcut": {
+    "message": "Nessuna scorciatoia: impostala in chrome://extensions/shortcuts"
+  },
+  "drawKeys": {
+    "message": "Cambia strumento 1–7 · Cambia colore Q–R"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk Modo escuro"
+  },
+  "extDescription": {
+    "message": "Um tema escuro confortável para os olhos em qualquer site. Ativação por site, brilho e contraste, sem clarão branco."
+  },
+  "cmdSettings": {
+    "message": "Abrir/fechar definições"
+  },
+  "cmdToggleGlobal": {
+    "message": "Ativar/desativar o modo escuro em todos os sites"
+  },
+  "cmdToggleSite": {
+    "message": "Ativar/desativar no site atual"
+  },
+  "tagline": {
+    "message": "Modo escuro, site a site"
+  },
+  "toggleAll": {
+    "message": "Ativar/desativar em todos os sites"
+  },
+  "close": {
+    "message": "Fechar (Esc)"
+  },
+  "toggleSite": {
+    "message": "Ativar/desativar neste site"
+  },
+  "forceApply": {
+    "message": "Aplicar mesmo assim neste site"
+  },
+  "mode": {
+    "message": "Modo"
+  },
+  "modeDynamic": {
+    "message": "Dinâmico"
+  },
+  "modeFilter": {
+    "message": "Filtro"
+  },
+  "hintDynamic": {
+    "message": "Analisa cada cor da página e substitui-a. Recomendado para a maioria dos sites."
+  },
+  "hintFilter": {
+    "message": "Inverte o ecrã inteiro. É rápido e funciona em qualquer site, mas as imagens de fundo também podem ficar invertidas."
+  },
+  "brightness": {
+    "message": "Brilho"
+  },
+  "contrast": {
+    "message": "Contraste"
+  },
+  "sepia": {
+    "message": "Sépia"
+  },
+  "grayscale": {
+    "message": "Escala de cinzentos"
+  },
+  "automation": {
+    "message": "Automático"
+  },
+  "automationAlways": {
+    "message": "Sempre"
+  },
+  "automationSystem": {
+    "message": "Seguir o sistema"
+  },
+  "detectDark": {
+    "message": "Não alterar sites que já são escuros"
+  },
+  "shortcuts": {
+    "message": "Atalhos"
+  },
+  "statusBlocked": {
+    "message": "O navegador bloqueia extensões nesta página"
+  },
+  "statusGlobalOff": {
+    "message": "Desativado em todos os sites"
+  },
+  "statusSiteOff": {
+    "message": "Desativado neste site"
+  },
+  "statusNotListed": {
+    "message": "Desativado · Ao ativar, este site fica guardado"
+  },
+  "statusSystemLight": {
+    "message": "Em pausa: o sistema está no modo claro"
+  },
+  "statusChecking": {
+    "message": "A verificar…"
+  },
+  "statusReload": {
+    "message": "Recarregue a página para aplicar"
+  },
+  "statusDarkSite": {
+    "message": "Já é escuro, mantido como está"
+  },
+  "statusOnDynamic": {
+    "message": "Ativado · Modo dinâmico"
+  },
+  "statusOnFilter": {
+    "message": "Ativado · Modo filtro"
+  },
+  "statusPreparing": {
+    "message": "A preparar…"
+  },
+  "thisPage": {
+    "message": "Esta página"
+  },
+  "resetSite": {
+    "message": "Repor o tema deste site"
+  },
+  "resetDefault": {
+    "message": "Repor o tema predefinido"
+  },
+  "keySite": {
+    "message": "Este site"
+  },
+  "keyAll": {
+    "message": "Todos"
+  },
+  "keySettings": {
+    "message": "Definições"
+  },
+  "shortcutsUnset": {
+    "message": "Atalhos: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "Definições do Dusk"
+  },
+  "titleSite": {
+    "message": "Ativar/desativar neste site"
+  },
+  "titleSettings": {
+    "message": "Abrir/fechar definições"
+  },
+  "noShortcut": {
+    "message": "Sem atalho: defina um em chrome://extensions/shortcuts"
+  }
+}

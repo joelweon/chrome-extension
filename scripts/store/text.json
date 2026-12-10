@@ -8,7 +8,16 @@
   "es": "Instala el paquete y crea tu primer proyecto. Revisa antes los <a href=\"#\">requisitos</a>.",
   "de": "Installiere das Paket und lege dein erstes Projekt an. Prüfe zuerst die <a href=\"#\">Voraussetzungen</a>.",
   "fr": "Installez le paquet et créez votre premier projet. Consultez d'abord la <a href=\"#\">configuration requise</a>.",
-  "pt_BR": "Instale o pacote e crie seu primeiro projeto. Confira antes os <a href=\"#\">requisitos</a>."
+  "pt_BR": "Instale o pacote e crie seu primeiro projeto. Confira antes os <a href=\"#\">requisitos</a>.",
+  "ru": "Установите пакет и создайте первый проект. Сначала проверьте <a href=\"#\">системные требования</a>.",
+  "id": "Instal paket dan buat proyek pertama Anda. Periksa <a href=\"#\">persyaratan</a> terlebih dahulu.",
+  "it": "Installa il pacchetto e crea il tuo primo progetto. Controlla prima i <a href=\"#\">requisiti</a>.",
+  "pl": "Zainstaluj pakiet i utwórz pierwszy projekt. Najpierw sprawdź <a href=\"#\">wymagania</a>.",
+  "tr": "Paketi yükleyin ve ilk projenizi oluşturun. Önce <a href=\"#\">gereksinimleri</a> kontrol edin.",
+  "vi": "Cài đặt gói và tạo dự án đầu tiên của bạn. Hãy xem <a href=\"#\">yêu cầu hệ thống</a> trước.",
+  "uk": "Встановіть пакет і створіть перший проєкт. Спершу перевірте <a href=\"#\">системні вимоги</a>.",
+  "nl": "Installeer het pakket en maak je eerste project. Bekijk eerst de <a href=\"#\">vereisten</a>.",
+  "pt_PT": "Instale o pacote e crie o seu primeiro projeto. Consulte primeiro os <a href=\"#\">requisitos</a>."
  },
  {
   "ko": "Node 20 이상이 필요합니다.",
@@ -19,7 +28,16 @@
   "es": "Requiere Node 20 o posterior.",
   "de": "Erfordert Node 20 oder neuer.",
   "fr": "Nécessite Node 20 ou une version ultérieure.",
-  "pt_BR": "Requer Node 20 ou superior."
+  "pt_BR": "Requer Node 20 ou superior.",
+  "ru": "Требуется Node 20 или новее.",
+  "id": "Memerlukan Node 20 atau yang lebih baru.",
+  "it": "Richiede Node 20 o versioni successive.",
+  "pl": "Wymaga Node 20 lub nowszego.",
+  "tr": "Node 20 veya üzeri gerekir.",
+  "vi": "Cần Node 20 trở lên.",
+  "uk": "Потрібен Node 20 або новіший.",
+  "nl": "Vereist Node 20 of hoger.",
+  "pt_PT": "Requer o Node 20 ou posterior."
  },
  {
   "ko": "베타 기능은 설정에서 켜야 합니다.",
@@ -30,7 +48,16 @@
   "es": "Las funciones beta deben activarse en los ajustes.",
   "de": "Beta-Funktionen müssen in den Einstellungen aktiviert werden.",
   "fr": "Les fonctions bêta doivent être activées dans les réglages.",
-  "pt_BR": "Os recursos beta precisam ser ativados nas configurações."
+  "pt_BR": "Os recursos beta precisam ser ativados nas configurações.",
+  "ru": "Бета-функции нужно включить в настройках.",
+  "id": "Fitur beta harus diaktifkan di setelan.",
+  "it": "Le funzionalità beta vanno attivate nelle impostazioni.",
+  "pl": "Funkcje beta trzeba włączyć w ustawieniach.",
+  "tr": "Beta özellikleri ayarlardan etkinleştirilmelidir.",
+  "vi": "Phải bật tính năng beta trong phần cài đặt.",
+  "uk": "Бета-функції потрібно ввімкнути в налаштуваннях.",
+  "nl": "Bètafuncties moet je in de instellingen inschakelen.",
+  "pt_PT": "As funcionalidades beta têm de ser ativadas nas definições."
  },
  {
   "ko": "5분 안에 첫 화면을 띄웁니다.",
@@ -41,7 +68,16 @@
   "es": "Tu primera pantalla en 5 minutos.",
   "de": "Deine erste Seite in 5 Minuten.",
   "fr": "Votre premier écran en 5 minutes.",
-  "pt_BR": "Sua primeira tela em 5 minutos."
+  "pt_BR": "Sua primeira tela em 5 minutos.",
+  "ru": "Первый экран за 5 минут.",
+  "id": "Tampilkan layar pertama Anda dalam 5 menit.",
+  "it": "La tua prima schermata in 5 minuti.",
+  "pl": "Pierwszy ekran w 5 minut.",
+  "tr": "İlk ekranınızı 5 dakikada hazırlayın.",
+  "vi": "Có màn hình đầu tiên chỉ trong 5 phút.",
+  "uk": "Перший екран за 5 хвилин.",
+  "nl": "Je eerste scherm in 5 minuten.",
+  "pt_PT": "O seu primeiro ecrã em 5 minutos."
  },
  {
   "ko": "자주 쓰는 구성을 골라 시작합니다.",
@@ -52,7 +88,16 @@
   "es": "Empieza con una configuración habitual.",
   "de": "Starte mit einer gängigen Konfiguration.",
   "fr": "Partez d'une configuration courante.",
-  "pt_BR": "Comece com uma configuração comum."
+  "pt_BR": "Comece com uma configuração comum.",
+  "ru": "Начните с типовой конфигурации.",
+  "id": "Mulai dari konfigurasi yang umum.",
+  "it": "Parti da una configurazione comune.",
+  "pl": "Zacznij od typowej konfiguracji.",
+  "tr": "Yaygın bir yapılandırmayla başlayın.",
+  "vi": "Bắt đầu từ một cấu hình thông dụng.",
+  "uk": "Почніть із типової конфігурації.",
+  "nl": "Begin met een veelgebruikte configuratie.",
+  "pt_PT": "Comece a partir de uma configuração comum."
  },
  {
   "ko": "실제 프로젝트 코드를 봅니다.",
@@ -63,7 +108,16 @@
   "es": "Explora código de proyectos reales.",
   "de": "Sieh dir Code aus echten Projekten an.",
   "fr": "Parcourez le code de vrais projets.",
-  "pt_BR": "Veja código de projetos reais."
+  "pt_BR": "Veja código de projetos reais.",
+  "ru": "Посмотрите код реальных проектов.",
+  "id": "Jelajahi kode proyek sungguhan.",
+  "it": "Esplora il codice di progetti reali.",
+  "pl": "Przejrzyj kod prawdziwych projektów.",
+  "tr": "Gerçek projelerin kodlarına göz atın.",
+  "vi": "Xem mã nguồn của các dự án thực tế.",
+  "uk": "Перегляньте код реальних проєктів.",
+  "nl": "Bekijk code uit echte projecten.",
+  "pt_PT": "Explore código de projetos reais."
  },
  {
   "ko": "<th>명령</th><th>설명</th><th>기본값</th>",
@@ -74,7 +128,16 @@
   "es": "<th>Comando</th><th>Descripción</th><th>Predeterminado</th>",
   "de": "<th>Befehl</th><th>Beschreibung</th><th>Standard</th>",
   "fr": "<th>Commande</th><th>Description</th><th>Défaut</th>",
-  "pt_BR": "<th>Comando</th><th>Descrição</th><th>Padrão</th>"
+  "pt_BR": "<th>Comando</th><th>Descrição</th><th>Padrão</th>",
+  "ru": "<th>Команда</th><th>Описание</th><th>По умолчанию</th>",
+  "id": "<th>Perintah</th><th>Deskripsi</th><th>Default</th>",
+  "it": "<th>Comando</th><th>Descrizione</th><th>Predefinito</th>",
+  "pl": "<th>Polecenie</th><th>Opis</th><th>Domyślnie</th>",
+  "tr": "<th>Komut</th><th>Açıklama</th><th>Varsayılan</th>",
+  "vi": "<th>Lệnh</th><th>Mô tả</th><th>Mặc định</th>",
+  "uk": "<th>Команда</th><th>Опис</th><th>За умовчанням</th>",
+  "nl": "<th>Opdracht</th><th>Beschrijving</th><th>Standaard</th>",
+  "pt_PT": "<th>Comando</th><th>Descrição</th><th>Predefinição</th>"
  },
  {
   "ko": "class=\"active\">설치<",
@@ -85,7 +148,16 @@
   "es": "class=\"active\">Instalación<",
   "de": "class=\"active\">Installation<",
   "fr": "class=\"active\">Installation<",
-  "pt_BR": "class=\"active\">Instalação<"
+  "pt_BR": "class=\"active\">Instalação<",
+  "ru": "class=\"active\">Установка<",
+  "id": "class=\"active\">Instalasi<",
+  "it": "class=\"active\">Installazione<",
+  "pl": "class=\"active\">Instalacja<",
+  "tr": "class=\"active\">Kurulum<",
+  "vi": "class=\"active\">Cài đặt<",
+  "uk": "class=\"active\">Встановлення<",
+  "nl": "class=\"active\">Installatie<",
+  "pt_PT": "class=\"active\">Instalação<"
  },
  {
   "ko": "<h1>설치</h1>",
@@ -96,7 +168,16 @@
   "es": "<h1>Instalación</h1>",
   "de": "<h1>Installation</h1>",
   "fr": "<h1>Installation</h1>",
-  "pt_BR": "<h1>Instalação</h1>"
+  "pt_BR": "<h1>Instalação</h1>",
+  "ru": "<h1>Установка</h1>",
+  "id": "<h1>Instalasi</h1>",
+  "it": "<h1>Installazione</h1>",
+  "pl": "<h1>Instalacja</h1>",
+  "tr": "<h1>Kurulum</h1>",
+  "vi": "<h1>Cài đặt</h1>",
+  "uk": "<h1>Встановлення</h1>",
+  "nl": "<h1>Installatie</h1>",
+  "pt_PT": "<h1>Instalação</h1>"
  },
  {
   "ko": "# 설치",
@@ -107,7 +188,16 @@
   "es": "# Instalar",
   "de": "# Installieren",
   "fr": "# Installer",
-  "pt_BR": "# Instalar"
+  "pt_BR": "# Instalar",
+  "ru": "# Установка",
+  "id": "# Instal",
+  "it": "# Installa",
+  "pl": "# Instalacja",
+  "tr": "# Kurulum",
+  "vi": "# Cài đặt",
+  "uk": "# Встановлення",
+  "nl": "# Installeren",
+  "pt_PT": "# Instalar"
  },
  {
   "ko": "<a href=\"#\">시작하기</a>",
@@ -118,7 +208,16 @@
   "es": "<a href=\"#\">Primeros pasos</a>",
   "de": "<a href=\"#\">Erste Schritte</a>",
   "fr": "<a href=\"#\">Premiers pas</a>",
-  "pt_BR": "<a href=\"#\">Primeiros passos</a>"
+  "pt_BR": "<a href=\"#\">Primeiros passos</a>",
+  "ru": "<a href=\"#\">Начало работы</a>",
+  "id": "<a href=\"#\">Memulai</a>",
+  "it": "<a href=\"#\">Per iniziare</a>",
+  "pl": "<a href=\"#\">Pierwsze kroki</a>",
+  "tr": "<a href=\"#\">Başlarken</a>",
+  "vi": "<a href=\"#\">Bắt đầu</a>",
+  "uk": "<a href=\"#\">Початок роботи</a>",
+  "nl": "<a href=\"#\">Aan de slag</a>",
+  "pt_PT": "<a href=\"#\">Primeiros passos</a>"
  },
  {
   "ko": "<a href=\"#\">설정</a>",
@@ -129,7 +228,16 @@
   "es": "<a href=\"#\">Configuración</a>",
   "de": "<a href=\"#\">Konfiguration</a>",
   "fr": "<a href=\"#\">Configuration</a>",
-  "pt_BR": "<a href=\"#\">Configuração</a>"
+  "pt_BR": "<a href=\"#\">Configuração</a>",
+  "ru": "<a href=\"#\">Конфигурация</a>",
+  "id": "<a href=\"#\">Konfigurasi</a>",
+  "it": "<a href=\"#\">Configurazione</a>",
+  "pl": "<a href=\"#\">Konfiguracja</a>",
+  "tr": "<a href=\"#\">Yapılandırma</a>",
+  "vi": "<a href=\"#\">Cấu hình</a>",
+  "uk": "<a href=\"#\">Конфігурація</a>",
+  "nl": "<a href=\"#\">Configuratie</a>",
+  "pt_PT": "<a href=\"#\">Configuração</a>"
  },
  {
   "ko": "<a href=\"#\">배포</a>",
@@ -140,7 +248,16 @@
   "es": "<a href=\"#\">Despliegue</a>",
   "de": "<a href=\"#\">Bereitstellung</a>",
   "fr": "<a href=\"#\">Déploiement</a>",
-  "pt_BR": "<a href=\"#\">Implantação</a>"
+  "pt_BR": "<a href=\"#\">Implantação</a>",
+  "ru": "<a href=\"#\">Развёртывание</a>",
+  "id": "<a href=\"#\">Penerapan</a>",
+  "it": "<a href=\"#\">Distribuzione</a>",
+  "pl": "<a href=\"#\">Wdrażanie</a>",
+  "tr": "<a href=\"#\">Dağıtım</a>",
+  "vi": "<a href=\"#\">Triển khai</a>",
+  "uk": "<a href=\"#\">Розгортання</a>",
+  "nl": "<a href=\"#\">Implementatie</a>",
+  "pt_PT": "<a href=\"#\">Implementação</a>"
  },
  {
   "ko": "<a href=\"#\">가이드</a>",
@@ -151,7 +268,16 @@
   "es": "<a href=\"#\">Guías</a>",
   "de": "<a href=\"#\">Anleitungen</a>",
   "fr": "<a href=\"#\">Guides</a>",
-  "pt_BR": "<a href=\"#\">Guias</a>"
+  "pt_BR": "<a href=\"#\">Guias</a>",
+  "ru": "<a href=\"#\">Руководства</a>",
+  "id": "<a href=\"#\">Panduan</a>",
+  "it": "<a href=\"#\">Guide</a>",
+  "pl": "<a href=\"#\">Poradniki</a>",
+  "tr": "<a href=\"#\">Kılavuzlar</a>",
+  "vi": "<a href=\"#\">Hướng dẫn</a>",
+  "uk": "<a href=\"#\">Посібники</a>",
+  "nl": "<a href=\"#\">Handleidingen</a>",
+  "pt_PT": "<a href=\"#\">Guias</a>"
  },
  {
   "ko": "<a href=\"#\">블로그</a>",
@@ -162,7 +288,16 @@
   "es": "<a href=\"#\">Blog</a>",
   "de": "<a href=\"#\">Blog</a>",
   "fr": "<a href=\"#\">Blog</a>",
-  "pt_BR": "<a href=\"#\">Blog</a>"
+  "pt_BR": "<a href=\"#\">Blog</a>",
+  "ru": "<a href=\"#\">Блог</a>",
+  "id": "<a href=\"#\">Blog</a>",
+  "it": "<a href=\"#\">Blog</a>",
+  "pl": "<a href=\"#\">Blog</a>",
+  "tr": "<a href=\"#\">Blog</a>",
+  "vi": "<a href=\"#\">Blog</a>",
+  "uk": "<a href=\"#\">Блог</a>",
+  "nl": "<a href=\"#\">Blog</a>",
+  "pt_PT": "<a href=\"#\">Blog</a>"
  },
  {
   "ko": "검색…",
@@ -173,7 +308,16 @@
   "es": "Buscar…",
   "de": "Suchen…",
   "fr": "Rechercher…",
-  "pt_BR": "Pesquisar…"
+  "pt_BR": "Pesquisar…",
+  "ru": "Поиск…",
+  "id": "Telusuri…",
+  "it": "Cerca…",
+  "pl": "Szukaj…",
+  "tr": "Ara…",
+  "vi": "Tìm kiếm…",
+  "uk": "Пошук…",
+  "nl": "Zoeken…",
+  "pt_PT": "Pesquisar…"
  },
  {
   "ko": ">새 기능<",
@@ -184,7 +328,16 @@
   "es": ">Nuevo<",
   "de": ">Neu<",
   "fr": ">Nouveau<",
-  "pt_BR": ">Novo<"
+  "pt_BR": ">Novo<",
+  "ru": ">Новое<",
+  "id": ">Baru<",
+  "it": ">Nuovo<",
+  "pl": ">Nowość<",
+  "tr": ">Yeni<",
+  "vi": ">Mới<",
+  "uk": ">Нове<",
+  "nl": ">Nieuw<",
+  "pt_PT": ">Novo<"
  },
  {
   "ko": ">빠른 시작<",
@@ -195,7 +348,16 @@
   "es": ">Inicio rápido<",
   "de": ">Schnellstart<",
   "fr": ">Démarrage rapide<",
-  "pt_BR": ">Início rápido<"
+  "pt_BR": ">Início rápido<",
+  "ru": ">Быстрый старт<",
+  "id": ">Mulai cepat<",
+  "it": ">Avvio rapido<",
+  "pl": ">Szybki start<",
+  "tr": ">Hızlı başlangıç<",
+  "vi": ">Bắt đầu nhanh<",
+  "uk": ">Швидкий старт<",
+  "nl": ">Snelstart<",
+  "pt_PT": ">Início rápido<"
  },
  {
   "ko": ">템플릿<",
@@ -206,7 +368,16 @@
   "es": ">Plantillas<",
   "de": ">Vorlagen<",
   "fr": ">Modèles<",
-  "pt_BR": ">Modelos<"
+  "pt_BR": ">Modelos<",
+  "ru": ">Шаблоны<",
+  "id": ">Template<",
+  "it": ">Modelli<",
+  "pl": ">Szablony<",
+  "tr": ">Şablonlar<",
+  "vi": ">Mẫu<",
+  "uk": ">Шаблони<",
+  "nl": ">Sjablonen<",
+  "pt_PT": ">Modelos<"
  },
  {
   "ko": ">예제<",
@@ -217,7 +388,16 @@
   "es": ">Ejemplos<",
   "de": ">Beispiele<",
   "fr": ">Exemples<",
-  "pt_BR": ">Exemplos<"
+  "pt_BR": ">Exemplos<",
+  "ru": ">Примеры<",
+  "id": ">Contoh<",
+  "it": ">Esempi<",
+  "pl": ">Przykłady<",
+  "tr": ">Örnekler<",
+  "vi": ">Ví dụ<",
+  "uk": ">Приклади<",
+  "nl": ">Voorbeelden<",
+  "pt_PT": ">Exemplos<"
  },
  {
   "ko": "개발 서버",
@@ -228,7 +408,16 @@
   "es": "Servidor de desarrollo",
   "de": "Entwicklungsserver",
   "fr": "Serveur de développement",
-  "pt_BR": "Servidor de desenvolvimento"
+  "pt_BR": "Servidor de desenvolvimento",
+  "ru": "Сервер разработки",
+  "id": "Server pengembangan",
+  "it": "Server di sviluppo",
+  "pl": "Serwer deweloperski",
+  "tr": "Geliştirme sunucusu",
+  "vi": "Máy chủ phát triển",
+  "uk": "Сервер розробки",
+  "nl": "Ontwikkelserver",
+  "pt_PT": "Servidor de desenvolvimento"
  },
  {
   "ko": "배포용 빌드",
@@ -239,7 +428,16 @@
   "es": "Compilación de producción",
   "de": "Produktions-Build",
   "fr": "Build de production",
-  "pt_BR": "Build de produção"
+  "pt_BR": "Build de produção",
+  "ru": "Сборка для продакшена",
+  "id": "Build produksi",
+  "it": "Build di produzione",
+  "pl": "Build produkcyjny",
+  "tr": "Üretim derlemesi",
+  "vi": "Bản dựng production",
+  "uk": "Збірка для продакшну",
+  "nl": "Productiebuild",
+  "pt_PT": "Compilação de produção"
  },
  {
   "ko": "단위 테스트",
@@ -250,7 +448,16 @@
   "es": "Pruebas unitarias",
   "de": "Unit-Tests",
   "fr": "Tests unitaires",
-  "pt_BR": "Testes unitários"
+  "pt_BR": "Testes unitários",
+  "ru": "Модульные тесты",
+  "id": "Pengujian unit",
+  "it": "Test unitari",
+  "pl": "Testy jednostkowe",
+  "tr": "Birim testleri",
+  "vi": "Kiểm thử đơn vị",
+  "uk": "Модульні тести",
+  "nl": "Unittests",
+  "pt_PT": "Testes unitários"
  },
  {
   "ko": "이메일 주소",
@@ -261,7 +468,16 @@
   "es": "Correo electrónico",
   "de": "E-Mail-Adresse",
   "fr": "Adresse e-mail",
-  "pt_BR": "Endereço de e-mail"
+  "pt_BR": "Endereço de e-mail",
+  "ru": "Адрес электронной почты",
+  "id": "Alamat email",
+  "it": "Indirizzo email",
+  "pl": "Adres e-mail",
+  "tr": "E-posta adresi",
+  "vi": "Địa chỉ email",
+  "uk": "Адреса електронної пошти",
+  "nl": "E-mailadres",
+  "pt_PT": "Endereço de email"
  },
  {
   "ko": ">구독<",
@@ -272,7 +488,16 @@
   "es": ">Suscribirse<",
   "de": ">Abonnieren<",
   "fr": ">S'abonner<",
-  "pt_BR": ">Assinar<"
+  "pt_BR": ">Assinar<",
+  "ru": ">Подписаться<",
+  "id": ">Berlangganan<",
+  "it": ">Iscriviti<",
+  "pl": ">Subskrybuj<",
+  "tr": ">Abone ol<",
+  "vi": ">Đăng ký<",
+  "uk": ">Підписатися<",
+  "nl": ">Abonneren<",
+  "pt_PT": ">Subscrever<"
  },
  {
   "ko": ">취소<",
@@ -283,7 +508,16 @@
   "es": ">Cancelar<",
   "de": ">Abbrechen<",
   "fr": ">Annuler<",
-  "pt_BR": ">Cancelar<"
+  "pt_BR": ">Cancelar<",
+  "ru": ">Отмена<",
+  "id": ">Batal<",
+  "it": ">Annulla<",
+  "pl": ">Anuluj<",
+  "tr": ">İptal<",
+  "vi": ">Hủy<",
+  "uk": ">Скасувати<",
+  "nl": ">Annuleren<",
+  "pt_PT": ">Cancelar<"
  },
  {
   "ko": "좋은 글은 <span id=\"a\">독자가 다시 읽지 않아도 이해되는 글</span>입니다. 문장을 짧게 끊고, 한 문단에는 한 가지 생각만 담으세요.",
@@ -294,7 +528,16 @@
   "es": "Un buen texto es <span id=\"a\">el que se entiende sin releerlo</span>. Usa frases cortas y una sola idea por párrafo.",
   "de": "Guter Text ist <span id=\"a\">Text, den man ohne erneutes Lesen versteht</span>. Schreib kurze Sätze und nur einen Gedanken pro Absatz.",
   "fr": "Un bon texte est <span id=\"a\">un texte qu'on comprend sans le relire</span>. Faites des phrases courtes, une seule idée par paragraphe.",
-  "pt_BR": "Um bom texto é <span id=\"a\">aquele que se entende sem reler</span>. Use frases curtas e só uma ideia por parágrafo."
+  "pt_BR": "Um bom texto é <span id=\"a\">aquele que se entende sem reler</span>. Use frases curtas e só uma ideia por parágrafo.",
+  "ru": "Хороший текст — это <span id=\"a\">текст, понятный без перечитывания</span>. Пишите короткие предложения и вкладывайте в каждый абзац только одну мысль.",
+  "id": "Tulisan yang baik adalah <span id=\"a\">tulisan yang dipahami pembaca tanpa perlu dibaca ulang</span>. Buat kalimat pendek, dan tuangkan satu gagasan saja di setiap paragraf.",
+  "it": "Un buon testo è <span id=\"a\">un testo che si capisce senza doverlo rileggere</span>. Scrivi frasi brevi e metti una sola idea in ogni paragrafo.",
+  "pl": "Dobry tekst to <span id=\"a\">tekst zrozumiały bez ponownego czytania</span>. Pisz krótkie zdania i w każdym akapicie umieszczaj tylko jedną myśl.",
+  "tr": "İyi yazı, <span id=\"a\">okurun yeniden okumadan anladığı yazıdır</span>. Cümleleri kısa tutun ve her paragrafa yalnızca bir fikir koyun.",
+  "vi": "Bài viết hay là <span id=\"a\">bài người đọc hiểu ngay mà không cần đọc lại</span>. Hãy viết câu ngắn và mỗi đoạn chỉ nói một ý.",
+  "uk": "Добрий текст — це <span id=\"a\">текст, зрозумілий без перечитування</span>. Пишіть короткі речення й вкладайте в кожен абзац лише одну думку.",
+  "nl": "Goede tekst is <span id=\"a\">tekst die lezers begrijpen zonder hem opnieuw te lezen</span>. Houd zinnen kort en zet maar één idee in elke alinea.",
+  "pt_PT": "Um bom texto é <span id=\"a\">um texto que se entende sem ter de o reler</span>. Escreva frases curtas e ponha apenas uma ideia em cada parágrafo."
  },
  {
   "ko": "첫 문장에서 <span id=\"b\">결론부터 말하면</span> 독자는 나머지를 훨씬 빠르게 읽습니다. 근거와 예시는 그다음에 붙여도 늦지 않습니다.",
@@ -305,7 +548,16 @@
   "es": "Si <span id=\"b\">empiezas por la conclusión</span>, el lector avanza mucho más rápido. Las razones y los ejemplos pueden ir después.",
   "de": "Wer <span id=\"b\">mit dem Ergebnis beginnt</span>, wird viel schneller gelesen. Gründe und Beispiele können danach kommen.",
   "fr": "Si vous <span id=\"b\">commencez par la conclusion</span>, le lecteur avance bien plus vite. Les raisons et exemples peuvent venir ensuite.",
-  "pt_BR": "Se você <span id=\"b\">começar pela conclusão</span>, o leitor avança muito mais rápido. Motivos e exemplos podem vir depois."
+  "pt_BR": "Se você <span id=\"b\">começar pela conclusão</span>, o leitor avança muito mais rápido. Motivos e exemplos podem vir depois.",
+  "ru": "Если <span id=\"b\">начать с вывода</span>, остальное читатель прочтёт гораздо быстрее. Доводы и примеры можно привести потом.",
+  "id": "Jika Anda <span id=\"b\">memulai dengan kesimpulan</span>, pembaca akan menuntaskan sisanya jauh lebih cepat. Alasan dan contoh bisa menyusul.",
+  "it": "Se <span id=\"b\">parti dalla conclusione</span>, chi legge scorre il resto molto più in fretta. Motivi ed esempi possono venire dopo.",
+  "pl": "Jeśli <span id=\"b\">zaczniesz od wniosku</span>, czytelnik znacznie szybciej przejdzie przez resztę. Uzasadnienie i przykłady mogą pojawić się później.",
+  "tr": "Yazıya <span id=\"b\">sonuçla başlarsanız</span> okur geri kalanını çok daha hızlı okur. Gerekçeler ve örnekler sonra gelebilir.",
+  "vi": "Nếu bạn <span id=\"b\">nói kết luận trước</span>, người đọc sẽ đọc phần còn lại nhanh hơn nhiều. Lý do và ví dụ có thể để sau.",
+  "uk": "Якщо <span id=\"b\">почати з висновку</span>, решту читач прочитає значно швидше. Аргументи й приклади можна навести потім.",
+  "nl": "Als je <span id=\"b\">met de conclusie begint</span>, komen lezers veel sneller door de rest heen. Redenen en voorbeelden kunnen daarna komen.",
+  "pt_PT": "Se <span id=\"b\">começar pela conclusão</span>, o leitor percorre o resto muito mais depressa. As razões e os exemplos podem vir depois."
  },
  {
   "ko": "\"많이 늘었다\" 대신 <span id=\"c\">\"지난달보다 32% 늘었다\"</span>처럼 쓰면 읽는 사람이 스스로 판단할 수 있습니다. 비교 기준도 함께 적어 두세요.",
@@ -316,7 +568,16 @@
   "es": "En vez de \"creció mucho\", escribe <span id=\"c\">\"un 32% más que el mes pasado\"</span> para que el lector juzgue. Indica también la referencia.",
   "de": "Statt „stark gewachsen“ schreib <span id=\"c\">„32 % mehr als im Vormonat“</span>, damit Leser selbst urteilen. Nenne auch den Vergleichswert.",
   "fr": "Au lieu de « forte hausse », écrivez <span id=\"c\">« +32 % par rapport au mois dernier »</span> pour que le lecteur juge. Précisez aussi la base.",
-  "pt_BR": "Em vez de \"cresceu muito\", escreva <span id=\"c\">\"32% a mais que no mês passado\"</span> para o leitor julgar. Informe também a base."
+  "pt_BR": "Em vez de \"cresceu muito\", escreva <span id=\"c\">\"32% a mais que no mês passado\"</span> para o leitor julgar. Informe também a base.",
+  "ru": "Вместо «сильно выросло» напишите <span id=\"c\">«на 32 % больше, чем в прошлом месяце»</span>, чтобы читатель мог судить сам. Укажите и базу для сравнения.",
+  "id": "Alih-alih “naik banyak”, tulis <span id=\"c\">“naik 32% dari bulan lalu”</span> agar pembaca bisa menilai sendiri. Sebutkan juga angka pembandingnya.",
+  "it": "Invece di «è cresciuto molto», scrivi <span id=\"c\">«+32% rispetto al mese scorso»</span>, così chi legge può giudicare da sé. Indica anche il termine di confronto.",
+  "pl": "Zamiast „bardzo wzrosło” napisz <span id=\"c\">„o 32% więcej niż w zeszłym miesiącu”</span>, aby czytelnik mógł sam to ocenić. Podaj też punkt odniesienia.",
+  "tr": "“Çok arttı” yerine <span id=\"c\">“geçen aya göre %32 arttı”</span> yazın ki okur kendisi karar verebilsin. Karşılaştırma ölçütünü de belirtin.",
+  "vi": "Thay vì “tăng nhiều”, hãy viết <span id=\"c\">“tăng 32% so với tháng trước”</span> để người đọc tự đánh giá. Ghi rõ cả mốc so sánh.",
+  "uk": "Замість «дуже зросло» напишіть <span id=\"c\">«на 32 % більше, ніж минулого місяця»</span>, щоб читач міг судити сам. Укажіть і базу для порівняння.",
+  "nl": "Schrijf niet “flink gegroeid”, maar <span id=\"c\">“32% meer dan vorige maand”</span>, zodat lezers zelf kunnen oordelen. Vermeld ook de uitgangswaarde.",
+  "pt_PT": "Em vez de «cresceu muito», escreva <span id=\"c\">«mais 32% do que no mês passado»</span>, para que o leitor possa julgar por si. Indique também o valor de referência."
  },
  {
   "ko": "마지막으로, 다 쓴 글은 <span id=\"d\">소리 내어 한 번 읽어 보세요.</span> 숨이 차는 문장이 고칠 문장입니다.",
@@ -327,7 +588,16 @@
   "es": "Por último, <span id=\"d\">lee tu borrador en voz alta.</span> La frase que te deja sin aliento es la que hay que corregir.",
   "de": "Zum Schluss <span id=\"d\">lies deinen Entwurf einmal laut vor.</span> Jeder Satz, der dir den Atem raubt, muss überarbeitet werden.",
   "fr": "Enfin, <span id=\"d\">lisez votre brouillon à voix haute.</span> Toute phrase qui vous essouffle est à reprendre.",
-  "pt_BR": "Por fim, <span id=\"d\">leia seu rascunho em voz alta.</span> A frase que deixa você sem fôlego é a que precisa mudar."
+  "pt_BR": "Por fim, <span id=\"d\">leia seu rascunho em voz alta.</span> A frase que deixa você sem fôlego é a que precisa mudar.",
+  "ru": "И наконец, <span id=\"d\">прочитайте черновик вслух.</span> Любое предложение, на котором не хватает дыхания, нужно исправить.",
+  "id": "Terakhir, <span id=\"d\">bacalah draf Anda dengan suara keras sekali saja.</span> Kalimat yang membuat Anda kehabisan napas perlu diperbaiki.",
+  "it": "Infine, <span id=\"d\">rileggi la bozza ad alta voce una volta.</span> Ogni frase che ti lascia senza fiato va sistemata.",
+  "pl": "Na koniec <span id=\"d\">przeczytaj szkic raz na głos.</span> Każde zdanie, przy którym brakuje ci tchu, wymaga poprawki.",
+  "tr": "Son olarak <span id=\"d\">taslağınızı bir kez sesli okuyun.</span> Sizi nefes nefese bırakan her cümlenin düzeltilmesi gerekir.",
+  "vi": "Cuối cùng, <span id=\"d\">hãy đọc to bản nháp một lần.</span> Câu nào khiến bạn hụt hơi là câu cần sửa.",
+  "uk": "І наостанок: <span id=\"d\">прочитайте чернетку вголос.</span> Кожне речення, на якому вам забракло подиху, треба виправити.",
+  "nl": "Ten slotte: <span id=\"d\">lees je concept één keer hardop voor.</span> Elke zin waarbij je buiten adem raakt, moet je herschrijven.",
+  "pt_PT": "Por fim, <span id=\"d\">leia o rascunho em voz alta uma vez.</span> Qualquer frase que o deixe sem fôlego precisa de ser corrigida."
  },
  {
   "ko": "읽기 좋은 글을 쓰는 다섯 가지 습관",
@@ -338,7 +608,16 @@
   "es": "Cinco hábitos para escribir textos fáciles de leer",
   "de": "Fünf Gewohnheiten für gut lesbare Texte",
   "fr": "Cinq habitudes pour écrire des textes faciles à lire",
-  "pt_BR": "Cinco hábitos para escrever textos fáceis de ler"
+  "pt_BR": "Cinco hábitos para escrever textos fáceis de ler",
+  "ru": "Пять привычек, чтобы текст легко читался",
+  "id": "Lima kebiasaan agar tulisan enak dibaca",
+  "it": "Cinque abitudini per scrivere testi facili da leggere",
+  "pl": "Pięć nawyków, dzięki którym tekst dobrze się czyta",
+  "tr": "Kolay okunan yazının beş alışkanlığı",
+  "vi": "Năm thói quen để viết dễ đọc",
+  "uk": "П’ять звичок, щоб текст легко читався",
+  "nl": "Vijf gewoonten voor tekst die prettig leest",
+  "pt_PT": "Cinco hábitos para escrever textos que se leem bem"
  },
  {
   "ko": "1. 숫자는 구체적으로",
@@ -349,7 +628,16 @@
   "es": "1. Sé concreto con las cifras",
   "de": "1. Nenne konkrete Zahlen",
   "fr": "1. Soyez précis avec les chiffres",
-  "pt_BR": "1. Seja específico com os números"
+  "pt_BR": "1. Seja específico com os números",
+  "ru": "1. Называйте конкретные цифры",
+  "id": "1. Gunakan angka yang spesifik",
+  "it": "1. Sii preciso con i numeri",
+  "pl": "1. Podawaj konkretne liczby",
+  "tr": "1. Sayılarla somut olun",
+  "vi": "1. Dùng con số cụ thể",
+  "uk": "1. Називайте конкретні цифри",
+  "nl": "1. Wees concreet met cijfers",
+  "pt_PT": "1. Seja concreto com os números"
  },
  {
   "ko": "8분 읽기 · 편집팀",
@@ -360,7 +648,16 @@
   "es": "8 min de lectura · Redacción",
   "de": "8 Min. Lesezeit · Redaktion",
   "fr": "8 min de lecture · Rédaction",
-  "pt_BR": "8 min de leitura · Redação"
+  "pt_BR": "8 min de leitura · Redação",
+  "ru": "8 мин чтения · Редакция",
+  "id": "8 menit baca · Tim redaksi",
+  "it": "8 min di lettura · Redazione",
+  "pl": "8 min czytania · Redakcja",
+  "tr": "8 dk okuma · Editör ekibi",
+  "vi": "8 phút đọc · Ban biên tập",
+  "uk": "8 хв читання · Редакція",
+  "nl": "8 min. leestijd · Redactie",
+  "pt_PT": "8 min de leitura · Redação"
  },
  {
   "ko": "글쓰기 노트",
@@ -371,7 +668,16 @@
   "es": "Notas de escritura",
   "de": "Schreibnotizen",
   "fr": "Notes d'écriture",
-  "pt_BR": "Notas de escrita"
+  "pt_BR": "Notas de escrita",
+  "ru": "Заметки о письме",
+  "id": "Catatan Menulis",
+  "it": "Appunti di scrittura",
+  "pl": "Notatki o pisaniu",
+  "tr": "Yazı Notları",
+  "vi": "Sổ tay viết lách",
+  "uk": "Нотатки про письмо",
+  "nl": "Schrijfnotities",
+  "pt_PT": "Notas de escrita"
  },
  {
   "ko": "<span>에세이</span>",
@@ -382,7 +688,16 @@
   "es": "<span>Ensayos</span>",
   "de": "<span>Essays</span>",
   "fr": "<span>Essais</span>",
-  "pt_BR": "<span>Ensaios</span>"
+  "pt_BR": "<span>Ensaios</span>",
+  "ru": "<span>Эссе</span>",
+  "id": "<span>Esai</span>",
+  "it": "<span>Saggi</span>",
+  "pl": "<span>Eseje</span>",
+  "tr": "<span>Denemeler</span>",
+  "vi": "<span>Bài luận</span>",
+  "uk": "<span>Есеї</span>",
+  "nl": "<span>Essays</span>",
+  "pt_PT": "<span>Ensaios</span>"
  },
  {
   "ko": "<span>가이드</span>",
@@ -393,7 +708,16 @@
   "es": "<span>Guías</span>",
   "de": "<span>Anleitungen</span>",
   "fr": "<span>Guides</span>",
-  "pt_BR": "<span>Guias</span>"
+  "pt_BR": "<span>Guias</span>",
+  "ru": "<span>Руководства</span>",
+  "id": "<span>Panduan</span>",
+  "it": "<span>Guide</span>",
+  "pl": "<span>Poradniki</span>",
+  "tr": "<span>Kılavuzlar</span>",
+  "vi": "<span>Hướng dẫn</span>",
+  "uk": "<span>Посібники</span>",
+  "nl": "<span>Handleidingen</span>",
+  "pt_PT": "<span>Guias</span>"
  },
  {
   "ko": "<span>뉴스레터</span>",
@@ -404,7 +728,16 @@
   "es": "<span>Boletín</span>",
   "de": "<span>Newsletter</span>",
   "fr": "<span>Newsletter</span>",
-  "pt_BR": "<span>Newsletter</span>"
+  "pt_BR": "<span>Newsletter</span>",
+  "ru": "<span>Рассылка</span>",
+  "id": "<span>Buletin</span>",
+  "it": "<span>Newsletter</span>",
+  "pl": "<span>Newsletter</span>",
+  "tr": "<span>Bülten</span>",
+  "vi": "<span>Bản tin</span>",
+  "uk": "<span>Розсилка</span>",
+  "nl": "<span>Nieuwsbrief</span>",
+  "pt_PT": "<span>Newsletter</span>"
  },
  {
   "ko": "<div class=\"kicker\">가이드</div>",
@@ -415,7 +748,16 @@
   "es": "<div class=\"kicker\">Guía</div>",
   "de": "<div class=\"kicker\">Anleitung</div>",
   "fr": "<div class=\"kicker\">Guide</div>",
-  "pt_BR": "<div class=\"kicker\">Guia</div>"
+  "pt_BR": "<div class=\"kicker\">Guia</div>",
+  "ru": "<div class=\"kicker\">Руководство</div>",
+  "id": "<div class=\"kicker\">Panduan</div>",
+  "it": "<div class=\"kicker\">Guida</div>",
+  "pl": "<div class=\"kicker\">Poradnik</div>",
+  "tr": "<div class=\"kicker\">Kılavuz</div>",
+  "vi": "<div class=\"kicker\">Hướng dẫn</div>",
+  "uk": "<div class=\"kicker\">Посібник</div>",
+  "nl": "<div class=\"kicker\">Handleiding</div>",
+  "pt_PT": "<div class=\"kicker\">Guia</div>"
  },
  {
   "ko": "원래 페이지",
@@ -426,7 +768,16 @@
   "es": "Original",
   "de": "Original",
   "fr": "Original",
-  "pt_BR": "Original"
+  "pt_BR": "Original",
+  "ru": "Оригинал",
+  "id": "Asli",
+  "it": "Originale",
+  "pl": "Oryginał",
+  "tr": "Orijinal",
+  "vi": "Bản gốc",
+  "uk": "Оригінал",
+  "nl": "Origineel",
+  "pt_PT": "Original"
  },
  {
   "ko": "Dusk 적용",
@@ -437,6 +788,15 @@
   "es": "Con Dusk",
   "de": "Mit Dusk",
   "fr": "Avec Dusk",
-  "pt_BR": "Com Dusk"
+  "pt_BR": "Com Dusk",
+  "ru": "С Dusk",
+  "id": "Dengan Dusk",
+  "it": "Con Dusk",
+  "pl": "Z Dusk",
+  "tr": "Dusk ile",
+  "vi": "Với Dusk",
+  "uk": "З Dusk",
+  "nl": "Met Dusk",
+  "pt_PT": "Com o Dusk"
  }
 ]
