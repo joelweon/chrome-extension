@@ -3,7 +3,7 @@
     "message": "Inkline Stift & Textmarker"
   },
   "extDescription": {
-    "message": "Unterstreiche jede Webseite mit Stift oder Textmarker per Kürzel. Läuft nur im angeklickten Tab, ohne Zugriff auf alle Websites."
+    "message": "Unterstreiche jede Webseite mit Stift oder Textmarker per Tastenkürzel. Läuft nur im aktuellen Tab, ohne Zugriff auf alle Websites."
   },
   "actionTitle": {
     "message": "Inkline Stift & Textmarker ein/aus"

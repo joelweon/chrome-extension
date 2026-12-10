@@ -15,22 +15,22 @@
     "message": "Drag to move"
   },
   "toolPen": {
-    "message": "Pen · Switch tool (1) · Hold Shift or the right button for a straight line"
+    "message": "Pen · Switch tool (1) · Hold Shift or the right mouse button for a straight line"
   },
   "toolHighlighter": {
-    "message": "Highlighter · Switch tool (2) · Hold Shift or the right button for a straight line"
+    "message": "Highlighter · Switch tool (2) · Hold Shift or the right mouse button for a straight line"
   },
   "toolEraser": {
     "message": "Eraser · Switch tool (3) · Erases the lines it touches"
   },
   "toolRect": {
-    "message": "Rectangle · Switch tool (4) · Hold Shift or the right button for a square"
+    "message": "Rectangle · Switch tool (4) · Hold Shift or the right mouse button for a square"
   },
   "toolEllipse": {
-    "message": "Ellipse · Switch tool (5) · Hold Shift or the right button for a circle"
+    "message": "Ellipse · Switch tool (5) · Hold Shift or the right mouse button for a circle"
   },
   "toolArrow": {
-    "message": "Arrow · Switch tool (6) · Hold Shift or the right button to snap to 45°"
+    "message": "Arrow · Switch tool (6) · Hold Shift or the right mouse button to snap to 45°"
   },
   "toolText": {
     "message": "Text · Switch tool (7) · Click to type · Enter to finish, Shift+Enter for a new line"

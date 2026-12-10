@@ -90,7 +90,7 @@
     "message": "Wird geprüft…"
   },
   "statusReload": {
-    "message": "Seite neu laden, um es anzuwenden"
+    "message": "Zum Anwenden die Seite neu laden"
   },
   "statusDarkSite": {
     "message": "Bereits dunkel, bleibt unverändert"

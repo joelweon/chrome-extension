@@ -66,7 +66,7 @@
     "message": "Ikuti sistem"
   },
   "detectDark": {
-    "message": "Biarkan situs yang sudah gelap"
+    "message": "Biarkan situs yang sudah gelap apa adanya"
   },
   "shortcuts": {
     "message": "Pintasan"
@@ -81,7 +81,7 @@
     "message": "Nonaktif di situs ini"
   },
   "statusNotListed": {
-    "message": "Nonaktif · Mengaktifkannya akan menyimpan situs ini"
+    "message": "Nonaktif · Situs ini akan disimpan saat Anda mengaktifkannya"
   },
   "statusSystemLight": {
     "message": "Dijeda: sistem dalam mode terang"

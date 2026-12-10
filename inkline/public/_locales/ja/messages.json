@@ -3,7 +3,7 @@
     "message": "Inkline ペン・蛍光ペン"
   },
   "extDescription": {
-    "message": "ショートカット一つで、どのWebページにもペン・蛍光ペンで線を引けます。押したタブでのみ動作し、全サイトへのアクセス権限は不要です。"
+    "message": "ショートカット一つで、どのWebページにもペン・蛍光ペンで線を引けます。クリックしたタブでのみ動作し、全サイトへのアクセス権限は不要です。"
   },
   "actionTitle": {
     "message": "Inkline ペン・蛍光ペンのオン/オフ"
@@ -24,13 +24,13 @@
     "message": "消しゴム · ツール切り替え (3) · 触れた線を消す"
   },
   "toolRect": {
-    "message": "四角形 · ツール切り替え (4) · Shift か右ボタンを押したまま引くと正方形"
+    "message": "四角形 · ツール切り替え (4) · Shift か右ボタンを押したままドラッグすると正方形"
   },
   "toolEllipse": {
-    "message": "楕円 · ツール切り替え (5) · Shift か右ボタンを押したまま引くと正円"
+    "message": "楕円 · ツール切り替え (5) · Shift か右ボタンを押したままドラッグすると正円"
   },
   "toolArrow": {
-    "message": "矢印 · ツール切り替え (6) · Shift か右ボタンを押したまま引くと 45° 単位"
+    "message": "矢印 · ツール切り替え (6) · Shift か右ボタンを押したままドラッグすると 45° 単位"
   },
   "toolText": {
     "message": "テキスト · ツール切り替え (7) · クリックした所に文字を書く · Enter で確定、Shift+Enter で改行"
@@ -69,7 +69,7 @@
     "message": "白"
   },
   "colorYellow": {
-    "message": "黄"
+    "message": "黄色"
   },
   "colorLime": {
     "message": "黄緑"

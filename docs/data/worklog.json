@@ -1468,6 +1468,306 @@
         "중국어(중국)·중국어(대만)·포르투갈어 두 개 이름은 문서의 대시보드 순서로 맞춘 추정. 대시보드 표기와 다르면 LOCALES name 만 고친다"
       ],
       "updated": "2026-12-10"
+    },
+    {
+      "id": "W-33",
+      "date": "2026-12-10",
+      "epic": "E5",
+      "category": "문서",
+      "status": "완료",
+      "title": "README 에 Inkline 웹 스토어 링크와 스크린샷 추가",
+      "summary": "README 에 공개된 Inkline 스토어 페이지 링크와 한국어 스크린샷 두 장을 넣었다",
+      "cause": "Inkline 이 Chrome 웹 스토어에 공개되어 README 에서 바로 설치 페이지로 가게 해 달라는 요청",
+      "result": "1) 확장 표 Inkline 칸에 웹 스토어 링크\n2) 새 절 \"Inkline: Chrome 웹 스토어에서 설치\": 링크 + 밝은·어두운 페이지 스크린샷 (누르면 스토어로)\n3) 스크린샷은 release/ 가 커밋되지 않아 docs/images/ 로 복사. 사용자 요청으로 영어판(release/store/inkline/영어 – en (기본 언어)/) 사용",
+      "tests": [
+        {
+          "cmd": "curl -sL -o /dev/null -w %{http_code} <스토어 주소>",
+          "result": "200",
+          "ok": true
+        },
+        {
+          "cmd": "README 의 docs/images/*.png 경로 ls",
+          "result": "두 파일 있음",
+          "ok": true
+        }
+      ],
+      "issues": [
+        "Dusk 는 스토어 주소가 아직 없어 링크를 넣지 않음",
+        "README Inkline 키 안내가 1~3 도구 기준 (도형·텍스트·색·크기 키 빠짐)"
+      ],
+      "files": [
+        "README.md",
+        "docs/images/inkline-light.png",
+        "docs/images/inkline-dark.png"
+      ],
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "W-34",
+      "date": "2026-12-10",
+      "epic": "E5",
+      "category": "결정",
+      "status": "결정",
+      "title": "Dusk 최소 Chrome 130 유지 (EXT-18)",
+      "summary": "use_dynamic_url 때문에 올라간 Dusk 최소 Chrome 130 을 첫 출시에 그대로 쓰기로 했다",
+      "cause": "EXT-9 에서 설정 화면 주소를 세션마다 바꾸는 use_dynamic_url 을 넣어 최소 Chrome 이 120 → 130 이 됐다. 출시 뒤 올리면 낮은 버전 사용자가 업데이트를 못 받으므로 첫 출시 전에 정해야 했다",
+      "result": "1) 130 유지 (사용자 결정)\n2) 코드 변경 없음: manifest·dist·release/dusk-0.1.0.zip 모두 이미 130",
+      "options": [
+        {
+          "name": "130 유지 (use_dynamic_url)",
+          "chosen": true,
+          "pros": [
+            "다른 사이트가 설치 여부를 알아내지 못한다",
+            "설정 화면을 iframe 으로 띄우지 못한다"
+          ],
+          "cons": [
+            "Chrome 130 미만은 설치 불가"
+          ]
+        },
+        {
+          "name": "120 으로 되돌림 (확인 토큰)",
+          "chosen": false,
+          "pros": [
+            "Chrome 120~129 도 설치 가능"
+          ],
+          "cons": [
+            "설치 여부 감지는 못 막는다"
+          ]
+        }
+      ],
+      "reason": "Chrome 은 자동 업데이트라 130 미만 사용자가 드물어, 지원 범위보다 사이트에 설치 여부가 드러나지 않는 쪽을 더 크게 봤다",
+      "tests": [
+        {
+          "cmd": "grep minimum_chrome_version dusk/src/manifest.json dusk/dist/manifest.json",
+          "result": "둘 다 130",
+          "ok": true
+        },
+        {
+          "cmd": "python zipfile 로 release/dusk-0.1.0.zip manifest 읽기",
+          "result": "130, 버전 0.1.0",
+          "ok": true
+        }
+      ],
+      "issues": [
+        "Chrome 130~158 실기 확인 못 함 (Chromium 159 에서만 확인)"
+      ],
+      "files": [
+        "dusk/src/manifest.json"
+      ]
+    },
+    {
+      "id": "W-35",
+      "date": "2026-12-10",
+      "epic": "E5",
+      "category": "문서",
+      "status": "완료",
+      "title": "영어·일본어·중국어 번역 검수와 수정 (EXT-19)",
+      "summary": "두 확장 화면 문구와 스토어 설명의 en·ja·zh_CN·zh_TW 를 Claude 가 읽고 어색한 곳 40곳을 고쳤다",
+      "cause": "Claude 가 번역한 문구를 i18n 검사는 키만 맞춰 봐서, 문장이 자연스러운지는 확인되지 않았다. 사용자가 Claude 검수 뒤 완료를 요청",
+      "result": "1) 화면 문구 29곳: en 직역투(right button, Turning it on saves this site), ja 押した→クリックした·引く→ドラッグ, zh 复古→怀旧·一律→總是·對比→對比度·45° 对齐·전각 콜론\n2) 스토어 설명 11곳: ja \"普段はどのページにも入っていません\", zh \"只要必要的权限\"(\"~하기만 하면\"으로 읽힘)·\"平时不会进入任何页面\" 등\n3) release/dusk-0.1.0.zip 재생성(버전 그대로), en·zh_CN·zh_TW 스크린샷 재촬영\n4) 검토 중 Dusk 설명의 \"모든 사이트에 적용\"이 화면에 없는 이름인 것을 찾아 EXT-34 로 등록",
+      "tests": [
+        {
+          "cmd": "npm test",
+          "result": "Dusk 196, Inkline 173 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run typecheck && npm run build",
+          "result": "통과",
+          "ok": true
+        },
+        {
+          "cmd": "npm run e2e -w inkline",
+          "result": "148/148",
+          "ok": true
+        },
+        {
+          "cmd": "npm run release -- dusk current",
+          "result": "검사·E2E 통과, zip 안 문구 확인",
+          "ok": true
+        },
+        {
+          "cmd": "npm run store-assets -- en zh_CN zh_TW",
+          "result": "zh_TW 패널 스크린샷에 對比度·總是 확인",
+          "ok": true
+        }
+      ],
+      "issues": [
+        "원어민 검토 아님",
+        "나머지 13개 언어는 범위 밖",
+        "Inkline 은 공개 뒤라 화면 문구는 다음 버전, ja·zh 스토어 설명은 대시보드에서 바꿔야 함",
+        "EXT-34 Dusk 설명의 전역 스위치 이름"
+      ],
+      "files": [
+        "docs/store/dusk.md",
+        "docs/store/inkline.md",
+        "dusk/public/_locales/en/messages.json",
+        "dusk/public/_locales/zh_CN/messages.json",
+        "dusk/public/_locales/zh_TW/messages.json",
+        "inkline/public/_locales/en/messages.json",
+        "inkline/public/_locales/ja/messages.json",
+        "inkline/public/_locales/zh_CN/messages.json",
+        "inkline/public/_locales/zh_TW/messages.json"
+      ]
+    },
+    {
+      "id": "W-36",
+      "date": "2026-12-10",
+      "epic": "E5",
+      "category": "버그",
+      "status": "완료",
+      "title": "Dusk 스토어 설명에서 없는 옵션(모든 사이트에 적용) 안내 제거 (EXT-34)",
+      "summary": "18개 언어 설명이 화면에 없는 \"모든 사이트에 적용\"을 안내해, 맨 위 스위치의 실제 동작으로 바꿨다",
+      "cause": "EXT-19 검토 중 Dusk 설명의 \"모든 사이트에 적용\"을 화면에서 찾을 수 없었다. 코드를 보니 applyByDefault 는 설정값만 있고 화면에서 바꿀 곳이 없다",
+      "result": "1) 패널 맨 위 스위치는 enabled: 모든 사이트에서 Dusk 를 한 번에 끄고 켠다\n2) docs/store/dusk.md 18개 언어의 세 번째 줄을 \"맨 위 스위치로 모든 사이트에서 한 번에 끄고 켠다, 켠 사이트는 기억한다\"로",
+      "tests": [
+        {
+          "cmd": "18개 줄을 정확히 한 번씩 찾아 바꾸는 node 스크립트",
+          "result": "18곳",
+          "ok": true
+        },
+        {
+          "cmd": "grep \"모든 사이트에 적용|apply to all sites\" docs/",
+          "result": "없음",
+          "ok": true
+        }
+      ],
+      "issues": [
+        "\"모든 사이트에 기본 적용\"을 화면에 넣을지는 별도 결정 (범위 밖)"
+      ],
+      "files": [
+        "docs/store/dusk.md"
+      ]
+    },
+    {
+      "id": "W-37",
+      "date": "2026-12-10",
+      "epic": "E5",
+      "category": "문서",
+      "status": "완료",
+      "title": "나머지 13개 언어 번역 검수와 수정 (EXT-35)",
+      "summary": "13개 언어 화면 문구·스토어 설명을 언어권별 에이전트로 검수하고 92곳을 고쳤다",
+      "cause": "EXT-19 는 en·ja·zh 만 검수했다. 사용자가 다른 언어도 모두 검토해 달라고 요청",
+      "result": "1) 에이전트 4개(de·fr·nl / es·pt_BR·pt_PT·it / ru·uk·pl / tr·vi·id)가 파일을 고치지 않고 정확한 바꿀 문장만 돌려주고, Claude 가 검토 뒤 한곳에서 반영\n2) 반영 스크립트는 지금 값이 같고 문서에서 정확히 한 번 나올 때만 바꾼다. 92곳\n3) 확장 설명 132자 이하 확인\n4) Dusk 0.1.0 zip 재생성, Inkline 1.0.1 zip, 18개 언어 스크린샷 재촬영",
+      "options": [
+        {
+          "name": "언어권별 에이전트 4개 병렬, 제안만 받고 Claude 가 반영",
+          "chosen": true,
+          "pros": [
+            "빠르다",
+            "같은 문서를 동시에 고치다 덮어쓰는 일이 없다"
+          ],
+          "cons": [
+            "에이전트 판단을 다시 검토해야 함"
+          ]
+        },
+        {
+          "name": "Claude 혼자 13개 언어 순서대로",
+          "chosen": false,
+          "pros": [
+            "판단 기준이 하나"
+          ],
+          "cons": [
+            "오래 걸리고 맥락이 커진다"
+          ]
+        }
+      ],
+      "reason": "언어가 서로 독립이라 병렬이 맞고, 쓰기는 한곳에 모아 충돌을 막았다",
+      "tests": [
+        {
+          "cmd": "npm test",
+          "result": "196 / 173 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run e2e",
+          "result": "110/110, 148/148",
+          "ok": true
+        },
+        {
+          "cmd": "npm run release -- inkline patch / dusk current",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "issues": [
+        "원어민 검토 아님",
+        "Inkline 1.0.1 업로드·스토어 설명 갱신은 대시보드에서"
+      ],
+      "files": [
+        "docs/store/dusk.md",
+        "docs/store/inkline.md",
+        "dusk/public/_locales/",
+        "inkline/public/_locales/",
+        "inkline/package.json"
+      ]
+    },
+    {
+      "id": "W-38",
+      "date": "2026-12-10",
+      "epic": "E5",
+      "category": "설정",
+      "status": "완료",
+      "title": "스토어 스크린샷을 확장별로 (EXT-36)",
+      "summary": "store-assets 가 확장 폴더를 꼭 받아 그 확장만 찍는다",
+      "cause": "두 확장을 늘 함께 찍어 한 확장 작업에도 다른 확장 스크린샷까지 다시 만들었다 (사용자 요청)",
+      "result": "1) npm run store-assets -- <dusk|inkline> [언어...]\n2) 폴더를 빼면 사용법을 보이고 exit 1\n3) CLAUDE.md·README·STORE_LISTING 사용법 갱신",
+      "tests": [
+        {
+          "cmd": "node scripts/store-assets.mjs",
+          "result": "사용법, exit 1",
+          "ok": true
+        },
+        {
+          "cmd": "npm run store-assets -- inkline ko",
+          "result": "Inkline 만, Dusk 변경 0",
+          "ok": true
+        }
+      ],
+      "files": [
+        "scripts/store-assets.mjs",
+        "CLAUDE.md",
+        "README.md",
+        "docs/STORE_LISTING.md"
+      ]
+    },
+    {
+      "id": "W-39",
+      "date": "2026-12-10",
+      "epic": "E5",
+      "category": "버그",
+      "status": "완료",
+      "title": "Dusk: 물러난 content script 의 리스너도 떼기 (EXT-20, 병합 전)",
+      "summary": "같은 탭에 content script 가 두 번 들어가도 설정 화면이 하나만 뜨게 했다",
+      "cause": "설치 직후 content script 가 같은 탭에 두 번 들어가면, dusk:takeover 로 물러난 쪽의 onMessage 가 남아 설정 화면이 두 개 뜨고 상태가 \"준비 중…\"에 멈췄다",
+      "result": "1) 물러날 때 runtime.onMessage·storage.onChanged·prefers-color-scheme 리스너를 모두 뗀다\n2) 설정을 읽는(await) 사이 물러났으면 리스너를 붙이지 않는다\n3) E2E: content.js 를 한 번 더 넣고 아이콘을 누르면 패널 1개·상태 표시\n4) store-assets 의 1초 대기 우회 삭제\n5) 워크트리 dusk-takeover-listeners, 커밋 전",
+      "tests": [
+        {
+          "cmd": "고치기 전 코드로 npm run e2e -w dusk",
+          "result": "새 검사 FAIL (패널 2개) — 재현",
+          "ok": true
+        },
+        {
+          "cmd": "고친 뒤 npm run e2e -w dusk",
+          "result": "112/112",
+          "ok": true
+        },
+        {
+          "cmd": "npm test -w dusk, typecheck",
+          "result": "196 passed",
+          "ok": true
+        },
+        {
+          "cmd": "1초 대기 없이 store-assets ko",
+          "result": "패널 하나, 상태 정상",
+          "ok": true
+        }
+      ],
+      "files": [
+        "dusk/src/content/index.ts",
+        "dusk/e2e/run.mjs",
+        "scripts/store-assets.mjs"
+      ]
     }
   ]
 }

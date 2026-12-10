@@ -81,7 +81,7 @@
     "message": "Désactivé sur ce site"
   },
   "statusNotListed": {
-    "message": "Désactivé · L'activer enregistre ce site"
+    "message": "Désactivé · Activez-le pour mémoriser ce site"
   },
   "statusSystemLight": {
     "message": "En pause : le système est en mode clair"

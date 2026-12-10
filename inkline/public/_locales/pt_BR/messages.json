@@ -3,10 +3,10 @@
     "message": "Inkline Caneta e marca-texto"
   },
   "extDescription": {
-    "message": "Sublinhe qualquer página com caneta ou marca-texto usando um atalho. Funciona só na aba clicada, sem acesso a todos os sites."
+    "message": "Sublinhe qualquer página com caneta ou marca-texto usando um atalho. Funciona só na guia clicada, sem acesso a todos os sites."
   },
   "actionTitle": {
-    "message": "Ligar/desligar Inkline caneta e marca-texto"
+    "message": "Ligar/desligar a caneta e o marca-texto do Inkline"
   },
   "cmdToggle": {
     "message": "Ligar/desligar caneta e marca-texto"
@@ -15,22 +15,22 @@
     "message": "Arraste para mover"
   },
   "toolPen": {
-    "message": "Caneta · Trocar ferramenta (1) · Segure Shift ou o botão direito para uma linha reta"
+    "message": "Caneta · Trocar ferramenta (1) · Segure Shift ou o botão direito do mouse para uma linha reta"
   },
   "toolHighlighter": {
-    "message": "Marca-texto · Trocar ferramenta (2) · Segure Shift ou o botão direito para uma linha reta"
+    "message": "Marca-texto · Trocar ferramenta (2) · Segure Shift ou o botão direito do mouse para uma linha reta"
   },
   "toolEraser": {
     "message": "Borracha · Trocar ferramenta (3) · Apaga as linhas que tocar"
   },
   "toolRect": {
-    "message": "Retângulo · Trocar ferramenta (4) · Segure Shift ou o botão direito para um quadrado"
+    "message": "Retângulo · Trocar ferramenta (4) · Segure Shift ou o botão direito do mouse para um quadrado"
   },
   "toolEllipse": {
-    "message": "Elipse · Trocar ferramenta (5) · Segure Shift ou o botão direito para um círculo"
+    "message": "Elipse · Trocar ferramenta (5) · Segure Shift ou o botão direito do mouse para um círculo"
   },
   "toolArrow": {
-    "message": "Seta · Trocar ferramenta (6) · Segure Shift ou o botão direito para passos de 45°"
+    "message": "Seta · Trocar ferramenta (6) · Segure Shift ou o botão direito do mouse para ângulos de 45°"
   },
   "toolText": {
     "message": "Texto · Trocar ferramenta (7) · Clique para escrever · Enter para concluir, Shift+Enter para nova linha"

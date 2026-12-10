@@ -60,7 +60,7 @@ Lijnen volgen de tekst als je door de pagina of door een paneel daarin scrolt. C
 (Op sommige sites volgen lijnen en notities mogelijk niet.)
 
 ■ Alleen de toegang die nodig is
-Werkt alleen op het tabblad waarop je klikt (activeTab). Vraagt geen toegang tot alle sites en is op geen enkele pagina aanwezig totdat je het oproept.
+Werkt alleen op het tabblad waar je het pictogram of de sneltoets gebruikt (activeTab). Vraagt geen toegang tot alle sites en is op geen enkele pagina aanwezig totdat je het oproept.
 
 ■ Privacy
 Alleen je laatste gereedschap, kleuren en groottes worden onthouden, in deze browser. Je lijnen en de pagina-inhoud worden nooit opgeslagen of verstuurd.
@@ -91,7 +91,7 @@ Linien folgen dem Text, wenn du die Seite oder einen Bereich darin scrollst. Str
 (Auf manchen Websites folgen Linien und Notizen eventuell nicht.)
 
 ■ Nur der nötige Zugriff
-Läuft nur in dem Tab, in dem du klickst (activeTab). Kein Zugriff auf alle Websites, und auf keiner Seite aktiv, bis du es aufrufst.
+Läuft nur in dem Tab, in dem du das Symbol oder das Tastenkürzel nutzt (activeTab). Fordert keinen Zugriff auf alle Websites an und ist auf keiner Seite geladen, bis du es aufrufst.
 
 ■ Datenschutz
 Nur dein letztes Werkzeug, deine Farben und Größen werden in diesem Browser gespeichert. Deine Linien und Seiteninhalte werden nie gespeichert oder gesendet.
@@ -102,7 +102,7 @@ Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 **Русский (ru)**
 
 ```
-Ручка или маркер на любой веб-странице — по одному сочетанию клавиш.
+Ручка или маркер на любой веб-странице — одним сочетанием клавиш.
 
 ■ Всегда под рукой
 · Нажмите Ctrl+Shift+X или значок на панели инструментов браузера, чтобы показать на странице панель Inkline. Повторное нажатие закрывает её.
@@ -114,10 +114,10 @@ Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 · Маркер никогда не скрывает текст: слова видны и на светлых, и на тёмных страницах.
 
 ■ Рамки, круги, стрелки и заметки
-· Потяните мышью, чтобы нарисовать прямоугольник, эллипс или стрелку. Удерживайте Shift или правую кнопку мыши, чтобы получить квадрат, круг или шаг 45°.
+· Чтобы нарисовать прямоугольник, эллипс или стрелку, проведите мышью с нажатой кнопкой. Удерживайте Shift или правую кнопку мыши, чтобы получить квадрат, круг или шаг 45°.
 · Выберите инструмент «Текст», нажмите в любом месте и напишите заметку. Enter завершает ввод, Shift+Enter — новая строка.
 
-■ Линии остаются на странице
+■ Линии привязаны к странице
 Линии движутся вместе с текстом при прокрутке — и всей страницы, и панели внутри неё. Ctrl+Z отменяет действие, а кнопка с корзиной стирает всё.
 (На некоторых сайтах линии и заметки могут не двигаться вместе с текстом.)
 
@@ -184,7 +184,7 @@ Las líneas siguen al texto al desplazar la página o un panel dentro de ella. C
 (En algunos sitios, es posible que las líneas y las notas no sigan al texto.)
 
 ■ Solo el acceso necesario
-Solo actúa en la pestaña en la que haces clic (activeTab). No pide acceso a todos los sitios y no está en ninguna página hasta que lo llamas.
+Solo actúa en la pestaña en la que haces clic (activeTab). No pide acceso a todos los sitios y no está presente en ninguna página hasta que lo activas.
 
 ■ Privacidad
 Solo se recuerdan tu última herramienta, colores y tamaños, en este navegador. Tus líneas y el contenido de las páginas nunca se guardan ni se envían.
@@ -207,10 +207,10 @@ Puedes cambiar el atajo en chrome://extensions/shortcuts.
 · Маркер ніколи не закриває текст: слова видно і на світлих, і на темних сторінках.
 
 ■ Рамки, кола, стрілки й нотатки
-· Потягніть мишею, щоб намалювати прямокутник, еліпс або стрілку. Утримуйте Shift або праву кнопку миші, щоб отримати квадрат, коло або крок 45°.
+· Щоб намалювати прямокутник, еліпс або стрілку, проведіть мишею з натиснутою кнопкою. Утримуйте Shift або праву кнопку миші, щоб отримати квадрат, коло або крок 45°.
 · Виберіть інструмент «Текст», натисніть будь-де й напишіть нотатку. Enter завершує введення, Shift+Enter — новий рядок.
 
-■ Лінії залишаються на сторінці
+■ Лінії прив’язані до сторінки
 Лінії рухаються разом із текстом під час прокручування — і всієї сторінки, і панелі всередині неї. Ctrl+Z скасовує дію, а кнопка з кошиком стирає все.
 (На деяких сайтах лінії й нотатки можуть не рухатися разом із текстом.)
 
@@ -269,7 +269,7 @@ Keluarkan pena atau stabilo di halaman web mana pun hanya dengan satu pintasan.
 · Stabilo tidak pernah menutupi teks: kata-kata tetap terlihat di halaman terang maupun gelap.
 
 ■ Kotak, lingkaran, panah, dan catatan
-· Seret untuk menggambar persegi panjang, elips, atau panah. Tahan Shift atau tombol kanan untuk persegi, lingkaran, atau sudut kelipatan 45°.
+· Seret untuk menggambar persegi panjang, elips, atau panah. Tahan Shift atau tombol kanan mouse untuk persegi, lingkaran, atau sudut kelipatan 45°.
 · Dengan alat teks, klik di mana saja lalu ketik catatan. Enter untuk selesai, Shift+Enter untuk baris baru.
 
 ■ Garis yang tetap menempel di halaman
@@ -300,7 +300,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · 蛍光ペンは文字を隠しません。明るいページでも暗いページでも文字が透けて見えます。
 
 ■ 四角・丸・矢印・メモ
-· ドラッグで四角形・楕円・矢印を描けます。Shift か右ボタンを押したまま引くと、正方形・正円・45° 単位の矢印になります。
+· ドラッグで四角形・楕円・矢印を描けます。Shift か右ボタンを押したままドラッグすると、正方形・正円・45° 単位の矢印になります。
 · テキストツールでクリックした所にメモを書けます。Enter で確定、Shift+Enter で改行します。
 
 ■ ページと一緒に動く線
@@ -308,7 +308,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 （一部のサイトでは、線やメモがついていかないことがあります。）
 
 ■ 必要な権限だけ
-押したタブでのみ動作します（activeTab）。すべてのサイトへのアクセス権限は求めず、普段はどのページにも入っていません。
+クリックしたタブでのみ動作します（activeTab）。すべてのサイトへのアクセス権限は求めず、呼び出すまではどのページでも動作しません。
 
 ■ プライバシー
 最後に選んだツール・色・サイズだけをこのブラウザ内に記憶します。引いた線やページの内容は保存も送信もしません。
@@ -338,8 +338,8 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 無論捲動整個頁面還是頁面內的區域，畫好的線都會跟著文字移動。按 Ctrl+Z 復原，點垃圾桶按鈕全部清除。
 （在部分網站上，線和註記可能不會跟著移動。）
 
-■ 只要必要的權限
-只在你點選的分頁中執行（activeTab）。不需要存取所有網站的權限，平時不會進入任何頁面。
+■ 只需要必要的權限
+只在你點選的分頁中執行（activeTab）。不需要存取所有網站的權限，在你叫出之前，不會在任何頁面上執行。
 
 ■ 隱私
 只在這個瀏覽器中記住你最後選擇的工具、顏色和大小。畫的線和頁面內容不會被儲存或傳送。
@@ -369,8 +369,8 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 无论滚动整个页面还是页面内的区域，画好的线都会跟着文字移动。按 Ctrl+Z 撤销，点垃圾桶按钮全部清除。
 （在部分网站上，线和批注可能不会跟着移动。）
 
-■ 只要必要的权限
-只在你点击的标签页中运行（activeTab）。不需要访问所有网站的权限，平时不会进入任何页面。
+■ 只需必要的权限
+只在你点击的标签页中运行（activeTab）。不需要访问所有网站的权限，在你调用之前，不会在任何页面上运行。
 
 ■ 隐私
 只在本浏览器中记住你最后选择的工具、颜色和大小。画的线和页面内容不会被保存或发送。
@@ -417,14 +417,14 @@ Pegue uma caneta ou um marca-texto em qualquer página da web com um só atalho.
 ■ Pronto quando você quiser
 · Pressione Ctrl+Shift+X ou clique no ícone da barra de ferramentas para mostrar a barra na página. Pressione de novo para fechar.
 · 1 caneta, 2 marca-texto, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto. De Q a T trocam a cor, e [ e ] o tamanho.
-· Escolha entre cinco cores ou uma sua, e entre seis tamanhos para caneta, marca-texto, texto e borracha.
+· Escolha entre cinco cores ou uma personalizada, e entre seis tamanhos para caneta, marca-texto, texto e borracha.
 
 ■ Sublinhados retos
 · Segure Shift ou desenhe com o botão direito do mouse, e até um traço tremido vira uma linha reta.
 · O marca-texto nunca esconde o texto: as palavras aparecem em páginas claras e escuras.
 
 ■ Caixas, círculos, setas e notas
-· Arraste para desenhar um retângulo, uma elipse ou uma seta. Segure Shift ou o botão direito para um quadrado, um círculo ou passos de 45°.
+· Arraste para desenhar um retângulo, uma elipse ou uma seta. Segure Shift ou o botão direito para um quadrado, um círculo ou ângulos de 45°.
 · Com a ferramenta de texto, clique em qualquer lugar e digite uma nota. Enter conclui e Shift+Enter cria uma nova linha.
 
 ■ Linhas que acompanham a página
@@ -432,7 +432,7 @@ As linhas acompanham o texto quando você rola a página ou um painel dentro del
 (Em alguns sites, as linhas e as notas podem não acompanhar.)
 
 ■ Só o acesso necessário
-Funciona só na aba em que você clica (activeTab). Não pede acesso a todos os sites e não fica em nenhuma página até você chamar.
+Funciona só na guia em que você clica (activeTab). Não pede acesso a todos os sites e não está presente em nenhuma página até você ativá-lo.
 
 ■ Privacidade
 Só a última ferramenta, as cores e os tamanhos são lembrados, neste navegador. Suas linhas e o conteúdo das páginas nunca são salvos nem enviados.
@@ -463,7 +463,7 @@ As linhas acompanham o texto quando desloca a página ou um painel dentro dela. 
 (Em alguns sites, as linhas e as notas podem não acompanhar.)
 
 ■ Só o acesso necessário
-Funciona apenas no separador em que clica (activeTab). Não pede acesso a todos os sites e não está presente em nenhuma página até o chamar.
+Funciona apenas no separador em que clica (activeTab). Não pede acesso a todos os sites e não está presente em nenhuma página até o ativar.
 
 ■ Privacidade
 Só a última ferramenta, as cores e os tamanhos são memorizados, neste navegador. As suas linhas e o conteúdo das páginas nunca são guardados nem enviados.
@@ -487,11 +487,11 @@ Pióro lub zakreślacz na każdej stronie internetowej – wystarczy jeden skró
 
 ■ Ramki, koła, strzałki i notatki
 · Przeciągnij, aby narysować prostokąt, elipsę lub strzałkę. Przytrzymaj Shift lub prawy przycisk myszy, aby uzyskać kwadrat, koło lub kąty co 45°.
-· Narzędziem tekstu kliknij w dowolnym miejscu i wpisz notatkę. Enter kończy, Shift+Enter dodaje nowy wiersz.
+· Wybierz narzędzie „Tekst”, kliknij w dowolnym miejscu i wpisz notatkę. Enter kończy, Shift+Enter dodaje nowy wiersz.
 
-■ Linie, które zostają na stronie
+■ Linie, które przesuwają się ze stroną
 Linie podążają za tekstem podczas przewijania – zarówno całej strony, jak i panelu wewnątrz niej. Ctrl+Z cofa, a przycisk kosza czyści wszystko.
-(Na niektórych witrynach linie i notatki mogą nie podążać za tekstem.)
+(W niektórych witrynach linie i notatki mogą nie podążać za tekstem.)
 
 ■ Tylko niezbędny dostęp
 Rozszerzenie działa tylko na karcie, na której klikniesz jego ikonę (activeTab). Nie prosi o dostęp do wszystkich witryn i nie pojawia się na żadnej stronie, dopóki go nie wywołasz.
@@ -507,7 +507,7 @@ Skrót klawiszowy możesz zmienić na stronie chrome://extensions/shortcuts.
 ```
 Sortez un stylo ou un surligneur sur n'importe quelle page web d'un seul raccourci.
 
-■ Prêt quand vous l'êtes
+■ Toujours à portée de main
 · Appuyez sur Ctrl+Maj+X ou cliquez sur l'icône de la barre d'outils pour afficher la barre sur la page. Appuyez de nouveau pour la fermer.
 · 1 stylo, 2 surligneur, 3 gomme, 4 rectangle, 5 ellipse, 6 flèche, 7 texte. De Q à T pour changer la couleur, [ et ] pour la taille.
 · Choisissez parmi cinq couleurs ou la vôtre, et parmi six tailles pour le stylo, le surligneur, le texte et la gomme.
@@ -517,7 +517,7 @@ Sortez un stylo ou un surligneur sur n'importe quelle page web d'un seul raccour
 · Le surligneur ne cache jamais le texte : les mots restent lisibles sur les pages claires comme sombres.
 
 ■ Cadres, cercles, flèches et notes
-· Faites glisser pour tracer un rectangle, une ellipse ou une flèche. Maintenez Maj ou le bouton droit pour un carré, un cercle ou des pas de 45°.
+· Faites glisser pour tracer un rectangle, une ellipse ou une flèche. Maintenez Maj ou le bouton droit pour un carré, un cercle ou des angles multiples de 45°.
 · Avec l'outil texte, cliquez n'importe où et tapez une note. Entrée termine, Maj+Entrée va à la ligne.
 
 ■ Des lignes qui suivent la page
@@ -525,7 +525,7 @@ Les lignes suivent le texte quand vous faites défiler la page ou un panneau à 
 (Sur certains sites, les lignes et les notes peuvent ne pas suivre.)
 
 ■ Seulement l'accès nécessaire
-Il n'agit que sur l'onglet où vous cliquez (activeTab). Il ne demande pas l'accès à tous les sites et n'est présent sur aucune page tant que vous ne l'appelez pas.
+Il n'agit que sur l'onglet où vous utilisez l'icône ou le raccourci (activeTab). Il ne demande pas l'accès à tous les sites et n'est présent sur aucune page tant que vous ne l'appelez pas.
 
 ■ Confidentialité
 Seuls votre dernier outil, vos couleurs et vos tailles sont mémorisés, dans ce navigateur. Vos lignes et le contenu des pages ne sont jamais enregistrés ni envoyés.

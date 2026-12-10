@@ -6,10 +6,10 @@
     "message": "一个快捷键，即可在任何网页上用画笔或荧光笔划线。只在你点击的标签页中运行，无需访问所有网站的权限。"
   },
   "actionTitle": {
-    "message": "Inkline 画笔·荧光笔 开启/关闭"
+    "message": "开启/关闭 Inkline 画笔·荧光笔"
   },
   "cmdToggle": {
-    "message": "画笔·荧光笔 开启/关闭"
+    "message": "开启/关闭画笔·荧光笔"
   },
   "grip": {
     "message": "拖动以移动"
@@ -30,7 +30,7 @@
     "message": "椭圆 · 切换工具 (5) · 按住 Shift 或右键拖动可画正圆"
   },
   "toolArrow": {
-    "message": "箭头 · 切换工具 (6) · 按住 Shift 或右键拖动以 45° 为单位"
+    "message": "箭头 · 切换工具 (6) · 按住 Shift 或右键拖动可按 45° 对齐"
   },
   "toolText": {
     "message": "文字 · 切换工具 (7) · 在点击处输入文字 · Enter 完成，Shift+Enter 换行"
@@ -96,7 +96,7 @@
     "message": "大小 · [ 缩小 · ] 放大"
   },
   "noShortcut": {
-    "message": "未设置快捷键: 可在 chrome://extensions/shortcuts 中设置"
+    "message": "未设置快捷键：可在 chrome://extensions/shortcuts 中设置"
   },
   "drawKeys": {
     "message": "切换工具 1~7 · 更换颜色 Q~T · 大小 [ ]"

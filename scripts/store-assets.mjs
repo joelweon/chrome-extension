@@ -1,6 +1,7 @@
 // 웹 스토어 등록 이미지를 만든다: 빌드한 dist/ 를 Chromium 에 올려 데모 페이지를 찍는다.
-// 사용: npm run build && npm run store-assets            (모든 언어)
-//       npm run store-assets -- en ja                       (고른 언어만)
+// 사용: npm run build -w dusk && npm run store-assets -- dusk     (그 확장만, 모든 언어)
+//       npm run store-assets -- inkline en ja                     (그 확장만, 고른 언어만)
+// 확장 폴더는 꼭 준다: 작업한 확장의 스크린샷만 다시 만들고 다른 확장 것은 건드리지 않는다
 // 결과: release/store/<폴더>/<언어 이름 – 코드>/screenshot-*.png (1280x800), release/store/<폴더>/promo-small.png (440x280)
 // 실행 환경은 E2E 와 같다 (~/.cache/dusk-e2e-libs, Extensions.loadUnpacked, Extensions.triggerAction).
 // 확장 화면 언어는 LANGUAGE 환경변수로 바꾸고(Linux Chromium 은 --lang 을 무시한다), 데모 페이지 글은
@@ -45,7 +46,13 @@ const LOCALES = {
 };
 /** 언어 폴더 이름: 개발자 대시보드 언어 목록과 같게 쓴다 (예: 네덜란드어 – nl). 기본 언어(en)는 뒤에 (기본 언어) */
 const dirOf = (lang) => `${LOCALES[lang].name} – ${lang}${lang === 'en' ? ' (기본 언어)' : ''}`;
-const picked = process.argv.slice(2).filter((a) => !a.startsWith('-'));
+const EXTENSIONS = ['dusk', 'inkline'];
+const [ext, ...picked] = process.argv.slice(2).filter((a) => !a.startsWith('-'));
+if (!EXTENSIONS.includes(ext)) {
+  console.error(`사용: npm run store-assets -- <${EXTENSIONS.join('|')}> [언어...]`);
+  console.error(ext ? `모르는 확장: ${ext}` : '확장 폴더를 주세요. 작업한 확장의 스크린샷만 다시 만듭니다');
+  process.exit(1);
+}
 const langs = picked.length ? picked : Object.keys(LOCALES);
 for (const l of langs) {
   if (!LOCALES[l]) {
@@ -56,11 +63,9 @@ for (const l of langs) {
 const cjkFont = (lang) => [LOCALES[lang].latin, `'Noto Sans CJK ${LOCALES[lang].cjk}'`].filter(Boolean).join(', ');
 const fontOf = (lang) => `${cjkFont(lang)}, 'Noto Sans KR', 'Malgun Gothic', sans-serif`;
 
-for (const name of ['dusk', 'inkline']) {
-  if (!existsSync(join(root, name, 'dist', 'manifest.json'))) {
-    console.error(`${name}/dist/ 가 없습니다. 먼저 npm run build`);
-    process.exit(1);
-  }
+if (!existsSync(join(root, ext, 'dist', 'manifest.json'))) {
+  console.error(`${ext}/dist/ 가 없습니다. 먼저 npm run build -w ${ext}`);
+  process.exit(1);
 }
 
 // ── 번역한 데모 페이지 서버: /<언어>/sample.html, /<언어>/article.html ─────────
@@ -298,9 +303,7 @@ async function inkline(lang) {
   }
 }
 
-for (const lang of langs) {
-  await dusk(lang);
-  await inkline(lang);
-}
+const shoot = { dusk, inkline }[ext];
+for (const lang of langs) await shoot(lang);
 server.close();
 for (const f of saved) console.log(f.slice(root.length + 1));

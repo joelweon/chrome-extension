@@ -66,7 +66,7 @@
     "message": "Follow system"
   },
   "detectDark": {
-    "message": "Leave sites that are already dark"
+    "message": "Leave already-dark sites as they are"
   },
   "shortcuts": {
     "message": "Shortcuts"
@@ -81,7 +81,7 @@
     "message": "Off on this site"
   },
   "statusNotListed": {
-    "message": "Off · Turning it on saves this site"
+    "message": "Off · Turn on to remember this site"
   },
   "statusSystemLight": {
     "message": "Paused: the system is in light mode"

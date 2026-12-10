@@ -39,7 +39,7 @@
     "message": "滤镜"
   },
   "hintDynamic": {
-    "message": "逐一分析页面颜色并转换。推荐大多数网站使用。"
+    "message": "逐一分析页面颜色并转换。推荐用于大多数网站。"
   },
   "hintFilter": {
     "message": "反转整个屏幕。速度快且适用于任何网站，但背景图片也可能被反转。"
@@ -51,7 +51,7 @@
     "message": "对比度"
   },
   "sepia": {
-    "message": "复古"
+    "message": "怀旧"
   },
   "grayscale": {
     "message": "灰度"
@@ -123,7 +123,7 @@
     "message": "设置"
   },
   "shortcutsUnset": {
-    "message": "快捷键: chrome://extensions/shortcuts"
+    "message": "快捷键：chrome://extensions/shortcuts"
   },
   "panelTitle": {
     "message": "Dusk 设置"
@@ -135,6 +135,6 @@
     "message": "打开/关闭设置"
   },
   "noShortcut": {
-    "message": "未设置快捷键: 可在 chrome://extensions/shortcuts 中设置"
+    "message": "未设置快捷键：可在 chrome://extensions/shortcuts 中设置"
   }
 }

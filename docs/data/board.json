@@ -741,7 +741,7 @@
       "key": "EXT-18",
       "type": "조사",
       "sprint": "S1",
-      "status": "할 일",
+      "status": "완료",
       "priority": "높음",
       "points": 1,
       "epic": "E5",
@@ -771,13 +771,24 @@
       },
       "reporter": "claude",
       "created": "2026-12-09T05:25:31.668Z",
-      "updated": "2026-12-09T05:25:40.758Z"
+      "updated": "2026-12-10T07:23:10.705Z",
+      "comments": [
+        {
+          "id": "mxh8cl8z0c3b",
+          "author": "claude",
+          "body": "원인: `use_dynamic_url` 로 Dusk 최소 Chrome 이 120 → 130 으로 올라, 첫 출시 전에 유지할지 정해야 했다\n\n결과\n- 결정: 130 유지 (사용자 결정, 2026-12-10)\n- 다른 사이트가 Dusk 설치 여부를 알아내거나 설정 화면을 iframe 으로 띄우는 것을 막는 쪽을 택함\n- 코드 변경 없음: `dusk/src/manifest.json` 이 이미 130\n\n효과\n- 출시 뒤 최소 버전을 올려 일부 사용자가 업데이트를 못 받는 일을 피한다\n- Chrome 130 미만은 설치 불가 (자동 업데이트라 드묾)\n\n테스트\n- `dusk/src/manifest.json` → `minimum_chrome_version` \"130\"\n- `dusk/dist/manifest.json` → \"130\"\n- `release/dusk-0.1.0.zip` 의 manifest → \"130\", 버전 0.1.0\n\n남은 일\n- Chrome 130~158 실기 확인은 못 함 (Chromium 159 에서만 확인)",
+          "created": "2026-12-10T07:22:56.531Z"
+        }
+      ],
+      "worklog": [
+        "W-34"
+      ]
     },
     {
       "key": "EXT-19",
       "type": "작업",
       "sprint": "S1",
-      "status": "할 일",
+      "status": "완료",
       "priority": "낮음",
       "points": 1,
       "epic": "E5",
@@ -809,13 +820,26 @@
       },
       "reporter": "claude",
       "created": "2026-12-09T05:25:31.708Z",
-      "updated": "2026-12-10T06:44:42.266Z"
+      "updated": "2026-12-10T07:29:49.519Z",
+      "comments": [
+        {
+          "id": "mxh8l3kz8945",
+          "author": "claude",
+          "body": "원인: 영어·일본어·중국어(간체·번체) 화면 문구와 스토어 설명은 Claude 가 번역했고, 키가 맞는지만 검사했다. 문장이 자연스러운지는 아무도 보지 않았다\n\n결과\n- 두 확장 화면 문구 80개 × 4개 언어, 스토어 설명 4개 언어를 Claude 가 읽고 화면 문구 29곳, 스토어 설명 11곳을 고침\n- en: Dusk \"Leave already-dark sites as they are\", \"Off · Turn on to remember this site\"\n- en: Inkline 도구 설명 \"right button\" → \"right mouse button\" (5개)\n- ja: \"押したタブ\" → \"クリックしたタブ\", 도형은 \"引くと\" → \"ドラッグすると\", 黄 → 黄色\n- ja 스토어: \"普段はどのページにも入っていません\" → \"呼び出すまではどのページでも動作しません\"\n- zh_CN: 세피아 复古 → 怀旧, \"推荐用于大多数网站\", 45° 를 \"按 45° 对齐\"로, \"只要必要\" → \"只需必要\" (뜻이 \"~하기만 하면\"으로 읽힘)\n- zh_TW: 對比 → 對比度, 一律 → 總是, \"建議用於大多數網站\", \"只需要必要的權限\"\n- 중국어 두 언어: 단축키 안내 콜론을 전각 \"：\"으로, \"开启/关闭 Inkline 画笔·荧光笔\" 어순\n- 고친 파일: 두 확장의 `_locales/{en,ja,zh_CN,zh_TW}/messages.json` 중 7개, `docs/store/dusk.md`, `docs/store/inkline.md`\n- `release/dusk-0.1.0.zip` 다시 만듦 (버전 그대로), Dusk·Inkline 스크린샷 en·zh_CN·zh_TW 다시 찍음\n\n효과\n- 그 언어 사용자가 처음 보는 설명과 툴팁이 직역투 없이 읽힌다\n- 제출 전인 Dusk zip·스크린샷에 고친 문구가 바로 들어갔다\n\n테스트\n- `npm test` → Dusk 196, Inkline 173 passed\n- `npm run typecheck`, `npm run build` → 통과\n- `npm run e2e -w inkline` → 148/148\n- `npm run release -- dusk current` → 검사·E2E 통과, zip 안 en·zh_TW 문구 바뀐 것 확인\n- zh_TW 설정 화면 스크린샷을 열어 對比度·總是·建議用於 확인\n\n남은 일\n- 원어민 검토는 아님. 사용자 의견이 오면 그때 고친다\n- es·de·fr·pt_BR 등 나머지 13개 언어는 이번 범위 밖\n- Inkline 은 이미 공개됨: 화면 문구는 다음 버전 zip 에, ja·zh 스토어 설명은 대시보드에서 바꿔야 반영\n- 검토 중 찾은 설명 문제: Dusk \"모든 사이트에 적용\" 이 화면에 없는 이름 → EXT-34",
+          "created": "2026-12-10T07:29:33.539Z",
+          "updated": "2026-12-10T07:29:49.425Z",
+          "updatedBy": "claude"
+        }
+      ],
+      "worklog": [
+        "W-35"
+      ]
     },
     {
       "key": "EXT-20",
       "type": "버그",
-      "sprint": null,
-      "status": "백로그",
+      "sprint": "S1",
+      "status": "검토",
       "priority": "낮음",
       "points": 2,
       "epic": "E6",
@@ -831,7 +855,10 @@
       ],
       "reporter": "claude",
       "created": "2026-12-09T05:25:31.750Z",
-      "updated": "2026-12-09T05:25:31.750Z"
+      "updated": "2026-12-10T07:55:31.523Z",
+      "worklog": [
+        "W-39"
+      ]
     },
     {
       "key": "EXT-21",
@@ -1211,26 +1238,6 @@
       ]
     },
     {
-      "key": "EXT-31",
-      "type": "작업",
-      "sprint": "S1",
-      "status": "할 일",
-      "priority": "보통",
-      "points": 1,
-      "assignee": "me",
-      "title": "[Inkline] 클릭했을때 박스와 옮겼을때 반영 안됨",
-      "desc": "## 증상\n키보드를 누르거나 마우스 클릭시 포커싱이 같이 안따라가는 이슈\n\n## 재현 방법\n1. 마우스클릭 or 키보드 입력\n\n## 기대 동작\n포커싱이 같이 따라간다.\n\n## 환경\n크롬",
-      "descBy": "me",
-      "reporter": "me",
-      "created": "2026-12-10T04:57:11.088Z",
-      "updated": "2026-12-10T04:58:14.742Z",
-      "epic": "E4",
-      "labels": [
-        "inkline",
-        "bug"
-      ]
-    },
-    {
       "key": "EXT-32",
       "type": "작업",
       "sprint": "S1",
@@ -1297,6 +1304,117 @@
           "created": "2026-12-10T06:17:57.036Z"
         }
       ]
+    },
+    {
+      "key": "EXT-34",
+      "type": "버그",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "Dusk 스토어 설명의 \"모든 사이트에 적용\"이 화면에 없는 이름",
+      "desc": "Dusk 스토어 설명 18개 언어가 \"모든 사이트에 적용\"을 켜라고 안내하지만, 그런 옵션은 설정 화면에 없다.\n\n**증상**\n- 설정값 `applyByDefault` 는 있지만 화면에서 바꿀 곳이 없고, 기본은 켠 사이트에만 적용\n- 패널 맨 위 스위치는 모든 사이트에서 Dusk 를 한 번에 끄고 켜는 `enabled`\n\n**고칠 방향**\n- 18개 언어 설명의 그 줄을 맨 위 스위치의 실제 동작으로 바꾼다",
+      "labels": [
+        "dusk",
+        "스토어"
+      ],
+      "criteria": [
+        "`docs/store/dusk.md` 18개 언어가 화면에서 찾을 수 있는 말로 전역 스위치를 안내한다",
+        "Dusk 제출(EXT-5) 전에 반영"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-10T07:29:33.468Z",
+      "updated": "2026-12-10T07:36:18.828Z",
+      "comments": [
+        {
+          "id": "mxh8ts77d4f8",
+          "author": "claude",
+          "body": "원인: Dusk 스토어 설명 18개 언어가 \"모든 사이트에 적용\"을 켜라고 안내했지만, 그런 옵션은 설정 화면에 없다\n\n결과\n- 코드 확인: `applyByDefault` 설정값은 있지만 화면에서 바꿀 곳이 없고 기본값은 \"켠 사이트에만 적용\"\n- 패널 맨 위 스위치는 `enabled` (모든 사이트에서 Dusk 를 한 번에 끄고 켜기)\n- 18개 언어 설명의 그 줄을 실제 동작대로 바꿈: \"맨 위 스위치로 모든 사이트에서 한 번에 끄고 켠다, 켠 사이트는 기억한다\"\n- 고친 파일: `docs/store/dusk.md`\n\n효과\n- 스토어 설명이 없는 기능을 약속하지 않는다 (심사·사용자 불만 위험 줄어듦)\n\n테스트\n- 18개 언어 줄을 정확히 한 번씩 찾아 바꾸는 스크립트 → 18곳 바뀜\n- `grep \"모든 사이트에 적용\\|apply to all sites\" docs/` → 남은 곳 없음\n\n남은 일\n- \"모든 사이트에 기본 적용\"을 화면에 넣을지는 별도 결정 (지금은 제안만, 범위 밖)",
+          "created": "2026-12-10T07:36:18.691Z"
+        }
+      ],
+      "worklog": [
+        "W-36"
+      ]
+    },
+    {
+      "key": "EXT-35",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 3,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "나머지 13개 언어 번역 검수 (de·fr·nl·es·pt_BR·pt_PT·it·ru·uk·pl·tr·vi·id)",
+      "desc": "EXT-19 에서 en·ja·zh 만 검수했다. 나머지 13개 언어의 화면 문구와 스토어 설명도 Claude 가 읽고 어색한 곳을 고친다.",
+      "labels": [
+        "i18n",
+        "스토어"
+      ],
+      "criteria": [
+        "13개 언어 화면 문구·스토어 설명 검수 결과를 댓글로 남긴다",
+        "`npm test`·`npm run e2e` 통과",
+        "제출 전인 `release/dusk-0.1.0.zip` 에 반영"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-10T07:36:26.705Z",
+      "updated": "2026-12-10T07:55:31.280Z",
+      "comments": [
+        {
+          "id": "mxh9ihgn4664",
+          "author": "claude",
+          "body": "원인: EXT-19 는 en·ja·zh 만 검수해, 나머지 13개 언어 화면 문구·스토어 설명은 문장이 자연스러운지 확인되지 않았다\n\n결과\n- 13개 언어를 언어권별 Claude 에이전트 4개가 ko·en 과 맞춰 읽고, 고칠 곳 92곳을 Claude 가 확인해 반영\n- de·fr·nl 19곳: \"탭을 클릭\" 으로 읽히는 activeTab 설명, paint 직역(gezeichnet·getekend), \"Analyse\" → 분석 도구\n- es·pt_BR·pt_PT·it 40곳: \"마우스 오른쪽 버튼\", pt_BR 탭은 Chrome 용어 \"guia\", 명령처럼 읽히던 \"시스템 따르기\" 문장\n- ru·uk·pl 19곳: shapes \"Потяните\"(당기다) → 끌어서, \"선이 페이지에 남는다\" 제목(저장 안 함) → 페이지를 따라간다\n- tr·vi·id 14곳: id \"tombol kanan mouse\", vi 끝내기 툴팁이 명령문으로 읽히던 것\n- 확장 설명은 모두 132자 이하 (가장 긴 것 132자)\n- `release/dusk-0.1.0.zip` (버전 그대로), `release/inkline-1.0.1.zip` (공개된 1.0.0 다음 버전), 18개 언어 스크린샷 다시 만듦\n\n효과\n- 18개 언어 모두 한 번씩 검수를 거쳤다. 스토어 첫인상에서 직역투·오역이 줄었다\n- 제출할 zip·스크린샷에 바로 반영돼 있다\n\n테스트\n- `npm test` → Dusk 196, Inkline 173 passed / `npm run typecheck`·`npm run build` 통과\n- `npm run e2e` → Dusk 110/110, Inkline 148/148\n- `npm run release -- inkline patch`, `npm run release -- dusk current` → 검사·E2E 통과\n- 스크린샷 74장 PNG 끝까지 온전, nl 패널 스크린샷에 고친 문구 확인\n\n남은 일\n- 원어민 검토는 아님\n- Inkline 1.0.1 은 대시보드에 올려야 사용자에게 간다. 스토어 설명도 대시보드에서 바꿔야 반영",
+          "created": "2026-12-10T07:55:31.175Z"
+        }
+      ],
+      "worklog": [
+        "W-37"
+      ]
+    },
+    {
+      "key": "EXT-36",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 1,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "스토어 스크린샷을 확장별로 따로 만들기",
+      "desc": "`npm run store-assets` 가 늘 두 확장을 함께 찍어, 한 확장만 고쳐도 다른 확장 스크린샷까지 다시 만든다. `release` 처럼 확장 폴더를 받아 그 확장만 찍게 한다.",
+      "labels": [
+        "스토어",
+        "도구"
+      ],
+      "criteria": [
+        "`npm run store-assets -- <폴더> [언어...]` 가 그 확장만 찍는다",
+        "폴더를 빼면 사용법을 보여 주고 아무것도 찍지 않는다",
+        "CLAUDE.md·README·STORE_LISTING 사용법 갱신"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-10T07:54:09.606Z",
+      "updated": "2026-12-10T07:55:31.424Z",
+      "comments": [
+        {
+          "id": "mxh9ihkn78ea",
+          "author": "claude",
+          "body": "원인: `npm run store-assets` 가 두 확장을 늘 함께 찍어, 한 확장만 고쳐도 다른 확장 스크린샷까지 다시 만들었다 (사용자 요청)\n\n결과\n- `npm run store-assets -- <dusk|inkline> [언어...]`: 준 확장만 찍는다\n- 폴더를 빼거나 모르는 이름이면 사용법을 보여 주고 바로 끝난다 (아무것도 찍지 않음)\n- dist 검사도 그 확장만 본다\n- 사용법 갱신: `CLAUDE.md`, `README.md`, `docs/STORE_LISTING.md`, 스크립트 머리 주석\n\n효과\n- 작업한 확장의 스크린샷만 바뀐다. 시간이 반으로 줄고 다른 확장 파일을 실수로 덮지 않는다\n\n테스트\n- `node scripts/store-assets.mjs` → 사용법, exit 1 / `... foo` → \"모르는 확장: foo\", exit 1\n- `npm run store-assets -- inkline ko` → Inkline ko 2장 + 타일만, Dusk 파일은 바뀐 것 0개",
+          "created": "2026-12-10T07:55:31.319Z"
+        }
+      ],
+      "worklog": [
+        "W-38"
+      ]
+    }
+  ],
+  "deleted": [
+    {
+      "key": "EXT-31",
+      "title": "[Inkline] 클릭했을때 박스와 옮겼을때 반영 안됨",
+      "at": "2026-12-10T07:23:22.094Z"
     }
   ]
 }

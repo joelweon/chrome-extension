@@ -3,7 +3,7 @@
     "message": "Dusk Tryb ciemny"
   },
   "extDescription": {
-    "message": "Zmienia każdą witrynę w ciemny motyw przyjazny oczom. Wł./wył. dla witryny, jasność i kontrast, bez białych błysków."
+    "message": "Nadaje każdej stronie ciemny motyw przyjazny oczom. Wł./wył. dla każdej witryny, jasność i kontrast, bez białych błysków."
   },
   "cmdSettings": {
     "message": "Otwórz/zamknij ustawienia"
@@ -27,7 +27,7 @@
     "message": "Włącz/wyłącz dla tej witryny"
   },
   "forceApply": {
-    "message": "Mimo to zastosuj na tej witrynie"
+    "message": "Mimo to zastosuj do tej witryny"
   },
   "mode": {
     "message": "Tryb"
@@ -78,7 +78,7 @@
     "message": "Wyłączone wszędzie"
   },
   "statusSiteOff": {
-    "message": "Wyłączone na tej witrynie"
+    "message": "Wyłączone w tej witrynie"
   },
   "statusNotListed": {
     "message": "Wyłączone · Włączenie zapisze tę witrynę"

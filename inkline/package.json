@@ -1,6 +1,6 @@
 {
   "name": "inkline",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "단축키로 어느 웹 페이지에서나 펜·형광펜을 골라 밑줄을 긋는 Chrome MV3 확장",
   "type": "module",

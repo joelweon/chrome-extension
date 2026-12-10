@@ -14,7 +14,7 @@ Turns any website into an easy-on-the-eyes dark theme.
 ■ On or off, site by site
 · Click the toolbar icon to open the settings panel at the top right of the page.
 · Press Ctrl+Shift+S to turn dark mode on or off for the site you're on.
-· Turn on "apply to all sites" to darken everything except the sites you've switched off.
+· The switch at the top of the panel turns Dusk off or on for all sites at once. The sites you've turned on are remembered.
 
 ■ Two ways to go dark
 · Dynamic mode analyzes each color on the page and replaces it with a dark color that fits its role: background, text or border. Recommended for most sites.
@@ -41,8 +41,8 @@ Geeft elke website een donker thema dat prettig is voor je ogen.
 
 ■ Aan of uit, site voor site
 · Klik op het pictogram in de werkbalk om het instellingenpaneel rechtsboven op de pagina te openen.
-· Druk op Ctrl+Shift+S om de donkere modus aan of uit te zetten voor de site waarop je bent.
-· Zet 'toepassen op alle sites' aan om alles donker te maken, behalve de sites die je hebt uitgezet.
+· Druk op Ctrl+Shift+S om de donkere modus aan of uit te zetten voor de site waar je nu bent.
+· Met de schakelaar boven in het paneel zet je Dusk in één keer uit of aan voor alle sites. De sites die je hebt aangezet, worden onthouden.
 
 ■ Twee manieren om donker te maken
 · De dynamische modus analyseert elke kleur op de pagina en vervangt die door een donkere kleur die bij de rol past: achtergrond, tekst of rand. Aanbevolen voor de meeste sites.
@@ -51,13 +51,13 @@ Geeft elke website een donker thema dat prettig is voor je ogen.
 ■ Per site afstellen
 · Helderheid, contrast, sepia en grijstinten worden per site opgeslagen.
 · Sites die al donker zijn, worden herkend en met rust gelaten.
-· Je kunt desgewenst de donkere-modusinstelling van je systeem volgen.
+· Dusk kan desgewenst de donkere modus van je systeem volgen.
 
 ■ Geen witte flits
-Er wordt een donkere achtergrond neergezet voordat de pagina wordt getekend, zodat nieuwe pagina's niet wit oplichten.
+Er wordt een donkere achtergrond neergezet voordat de pagina wordt weergegeven, zodat nieuwe pagina's niet wit oplichten.
 
 ■ Privacy
-Instellingen worden alleen in deze browser opgeslagen (chrome.storage.local). Er wordt niets over je surfgedrag of de pagina-inhoud verstuurd, en er zijn geen analyses of advertenties.
+Instellingen worden alleen in deze browser opgeslagen (chrome.storage.local). Er wordt niets over je surfgedrag of de pagina-inhoud verstuurd, en er zijn geen analysetools of advertenties.
 
 Je kunt de sneltoetsen wijzigen via chrome://extensions/shortcuts.
 ```
@@ -70,7 +70,7 @@ Macht jede Website dunkel und augenschonend.
 ■ Website für Website ein oder aus
 · Klicke auf das Symbol in der Symbolleiste, um die Einstellungen oben rechts auf der Seite zu öffnen.
 · Mit Strg+Umschalt+S schaltest du den Dunkelmodus für die aktuelle Website ein oder aus.
-· Mit „Auf alle Websites anwenden“ wird alles dunkel, außer den Websites, die du ausgeschaltet hast.
+· Mit dem Schalter oben im Panel schaltest du Dusk auf allen Websites auf einmal aus oder ein. Die Websites, die du eingeschaltet hast, bleiben gespeichert.
 
 ■ Zwei Wege zum Dunkelmodus
 · Der dynamische Modus analysiert jede Farbe der Seite und ersetzt sie passend zu ihrer Rolle (Hintergrund, Text oder Rahmen) durch eine dunkle Farbe. Für die meisten Websites empfohlen.
@@ -82,10 +82,10 @@ Macht jede Website dunkel und augenschonend.
 · Auf Wunsch folgt Dusk dem Dunkelmodus deines Systems.
 
 ■ Kein weißes Aufblitzen
-Noch bevor die Seite gezeichnet wird, liegt ein dunkler Hintergrund bereit, damit neue Seiten nicht weiß aufblitzen.
+Noch bevor die Seite angezeigt wird, liegt ein dunkler Hintergrund bereit, damit neue Seiten nicht weiß aufblitzen.
 
 ■ Datenschutz
-Einstellungen werden nur in diesem Browser gespeichert (chrome.storage.local). Nichts über deinen Browserverlauf oder Seiteninhalte wird gesendet, und es gibt weder Analyse noch Werbung.
+Einstellungen werden nur in diesem Browser gespeichert (chrome.storage.local). Nichts über deinen Browserverlauf oder Seiteninhalte wird gesendet, und es gibt weder Analysetools noch Werbung.
 
 Die Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 ```
@@ -98,7 +98,7 @@ Die Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 ■ Включайте и выключайте для каждого сайта
 · Нажмите на значок на панели инструментов, чтобы открыть панель настроек в правом верхнем углу страницы.
 · Нажмите Ctrl+Shift+S, чтобы включить или выключить тёмный режим для открытого сайта.
-· Включите «Применять ко всем сайтам», чтобы затемнить всё, кроме сайтов, на которых вы его выключили.
+· Переключатель вверху панели выключает или включает Dusk сразу на всех сайтах. Сайты, на которых вы его включили, запоминаются.
 
 ■ Два способа затемнения
 · Динамический режим анализирует каждый цвет на странице и заменяет его тёмным цветом, подходящим по роли: фон, текст или рамка. Рекомендуется для большинства сайтов.
@@ -126,7 +126,7 @@ Biến mọi trang web thành giao diện tối dễ chịu cho mắt.
 ■ Bật hoặc tắt theo từng trang web
 · Nhấp vào biểu tượng trên thanh công cụ để mở bảng cài đặt ở góc trên bên phải trang.
 · Nhấn Ctrl+Shift+S để bật hoặc tắt chế độ tối cho trang web bạn đang xem.
-· Bật “áp dụng cho mọi trang web” để làm tối tất cả, trừ những trang bạn đã tắt.
+· Công tắc ở đầu bảng cài đặt bật hoặc tắt Dusk trên mọi trang web cùng lúc. Các trang bạn đã bật vẫn được ghi nhớ.
 
 ■ Hai cách làm tối
 · Chế độ động phân tích từng màu trên trang và thay bằng một màu tối hợp với vai trò của nó: nền, chữ hoặc đường viền. Nên dùng cho hầu hết các trang web.
@@ -154,7 +154,7 @@ Convierte cualquier web en un tema oscuro que cuida tus ojos.
 ■ Sitio por sitio
 · Haz clic en el icono de la barra de herramientas para abrir el panel de ajustes arriba a la derecha de la página.
 · Pulsa Ctrl+Shift+S para activar o desactivar el modo oscuro en el sitio actual.
-· Activa "aplicar a todos los sitios" para oscurecer todo excepto los sitios que hayas desactivado.
+· El interruptor de la parte superior del panel apaga o enciende Dusk en todos los sitios a la vez. Los sitios que hayas activado se recuerdan.
 
 ■ Dos formas de oscurecer
 · El modo dinámico analiza cada color de la página y lo sustituye por un color oscuro acorde a su función: fondo, texto o borde. Recomendado para la mayoría de los sitios.
@@ -163,13 +163,13 @@ Convierte cualquier web en un tema oscuro que cuida tus ojos.
 ■ Ajusta cada sitio
 · El brillo, el contraste, el sepia y la escala de grises se guardan por sitio.
 · Los sitios que ya son oscuros se detectan y se dejan como están.
-· Opcionalmente, sigue el modo oscuro de tu sistema.
+· Opcionalmente, puede seguir el modo oscuro de tu sistema.
 
 ■ Sin destellos blancos
 Se pone un fondo oscuro antes de que la página se dibuje, así que las páginas nuevas no parpadean en blanco.
 
 ■ Privacidad
-Los ajustes se guardan solo en este navegador (chrome.storage.local). No se envía nada sobre tu navegación ni el contenido de las páginas, y no hay analíticas ni anuncios.
+Los ajustes se guardan solo en este navegador (chrome.storage.local). No se envía nada sobre tu navegación ni el contenido de las páginas, y no hay herramientas de análisis ni anuncios.
 
 Puedes cambiar los atajos en chrome://extensions/shortcuts.
 ```
@@ -182,7 +182,7 @@ Puedes cambiar los atajos en chrome://extensions/shortcuts.
 ■ Вмикайте й вимикайте для кожного сайту
 · Натисніть значок на панелі інструментів, щоб відкрити панель налаштувань у правому верхньому куті сторінки.
 · Натисніть Ctrl+Shift+S, щоб увімкнути або вимкнути темний режим для відкритого сайту.
-· Увімкніть «Застосовувати до всіх сайтів», щоб затемнити все, крім сайтів, на яких ви його вимкнули.
+· Перемикач угорі панелі вимикає або вмикає Dusk одразу на всіх сайтах. Сайти, на яких ви його ввімкнули, запам’ятовуються.
 
 ■ Два способи затемнення
 · Динамічний режим аналізує кожен колір на сторінці й замінює його темним кольором відповідно до ролі: фон, текст чи рамка. Рекомендовано для більшості сайтів.
@@ -197,7 +197,7 @@ Puedes cambiar los atajos en chrome://extensions/shortcuts.
 Темний фон з’являється ще до того, як сторінка відобразиться, тож нові сторінки не спалахують білим.
 
 ■ Конфіденційність
-Налаштування зберігаються лише в цьому браузері (chrome.storage.local). Жодні дані про ваш перегляд чи вміст сторінок нікуди не надсилаються, аналітики й реклами немає.
+Налаштування зберігаються лише в цьому браузері (chrome.storage.local). Жодні дані про відвідані сторінки чи їхній вміст нікуди не надсилаються, аналітики й реклами немає.
 
 Комбінації клавіш можна змінити на сторінці chrome://extensions/shortcuts.
 ```
@@ -210,7 +210,7 @@ Un tema scuro che riposa la vista, su qualsiasi sito.
 ■ Attiva o disattiva, sito per sito
 · Fai clic sull'icona nella barra degli strumenti per aprire il pannello delle impostazioni in alto a destra nella pagina.
 · Premi Ctrl+Maiusc+S per attivare o disattivare la modalità scura sul sito in cui ti trovi.
-· Attiva «applica a tutti i siti» per scurire tutto tranne i siti che hai disattivato.
+· L'interruttore in cima al pannello spegne o accende Dusk su tutti i siti in una volta. I siti che hai attivato vengono ricordati.
 
 ■ Due modi per scurire le pagine
 · La modalità dinamica analizza ogni colore della pagina e lo sostituisce con un colore scuro adatto al suo ruolo: sfondo, testo o bordo. Consigliata per la maggior parte dei siti.
@@ -219,13 +219,13 @@ Un tema scuro che riposa la vista, su qualsiasi sito.
 ■ Regola ogni sito
 · Luminosità, contrasto, seppia e scala di grigi vengono salvati per ogni sito.
 · I siti già scuri vengono rilevati e lasciati com'erano.
-· Se vuoi, puoi seguire l'impostazione della modalità scura del sistema.
+· Se vuoi, Dusk può seguire l'impostazione della modalità scura del sistema.
 
 ■ Niente lampi bianchi
-Uno sfondo scuro viene steso prima che la pagina venga disegnata, così le nuove pagine non lampeggiano di bianco.
+Uno sfondo scuro viene applicato prima che la pagina venga disegnata, così le nuove pagine non lampeggiano di bianco.
 
 ■ Privacy
-Le impostazioni vengono salvate solo in questo browser (chrome.storage.local). Nessuna informazione sulla tua navigazione o sui contenuti delle pagine viene inviata altrove, e non ci sono statistiche né pubblicità.
+Le impostazioni vengono salvate solo in questo browser (chrome.storage.local). Nessuna informazione sulla tua navigazione o sui contenuti delle pagine viene inviata altrove, e non ci sono strumenti di analisi né pubblicità.
 
 Puoi modificare le scorciatoie in chrome://extensions/shortcuts.
 ```
@@ -238,7 +238,7 @@ Ubah situs web apa pun menjadi tema gelap yang nyaman di mata.
 ■ Aktif atau nonaktif, situs demi situs
 · Klik ikon di toolbar untuk membuka panel setelan di kanan atas halaman.
 · Tekan Ctrl+Shift+S untuk mengaktifkan atau menonaktifkan mode gelap di situs yang sedang Anda buka.
-· Aktifkan “terapkan ke semua situs” untuk menggelapkan semua situs, kecuali situs yang telah Anda nonaktifkan.
+· Sakelar di bagian atas panel mematikan atau menyalakan Dusk di semua situs sekaligus. Situs yang telah Anda aktifkan tetap diingat.
 
 ■ Dua cara menggelapkan halaman
 · Mode dinamis menganalisis setiap warna di halaman dan menggantinya dengan warna gelap yang sesuai perannya: latar belakang, teks, atau garis tepi. Disarankan untuk sebagian besar situs.
@@ -266,7 +266,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 ■ サイトごとにオン/オフ
 · ツールバーのアイコンを押すと、ページの右上に設定画面が開きます。
 · Ctrl+Shift+S で、いま見ているサイトだけをすぐにオン/オフできます。
-· 「すべてのサイトに適用」をオンにすると、個別にオフにしたサイト以外をすべて暗くします。
+· 設定画面の一番上のスイッチで、すべてのサイトの Dusk をまとめてオフ/オンにできます。オンにしたサイトは記憶されます。
 
 ■ 2つの方式
 · ダイナミックモード: ページの色を一つずつ分析し、背景・文字・枠線などの役割に合った暗い色に変えます。ほとんどのサイトにおすすめです。
@@ -294,14 +294,14 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 ■ 依網站開關
 · 點選工具列圖示，設定面板會出現在頁面右上角。
 · 按 Ctrl+Shift+S 可立即為目前網站開啟或關閉。
-· 開啟「套用到所有網站」後，除了個別關閉的網站，其餘網站都會變暗。
+· 用設定面板最上方的開關，可一次在所有網站關閉或開啟 Dusk。你開啟過的網站會被記住。
 
 ■ 兩種方式
-· 動態模式：逐一分析頁面顏色，依背景、文字、框線等用途換成合適的深色。建議大多數網站使用。
+· 動態模式：逐一分析頁面顏色，依背景、文字、框線等用途換成合適的深色。建議用於大多數網站。
 · 濾鏡模式：反轉整個頁面。適用於動態模式效果不理想的網站。
 
 ■ 依網站個別調整
-· 亮度、對比、懷舊、灰階依網站分別儲存。
+· 亮度、對比度、懷舊、灰階依網站分別儲存。
 · 自動辨識原本就是深色的網站，維持不變。
 · 可跟隨系統深色模式自動開關。
 
@@ -322,14 +322,14 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 ■ 按网站开关
 · 点击工具栏图标，设置面板会出现在页面右上角。
 · 按 Ctrl+Shift+S 可立即为当前网站开启或关闭。
-· 开启"应用到所有网站"后，除了单独关闭的网站，其余网站都会变暗。
+· 用设置面板顶部的开关，可一次性在所有网站关闭或开启 Dusk。你开启过的网站会被记住。
 
 ■ 两种方式
-· 动态模式：逐一分析页面颜色，按背景、文字、边框等用途换成合适的深色。推荐大多数网站使用。
+· 动态模式：逐一分析页面颜色，按背景、文字、边框等用途换成合适的深色。推荐用于大多数网站。
 · 滤镜模式：反转整个页面。适用于动态模式效果不理想的网站。
 
 ■ 按网站单独调节
-· 亮度、对比度、复古、灰度按网站分别保存。
+· 亮度、对比度、怀旧、灰度按网站分别保存。
 · 自动识别原本就是深色的网站，保持不变。
 · 可跟随系统深色模式自动开关。
 
@@ -350,7 +350,7 @@ Her web sitesini göz yormayan koyu bir temaya çevirir.
 ■ Site site açın veya kapatın
 · Sayfanın sağ üstünde ayarlar panelini açmak için araç çubuğundaki simgeyi tıklayın.
 · Bulunduğunuz sitede koyu modu açmak veya kapatmak için Ctrl+Shift+S tuşlarına basın.
-· Kapattığınız siteler dışında her şeyi koyulaştırmak için “tüm sitelere uygula” seçeneğini açın.
+· Panelin en üstündeki anahtar, Dusk’ı tüm sitelerde tek seferde kapatır veya açar. Açtığınız siteler hatırlanır.
 
 ■ Koyulaştırmanın iki yolu
 · Dinamik mod sayfadaki her rengi analiz eder ve rolüne uygun koyu bir renkle değiştirir: arka plan, metin veya kenarlık. Çoğu site için önerilir.
@@ -362,7 +362,7 @@ Her web sitesini göz yormayan koyu bir temaya çevirir.
 · İsteğe bağlı olarak sisteminizin koyu mod ayarını takip edebilir.
 
 ■ Beyaz parlama yok
-Sayfa çizilmeden önce koyu bir arka plan yerleştirilir; böylece yeni sayfalar açılırken beyaz parlama olmaz.
+Sayfa görüntülenmeden önce koyu bir arka plan yerleştirilir; böylece yeni sayfalar açılırken beyaz parlama olmaz.
 
 ■ Gizlilik
 Ayarlar yalnızca bu tarayıcıda saklanır (chrome.storage.local). Gezinmeniz veya sayfa içerikleri hakkında hiçbir bilgi hiçbir yere gönderilmez; analiz aracı veya reklam da yoktur.
@@ -378,7 +378,7 @@ Deixa qualquer site com um tema escuro confortável para os olhos.
 ■ Site a site
 · Clique no ícone da barra de ferramentas para abrir o painel de configurações no canto superior direito da página.
 · Pressione Ctrl+Shift+S para ligar ou desligar o modo escuro no site atual.
-· Ative "aplicar a todos os sites" para escurecer tudo, menos os sites que você desligou.
+· O botão no topo do painel desliga ou liga o Dusk em todos os sites de uma vez. Os sites que você ligou ficam salvos.
 
 ■ Dois jeitos de escurecer
 · O modo dinâmico analisa cada cor da página e a troca por uma cor escura de acordo com a função: fundo, texto ou borda. Recomendado para a maioria dos sites.
@@ -387,13 +387,13 @@ Deixa qualquer site com um tema escuro confortável para os olhos.
 ■ Ajuste cada site
 · Brilho, contraste, sépia e escala de cinza ficam salvos por site.
 · Sites que já são escuros são detectados e mantidos como estão.
-· Opcionalmente, siga o modo escuro do sistema.
+· Opcionalmente, pode seguir o modo escuro do sistema.
 
 ■ Sem clarão branco
 Um fundo escuro é aplicado antes de a página ser desenhada, então páginas novas não piscam em branco.
 
 ■ Privacidade
-As configurações ficam salvas só neste navegador (chrome.storage.local). Nada sobre sua navegação ou o conteúdo das páginas é enviado, e não há análises nem anúncios.
+As configurações ficam salvas só neste navegador (chrome.storage.local). Nada sobre sua navegação ou o conteúdo das páginas é enviado, e não há ferramentas de análise nem anúncios.
 
 Você pode mudar os atalhos em chrome://extensions/shortcuts.
 ```
@@ -406,7 +406,7 @@ Aplica a qualquer site um tema escuro confortável para os olhos.
 ■ Ativar ou desativar, site a site
 · Clique no ícone da barra de ferramentas para abrir o painel de definições no canto superior direito da página.
 · Prima Ctrl+Shift+S para ativar ou desativar o modo escuro no site em que se encontra.
-· Ative «aplicar a todos os sites» para escurecer tudo, exceto os sites que desativou.
+· O interruptor no topo do painel desliga ou liga o Dusk em todos os sites de uma só vez. Os sites que ativou ficam guardados.
 
 ■ Duas formas de escurecer
 · O modo dinâmico analisa cada cor da página e substitui-a por uma cor escura adequada à sua função: fundo, texto ou contorno. Recomendado para a maioria dos sites.
@@ -421,7 +421,7 @@ Aplica a qualquer site um tema escuro confortável para os olhos.
 É aplicado um fundo escuro antes de a página ser desenhada, para que as novas páginas não pisquem a branco.
 
 ■ Privacidade
-As definições são guardadas apenas neste navegador (chrome.storage.local). Nada sobre a sua navegação ou o conteúdo das páginas é enviado, e não há estatísticas nem anúncios.
+As definições são guardadas apenas neste navegador (chrome.storage.local). Nada sobre a sua navegação ou o conteúdo das páginas é enviado, e não há ferramentas de análise nem anúncios.
 
 Pode alterar os atalhos em chrome://extensions/shortcuts.
 ```
@@ -429,16 +429,16 @@ Pode alterar os atalhos em chrome://extensions/shortcuts.
 **Polski (pl)**
 
 ```
-Zmienia każdą witrynę w ciemny motyw przyjazny dla oczu.
+Nadaje każdej witrynie ciemny motyw przyjazny dla oczu.
 
 ■ Włączaj i wyłączaj osobno dla każdej witryny
 · Kliknij ikonę na pasku narzędzi, aby otworzyć panel ustawień w prawym górnym rogu strony.
-· Naciśnij Ctrl+Shift+S, aby włączyć lub wyłączyć tryb ciemny na bieżącej witrynie.
-· Włącz „Stosuj do wszystkich witryn”, aby przyciemnić wszystko oprócz witryn, na których go wyłączono.
+· Naciśnij Ctrl+Shift+S, aby włączyć lub wyłączyć tryb ciemny w bieżącej witrynie.
+· Przełącznik u góry panelu wyłącza lub włącza Dusk we wszystkich witrynach naraz. Witryny, w których go włączono, zostają zapamiętane.
 
 ■ Dwa sposoby na ciemny motyw
 · Tryb dynamiczny analizuje każdy kolor na stronie i zastępuje go ciemnym kolorem pasującym do jego roli: tła, tekstu lub obramowania. Zalecany dla większości witryn.
-· Tryb filtra odwraca kolory całej strony. Używaj go na witrynach, na których tryb dynamiczny nie wygląda dobrze.
+· Tryb filtra odwraca kolory całej strony. Używaj go w witrynach, w których tryb dynamiczny nie wygląda dobrze.
 
 ■ Ustawienia dla każdej witryny
 · Jasność, kontrast, sepia i skala szarości są zapisywane osobno dla każdej witryny.
@@ -462,11 +462,11 @@ Passe n'importe quel site en thème sombre reposant pour les yeux.
 ■ Site par site
 · Cliquez sur l'icône de la barre d'outils pour ouvrir le panneau de réglages en haut à droite de la page.
 · Appuyez sur Ctrl+Maj+S pour activer ou désactiver le mode sombre sur le site actuel.
-· Activez « appliquer à tous les sites » pour tout assombrir, sauf les sites que vous avez désactivés.
+· L'interrupteur en haut du panneau désactive ou réactive Dusk sur tous les sites à la fois. Les sites que vous avez activés sont mémorisés.
 
 ■ Deux façons d'assombrir
 · Le mode dynamique analyse chaque couleur de la page et la remplace par une couleur sombre adaptée à son rôle : fond, texte ou bordure. Recommandé pour la plupart des sites.
-· Le mode filtre inverse toute la page. Utilisez-le sur les sites où le mode dynamique rend mal.
+· Le mode filtre inverse toute la page. Utilisez-le sur les sites où le mode dynamique donne un mauvais rendu.
 
 ■ Réglages par site
 · La luminosité, le contraste, le sépia et les niveaux de gris sont enregistrés pour chaque site.
@@ -474,7 +474,7 @@ Passe n'importe quel site en thème sombre reposant pour les yeux.
 · Option : suivre le mode sombre de votre système.
 
 ■ Pas de flash blanc
-Un fond sombre est posé avant l'affichage de la page : les nouvelles pages ne clignotent pas en blanc.
+Un fond sombre est posé avant l'affichage de la page : plus de flash blanc à l'ouverture d'une nouvelle page.
 
 ■ Confidentialité
 Les réglages sont enregistrés uniquement dans ce navigateur (chrome.storage.local). Rien sur votre navigation ni sur le contenu des pages n'est envoyé, et il n'y a ni statistiques ni publicité.
@@ -490,7 +490,7 @@ Vous pouvez modifier les raccourcis dans chrome://extensions/shortcuts.
 ■ 사이트별로 켜고 끄기
 · 툴바 아이콘을 누르면 페이지 오른쪽 위에 설정 화면이 뜹니다.
 · Ctrl+Shift+S 로 지금 보는 사이트만 바로 켜고 끕니다.
-· "모든 사이트에 적용"을 켜면 따로 끈 사이트만 빼고 모두 어둡게 바꿉니다.
+· 설정 화면 맨 위 스위치로 모든 사이트에서 Dusk 를 한 번에 끄고 켭니다. 켠 사이트는 기억해 둡니다.
 
 ■ 두 가지 방식
 · 동적 모드: 페이지의 색을 하나하나 분석해 배경·글자·테두리 역할에 맞는 어두운 색으로 바꿉니다. 대부분의 사이트에 권장합니다.

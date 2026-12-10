@@ -11,7 +11,7 @@ Dusk 와 Inkline 을 웹 스토어 개발자 대시보드에 올릴 때 두 확�
 
 ```bash
 npm run pack           # 빌드 + release/dusk-<버전>.zip, release/inkline-<버전>.zip
-npm run store-assets   # 스크린샷 (언어별) · 프로모션 타일 → release/store/<폴더>/
+npm run store-assets -- <폴더>   # 그 확장의 스크린샷 (언어별) · 프로모션 타일 → release/store/<폴더>/ (뒤에 언어 코드를 주면 그 언어만)
 ```
 
 - 버전은 `<폴더>/package.json` 의 `version` 을 따른다. 스토어는 이미 올린 버전보다 높은 번호만 받으므로, 다시 올릴 때는 먼저 올린다

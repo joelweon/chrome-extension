@@ -6,10 +6,10 @@
     "message": "一個快速鍵，就能在任何網頁上用畫筆或螢光筆畫線。只在你點選的分頁中執行，不需要存取所有網站的權限。"
   },
   "actionTitle": {
-    "message": "Inkline 畫筆·螢光筆 開啟/關閉"
+    "message": "開啟/關閉 Inkline 畫筆·螢光筆"
   },
   "cmdToggle": {
-    "message": "畫筆·螢光筆 開啟/關閉"
+    "message": "開啟/關閉畫筆·螢光筆"
   },
   "grip": {
     "message": "拖曳以移動"
@@ -30,7 +30,7 @@
     "message": "橢圓 · 切換工具 (5) · 按住 Shift 或用右鍵拖曳可畫正圓"
   },
   "toolArrow": {
-    "message": "箭頭 · 切換工具 (6) · 按住 Shift 或用右鍵拖曳以 45° 為單位"
+    "message": "箭頭 · 切換工具 (6) · 按住 Shift 或用右鍵拖曳可按 45° 對齊"
   },
   "toolText": {
     "message": "文字 · 切換工具 (7) · 在點擊處輸入文字 · Enter 完成，Shift+Enter 換行"
@@ -96,7 +96,7 @@
     "message": "大小 · [ 縮小 · ] 放大"
   },
   "noShortcut": {
-    "message": "未設定快速鍵: 可在 chrome://extensions/shortcuts 設定"
+    "message": "未設定快速鍵：可在 chrome://extensions/shortcuts 設定"
   },
   "drawKeys": {
     "message": "切換工具 1~7 · 更換顏色 Q~T · 大小 [ ]"

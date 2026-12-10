@@ -3,7 +3,7 @@
     "message": "Inkline Bút & bút dạ quang"
   },
   "extDescription": {
-    "message": "Gạch chân mọi trang web bằng bút hoặc bút dạ quang với một phím tắt. Chỉ chạy ở thẻ bạn nhấp, không truy cập mọi trang."
+    "message": "Gạch chân mọi trang web bằng bút hoặc bút dạ quang với một phím tắt. Chỉ chạy ở thẻ bạn nhấp, không cần quyền truy cập mọi trang."
   },
   "actionTitle": {
     "message": "Bật/tắt bút & bút dạ quang Inkline"
@@ -42,7 +42,7 @@
     "message": "Xóa tất cả (Esc)"
   },
   "close": {
-    "message": "Xong · Giữ lại các nét (Esc khi không có nét nào)"
+    "message": "Xong · Nét vẽ vẫn được giữ lại (Esc khi không có nét nào)"
   },
   "pen": {
     "message": "Bút"

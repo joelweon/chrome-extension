@@ -3,10 +3,10 @@
     "message": "Inkline Bolígrafo y resaltador"
   },
   "extDescription": {
-    "message": "Subraya cualquier web con bolígrafo o resaltador con un atajo. Solo actúa en la pestaña que pulsas, sin acceso a todos los sitios."
+    "message": "Subraya cualquier web con bolígrafo o resaltador con un atajo. Solo en la pestaña donde haces clic, sin acceso a todos los sitios."
   },
   "actionTitle": {
-    "message": "Activar/desactivar Inkline bolígrafo y resaltador"
+    "message": "Activar/desactivar el bolígrafo y resaltador de Inkline"
   },
   "cmdToggle": {
     "message": "Activar/desactivar bolígrafo y resaltador"
@@ -15,22 +15,22 @@
     "message": "Arrastra para mover"
   },
   "toolPen": {
-    "message": "Bolígrafo · Cambiar herramienta (1) · Mantén Mayús o el botón derecho para una línea recta"
+    "message": "Bolígrafo · Cambiar herramienta (1) · Mantén Mayús o el botón derecho del ratón para una línea recta"
   },
   "toolHighlighter": {
-    "message": "Resaltador · Cambiar herramienta (2) · Mantén Mayús o el botón derecho para una línea recta"
+    "message": "Resaltador · Cambiar herramienta (2) · Mantén Mayús o el botón derecho del ratón para una línea recta"
   },
   "toolEraser": {
     "message": "Borrador · Cambiar herramienta (3) · Borra las líneas que toca"
   },
   "toolRect": {
-    "message": "Rectángulo · Cambiar herramienta (4) · Mantén Mayús o el botón derecho para un cuadrado"
+    "message": "Rectángulo · Cambiar herramienta (4) · Mantén Mayús o el botón derecho del ratón para un cuadrado"
   },
   "toolEllipse": {
-    "message": "Elipse · Cambiar herramienta (5) · Mantén Mayús o el botón derecho para un círculo"
+    "message": "Elipse · Cambiar herramienta (5) · Mantén Mayús o el botón derecho del ratón para un círculo"
   },
   "toolArrow": {
-    "message": "Flecha · Cambiar herramienta (6) · Mantén Mayús o el botón derecho para ajustar a 45°"
+    "message": "Flecha · Cambiar herramienta (6) · Mantén Mayús o el botón derecho del ratón para ajustar a 45°"
   },
   "toolText": {
     "message": "Texto · Cambiar herramienta (7) · Haz clic para escribir · Intro para terminar, Mayús+Intro para nueva línea"

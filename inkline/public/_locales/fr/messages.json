@@ -30,7 +30,7 @@
     "message": "Ellipse · Changer d'outil (5) · Maintenez Maj ou le bouton droit pour un cercle"
   },
   "toolArrow": {
-    "message": "Flèche · Changer d'outil (6) · Maintenez Maj ou le bouton droit pour des pas de 45°"
+    "message": "Flèche · Changer d'outil (6) · Maintenez Maj ou le bouton droit pour des angles multiples de 45°"
   },
   "toolText": {
     "message": "Texte · Changer d'outil (7) · Cliquez pour écrire · Entrée pour terminer, Maj+Entrée pour aller à la ligne"

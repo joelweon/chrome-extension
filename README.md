@@ -5,9 +5,17 @@ TypeScript + Vite 로 만든 Chrome Manifest V3 확장 두 개. Edge 에서도 �
 | 확장 | 폴더 | 하는 일 | 단축키 |
 |---|---|---|---|
 | **Dusk** | `dusk/` | 어떤 사이트든 다크 테마로 바꾼다. 사이트별 켜기/끄기, 밝기·대비 조절, 흰 화면 깜빡임 방지 | Ctrl+Shift+S 이 사이트 켜기/끄기 (설정 화면은 툴바 아이콘) |
-| **Inkline** | `inkline/` | 현재 탭에 펜·형광펜을 띄워 밑줄을 긋는다 | Ctrl+Shift+X (툴바 아이콘도 같음) |
+| **Inkline** ([웹 스토어](https://chromewebstore.google.com/detail/ggkfhhfjnmemkgjdhndbogcbfgennofb)) | `inkline/` | 현재 탭에 펜·형광펜을 띄워 밑줄을 긋는다 | Ctrl+Shift+X (툴바 아이콘도 같음) |
 
 Inkline 을 켠 뒤: `1~3` 도구 변경(펜·형광펜·지우개), `Q~R` 색 변경, Shift 를 누른 채 그으면 직선, Ctrl+Z 되돌리기, Esc 모두 지우기(선이 없으면 끄기).
+
+## Inkline: Chrome 웹 스토어에서 설치
+
+[Chrome 웹 스토어의 Inkline 페이지](https://chromewebstore.google.com/detail/ggkfhhfjnmemkgjdhndbogcbfgennofb)에서 **Chrome에 추가**를 누르면 설치된다. 아래 [설치](#설치)는 소스에서 직접 빌드할 때의 방법이다.
+
+| 밝은 페이지 | 어두운 페이지 |
+|---|---|
+| [![Inkline: 밝은 페이지에 형광펜과 밑줄](docs/images/inkline-light.png)](https://chromewebstore.google.com/detail/ggkfhhfjnmemkgjdhndbogcbfgennofb) | [![Inkline: 어두운 페이지에 형광펜과 밑줄](docs/images/inkline-dark.png)](https://chromewebstore.google.com/detail/ggkfhhfjnmemkgjdhndbogcbfgennofb) |
 
 ## 설치
 
@@ -57,7 +65,7 @@ zip 으로 묶지 않고 빌드된 폴더를 그대로 올린다.
 ```bash
 npm run pack           # release/<폴더>-<버전>.zip (스토어에 올릴 패키지)
 npm run release -- dusk patch   # 새 버전: 검사·E2E 통과 → 버전 올림(patch|minor|major|x.y.z) → zip. 첫 출시는 current
-npm run store-assets   # release/store/<폴더>/<언어 이름 – 코드>/ 스크린샷 1280x800, 프로모션 타일 440x280
+npm run store-assets -- <폴더> [언어...]   # 그 확장만: release/store/<폴더>/<언어 이름 – 코드>/ 스크린샷 1280x800, 프로모션 타일 440x280
 ```
 
 확장 화면은 영어(기본)·한국어·일본어·중국어 간체·중국어 번체·스페인어·독일어·프랑스어·포르투갈어(브라질)·러시아어·우크라이나어·폴란드어·이탈리아어·네덜란드어·포르투갈어(포르투갈)·인도네시아어·베트남어·튀르키예어로 나온다 (`<폴더>/public/_locales/`). 올릴 파일·심사 등 공통 안내는 [docs/STORE_LISTING.md](docs/STORE_LISTING.md), 대시보드 칸마다 넣을 언어별 설명·권한 사유·개인정보 답은 확장별로 [docs/store/](docs/store/), 개인정보처리방침은 [docs/privacy/](docs/privacy/) 에 있다.
