@@ -611,16 +611,11 @@
       "epic": "E5",
       "category": "설정",
       "status": "완료",
-      "title": "멈춘 커밋 이어서: inkline-wheel 재검증, main 문서 커밋",
-      "summary": "끊긴 세션의 \"확인하고 커밋해줘\"를 이어, 브랜치를 다시 검증하고 main 에 남은 문서 변경을 커밋했다",
+      "title": "멈춘 커밋 이어서: main 문서 커밋, inkline-wheel 병합·push",
+      "summary": "끊긴 세션의 커밋 요청을 이어 main 에 문서를 커밋하고, inkline-wheel 을 병합해 GitHub 에 올렸다",
       "cause": "앞 세션이 커밋 요청을 받고 main 테스트까지 돌린 뒤 멈춰, 스토어 문서·보드·작업일지 변경이 커밋되지 않은 채 남았다",
-      "result": "1) inkline-wheel 브랜치(fafe343, e539f1b)는 이미 커밋돼 있고 작업 트리가 깨끗하다. 다시 검증해 통과\n2) release/inkline-1.0.0.zip 이 브랜치 빌드와 같은 코드임을 확인 (빌드 시각 값만 다름)\n3) main 에 커밋: docs/STORE_LISTING.md(설명 언어를 대시보드 순서로, Inkline zip 1.0.0), 보드·작업일지(EXT-1~4·EXT-24, W-14~16)\n4) inkline-wheel 의 main 병합·push 는 하지 않음 (요청 대기)",
+      "result": "1) inkline-wheel 다시 검증: 단위 83/83, E2E 79/79. release/inkline-1.0.0.zip 이 브랜치 빌드와 같은 코드 (빌드 시각 값만 다름)\n2) main 에 cb2ba00: docs/STORE_LISTING.md(설명 언어를 대시보드 순서로, Inkline zip 1.0.0), 보드·작업일지\n3) inkline-wheel 병합 8c73f3f (Studio Merge 가 브랜치를 main 위로 다시 쌓은 뒤 병합), origin/main 에 push",
       "tests": [
-        {
-          "cmd": "npm run typecheck && npm test && npm run build && npm run e2e (main, 앞 세션)",
-          "result": "Dusk 169/169·E2E 110/110, Inkline 83/83·E2E 75/75",
-          "ok": true
-        },
         {
           "cmd": "npm run typecheck/test/build/e2e -w inkline (inkline-wheel 워크트리)",
           "result": "타입 오류 없음, 단위 83/83, E2E 79/79",
@@ -630,16 +625,19 @@
           "cmd": "release/inkline-1.0.0.zip 풀어 inkline/dist 와 diff",
           "result": "content.js 의 빌드 시각 값 2줄만 다름, manifest 1.0.0",
           "ok": true
+        },
+        {
+          "cmd": "npm run typecheck && npm test && npm run build && npm run e2e (병합한 main)",
+          "result": "오류 없음, Dusk 169/169·E2E 110/110, Inkline 83/83·E2E 79/79",
+          "ok": true
         }
-      ],
-      "issues": [
-        "main 의 STORE_LISTING 은 inkline-1.0.0.zip 을 가리키지만 main 코드는 아직 0.1.0. inkline-wheel 을 병합하면 맞는다"
       ],
       "files": [
         "docs/STORE_LISTING.md",
         "docs/data/board.json",
         "docs/data/worklog.json"
-      ]
+      ],
+      "updated": "2026-12-10"
     }
   ]
 }
