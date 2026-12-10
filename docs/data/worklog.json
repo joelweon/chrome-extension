@@ -774,6 +774,260 @@
         }
       ],
       "reason": "막대 폭보다 한 번에 고르는 쪽을 더 크게 봤다. 3 = 지우개는 이미 쓰는 사람이 있어 번호를 바꾸지 않았다."
+    },
+    {
+      "id": "W-21",
+      "date": "2026-12-10",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline: 텍스트 문구 넣기",
+      "summary": "텍스트 도구(7)로 누른 곳에 글을 써서 페이지 위에 남긴다.",
+      "cause": "사용자 요청: 도형에 더해 페이지에 문구(메모)도 써 넣고 싶다.",
+      "result": "1) 도구 막대 [펜 형광펜 지우개 | 사각형 원 화살표 텍스트], 키 7. 누른 곳에 입력란이 뜨고 Enter·Esc·다른 곳 누르기로 끝낸다, Shift+Enter 줄바꿈\n2) 글은 펜 색, 굵은 20px. 바탕색 테두리(흰색, 어두운 페이지는 짙은 색)를 둘러 페이지 글자 위에서도 읽힌다\n3) 쓰는 동안 키는 window capture 에서 멈춘다: 숫자·Q~R 이 도구 키로 가지 않고 페이지 단축키도 받지 못한다. 글자 입력은 기본 동작이라 그대로 된다\n4) 지우개는 글 상자 안을 지나도 지운다. 쓰는 중 되돌리기 버튼은 쓰던 글만 버린다\n5) 막대를 눌러도 초점을 가져가지 않는다: 쓰는 중에 색을 바꿔도 계속 쓴다\n6) 문구 toolText 와 drawKeys(1~7)를 9개 언어에 반영",
+      "tests": [
+        {
+          "cmd": "npm test -w inkline",
+          "result": "100 passed (글 상자 지우개 판정 hitsBox 포함)",
+          "ok": true
+        },
+        {
+          "cmd": "npm run typecheck -w inkline",
+          "result": "오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build -w inkline && npm run e2e -w inkline",
+          "result": "107/107 passed (글 14개 판정 추가: 쓰기·줄바꿈·키 새지 않음·지우개·되돌리기)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/content/app.ts",
+        "inkline/src/content/toolbar.ts",
+        "inkline/src/content/layer.ts",
+        "inkline/src/ink/palette.ts",
+        "inkline/src/ink/geometry.ts",
+        "inkline/src/ink/geometry.test.ts",
+        "inkline/src/shared/settings.test.ts",
+        "inkline/public/_locales/",
+        "inkline/e2e/run.mjs",
+        "inkline/e2e/pages/light.html",
+        "docs/ARCHITECTURE.md",
+        "CLAUDE.md"
+      ],
+      "issues": [
+        "써 둔 글 고치기·옮기기, 글자 크기 고르기는 범위 밖"
+      ]
+    },
+    {
+      "id": "W-22",
+      "date": "2026-12-10",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline: 따로 스크롤되는 영역에 그은 선이 글자를 따라가게",
+      "summary": "본문 상자·body·shadow root·같은 출처 iframe 안에 그은 선을 그 영역에 붙여, 영역을 스크롤하면 선이 글자와 함께 움직인다",
+      "cause": "선 층이 문서 원점 기준이라, 문서가 아니라 안쪽 영역이 스크롤되는 사이트(Gmail·Notion·Slack, iframe 본문)에서는 글자만 움직이고 선은 화면에 남았다",
+      "result": "1) anchor.ts: 다 그은 선의 상자가 시작점 아래 스크롤 영역(안쪽부터) 중 하나의 보이는 상자 안에 들어 있으면 그 영역에 붙인다. 걸치면 문서 좌표 그대로\n2) 선 층 안에 영역마다 잘라 보이는 svg(영역 보이는 상자 크기)를 두고, 영역 스크롤에 맞춰 옮긴다. 바깥 overflow 상자와 iframe 상자로 더 자른다\n3) 영역·조상은 WeakRef. 붙은 선이 보이는 동안만 scroll(capture)·resize 를 듣고, 위치 계산은 requestAnimationFrame 한 번으로 모은다\n4) 지우개는 영역 이동만큼 점을 옮겨 판정, 잘려 안 보이는 부분은 지우지 않는다. 되돌리기·모두 지우기·닫은 뒤에도 따라간다\n5) scroll.ts 의 DOM 도우미를 dom.ts 로 옮겨 함께 쓴다. ARCHITECTURE·CLAUDE.md 갱신",
+      "options": [
+        {
+          "name": "다 그은 뒤 영역 안에 통째로 들어 있으면 붙이기",
+          "chosen": true,
+          "pros": [
+            "영역에 걸친 선(머리말→본문 동그라미 등)이 잘리지 않는다",
+            "긋는 동안은 지금과 같아 바뀐 느낌이 없다"
+          ],
+          "cons": [
+            "두 영역에 걸친 선은 여전히 화면에 남는다"
+          ]
+        },
+        {
+          "name": "누른 자리의 영역에 붙이고 영역 상자로 자르기",
+          "chosen": false,
+          "pros": [
+            "모든 선이 어느 영역엔가 붙는다"
+          ],
+          "cons": [
+            "영역 밖으로 나간 부분이 긋는 즉시 잘려 사라진다"
+          ]
+        },
+        {
+          "name": "휠·스크롤 동안 판을 통과시키기(pointer-events)",
+          "chosen": false,
+          "pros": [
+            "다른 출처 iframe·직접 구현한 스크롤도 움직인다"
+          ],
+          "cons": [
+            "선이 따라가는 문제는 그대로",
+            "휠 직후 클릭이 페이지(링크)로 갈 수 있다"
+          ]
+        }
+      ],
+      "reason": "긋는 동안 선이 잘리거나 사라지지 않는 것을 더 중요하게 봤다. 걸친 선은 지금처럼 화면에 남아 예전보다 나빠지는 경우가 없다",
+      "terms": [
+        {
+          "term": "스크롤 영역",
+          "desc": "Inkline 에서 문서와 따로 스크롤되는 곳(본문 상자, body, 열린 shadow root 안 상자, 같은 출처 iframe 문서). 그 안에 통째로 그은 선은 그 영역에 붙어 글자를 따라간다.",
+          "cat": "Inkline"
+        }
+      ],
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline && npm test -w inkline",
+          "result": "오류 없음, 단위 96/96",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build -w inkline && npm run e2e -w inkline",
+          "result": "106/106 (영역 검사 9개 포함: 따라감·걸친 선·잘림·지우개·되돌리기·닫은 뒤·형광펜·iframe)",
+          "ok": true
+        },
+        {
+          "cmd": "영역 붙이기를 끄고(stroke.pin = undefined) E2E",
+          "result": "새 검사 5개 실패, 100/105",
+          "ok": true
+        }
+      ],
+      "issues": [
+        "다른 출처 iframe 안, 스크롤을 직접 구현한 앱은 여전히 따라가지 않는다",
+        "스토어 설명의 \"따라가지 않을 수 있습니다\" 문구는 그대로 둠 (여전히 맞음)"
+      ],
+      "files": [
+        "inkline/src/content/anchor.ts",
+        "inkline/src/content/dom.ts",
+        "inkline/src/content/scroll.ts",
+        "inkline/src/content/app.ts",
+        "inkline/src/content/layer.ts",
+        "inkline/e2e/run.mjs",
+        "inkline/e2e/pages/pin-scroll.html",
+        "docs/ARCHITECTURE.md",
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "id": "W-23",
+      "date": "2026-12-10",
+      "epic": "E6",
+      "category": "설정",
+      "status": "완료",
+      "title": "inkline-wheel-frames rebase·병합 (텍스트 도구와 충돌 해결)",
+      "summary": "Studio Merge 가 충돌로 멈춘 inkline-wheel-frames 를 main 위로 rebase 해 충돌을 풀고 --no-ff 병합 커밋으로 합쳤다 (push 안 함)",
+      "cause": "텍스트 도구(inkline-text)가 먼저 main 에 들어가, Studio Merge 의 rebase 가 CLAUDE.md·docs/ARCHITECTURE.md·inkline/src/content/app.ts 충돌로 되돌려졌다",
+      "result": "1) 워크트리에서 git rebase main → 충돌 3파일을 양쪽 모두 살려 해결, 9e032b9\n2) app.ts: Stroke.el 은 path|text 에 pin 추가, 지우개는 영역 이동만큼 점을 옮긴 뒤 글은 hitsBox·선은 hitsStroke\n3) anchor.ts: pin·show·hide 가 SVGElement 를 받게. 글은 영역에 붙이지 않음 (main 동작 그대로), ARCHITECTURE 한계에 적음\n4) 문서: CLAUDE.md 파일 목록, ARCHITECTURE 구성요소 표는 텍스트 설명 행 + 영역·휠 행\n5) main 에서 git merge --no-ff, 메시지 \"Merge branch 'inkline-wheel-frames'\" → e435793. push 안 함, docs/data 의 커밋 안 된 변경은 그대로",
+      "tests": [
+        {
+          "cmd": "워크트리: npm run typecheck/test/build/e2e -w inkline (충돌 해결 후)",
+          "result": "오류 없음, 단위 100/100, E2E 120/120",
+          "ok": true
+        },
+        {
+          "cmd": "main: npm run typecheck && npm test && npm run build && npm run e2e",
+          "result": "오류 없음, Dusk 169/169·110/110, Inkline 100/100·120/120",
+          "ok": true
+        },
+        {
+          "cmd": "git diff inkline-wheel-frames main",
+          "result": "차이 없음 (병합 결과 = 브랜치)",
+          "ok": true
+        }
+      ],
+      "issues": [
+        "글(텍스트 도구)은 아직 스크롤 영역에 붙지 않는다"
+      ],
+      "files": [
+        "inkline/src/content/app.ts",
+        "inkline/src/content/anchor.ts",
+        "CLAUDE.md",
+        "docs/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "W-24",
+      "date": "2026-12-10",
+      "epic": "E5",
+      "category": "구현",
+      "status": "완료",
+      "title": "다국어 9개 언어 추가 (18개 언어)",
+      "summary": "Dusk·Inkline 에 러시아어·우크라이나어·폴란드어·이탈리아어·네덜란드어·포르투갈어(포르투갈)·인도네시아어·베트남어·튀르키예어를 더했다.",
+      "cause": "크롬 사용자가 많은데 확장·스토어가 영어로만 보이던 언어를 채우기로 했다. pt_PT 사용자는 pt 가 없어 pt_BR 이 아니라 영어로 보였다.",
+      "result": "1) 두 확장 `_locales` 에 ru·uk·pl·it·nl·pt_PT·id·vi·tr (텍스트 도구 `toolText` 포함)\n2) `docs/STORE_LISTING.md` 두 확장 상세 설명 9개 언어 추가, 대시보드 순서(영어 다음 가나다순)로 다시 배열\n3) 스크린샷 데모 문구(`scripts/store/text.json`)와 `store-assets.mjs` 언어 표에 9개 언어\n4) pl·tr·uk 데모 페이지 글꼴: Noto Sans CJK 에 ć·ş·і 가 없어 Chromium 이 결합 부호로 쪼개 찍던 것을 Ubuntu Sans(없으면 DejaVu Sans) 우선으로\n5) i18n 검사에 9개 언어 등록 (`it` 은 vitest `it` 과 겹쳐 `it_IT` 로 import)\n6) README·CLAUDE.md·STORE_LISTING 언어 목록 갱신. 작업은 워크트리 `i18n-more` 브랜치, 커밋 안 함",
+      "tests": [
+        {
+          "cmd": "npm run typecheck",
+          "result": "오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm test",
+          "result": "Dusk 196/196, Inkline 127/127 (18개 언어 i18n 검사)",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build && npm run e2e",
+          "result": "Dusk 110/110, Inkline 107/107",
+          "ok": true
+        },
+        {
+          "cmd": "npm run store-assets -- ru id it pl tr vi uk nl pt_PT",
+          "result": "언어마다 4장. Dusk 설정 화면 9개 언어 넘침 없음, Inkline 형광펜 위치 맞음, pl·tr·uk 글꼴 수정 뒤 다시 확인",
+          "ok": true
+        },
+        {
+          "cmd": "npm run pack",
+          "result": "두 zip 언어 18개, 검사 통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "dusk/public/_locales/",
+        "inkline/public/_locales/",
+        "dusk/src/shared/i18n.test.ts",
+        "inkline/src/shared/i18n.test.ts",
+        "docs/STORE_LISTING.md",
+        "scripts/store/text.json",
+        "scripts/store-assets.mjs",
+        "README.md",
+        "CLAUDE.md"
+      ],
+      "options": [
+        {
+          "name": "pl·tr·uk 만 Ubuntu Sans 우선",
+          "chosen": true,
+          "pros": [
+            "기존 9개 언어 스크린샷이 그대로다",
+            "WSL 에 이미 있는 글꼴"
+          ],
+          "cons": [
+            "그 세 언어만 데모 페이지 글꼴이 다르다"
+          ]
+        },
+        {
+          "name": "라틴·키릴 언어 모두 Ubuntu Sans",
+          "chosen": false,
+          "pros": [
+            "언어 사이 글꼴이 같다"
+          ],
+          "cons": [
+            "확인을 마친 en·es·de·fr·pt_BR 스크린샷이 바뀐다"
+          ]
+        },
+        {
+          "name": "Noto Sans(라틴) 내려받아 설치",
+          "chosen": false,
+          "pros": [
+            "Noto Sans CJK 와 모양이 가깝다"
+          ],
+          "cons": [
+            "개발 PC 설정이 하나 더 는다"
+          ]
+        }
+      ],
+      "reason": "이미 검토한 스크린샷을 바꾸지 않고, 새 설치 없이 깨지는 세 언어만 고치는 쪽을 택했다.",
+      "issues": [
+        "Inkline 스토어 설명이 도형·텍스트 도구를 소개하지 않는다 (EXT-29)",
+        "새 9개 언어는 원어민 검수 전"
+      ]
     }
   ]
 }
