@@ -188,7 +188,7 @@ Saca un bolígrafo o un resaltador en cualquier página web con un solo atajo.
 
 ■ Listo cuando lo necesitas
 · Pulsa Ctrl+Shift+X o haz clic en el icono de la barra de herramientas para mostrar la barra en la página. Púlsalo otra vez para cerrarla.
-· 1 bolígrafo, 2 resaltador, 3 borrador, 4 rectángulo, 5 elipse, 6 flecha, 7 texto, 8 mano. De Q a T cambian el color, y - y + el tamaño.
+· 1 bolígrafo, 2 resaltador, 3 borrador, 4 rectángulo, 5 elipse, 6 flecha, 7 texto, 8 mano. Las teclas de la Q a la T cambian el color; - y +, el tamaño.
 · Elige entre cinco colores o uno propio. Ajusta el tamaño en puntos con - +, por separado para el bolígrafo (que también usan las formas), el resaltador, el texto y el borrador.
 
 ■ Subrayados rectos
@@ -258,7 +258,7 @@ Tira fuori una penna o un evidenziatore su qualsiasi pagina web con una sola sco
 
 ■ Pronto quando vuoi
 · Premi Ctrl+Maiusc+X o fai clic sull'icona nella barra degli strumenti per mostrare la barra sulla pagina. Premi di nuovo per chiuderla.
-· 1 penna, 2 evidenziatore, 3 gomma, 4 rettangolo, 5 ellisse, 6 freccia, 7 testo, 8 mano. Da Q a T cambiano colore, - e + la dimensione.
+· 1 penna, 2 evidenziatore, 3 gomma, 4 rettangolo, 5 ellisse, 6 freccia, 7 testo, 8 mano. I tasti da Q a T cambiano il colore; - e +, la dimensione.
 · Scegli tra cinque colori o uno tuo. Regola la dimensione in punti con - +, separatamente per penna (usata anche dalle forme), evidenziatore, testo e gomma.
 
 ■ Sottolineature dritte
@@ -503,7 +503,7 @@ Pegue uma caneta ou um marca-texto em qualquer página da web com um só atalho.
 
 ■ Pronto quando você quiser
 · Pressione Ctrl+Shift+X ou clique no ícone da barra de ferramentas para mostrar a barra na página. Pressione de novo para fechar.
-· 1 caneta, 2 marca-texto, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto, 8 mão. De Q a T trocam a cor, e - e + o tamanho.
+· 1 caneta, 2 marca-texto, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto, 8 mão. As teclas de Q a T trocam a cor; - e +, o tamanho.
 · Escolha entre cinco cores ou uma personalizada. Ajuste o tamanho em pontos com - +, separadamente para caneta (usada também pelas formas), marca-texto, texto e borracha.
 
 ■ Sublinhados retos
@@ -538,7 +538,7 @@ Pegue numa caneta ou num marcador em qualquer página web com um só atalho.
 
 ■ Pronto quando precisar
 · Prima Ctrl+Shift+X ou clique no ícone da barra de ferramentas para mostrar a barra na página. Prima novamente para fechar.
-· 1 caneta, 2 marcador, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto, 8 mão. De Q a T mudam a cor, e - e + o tamanho.
+· 1 caneta, 2 marcador, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto, 8 mão. As teclas de Q a T mudam a cor; - e +, o tamanho.
 · Escolha entre cinco cores ou uma personalizada. Ajuste o tamanho em pontos com - +, separadamente para caneta (usada também pelas formas), marcador, texto e borracha.
 
 ■ Sublinhados retos
@@ -620,7 +620,7 @@ Sortez un stylo ou un surligneur sur n'importe quelle page web d'un seul raccour
 · Avec l'outil texte, cliquez n'importe où et tapez une note. Entrée termine, Maj+Entrée va à la ligne.
 
 ■ Déplacer et ajuster
-· Avec l'outil Main, faites glisser textes, formes et traits vers un autre endroit. Maintenez Maj pour déplacer seulement à l'horizontale ou à la verticale, ou décalez la sélection avec les flèches du clavier (Maj+flèche : 10px).
+· Avec l'outil Main, faites glisser les textes, les formes et les traits vers un autre endroit. Maintenez Maj pour déplacer seulement à l'horizontale ou à la verticale, ou décalez la sélection avec les flèches du clavier (Maj+flèche : 10px).
 · Cliquez sur une forme et tirez ses poignées pour la redimensionner. - + changent l'épaisseur ou la taille du texte de l'élément sélectionné.
 
 ■ Des lignes qui suivent la page

@@ -36,7 +36,7 @@
     "message": "Texte · Changer d'outil (7) · Cliquez pour écrire · Entrée pour terminer, Maj+Entrée pour aller à la ligne"
   },
   "toolHand": {
-    "message": "Main · Changer d'outil (8) · Faites glisser textes, formes et traits pour les déplacer · Cliquez sur une forme et tirez ses poignées pour la redimensionner · Maj : déplacer seulement à l'horizontale ou à la verticale, carré, cercle ou 45° · ←↑↓→ : déplacer la sélection (Maj 10px) · - + : épaisseur ou taille du texte de l'élément sélectionné"
+    "message": "Main · Changer d'outil (8) · Faites glisser les textes, formes et traits pour les déplacer · Cliquez sur une forme et tirez ses poignées pour la redimensionner · Maj : déplacer seulement à l'horizontale ou à la verticale, redimensionner en carré, en cercle ou par pas de 45° · ←↑↓→ : déplacer la sélection (Maj 10px) · - + : épaisseur ou taille du texte de l'élément sélectionné"
   },
   "undo": {
     "message": "Annuler (Ctrl+Z)"
@@ -96,13 +96,13 @@
     "message": "$1 : $2 · Couleurs (Q–T)"
   },
   "sizeMenu": {
-    "message": "Taille · - plus petit · + plus grand"
+    "message": "Taille · - réduire · + agrandir"
   },
   "sizeDown": {
-    "message": "Plus petit (-)"
+    "message": "Réduire (-)"
   },
   "sizeUp": {
-    "message": "Plus grand (+)"
+    "message": "Agrandir (+)"
   },
   "noShortcut": {
     "message": "Aucun raccourci : définissez-en un dans chrome://extensions/shortcuts"
