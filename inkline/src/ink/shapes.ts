@@ -19,7 +19,7 @@ const HEAD_ANGLE = Math.PI / 6;
 /** 원 테두리를 지우개 판정용 꺾은선으로 나누는 수 */
 const ELLIPSE_STEPS = 48;
 
-/** Shift·오른쪽 버튼: 사각형·원은 긴 변에 맞춘 정사각형·정원, 화살표는 45° 단위 (길이는 그대로) */
+/** Shift·반듯하게 고정: 사각형·원은 긴 변에 맞춘 정사각형·정원, 화살표는 45° 단위 (길이는 그대로) */
 export function constrain(shape: Shape, a: Point, b: Point): Point {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
@@ -39,7 +39,7 @@ export function shapeEnd(shape: Shape, a: Point, b: Point, constrained = false):
   return constrained ? constrain(shape, a, b) : shape === 'arrow' ? straighten(a, b)[1] : b;
 }
 
-/** a 에서 b 로 끈 도형. constrained 는 Shift·오른쪽 버튼. 너무 작으면 null.
+/** a 에서 b 로 끈 도형. constrained 는 Shift·반듯하게 고정. 너무 작으면 null.
  *  화살표는 펜 직선처럼 수평·수직 근처를 반듯하게 붙인다 */
 export function shapeOutline(shape: Shape, a: Point, b: Point, constrained = false): ShapeOutline | null {
   const end = shapeEnd(shape, a, b, constrained);

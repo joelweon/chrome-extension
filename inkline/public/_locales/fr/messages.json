@@ -15,22 +15,22 @@
     "message": "Glisser pour déplacer"
   },
   "toolPen": {
-    "message": "Stylo · Changer d'outil (1) · Maintenez Maj ou le bouton droit pour une ligne droite"
+    "message": "Stylo · Changer d'outil (1) · Appuyez à nouveau pour activer ou désactiver la ligne droite · Maintenez Maj pour une ligne droite"
   },
   "toolHighlighter": {
-    "message": "Surligneur · Changer d'outil (2) · Maintenez Maj ou le bouton droit pour une ligne droite"
+    "message": "Surligneur · Changer d'outil (2) · Appuyez à nouveau pour activer ou désactiver la ligne droite · Maintenez Maj pour une ligne droite"
   },
   "toolEraser": {
     "message": "Gomme · Changer d'outil (3) · Efface les lignes touchées"
   },
   "toolRect": {
-    "message": "Rectangle · Changer d'outil (4) · Maintenez Maj ou le bouton droit pour un carré"
+    "message": "Rectangle · Changer d'outil (4) · Appuyez à nouveau pour activer ou désactiver le carré · Maintenez Maj pour un carré"
   },
   "toolEllipse": {
-    "message": "Ellipse · Changer d'outil (5) · Maintenez Maj ou le bouton droit pour un cercle"
+    "message": "Ellipse · Changer d'outil (5) · Appuyez à nouveau pour activer ou désactiver le cercle · Maintenez Maj pour un cercle"
   },
   "toolArrow": {
-    "message": "Flèche · Changer d'outil (6) · Maintenez Maj ou le bouton droit pour des angles multiples de 45°"
+    "message": "Flèche · Changer d'outil (6) · Appuyez à nouveau pour activer ou désactiver les angles de 45° · Maintenez Maj pour des angles multiples de 45°"
   },
   "toolText": {
     "message": "Texte · Changer d'outil (7) · Cliquez pour écrire · Entrée pour terminer, Maj+Entrée pour aller à la ligne"

@@ -298,7 +298,7 @@ try {
   let s = await waitFor(page, (x) => x.visible && !!x.tool);
   check('아이콘(단축키)을 누르면 도구 막대가 뜬다', s.visible, JSON.stringify(s));
   check('처음 도구는 펜', s.tool === 'pen', s.tool);
-  const ui = await inspect(page);
+  let ui = await inspect(page);
   const titles = [attr(ui.find(action('pen')), 'title'), attr(ui.find(action('eraser')), 'title'), attr(ui.find(swatch('red')), 'title')];
   check(
     '도구·색 버튼에 마우스를 올리면 키 설명이 보인다',
@@ -330,16 +330,34 @@ try {
   check('펜 선 픽셀이 빨강', near(penPx, '#e5484d'), fmt(penPx));
   check('펜 선 밖은 그대로 흰색', near(img.at(190, 215), '#ffffff', 6), fmt(img.at(190, 215)));
 
-  // 오른쪽 버튼으로 그으면 Shift 없이도 반듯한 직선. 확인 뒤 Ctrl+Z 로 되돌린다
-  await drag(page, { x: 60, y: 260 }, { x: 320, y: 266 }, { button: 'right', wobble: 5 });
+  // 오른쪽 버튼으로는 그리지 않는다 (페이지 메뉴 몫)
+  await drag(page, { x: 60, y: 260 }, { x: 320, y: 266 }, { button: 'right' });
+  s = await state(page);
+  check('오른쪽 버튼으로 끌면 아무것도 그려지지 않는다', s.pens === 1, `pens=${s.pens}`);
+
+  // 고른 펜을 한 번 더 누르면(1 키) 직선 고정: 아이콘 아래 선, Shift 없이 떨려도 반듯한 직선. 저장된다. 다시 누르면 풀린다
+  await page.keyboard.press('1');
+  ui = await inspect(page);
+  check('펜을 한 번 더 누르면 직선 고정 (도구는 펜 그대로)', attr(ui.find(action('pen')), 'data-locked') === 'true' && ui.tool === 'pen', attr(ui.find(action('pen')), 'data-locked'));
+  img = await shot(page, 'light-1b-locked');
+  const pb = await boxOf(page, action('pen'));
+  const underline = img.at(Math.round(pb.x + pb.width / 2), Math.round(pb.y + pb.height - 4));
+  check('직선 고정한 펜 버튼은 아이콘 아래에 파란 선', near(underline, '#2f6feb', 60), fmt(underline));
+  await drag(page, { x: 60, y: 260 }, { x: 320, y: 266 }, { wobble: 5 });
   s = await state(page);
   const pens = (await inspect(page)).pens;
-  const rd = attr(pens[pens.length - 1], 'd');
-  const rys = [...rd.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => Number(m[2]));
-  check('오른쪽 버튼으로 그으면 떨려도 반듯한 수평선', s.pens === 2 && /^M[\d. ]+L[\d. ]+$/.test(rd) && new Set(rys).size === 1, rd);
+  const ld = attr(pens[pens.length - 1], 'd');
+  const lys = [...ld.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => Number(m[2]));
+  check('직선 고정이면 Shift 없이 떨려도 반듯한 수평선', s.pens === 2 && /^M[\d. ]+L[\d. ]+$/.test(ld) && new Set(lys).size === 1, ld);
+  const saved = await sw.evaluate(async () => (await chrome.storage.local.get('inkline')).inkline?.locked);
+  check('직선 고정은 도구마다 저장된다', saved?.pen === true && saved?.highlighter === false, JSON.stringify(saved));
   await page.keyboard.press('Control+z');
+  await clickUi(page, action('pen'));
+  await drag(page, { x: 60, y: 260 }, { x: 320, y: 266 }, { wobble: 5 });
   s = await state(page);
-  check('오른쪽 버튼 직선도 Ctrl+Z 로 되돌린다', s.pens === 1, `pens=${s.pens}`);
+  const fd = attr((await inspect(page)).pens.at(-1), 'd');
+  check('펜 버튼을 다시 누르면 풀려서 손 떨림대로', attr((await inspect(page)).find(action('pen')), 'data-locked') === 'false' && s.pens === 2 && !/^M[\d. ]+L[\d. ]+$/.test(fd), fd);
+  await page.keyboard.press('Control+z');
 
   // 형광펜: 2 키로 바꾸고 첫 단락 첫 줄 위를 Shift 직선으로 (손 떨림 섞어서)
   await page.keyboard.press('2');
@@ -653,6 +671,15 @@ try {
   check('사각형: 끈 상자대로 그려진다', s.pens === 1 && rectD === 'M60 160L320 160L320 260L60 260Z', rectD);
   await drag(page, { x: 60, y: 300 }, { x: 160, y: 340 }, { shift: true });
   check('Shift 를 누르고 끌면 정사각형', (await lastD()) === 'M60 300L160 300L160 400L60 400Z', await lastD());
+  // 사각형 버튼을 한 번 더 누르면 정사각형 고정, 4 키로 다시 누르면 풀린다
+  const lockedOf = async (name) => attr((await inspect(page)).find(action(name)), 'data-locked');
+  await clickUi(page, action('rect'));
+  check('사각형을 한 번 더 누르면 정사각형 고정', (await lockedOf('rect')) === 'true' && (await lockedOf('pen')) === 'false', await lockedOf('rect'));
+  await drag(page, { x: 400, y: 300 }, { x: 500, y: 340 });
+  check('정사각형 고정이면 Shift 없이 끌어도 정사각형', (await lastD()) === 'M400 300L500 300L500 400L400 400Z', await lastD());
+  await page.keyboard.press('Control+z');
+  await page.keyboard.press('4');
+  check('4 키로 다시 누르면 풀린다', (await lockedOf('rect')) === 'false', await lockedOf('rect'));
   await clickUi(page, action('ellipse'));
   await drag(page, { x: 60, y: 440 }, { x: 320, y: 540 });
   const ellD = await lastD();

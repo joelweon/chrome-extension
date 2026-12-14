@@ -105,7 +105,7 @@ flowchart LR
 1. 사용자가 Ctrl+Shift+X 를 누르거나 아이콘을 누르면 `chrome.commands.onCommand`/`chrome.action.onClicked` → `executeScript({ files: ['content.js'] })`. 이때 받은 `activeTab` 으로 그 탭에만 들어간다 (`inkline/src/background/index.ts`).
 2. `content.js` 는 매번 다시 실행되지만 전역 `__inkline` 인스턴스가 있으면 `toggle()` 만 부른다 (`inkline/src/content/index.ts`).
 3. 켜질 때 페이지 밝기를 재고(`pageIsDark`: 배경 휘도, `<html>` 이 invert 필터로 뒤집혀 있으면 반대로), 선 층을 `<html>` 끝에 붙이고, 입력 판과 도구 막대를 최상위 층에 띄운다. 페이지 모달 대화상자에 막혀 눌리지 않으면 우리 대화상자를 모달로 띄워 그 위로 올라간다. 켜 있는 동안만 모달 열림·전체 화면·창 크기·화면 이동(Navigation API, 주소가 바뀌면 선을 지우고 Ctrl+Z 로 되살릴 수 있게)을 듣는다.
-4. 포인터를 누르면 `client 좌표 - 선 층 원점` 으로 문서 좌표를 얻어 path 를 만들고, 움직일 때마다 `smoothPath()` 로 `d` 를 다시 쓴다. Shift 를 누르고 있거나 오른쪽 버튼으로 그으면 `straighten()` (오른쪽 버튼은 판에서 `contextmenu` 를 막는다).
+4. 포인터를 누르면 `client 좌표 - 선 층 원점` 으로 문서 좌표를 얻어 path 를 만들고, 움직일 때마다 `smoothPath()` 로 `d` 를 다시 쓴다. Shift 를 누르고 있거나 그 도구를 반듯하게 고정했으면(고른 도구를 한 번 더 누르면 켜고 끈다, 설정 `locked`) `straighten()`, 도형은 정사각형·정원·45°. 오른쪽 버튼은 그리지 않는다.
 5. 다 그은 선이 따로 스크롤되는 영역 안에 통째로 들어 있으면 그 영역에 붙인다 (`anchor.ts`). 영역에 걸치거나 영역 밖이면 문서 좌표 그대로. 지우개는 영역이 스크롤한 만큼 점을 옮겨 판정한다.
 6. 닫기 버튼·단축키를 다시 누르면(또는 선이 없을 때 Esc) 입력 판과 도구 막대만 숨긴다. 선이 있을 때 Esc 는 모두 지우기다. 선 층은 남아 스크롤을 따라가고 페이지는 다시 클릭할 수 있다. 새로고침하면 선은 사라진다.
 

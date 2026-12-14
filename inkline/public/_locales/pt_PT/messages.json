@@ -15,22 +15,22 @@
     "message": "Arraste para mover"
   },
   "toolPen": {
-    "message": "Caneta · Mudar de ferramenta (1) · Mantenha Shift ou o botão direito do rato premido para uma linha reta"
+    "message": "Caneta · Mudar de ferramenta (1) · Prima novamente para ativar ou desativar a linha reta · Mantenha Shift premido para uma linha reta"
   },
   "toolHighlighter": {
-    "message": "Marcador · Mudar de ferramenta (2) · Mantenha Shift ou o botão direito do rato premido para uma linha reta"
+    "message": "Marcador · Mudar de ferramenta (2) · Prima novamente para ativar ou desativar a linha reta · Mantenha Shift premido para uma linha reta"
   },
   "toolEraser": {
     "message": "Borracha · Mudar de ferramenta (3) · Apaga as linhas em que tocar"
   },
   "toolRect": {
-    "message": "Retângulo · Mudar de ferramenta (4) · Mantenha Shift ou o botão direito do rato premido para um quadrado"
+    "message": "Retângulo · Mudar de ferramenta (4) · Prima novamente para ativar ou desativar o quadrado · Mantenha Shift premido para um quadrado"
   },
   "toolEllipse": {
-    "message": "Elipse · Mudar de ferramenta (5) · Mantenha Shift ou o botão direito do rato premido para um círculo"
+    "message": "Elipse · Mudar de ferramenta (5) · Prima novamente para ativar ou desativar o círculo · Mantenha Shift premido para um círculo"
   },
   "toolArrow": {
-    "message": "Seta · Mudar de ferramenta (6) · Mantenha Shift ou o botão direito do rato premido para ângulos de 45°"
+    "message": "Seta · Mudar de ferramenta (6) · Prima novamente para ativar ou desativar os ângulos de 45° · Mantenha Shift premido para ângulos de 45°"
   },
   "toolText": {
     "message": "Texto · Mudar de ferramenta (7) · Clique para escrever · Enter para terminar, Shift+Enter para nova linha"

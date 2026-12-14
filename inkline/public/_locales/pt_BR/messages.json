@@ -15,22 +15,22 @@
     "message": "Arraste para mover"
   },
   "toolPen": {
-    "message": "Caneta · Trocar ferramenta (1) · Segure Shift ou o botão direito do mouse para uma linha reta"
+    "message": "Caneta · Trocar ferramenta (1) · Pressione de novo para ligar ou desligar a linha reta · Segure Shift para uma linha reta"
   },
   "toolHighlighter": {
-    "message": "Marca-texto · Trocar ferramenta (2) · Segure Shift ou o botão direito do mouse para uma linha reta"
+    "message": "Marca-texto · Trocar ferramenta (2) · Pressione de novo para ligar ou desligar a linha reta · Segure Shift para uma linha reta"
   },
   "toolEraser": {
     "message": "Borracha · Trocar ferramenta (3) · Apaga as linhas que tocar"
   },
   "toolRect": {
-    "message": "Retângulo · Trocar ferramenta (4) · Segure Shift ou o botão direito do mouse para um quadrado"
+    "message": "Retângulo · Trocar ferramenta (4) · Pressione de novo para ligar ou desligar o quadrado · Segure Shift para um quadrado"
   },
   "toolEllipse": {
-    "message": "Elipse · Trocar ferramenta (5) · Segure Shift ou o botão direito do mouse para um círculo"
+    "message": "Elipse · Trocar ferramenta (5) · Pressione de novo para ligar ou desligar o círculo · Segure Shift para um círculo"
   },
   "toolArrow": {
-    "message": "Seta · Trocar ferramenta (6) · Segure Shift ou o botão direito do mouse para ângulos de 45°"
+    "message": "Seta · Trocar ferramenta (6) · Pressione de novo para ligar ou desligar os ângulos de 45° · Segure Shift para ângulos de 45°"
   },
   "toolText": {
     "message": "Texto · Trocar ferramenta (7) · Clique para escrever · Enter para concluir, Shift+Enter para nova linha"

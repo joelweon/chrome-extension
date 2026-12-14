@@ -5,6 +5,11 @@ describe('normalizeSettings', () => {
   it('없으면 기본값', () => {
     expect(normalizeSettings(undefined)).toEqual(DEFAULT_SETTINGS);
   });
+  it('반듯하게 고정: 도구마다 true 만 켜고, 옛 저장값·모르는 값은 꺼짐', () => {
+    expect(normalizeSettings({ tool: 'pen' }).locked).toEqual(DEFAULT_SETTINGS.locked);
+    const s = normalizeSettings({ locked: { pen: true, highlighter: 'yes', rect: true, eraser: true } });
+    expect(s.locked).toEqual({ pen: true, highlighter: false, rect: true, ellipse: false, arrow: false });
+  });
   it('모르는 도구·색은 기본값으로', () => {
     expect(normalizeSettings({ tool: 'laser', colors: { pen: 'gold', highlighter: 'pink' } })).toEqual({
       ...DEFAULT_SETTINGS,

@@ -15,22 +15,22 @@
     "message": "拖曳以移動"
   },
   "toolPen": {
-    "message": "畫筆 · 切換工具 (1) · 按住 Shift 或用右鍵拖曳可畫直線"
+    "message": "畫筆 · 切換工具 (1) · 再按一次可開啟或關閉直線模式 · 按住 Shift 拖曳可畫直線"
   },
   "toolHighlighter": {
-    "message": "螢光筆 · 切換工具 (2) · 按住 Shift 或用右鍵拖曳可畫直線"
+    "message": "螢光筆 · 切換工具 (2) · 再按一次可開啟或關閉直線模式 · 按住 Shift 拖曳可畫直線"
   },
   "toolEraser": {
     "message": "橡皮擦 · 切換工具 (3) · 擦除碰到的線"
   },
   "toolRect": {
-    "message": "矩形 · 切換工具 (4) · 按住 Shift 或用右鍵拖曳可畫正方形"
+    "message": "矩形 · 切換工具 (4) · 再按一次可開啟或關閉正方形模式 · 按住 Shift 拖曳可畫正方形"
   },
   "toolEllipse": {
-    "message": "橢圓 · 切換工具 (5) · 按住 Shift 或用右鍵拖曳可畫正圓"
+    "message": "橢圓 · 切換工具 (5) · 再按一次可開啟或關閉正圓模式 · 按住 Shift 拖曳可畫正圓"
   },
   "toolArrow": {
-    "message": "箭頭 · 切換工具 (6) · 按住 Shift 或用右鍵拖曳可按 45° 對齊"
+    "message": "箭頭 · 切換工具 (6) · 再按一次可開啟或關閉 45° 對齊 · 按住 Shift 拖曳可按 45° 對齊"
   },
   "toolText": {
     "message": "文字 · 切換工具 (7) · 在點選處輸入文字 · Enter 完成，Shift+Enter 換行"

@@ -15,22 +15,22 @@
     "message": "Seret untuk memindahkan"
   },
   "toolPen": {
-    "message": "Pena · Ganti alat (1) · Tahan Shift atau tombol kanan mouse untuk garis lurus"
+    "message": "Pena · Ganti alat (1) · Tekan lagi untuk mengunci atau melepas garis lurus · Tahan Shift untuk garis lurus"
   },
   "toolHighlighter": {
-    "message": "Stabilo · Ganti alat (2) · Tahan Shift atau tombol kanan mouse untuk garis lurus"
+    "message": "Stabilo · Ganti alat (2) · Tekan lagi untuk mengunci atau melepas garis lurus · Tahan Shift untuk garis lurus"
   },
   "toolEraser": {
     "message": "Penghapus · Ganti alat (3) · Menghapus garis yang disentuhnya"
   },
   "toolRect": {
-    "message": "Persegi panjang · Ganti alat (4) · Tahan Shift atau tombol kanan mouse untuk persegi"
+    "message": "Persegi panjang · Ganti alat (4) · Tekan lagi untuk mengunci atau melepas persegi · Tahan Shift untuk persegi"
   },
   "toolEllipse": {
-    "message": "Elips · Ganti alat (5) · Tahan Shift atau tombol kanan mouse untuk lingkaran"
+    "message": "Elips · Ganti alat (5) · Tekan lagi untuk mengunci atau melepas lingkaran · Tahan Shift untuk lingkaran"
   },
   "toolArrow": {
-    "message": "Panah · Ganti alat (6) · Tahan Shift atau tombol kanan mouse untuk sudut kelipatan 45°"
+    "message": "Panah · Ganti alat (6) · Tekan lagi untuk mengunci atau melepas sudut kelipatan 45° · Tahan Shift untuk sudut kelipatan 45°"
   },
   "toolText": {
     "message": "Teks · Ganti alat (7) · Klik untuk mengetik · Enter untuk selesai, Shift+Enter untuk baris baru"

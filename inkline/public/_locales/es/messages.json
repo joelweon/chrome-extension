@@ -15,22 +15,22 @@
     "message": "Arrastra para mover"
   },
   "toolPen": {
-    "message": "Bolígrafo · Cambiar herramienta (1) · Mantén Mayús o el botón derecho del ratón para una línea recta"
+    "message": "Bolígrafo · Cambiar herramienta (1) · Pulsa de nuevo para fijar o quitar la línea recta · Mantén Mayús para una línea recta"
   },
   "toolHighlighter": {
-    "message": "Resaltador · Cambiar herramienta (2) · Mantén Mayús o el botón derecho del ratón para una línea recta"
+    "message": "Resaltador · Cambiar herramienta (2) · Pulsa de nuevo para fijar o quitar la línea recta · Mantén Mayús para una línea recta"
   },
   "toolEraser": {
     "message": "Borrador · Cambiar herramienta (3) · Borra las líneas que toca"
   },
   "toolRect": {
-    "message": "Rectángulo · Cambiar herramienta (4) · Mantén Mayús o el botón derecho del ratón para un cuadrado"
+    "message": "Rectángulo · Cambiar herramienta (4) · Pulsa de nuevo para fijar o quitar el cuadrado · Mantén Mayús para un cuadrado"
   },
   "toolEllipse": {
-    "message": "Elipse · Cambiar herramienta (5) · Mantén Mayús o el botón derecho del ratón para un círculo"
+    "message": "Elipse · Cambiar herramienta (5) · Pulsa de nuevo para fijar o quitar el círculo · Mantén Mayús para un círculo"
   },
   "toolArrow": {
-    "message": "Flecha · Cambiar herramienta (6) · Mantén Mayús o el botón derecho del ratón para ajustar a 45°"
+    "message": "Flecha · Cambiar herramienta (6) · Pulsa de nuevo para fijar o quitar el ajuste a 45° · Mantén Mayús para ajustar a 45°"
   },
   "toolText": {
     "message": "Texto · Cambiar herramienta (7) · Haz clic para escribir · Intro para terminar, Mayús+Intro para nueva línea"
