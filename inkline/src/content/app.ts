@@ -74,7 +74,7 @@ const placementOf = (s: Stroke): Placement => ({
 });
 
 /** 되돌리기 단위: 선 하나 추가, 지우개 한 번·모두 지우기로 사라진 선들, 손으로 하나 옮기기·크기 조절·굵기 바꾸기 (from: 그 전 자리·모양).
- *  repeat: 키·▼▲ 를 누르고 있어 반복된 굵기 바꾸기(size)·방향키 옮기기(nudge)는 앞 단위에 합친다 */
+ *  repeat: 키·− + 를 누르고 있어 반복된 굵기 바꾸기(size)·방향키 옮기기(nudge)는 앞 단위에 합친다 */
 type Action =
   | { kind: 'add'; strokes: Stroke[] }
   | { kind: 'remove'; strokes: Stroke[] }
@@ -115,7 +115,7 @@ export class Inkline {
   private moving: { pointerId: number; stroke: Stroke; start: Point; delta: Point } | null = null;
   /** 손잡이로 도형 크기를 바꾸는 중. handle: from.box 기준 손잡이 번호 */
   private resizing: { pointerId: number; stroke: Stroke; handle: number; from: Placement } | null = null;
-  /** 손으로 고른 것. 둘레에 점선 상자, 도형이면 손잡이. ▼▲·- + 가 굵기·글자 크기를 바꾸고 방향키가 옮긴다 */
+  /** 손으로 고른 것. 둘레에 점선 상자, 도형이면 손잡이. − +·- + 가 굵기·글자 크기를 바꾸고 방향키가 옮긴다 */
   private selected: Stroke | null = null;
   /** 손잡이 (고른 것 바로 뒤) 와 점선 상자 (바로 앞) */
   private readonly handles = this.layer.createHandles();
@@ -261,7 +261,7 @@ export class Inkline {
     });
   }
 
-  /** ▼▲·- +: 손으로 고른 것이 있으면 그것의 굵기·글자 크기, 아니면 지금 도구의 크기를 dir pt (손이고 고른 것이 없으면 아무것도) */
+  /** − +·- +: 손으로 고른 것이 있으면 그것의 굵기·글자 크기, 아니면 지금 도구의 크기를 dir pt (손이고 고른 것이 없으면 아무것도) */
   private stepSize(dir: number, repeat: boolean): void {
     if (this.settings.tool === 'hand') {
       if (this.selected) this.stepSelected(dir, repeat);

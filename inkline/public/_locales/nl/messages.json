@@ -36,7 +36,7 @@
     "message": "Tekst · Gereedschap wisselen (7) · Klik om te typen · Enter om af te ronden, Shift+Enter voor een nieuwe regel"
   },
   "toolHand": {
-    "message": "Hand · Gereedschap wisselen (8) · Sleep tekst, vormen en lijnen om ze te verplaatsen · Klik op een vorm en sleep de grepen om het formaat te wijzigen · Shift: alleen horizontaal of verticaal, vierkant, cirkel of 45° · ←↑↓→: selectie verplaatsen (Shift 10px) · ▼▲ - +: dikte of tekstgrootte van de selectie"
+    "message": "Hand · Gereedschap wisselen (8) · Sleep tekst, vormen en lijnen om ze te verplaatsen · Klik op een vorm en sleep de grepen om het formaat te wijzigen · Shift: alleen horizontaal of verticaal, vierkant, cirkel of 45° · ←↑↓→: selectie verplaatsen (Shift 10px) · - +: dikte of tekstgrootte van de selectie"
   },
   "undo": {
     "message": "Ongedaan maken (Ctrl+Z)"
