@@ -1,9 +1,10 @@
-// 그리기 모드 본체: 도구 상태, 포인터로 선·도형 긋기·글 쓰기·지우기, 되돌리기, 키보드.
+// 그리기 모드 본체: 도구 상태, 포인터로 선·도형 긋기·글 쓰기·지우기·옮기기(손), 되돌리기, 키보드.
 // 켜면 도구 막대와 투명 판이 페이지를 덮고, 끄면(닫기 버튼·단축키, 또는 선이 없을 때 Esc) 판만 걷어
 // 페이지를 다시 쓸 수 있다. 그린 선은 남는다.
 // 켜 있는 동안만 듣는 이벤트: 키, 전체 화면·모달 열림(최상위 층에 다시 올리기), SPA 주소 바뀜. 끄면 모두 뗀다.
 import { addPoint, hitsBox, hitsStroke, smoothPath, straighten, type Point } from '../ink/geometry';
 import { keyName } from '../ink/keys';
+import { grabs, moveDelta, offset } from '../ink/move';
 import {
   CUSTOM,
   PALETTE,
@@ -11,6 +12,7 @@ import {
   TOOLS,
   colorOf,
   inkOf,
+  isColorless,
   isShape,
   sizeKindOf,
   sizeOf,
@@ -42,13 +44,25 @@ interface Stroke {
   el: SVGPathElement | SVGTextElement;
   /** 따로 스크롤되는 영역에 붙었으면 그 영역 (points 는 그은 때의 선 층 좌표 그대로) */
   pin?: Pin;
+  /** 손으로 옮긴 거리: 요소의 d·글 위치 + shift = points. 옮긴 적 없으면 없음 */
+  shift?: Point;
 }
 
-/** 되돌리기 단위: 선 하나 추가, 또는 지우개 한 번·모두 지우기로 사라진 선들 */
-type Action = { kind: 'add'; strokes: Stroke[] } | { kind: 'remove'; strokes: Stroke[] };
+/** 놓인 자리. 옮기기를 되돌릴 때 이 값으로 돌아간다 */
+interface Placement {
+  points: Point[];
+  shift?: Point;
+  pin?: Pin;
+}
+
+/** 되돌리기 단위: 선 하나 추가, 지우개 한 번·모두 지우기로 사라진 선들, 손으로 하나 옮기기 (from: 옮기기 전 자리) */
+type Action =
+  | { kind: 'add'; strokes: Stroke[] }
+  | { kind: 'remove'; strokes: Stroke[] }
+  | { kind: 'move'; strokes: [Stroke]; from: Placement };
 
 // 키는 keyName(e) 로 본다: 영문·숫자는 적힌 글자(QWERTZ·AZERTY 에서도 Q·Z), 한글 입력 등은 자판 위치.
-// 숫자 줄 = 도구 1~7 (막대 순서), 그 아래 줄 = 지금 도구의 기본색 1~5, [ ] = 지금 도구의 크기 한 단계 작게·크게
+// 숫자 줄 = 도구 1~8 (막대 순서), 그 아래 줄 = 지금 도구의 기본색 1~5, [ ] = 지금 도구의 크기 한 단계 작게·크게
 const KEY_TOOLS: Record<string, Tool> = Object.fromEntries(
   TOOLS.flatMap((tool, i) => [
     [`Digit${i + 1}`, tool],
@@ -74,6 +88,8 @@ export class Inkline {
    *  byButton: 오른쪽 버튼으로 시작. Shift 와 무관하게 끝까지 straight */
   private drawing: { pointerId: number; stroke: Stroke; straight: boolean; byButton: boolean } | null = null;
   private erasing: { pointerId: number; last: Point; removed: Stroke[] } | null = null;
+  /** 손으로 끄는 중. start: 누른 점, delta: 지금까지 옮긴 거리 (Shift 면 한 방향) */
+  private moving: { pointerId: number; stroke: Stroke; start: Point; delta: Point } | null = null;
   /** 글 입력란이 열려 있다. at: 첫 줄 왼쪽 가운데 (문서 좌표) */
   private writing: { at: Point } | null = null;
   /** 지금 선을 그린 페이지 주소 (routeOf) */
@@ -139,6 +155,7 @@ export class Inkline {
     if (!this.active) return;
     this.finishStroke();
     this.finishErase();
+    this.finishMove();
     this.finishText();
     this.toolbar.hide();
     removeEventListener('keydown', this.onKey, true);
@@ -171,6 +188,7 @@ export class Inkline {
     this.route = route;
     this.finishStroke();
     this.finishErase();
+    this.finishMove();
     this.finishText();
     this.clear();
   };
@@ -192,14 +210,15 @@ export class Inkline {
 
   private setTool(tool: Tool): void {
     this.finishText();
+    if (!this.moving) this.toolbar.setGrab(null); // 손으로 돌아왔을 때 옛 커서가 남지 않게
     this.update({ tool, inkTool: inkOf(tool, this.settings.inkTool) });
   }
 
-  /** 색을 고르면 그 색을 쓰는 도구로: 도형·글이면 그대로, 지우개면 직전 묶음의 펜·형광펜으로.
+  /** 색을 고르면 그 색을 쓰는 도구로: 도형·글이면 그대로, 지우개·손이면 직전 묶음의 펜·형광펜으로.
    *  custom: 색 고르기로 고른 색 (id 는 CUSTOM) */
   private setColor(ink: InkTool, id: string, custom?: string): void {
     const { tool } = this.settings;
-    const keep = tool !== 'eraser' && inkOf(tool, ink) === ink;
+    const keep = !isColorless(tool) && inkOf(tool, ink) === ink;
     this.update({
       tool: keep ? tool : ink,
       inkTool: ink,
@@ -244,7 +263,7 @@ export class Inkline {
 
   private readonly onDown = (e: PointerEvent): void => {
     // 왼쪽: 보통 긋기(Shift 면 직선), 오른쪽: 직선. 지우개는 둘 다 지우기
-    if ((e.button !== 0 && e.button !== 2) || this.drawing || this.erasing) return;
+    if ((e.button !== 0 && e.button !== 2) || this.drawing || this.erasing || this.moving) return;
     e.preventDefault();
     if (this.toolbar.closeMenus()) return; // 열린 색·크기 목록 밖을 누르면 닫기만
     const { tool } = this.settings;
@@ -254,9 +273,17 @@ export class Inkline {
       else if (e.button === 0) this.startText(e);
       return;
     }
+    if (tool === 'hand' && e.button !== 0) return;
     this.toolbar.surface.setPointerCapture(e.pointerId);
     this.anchors.refresh();
     const [p] = this.toPoints(e);
+    if (tool === 'hand') {
+      const stroke = this.pickAt(p);
+      if (!stroke) return;
+      this.moving = { pointerId: e.pointerId, stroke, start: p, delta: { x: 0, y: 0 } };
+      this.toolbar.setGrab('grabbing');
+      return;
+    }
     if (tool === 'eraser') {
       this.erasing = { pointerId: e.pointerId, last: p, removed: [] };
       this.eraseAlong(p, p);
@@ -292,6 +319,11 @@ export class Inkline {
         this.eraseAlong(this.erasing.last, p);
         this.erasing.last = p;
       }
+    } else if (this.moving?.pointerId === e.pointerId) {
+      this.dragTo(e);
+    } else if (this.settings.tool === 'hand' && !this.drawing && !this.erasing && !this.moving) {
+      // 집을 수 있는 것 위에서만 손 커서
+      this.toolbar.setGrab(this.pickAt(this.toPoints(e).at(-1)!) ? 'grab' : null);
     }
   };
 
@@ -302,6 +334,10 @@ export class Inkline {
     } else if (this.erasing?.pointerId === e.pointerId) {
       this.finishErase();
       this.render();
+    } else if (this.moving?.pointerId === e.pointerId) {
+      if (e.type === 'pointerup') this.dragTo(e);
+      this.finishMove();
+      this.toolbar.setGrab('grab'); // 놓은 자리에 그대로 있다
     }
   };
 
@@ -342,8 +378,67 @@ export class Inkline {
     stroke.points = shown.points; // 지우개 판정도 보이는 모양으로
     // 따로 스크롤되는 영역 안에 그었으면 그 영역의 글자에 붙인다
     stroke.pin = this.anchors.pin(stroke.el, stroke.tool, stroke.points, stroke.width) ?? undefined;
+    this.place(stroke);
     this.strokes.add(stroke);
     this.history.push({ kind: 'add', strokes: [stroke] });
+    this.render();
+  }
+
+  // ── 손 (옮기기) ─────────────────────────────────────────────
+  /** p(선 층 좌표)를 누르면 집히는 맨 위 항목. 펜 층(도형·글 포함)이 형광펜 층 위, 같은 층은 나중에 놓인 것이 위 */
+  private pickAt(p: Point): Stroke | null {
+    const list = [...this.strokes].reverse();
+    for (const layer of ['pen', 'highlighter'] as const) {
+      for (const s of list) {
+        if (s.tool !== layer) continue;
+        // 영역에 붙은 선은 영역이 스크롤한 만큼 옮겨 판정한다 (영역 밖으로 잘려 안 보이는 부분은 집지 않는다)
+        const q = s.pin ? this.anchors.toStroke(s.pin, p) : p;
+        if (q && grabs(s, q)) return s;
+      }
+    }
+    return null;
+  }
+
+  /** 요소를 points 자리에 보이게: 옮긴 거리(shift)와 영역에 붙인 자리(pin.at)를 transform 하나로. extra: 끄는 중인 거리 */
+  private place(s: Stroke, extra?: Point): void {
+    const x = (s.shift?.x ?? 0) + (extra?.x ?? 0) - (s.pin?.at.x ?? 0);
+    const y = (s.shift?.y ?? 0) + (extra?.y ?? 0) - (s.pin?.at.y ?? 0);
+    if (x || y) s.el.setAttribute('transform', `translate(${x} ${y})`);
+    else s.el.removeAttribute('transform');
+  }
+
+  /** 끄는 동안은 transform 만 바꾼다 (점·경로는 놓을 때 한 번) */
+  private dragTo(e: PointerEvent): void {
+    const m = this.moving!;
+    m.delta = moveDelta(m.start, this.toPoints(e).at(-1)!, e.shiftKey);
+    this.place(m.stroke, m.delta);
+  }
+
+  /** 놓은 자리로 점을 옮기고, 그 자리 기준으로 영역에 다시 붙인다 (영역 밖으로 꺼냈으면 문서에, 영역 안으로 넣었으면 그 영역에).
+   *  맨 위로 올라오고, 되돌리기 한 단위로 남는다. 움직이지 않았으면 아무것도 남기지 않는다 */
+  private finishMove(): void {
+    if (!this.moving) return;
+    const { stroke: s, delta } = this.moving;
+    this.moving = null;
+    if (!delta.x && !delta.y) {
+      this.place(s);
+      return;
+    }
+    const from: Placement = { points: s.points, shift: s.shift, pin: s.pin };
+    this.hide(s);
+    // 영역에 붙은 선의 points 는 붙인 때 좌표: 지금 보이는 자리(선 층 좌표)로 바꿔서 다시 붙인다.
+    // 그 사이 영역이 사라졌으면(볼 수 없으면) 붙은 채로 거리만 옮긴다
+    const origin = s.pin?.anchor.origin;
+    const keepPin = s.pin && !origin;
+    const d = s.pin && origin ? { x: delta.x + origin.x - s.pin.at.x, y: delta.y + origin.y - s.pin.at.y } : delta;
+    s.points = offset(s.points, d);
+    s.shift = { x: (s.shift?.x ?? 0) + d.x, y: (s.shift?.y ?? 0) + d.y };
+    if (!keepPin) s.pin = this.anchors.pin(s.el, s.tool, s.points, s.width) ?? undefined;
+    if (!s.pin || keepPin) this.show(s);
+    this.place(s);
+    this.strokes.delete(s);
+    this.strokes.add(s);
+    this.history.push({ kind: 'move', strokes: [s], from });
     this.render();
   }
 
@@ -417,7 +512,7 @@ export class Inkline {
 
   /** 쓰는 중이면 쓰던 글만 버린다 (입력란 안의 Ctrl+Z 는 입력란이 받아 글자를 되돌린다) */
   private undo(): void {
-    if (this.drawing || this.erasing) return;
+    if (this.drawing || this.erasing || this.moving) return;
     if (this.writing) {
       this.writing = null;
       this.toolbar.closeEditor();
@@ -425,6 +520,15 @@ export class Inkline {
     }
     const action = this.history.pop();
     if (!action) return;
+    if (action.kind === 'move') {
+      const [s] = action.strokes;
+      this.hide(s);
+      Object.assign(s, action.from);
+      this.show(s);
+      this.place(s);
+      this.render();
+      return;
+    }
     for (const s of action.strokes) {
       if (action.kind === 'add') {
         this.strokes.delete(s);
@@ -451,6 +555,7 @@ export class Inkline {
   /** Esc: 선이 있으면 모두 지우고(Ctrl+Z 로 되돌림), 지울 게 없으면 끈다. 그래서 두 번 누르면 지우고 끄기 */
   private escape(): void {
     this.finishStroke(); // 긋던 선도 지울 대상에 넣는다
+    this.finishMove();
     if (this.strokes.size) this.clear();
     else this.deactivate();
   }

@@ -35,6 +35,9 @@
   "toolText": {
     "message": "Texto · Cambiar herramienta (7) · Haz clic para escribir · Intro para terminar, Mayús+Intro para nueva línea"
   },
+  "toolHand": {
+    "message": "Mano · Cambiar herramienta (8) · Arrastra textos, formas y trazos para moverlos · Mantén Mayús para moverlos solo en horizontal o vertical"
+  },
   "undo": {
     "message": "Deshacer (Ctrl+Z)"
   },

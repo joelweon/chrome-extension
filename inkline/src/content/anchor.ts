@@ -163,7 +163,7 @@ export class Anchors {
 
   constructor(private readonly layer: InkLayer) {}
 
-  /** 다 그은 선(선 층 좌표)이 따로 스크롤되는 영역 안에 통째로 들어 있으면 그 영역에 붙이고 Pin 을 돌려준다 */
+  /** 다 그은(또는 손으로 옮겨 놓은) 선(선 층 좌표)이 따로 스크롤되는 영역 안에 통째로 들어 있으면 그 영역에 붙이고 Pin 을 돌려준다 */
   pin(el: SVGElement, tool: InkTool, points: Point[], width: number): Pin | null {
     if (!points.length) return null;
     const o = this.layer.origin();
@@ -184,9 +184,8 @@ export class Anchors {
       const anchor = known ?? this.create(area, clippers);
       anchor.place(o);
       if (!anchor.origin) return null;
+      // 지금 보이는 자리 그대로 두려면 요소를 -at 만큼 옮겨 보여야 한다 (선 층 좌표 → 영역 내용 좌표). transform 은 부르는 쪽이 단다
       const pin = { anchor, at: anchor.origin };
-      // 지금 보이는 자리 그대로: 선 층 좌표 → 영역 내용 좌표
-      el.setAttribute('transform', `translate(${-pin.at.x} ${-pin.at.y})`);
       this.show(el, tool, pin);
       return pin;
     }

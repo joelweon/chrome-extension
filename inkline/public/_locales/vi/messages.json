@@ -35,6 +35,9 @@
   "toolText": {
     "message": "Văn bản · Đổi công cụ (7) · Nhấp để nhập chữ · Enter để hoàn tất, Shift+Enter để xuống dòng"
   },
+  "toolHand": {
+    "message": "Bàn tay · Đổi công cụ (8) · Kéo chữ, hình và nét vẽ để di chuyển · Giữ Shift để chỉ di chuyển ngang hoặc dọc"
+  },
   "undo": {
     "message": "Hoàn tác (Ctrl+Z)"
   },

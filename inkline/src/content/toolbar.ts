@@ -13,6 +13,7 @@ import {
   TOOLS,
   colorOf,
   customSwatch,
+  isColorless,
   isShape,
   sizeKindOf,
   sizeOf,
@@ -69,9 +70,10 @@ const TOOL_TITLES: Record<Tool, MessageKey> = {
   ellipse: 'toolEllipse',
   arrow: 'toolArrow',
   text: 'toolText',
+  hand: 'toolHand',
 };
-/** 펜·형광펜·지우개 | 도형·글 */
-const isMarkTool = (x: Tool) => x === 'pen' || x === 'highlighter' || x === 'eraser';
+/** 도구 묶음: 펜·형광펜·지우개 | 도형·글 | 손 */
+const groupOf = (x: Tool) => (x === 'pen' || x === 'highlighter' || x === 'eraser' ? 0 : x === 'hand' ? 2 : 1);
 /** 글 입력란 안쪽 여백 (CSS px). 입력란 글자와 남긴 글이 같은 자리에 오게 위치를 이만큼 당긴다 */
 const EDITOR_PAD = { x: 4, y: 2 };
 
@@ -85,6 +87,7 @@ const ICONS = {
   ellipse: 'M3 12a9 6.5 0 1 0 18 0a9 6.5 0 1 0-18 0',
   arrow: 'M5 19L19 5M10 5h9v9',
   text: 'M5 7V5h14v2M12 5v14M9 19h6',
+  hand: 'M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11.5V5a1.5 1.5 0 0 1 3 0v6.5M14 11.5V6.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L3.6 15.4a1.5 1.5 0 0 1 2.3-1.9L8 15.5',
   undo: 'M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
   clear: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   close: 'M6 6l12 12M18 6L6 18',
@@ -116,7 +119,7 @@ function button(name: string, title: string, iconPath: string, onClick: () => vo
 
 const currentSwatch = (s: ToolbarState): Swatch => swatchOf(s.inkTool, s.colorId, s.custom);
 
-/** 커서: 펜·형광펜은 실제 굵기와 색의 점, 도형은 그 색의 십자, 글은 I 자, 지우개는 지우는 범위의 원 */
+/** 커서: 펜·형광펜은 실제 굵기와 색의 점, 도형은 그 색의 십자, 글은 I 자, 지우개는 지우는 범위의 원 (손은 setGrab) */
 function cursorFor(state: ToolbarState): string {
   const enc = (svg: string, half: number) =>
     `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${half} ${half}, crosshair`;
@@ -294,6 +297,8 @@ export class Toolbar {
   private readonly clearButton: HTMLButtonElement;
   /** 마지막으로 그린 상태 (목록을 누를 때 지금 묶음을 안다) */
   private state: ToolbarState | null = null;
+  /** 손 도구 커서: 집을 수 있는 것 위 grab, 끄는 동안 grabbing, 그 밖 null (기본 화살표) */
+  private grab: string | null = null;
   /** 글 입력란. 쓰는 동안만 보인다 */
   private readonly editor: HTMLTextAreaElement;
   /** 입력란 첫 줄 왼쪽 가운데의 화면 좌표 (글자 크기가 바뀌면 이 점에 맞춰 다시 놓는다) */
@@ -333,7 +338,7 @@ export class Toolbar {
     this.enableDrag(grip);
 
     for (const tool of TOOLS) this.toolButtons.set(tool, button(tool, t(TOOL_TITLES[tool]), ICONS[tool], () => on.tool(tool)));
-    const toolGroup = (marks: boolean) => TOOLS.filter((x) => isMarkTool(x) === marks).map((x) => this.toolButtons.get(x)!);
+    const toolGroup = (g: number) => TOOLS.filter((x) => groupOf(x) === g).map((x) => this.toolButtons.get(x)!);
 
     this.colorDrop = this.makeDrop('color', Object.assign(document.createElement('span'), { className: 'dot' }));
     this.sizeDrop = this.makeDrop('size');
@@ -361,7 +366,7 @@ export class Toolbar {
 
     const sep = () => Object.assign(document.createElement('div'), { className: 'sep' });
     this.bar.append(
-      grip, ...toolGroup(true), sep(), ...toolGroup(false), sep(),
+      grip, ...toolGroup(0), sep(), ...toolGroup(1), sep(), ...toolGroup(2), sep(),
       this.colorDrop.wrap, this.sizeDrop.wrap, sep(), this.undoButton, this.clearButton, sep(), close,
     );
     // 막대를 눌러도 초점을 가져가지 않는다: 쓰는 중에 색을 바꿔도 입력란에 계속 쓴다.
@@ -459,6 +464,13 @@ export class Toolbar {
     if (this.modal.open) this.modal.close();
   }
 
+  /** 손 도구 커서를 바꾼다. 포인터가 움직일 때마다 불려서 막대 전체를 다시 그리지 않고 커서만 */
+  setGrab(cursor: string | null): void {
+    if (cursor === this.grab) return;
+    this.grab = cursor;
+    if (this.state?.tool === 'hand') this.surface.style.cursor = cursor ?? 'default';
+  }
+
   /** 판이 눌리지 않는 상태: 나중에 열린 모달 대화상자가 위에 있어 우리 판이 inert. 닫힌 shadow 라 host 로 잡힌다 */
   blocked(): boolean {
     return document.elementFromPoint(innerWidth / 2, innerHeight / 2) !== this.host;
@@ -469,17 +481,17 @@ export class Toolbar {
     for (const [t, b] of this.toolButtons) b.setAttribute('aria-pressed', String(s.tool === t));
     const sw = currentSwatch(s);
     const color = colorOf(sw, s.dark);
-    const eraser = s.tool === 'eraser';
+    const colorless = isColorless(s.tool);
     // 색
     if (this.colorsFor !== `${s.inkTool}|${s.custom}`) this.buildColors(s.inkTool, s.custom);
     for (const [b, item] of this.colorItems) {
       b.style.setProperty('--c', colorOf(item, s.dark));
-      b.setAttribute('aria-checked', String(!eraser && item.id === sw.id));
+      b.setAttribute('aria-checked', String(!colorless && item.id === sw.id));
     }
     const label = t(s.inkTool === 'pen' ? 'pen' : 'highlighter');
     this.colorDrop.button.style.setProperty('--c', color);
     this.colorDrop.button.title = t('colorMenu', label, t(sw.name));
-    this.colorDrop.wrap.classList.toggle('dim', eraser);
+    this.colorDrop.wrap.classList.toggle('dim', colorless);
     // 크기
     const kind = sizeKindOf(s.tool);
     const step = s.sizes[kind];
@@ -498,7 +510,8 @@ export class Toolbar {
     this.undoButton.disabled = !s.canUndo;
     this.clearButton.disabled = !s.hasInk;
     this.bar.classList.toggle('dark', s.dark);
-    this.surface.style.cursor = cursorFor(s);
+    this.sizeDrop.wrap.classList.toggle('dim', s.tool === 'hand');
+    this.surface.style.cursor = s.tool === 'hand' ? (this.grab ?? 'default') : cursorFor(s);
     // 글 입력란: 남길 글과 같은 색·크기 (쓰는 중에 크기를 바꾸면 첫 줄 자리에 맞춰 다시 놓는다)
     const text = textMetrics(sizeOf('text', s.sizes.text));
     const pen = colorOf(swatchOf('pen', s.colorId, s.custom), s.dark);

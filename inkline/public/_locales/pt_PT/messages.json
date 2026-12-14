@@ -35,6 +35,9 @@
   "toolText": {
     "message": "Texto · Mudar de ferramenta (7) · Clique para escrever · Enter para terminar, Shift+Enter para nova linha"
   },
+  "toolHand": {
+    "message": "Mão · Mudar de ferramenta (8) · Arraste textos, formas e traços para os mover · Mantenha Shift para mover só na horizontal ou na vertical"
+  },
   "undo": {
     "message": "Anular (Ctrl+Z)"
   },

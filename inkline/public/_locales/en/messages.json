@@ -35,6 +35,9 @@
   "toolText": {
     "message": "Text · Switch tool (7) · Click to type · Enter to finish, Shift+Enter for a new line"
   },
+  "toolHand": {
+    "message": "Hand · Switch tool (8) · Drag text, shapes and lines to move them · Hold Shift to move only horizontally or vertically"
+  },
   "undo": {
     "message": "Undo (Ctrl+Z)"
   },
