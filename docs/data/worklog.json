@@ -2593,6 +2593,40 @@
         ".claude/skills/release/SKILL.md",
         "CLAUDE.md"
       ]
+    },
+    {
+      "id": "W-61",
+      "date": "2026-12-14",
+      "epic": "E5",
+      "category": "인프라",
+      "status": "완료",
+      "title": "Inkline 1.1.0 릴리즈 zip·스크린샷 만들기",
+      "summary": "/release 로 Inkline 1.1.0 zip 과 19개 언어 스크린샷을 main 에서 만들고 검사했다.",
+      "cause": "손 도구·pt 크기·− + 버튼·태국어를 스토어에 내기 위한 1.1.0 제출 파일 준비. 스크린샷은 12:17 촬영 뒤 도구 막대가 바뀌어 낡음",
+      "result": "1) release/inkline-1.1.0.zip (1.0.1 → 1.1.0, 19개 언어)\n2) release/store/inkline/ 19개 언어 스크린샷 다시 촬영\n3) STORE_LISTING 패키지 칸, RELEASE_NOTES 1.1.0, EXT-46 안내 갱신. push 는 하지 않음 (사용자 선택)",
+      "tests": [
+        {
+          "cmd": "npm run release -- inkline 1.1.0",
+          "result": "E2E 197/197 통과 후 zip",
+          "ok": true
+        },
+        {
+          "cmd": "zip manifest·_locales 확인",
+          "result": "1.1.0, 19개",
+          "ok": true
+        },
+        {
+          "cmd": "스크린샷 수·시각 확인",
+          "result": "19폴더×2장, zip 보다 뒤",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/package.json",
+        "package-lock.json",
+        "docs/RELEASE_NOTES.md",
+        "docs/STORE_LISTING.md"
+      ]
     }
   ]
 }

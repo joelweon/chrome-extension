@@ -1829,11 +1829,7 @@
         "why": "스토어 1.0.0 에는 손 도구·pt 크기·- + 키·태국어가 없다. 기존 항목에 새 패키지를 올려 사용자에게 자동 업데이트되게 한다",
         "steps": [
           {
-            "text": "먼저 Git 화면에서 inkline-store-text 브랜치를 커밋하고 Merge, main 을 push 한 뒤 Claude 에게 \"머지했어\"라고 알린다. Claude 가 main 에서 release/inkline-1.1.0.zip 과 19개 언어 스크린샷을 만들고 검사한다",
-            "link": {
-              "href": "#/git",
-              "label": "Git 화면"
-            }
+            "text": "준비 끝 (2026-12-14, main): release/inkline-1.1.0.zip (버전 1.1.0, 19개 언어) 과 release/store/inkline/ 19개 언어 스크린샷. 같은 빌드에서 만들고 검사했다. 아래 단계만 하면 된다"
           },
           {
             "text": "대시보드에서 기존 Inkline 항목을 연다. \"새 항목\"은 누르지 않는다 (스토어에 Inkline 이 두 개 생긴다)",
@@ -1865,7 +1861,18 @@
       },
       "reporter": "claude",
       "created": "2026-12-14T04:01:49.516Z",
-      "updated": "2026-12-14T04:01:49.516Z"
+      "updated": "2026-12-14T04:43:00.169Z",
+      "comments": [
+        {
+          "id": "mxmseb8g33df",
+          "author": "claude",
+          "body": "원인: `/release` 로 Inkline 1.1.0 제출 파일 준비 (zip·스크린샷 둘 다 추천, 사용자가 둘 다 고름, push 없이)\n\n결과\n- `release/inkline-1.1.0.zip`: 버전 1.0.1 → 1.1.0, 19개 언어\n- `release/store/inkline/` 19개 언어 스크린샷 2장씩 다시 찍음 (도구 막대 `− 14pt +`)\n- 이 이슈의 안내 첫 단계를 \"준비 끝\"으로 바꿈, `docs/STORE_LISTING.md`·`docs/RELEASE_NOTES.md` 1.1.0 반영\n\n테스트\n- `npm run release -- inkline 1.1.0` → 타입 검사·단위·빌드·E2E 197/197 통과 후 zip\n- zip `manifest.json` 1.1.0 = `inkline/package.json`, zip `_locales` 19\n- 스크린샷 폴더 19, 폴더마다 2장, 찍은 시각 13:40:20 > zip 13:40:07\n- 영어·일본어·태국어 사진 열어 봄: 글자 깨짐·넘침 없음, 개인정보처리방침 URL 200",
+          "created": "2026-12-14T04:43:00.064Z"
+        }
+      ],
+      "worklog": [
+        "W-61"
+      ]
     },
     {
       "key": "EXT-47",
