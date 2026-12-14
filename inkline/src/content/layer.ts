@@ -9,6 +9,7 @@
 // html 에 position·여백이 있는 페이지에서 선이 밀리고, html filter 를 다시 받아 색이 뒤집힌다).
 // popover 는 host 가 아니라 shadow 안 요소에 단다: 페이지 CSS 의 [popover]::backdrop 규칙이 닿지 않게.
 import { xy, type Point } from '../ink/geometry';
+import { HANDLE, type Box } from '../ink/resize';
 import { TEXT_FONT, textMetrics, type InkTool } from '../ink/palette';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -128,6 +129,38 @@ export class InkLayer {
     });
     this.groups.pen.append(text);
     return text;
+  }
+
+  /** 글자 크기를 바꾼다 (첫 줄 자리는 그대로, 줄 간격도 크기에 맞춰) */
+  setTextSize(text: SVGTextElement, size: number): void {
+    const m = textMetrics(size);
+    text.setAttribute('font-size', String(m.size));
+    [...text.children].forEach((span, i) => {
+      if (i > 0) span.setAttribute('dy', String(m.line));
+    });
+  }
+
+  /** 손 도구로 고른 것의 손잡이·점선 상자를 담을 묶음 (고른 요소 바로 앞뒤에 붙여 같은 영역을 따른다) */
+  createHandles(): SVGGElement {
+    return document.createElementNS(SVG_NS, 'g');
+  }
+
+  /** 손잡이를 다시 그린다. frame: 점선 상자 (원·선·글. 사각형·화살표는 없음), handles: 손잡이 가운데 (도형만).
+   *  점선은 도형 아래 묶음(under), 손잡이는 위 묶음(over)에 그린다: 점선이 테두리와 닿는 곳에서 선 색을 흐리지 않게 */
+  drawHandles(under: SVGGElement, over: SVGGElement, frame: Box | null, handles: Point[]): void {
+    const rect = (x: number, y: number, w: number, h: number, attrs: Record<string, string>) => {
+      const r = document.createElementNS(SVG_NS, 'rect');
+      for (const [k, v] of Object.entries({ x, y, width: w, height: h })) r.setAttribute(k, String(v));
+      for (const [k, v] of Object.entries(attrs)) r.setAttribute(k, v);
+      return r;
+    };
+    if (frame) {
+      const [a, b] = frame;
+      under.replaceChildren(rect(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x), Math.abs(b.y - a.y),
+        { fill: 'none', stroke: '#2f6feb', 'stroke-width': '1', 'stroke-dasharray': '4 3' }));
+    } else under.replaceChildren();
+    over.replaceChildren(...handles.map((h) => rect(h.x - HANDLE / 2, h.y - HANDLE / 2, HANDLE, HANDLE,
+      { fill: '#ffffff', stroke: '#2f6feb', 'stroke-width': '1.5', rx: '1.5', 'data-handle': '' })));
   }
 
   /** 되돌리기로 다시 보이게 */

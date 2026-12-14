@@ -36,7 +36,7 @@
     "message": "Texte · Changer d'outil (7) · Cliquez pour écrire · Entrée pour terminer, Maj+Entrée pour aller à la ligne"
   },
   "toolHand": {
-    "message": "Main · Changer d'outil (8) · Faites glisser textes, formes et traits pour les déplacer · Maintenez Maj pour déplacer seulement à l'horizontale ou à la verticale"
+    "message": "Main · Changer d'outil (8) · Faites glisser textes, formes et traits pour les déplacer · Cliquez sur une forme et tirez ses poignées pour la redimensionner · Maj : déplacer seulement à l'horizontale ou à la verticale, carré, cercle ou 45° · ↑↓ : épaisseur ou taille du texte sélectionné"
   },
   "undo": {
     "message": "Annuler (Ctrl+Z)"

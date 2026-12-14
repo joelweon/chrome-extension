@@ -36,7 +36,7 @@
     "message": "Text · Werkzeug wechseln (7) · Klicken zum Schreiben · Eingabe zum Beenden, Umschalt+Eingabe für neue Zeile"
   },
   "toolHand": {
-    "message": "Hand · Werkzeug wechseln (8) · Texte, Formen und Linien ziehen, um sie zu verschieben · Mit Umschalt nur waagerecht oder senkrecht"
+    "message": "Hand · Werkzeug wechseln (8) · Texte, Formen und Linien ziehen, um sie zu verschieben · Form anklicken und an den Griffen die Größe ändern · Umschalt: nur waagerecht oder senkrecht verschieben, Quadrat, Kreis oder 45° · ↑↓: Strichstärke oder Textgröße der Auswahl"
   },
   "undo": {
     "message": "Rückgängig (Strg+Z)"

@@ -33,10 +33,16 @@ export function constrain(shape: Shape, a: Point, b: Point): Point {
   return { x: a.x + (dx < 0 ? -s : s), y: a.y + (dy < 0 ? -s : s) };
 }
 
+/** a 에서 b 로 끌었을 때 실제 끝점: Shift 면 정사각형·정원·45°, 화살표는 수평·수직 근처를 반듯하게.
+ *  [a, 끝점] 을 constrained 없이 다시 넣어도 같은 도형이 나온다 (크기 조절이 이 상자를 들고 있다) */
+export function shapeEnd(shape: Shape, a: Point, b: Point, constrained = false): Point {
+  return constrained ? constrain(shape, a, b) : shape === 'arrow' ? straighten(a, b)[1] : b;
+}
+
 /** a 에서 b 로 끈 도형. constrained 는 Shift·오른쪽 버튼. 너무 작으면 null.
  *  화살표는 펜 직선처럼 수평·수직 근처를 반듯하게 붙인다 */
 export function shapeOutline(shape: Shape, a: Point, b: Point, constrained = false): ShapeOutline | null {
-  const end = constrained ? constrain(shape, a, b) : shape === 'arrow' ? straighten(a, b)[1] : b;
+  const end = shapeEnd(shape, a, b, constrained);
   if (Math.max(Math.abs(end.x - a.x), Math.abs(end.y - a.y)) < MIN_SHAPE) return null;
   if (shape === 'rect') return rect(a, end);
   if (shape === 'ellipse') return ellipse(a, end);
