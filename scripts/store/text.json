@@ -17,7 +17,8 @@
   "vi": "Cài đặt gói và tạo dự án đầu tiên của bạn. Hãy xem <a href=\"#\">yêu cầu hệ thống</a> trước.",
   "uk": "Встановіть пакет і створіть перший проєкт. Спершу перевірте <a href=\"#\">системні вимоги</a>.",
   "nl": "Installeer het pakket en maak je eerste project. Bekijk eerst de <a href=\"#\">vereisten</a>.",
-  "pt_PT": "Instale o pacote e crie o seu primeiro projeto. Consulte primeiro os <a href=\"#\">requisitos</a>."
+  "pt_PT": "Instale o pacote e crie o seu primeiro projeto. Consulte primeiro os <a href=\"#\">requisitos</a>.",
+  "th": "ติดตั้งแพ็กเกจและสร้างโปรเจกต์แรกของคุณ ตรวจสอบ<a href=\"#\">ความต้องการของระบบ</a>ก่อน"
  },
  {
   "ko": "Node 20 이상이 필요합니다.",
@@ -37,7 +38,8 @@
   "vi": "Cần Node 20 trở lên.",
   "uk": "Потрібен Node 20 або новіший.",
   "nl": "Vereist Node 20 of hoger.",
-  "pt_PT": "Requer o Node 20 ou posterior."
+  "pt_PT": "Requer o Node 20 ou posterior.",
+  "th": "ต้องใช้ Node 20 ขึ้นไป"
  },
  {
   "ko": "베타 기능은 설정에서 켜야 합니다.",
@@ -57,7 +59,8 @@
   "vi": "Phải bật tính năng beta trong phần cài đặt.",
   "uk": "Бета-функції потрібно ввімкнути в налаштуваннях.",
   "nl": "Bètafuncties moet je in de instellingen inschakelen.",
-  "pt_PT": "As funcionalidades beta têm de ser ativadas nas definições."
+  "pt_PT": "As funcionalidades beta têm de ser ativadas nas definições.",
+  "th": "ต้องเปิดใช้ฟีเจอร์เบต้าในการตั้งค่า"
  },
  {
   "ko": "5분 안에 첫 화면을 띄웁니다.",
@@ -77,7 +80,8 @@
   "vi": "Có màn hình đầu tiên chỉ trong 5 phút.",
   "uk": "Перший екран за 5 хвилин.",
   "nl": "Je eerste scherm in 5 minuten.",
-  "pt_PT": "O seu primeiro ecrã em 5 minutos."
+  "pt_PT": "O seu primeiro ecrã em 5 minutos.",
+  "th": "แสดงหน้าจอแรกได้ใน 5 นาที"
  },
  {
   "ko": "자주 쓰는 구성을 골라 시작합니다.",
@@ -97,7 +101,8 @@
   "vi": "Bắt đầu từ một cấu hình thông dụng.",
   "uk": "Почніть із типової конфігурації.",
   "nl": "Begin met een veelgebruikte configuratie.",
-  "pt_PT": "Comece a partir de uma configuração comum."
+  "pt_PT": "Comece a partir de uma configuração comum.",
+  "th": "เริ่มจากการตั้งค่าที่ใช้บ่อย"
  },
  {
   "ko": "실제 프로젝트 코드를 봅니다.",
@@ -117,7 +122,8 @@
   "vi": "Xem mã nguồn của các dự án thực tế.",
   "uk": "Перегляньте код реальних проєктів.",
   "nl": "Bekijk code uit echte projecten.",
-  "pt_PT": "Explore código de projetos reais."
+  "pt_PT": "Explore código de projetos reais.",
+  "th": "ดูโค้ดจากโปรเจกต์จริง"
  },
  {
   "ko": "<th>명령</th><th>설명</th><th>기본값</th>",
@@ -137,7 +143,8 @@
   "vi": "<th>Lệnh</th><th>Mô tả</th><th>Mặc định</th>",
   "uk": "<th>Команда</th><th>Опис</th><th>За умовчанням</th>",
   "nl": "<th>Opdracht</th><th>Beschrijving</th><th>Standaard</th>",
-  "pt_PT": "<th>Comando</th><th>Descrição</th><th>Predefinição</th>"
+  "pt_PT": "<th>Comando</th><th>Descrição</th><th>Predefinição</th>",
+  "th": "<th>คำสั่ง</th><th>คำอธิบาย</th><th>ค่าเริ่มต้น</th>"
  },
  {
   "ko": "class=\"active\">설치<",
@@ -157,7 +164,8 @@
   "vi": "class=\"active\">Cài đặt<",
   "uk": "class=\"active\">Встановлення<",
   "nl": "class=\"active\">Installatie<",
-  "pt_PT": "class=\"active\">Instalação<"
+  "pt_PT": "class=\"active\">Instalação<",
+  "th": "class=\"active\">การติดตั้ง<"
  },
  {
   "ko": "<h1>설치</h1>",
@@ -177,7 +185,8 @@
   "vi": "<h1>Cài đặt</h1>",
   "uk": "<h1>Встановлення</h1>",
   "nl": "<h1>Installatie</h1>",
-  "pt_PT": "<h1>Instalação</h1>"
+  "pt_PT": "<h1>Instalação</h1>",
+  "th": "<h1>การติดตั้ง</h1>"
  },
  {
   "ko": "# 설치",
@@ -197,7 +206,8 @@
   "vi": "# Cài đặt",
   "uk": "# Встановлення",
   "nl": "# Installeren",
-  "pt_PT": "# Instalar"
+  "pt_PT": "# Instalar",
+  "th": "# ติดตั้ง"
  },
  {
   "ko": "<a href=\"#\">시작하기</a>",
@@ -217,7 +227,8 @@
   "vi": "<a href=\"#\">Bắt đầu</a>",
   "uk": "<a href=\"#\">Початок роботи</a>",
   "nl": "<a href=\"#\">Aan de slag</a>",
-  "pt_PT": "<a href=\"#\">Primeiros passos</a>"
+  "pt_PT": "<a href=\"#\">Primeiros passos</a>",
+  "th": "<a href=\"#\">เริ่มต้นใช้งาน</a>"
  },
  {
   "ko": "<a href=\"#\">설정</a>",
@@ -237,7 +248,8 @@
   "vi": "<a href=\"#\">Cấu hình</a>",
   "uk": "<a href=\"#\">Конфігурація</a>",
   "nl": "<a href=\"#\">Configuratie</a>",
-  "pt_PT": "<a href=\"#\">Configuração</a>"
+  "pt_PT": "<a href=\"#\">Configuração</a>",
+  "th": "<a href=\"#\">การตั้งค่า</a>"
  },
  {
   "ko": "<a href=\"#\">배포</a>",
@@ -257,7 +269,8 @@
   "vi": "<a href=\"#\">Triển khai</a>",
   "uk": "<a href=\"#\">Розгортання</a>",
   "nl": "<a href=\"#\">Implementatie</a>",
-  "pt_PT": "<a href=\"#\">Implementação</a>"
+  "pt_PT": "<a href=\"#\">Implementação</a>",
+  "th": "<a href=\"#\">การเผยแพร่</a>"
  },
  {
   "ko": "<a href=\"#\">가이드</a>",
@@ -277,7 +290,8 @@
   "vi": "<a href=\"#\">Hướng dẫn</a>",
   "uk": "<a href=\"#\">Посібники</a>",
   "nl": "<a href=\"#\">Handleidingen</a>",
-  "pt_PT": "<a href=\"#\">Guias</a>"
+  "pt_PT": "<a href=\"#\">Guias</a>",
+  "th": "<a href=\"#\">คู่มือ</a>"
  },
  {
   "ko": "<a href=\"#\">블로그</a>",
@@ -297,7 +311,8 @@
   "vi": "<a href=\"#\">Blog</a>",
   "uk": "<a href=\"#\">Блог</a>",
   "nl": "<a href=\"#\">Blog</a>",
-  "pt_PT": "<a href=\"#\">Blog</a>"
+  "pt_PT": "<a href=\"#\">Blog</a>",
+  "th": "<a href=\"#\">บล็อก</a>"
  },
  {
   "ko": "검색…",
@@ -317,7 +332,8 @@
   "vi": "Tìm kiếm…",
   "uk": "Пошук…",
   "nl": "Zoeken…",
-  "pt_PT": "Pesquisar…"
+  "pt_PT": "Pesquisar…",
+  "th": "ค้นหา…"
  },
  {
   "ko": ">새 기능<",
@@ -337,7 +353,8 @@
   "vi": ">Mới<",
   "uk": ">Нове<",
   "nl": ">Nieuw<",
-  "pt_PT": ">Novo<"
+  "pt_PT": ">Novo<",
+  "th": ">ใหม่<"
  },
  {
   "ko": ">빠른 시작<",
@@ -357,7 +374,8 @@
   "vi": ">Bắt đầu nhanh<",
   "uk": ">Швидкий старт<",
   "nl": ">Snelstart<",
-  "pt_PT": ">Início rápido<"
+  "pt_PT": ">Início rápido<",
+  "th": ">เริ่มต้นอย่างรวดเร็ว<"
  },
  {
   "ko": ">템플릿<",
@@ -377,7 +395,8 @@
   "vi": ">Mẫu<",
   "uk": ">Шаблони<",
   "nl": ">Sjablonen<",
-  "pt_PT": ">Modelos<"
+  "pt_PT": ">Modelos<",
+  "th": ">เทมเพลต<"
  },
  {
   "ko": ">예제<",
@@ -397,7 +416,8 @@
   "vi": ">Ví dụ<",
   "uk": ">Приклади<",
   "nl": ">Voorbeelden<",
-  "pt_PT": ">Exemplos<"
+  "pt_PT": ">Exemplos<",
+  "th": ">ตัวอย่าง<"
  },
  {
   "ko": "개발 서버",
@@ -417,7 +437,8 @@
   "vi": "Máy chủ phát triển",
   "uk": "Сервер розробки",
   "nl": "Ontwikkelserver",
-  "pt_PT": "Servidor de desenvolvimento"
+  "pt_PT": "Servidor de desenvolvimento",
+  "th": "เซิร์ฟเวอร์สำหรับพัฒนา"
  },
  {
   "ko": "배포용 빌드",
@@ -437,7 +458,8 @@
   "vi": "Bản dựng production",
   "uk": "Збірка для продакшну",
   "nl": "Productiebuild",
-  "pt_PT": "Compilação de produção"
+  "pt_PT": "Compilação de produção",
+  "th": "บิลด์สำหรับใช้งานจริง"
  },
  {
   "ko": "단위 테스트",
@@ -457,7 +479,8 @@
   "vi": "Kiểm thử đơn vị",
   "uk": "Модульні тести",
   "nl": "Unittests",
-  "pt_PT": "Testes unitários"
+  "pt_PT": "Testes unitários",
+  "th": "การทดสอบหน่วย"
  },
  {
   "ko": "이메일 주소",
@@ -477,7 +500,8 @@
   "vi": "Địa chỉ email",
   "uk": "Адреса електронної пошти",
   "nl": "E-mailadres",
-  "pt_PT": "Endereço de email"
+  "pt_PT": "Endereço de email",
+  "th": "อีเมล"
  },
  {
   "ko": ">구독<",
@@ -497,7 +521,8 @@
   "vi": ">Đăng ký<",
   "uk": ">Підписатися<",
   "nl": ">Abonneren<",
-  "pt_PT": ">Subscrever<"
+  "pt_PT": ">Subscrever<",
+  "th": ">สมัครรับข่าวสาร<"
  },
  {
   "ko": ">취소<",
@@ -517,7 +542,8 @@
   "vi": ">Hủy<",
   "uk": ">Скасувати<",
   "nl": ">Annuleren<",
-  "pt_PT": ">Cancelar<"
+  "pt_PT": ">Cancelar<",
+  "th": ">ยกเลิก<"
  },
  {
   "ko": "좋은 글은 <span id=\"a\">독자가 다시 읽지 않아도 이해되는 글</span>입니다. 문장을 짧게 끊고, 한 문단에는 한 가지 생각만 담으세요.",
@@ -537,7 +563,8 @@
   "vi": "Bài viết hay là <span id=\"a\">bài người đọc hiểu ngay mà không cần đọc lại</span>. Hãy viết câu ngắn và mỗi đoạn chỉ nói một ý.",
   "uk": "Добрий текст — це <span id=\"a\">текст, зрозумілий без перечитування</span>. Пишіть короткі речення й вкладайте в кожен абзац лише одну думку.",
   "nl": "Goede tekst is <span id=\"a\">tekst die lezers begrijpen zonder hem opnieuw te lezen</span>. Houd zinnen kort en zet maar één idee in elke alinea.",
-  "pt_PT": "Um bom texto é <span id=\"a\">um texto que se entende sem ter de o reler</span>. Escreva frases curtas e ponha apenas uma ideia em cada parágrafo."
+  "pt_PT": "Um bom texto é <span id=\"a\">um texto que se entende sem ter de o reler</span>. Escreva frases curtas e ponha apenas uma ideia em cada parágrafo.",
+  "th": "งานเขียนที่ดีคือ<span id=\"a\">งานเขียนที่ผู้อ่านเข้าใจได้โดยไม่ต้องอ่านซ้ำ</span> เขียนประโยคให้สั้น และใส่เพียงหนึ่งความคิดในแต่ละย่อหน้า"
  },
  {
   "ko": "첫 문장에서 <span id=\"b\">결론부터 말하면</span> 독자는 나머지를 훨씬 빠르게 읽습니다. 근거와 예시는 그다음에 붙여도 늦지 않습니다.",
@@ -557,7 +584,8 @@
   "vi": "Nếu bạn <span id=\"b\">nói kết luận trước</span>, người đọc sẽ đọc phần còn lại nhanh hơn nhiều. Lý do và ví dụ có thể để sau.",
   "uk": "Якщо <span id=\"b\">почати з висновку</span>, решту читач прочитає значно швидше. Аргументи й приклади можна навести потім.",
   "nl": "Als je <span id=\"b\">met de conclusie begint</span>, komen lezers veel sneller door de rest heen. Redenen en voorbeelden kunnen daarna komen.",
-  "pt_PT": "Se <span id=\"b\">começar pela conclusão</span>, o leitor percorre o resto muito mais depressa. As razões e os exemplos podem vir depois."
+  "pt_PT": "Se <span id=\"b\">começar pela conclusão</span>, o leitor percorre o resto muito mais depressa. As razões e os exemplos podem vir depois.",
+  "th": "ถ้าคุณ<span id=\"b\">เริ่มด้วยข้อสรุป</span> ผู้อ่านจะอ่านส่วนที่เหลือได้เร็วขึ้นมาก เหตุผลและตัวอย่างค่อยตามมาทีหลังได้"
  },
  {
   "ko": "\"많이 늘었다\" 대신 <span id=\"c\">\"지난달보다 32% 늘었다\"</span>처럼 쓰면 읽는 사람이 스스로 판단할 수 있습니다. 비교 기준도 함께 적어 두세요.",
@@ -577,7 +605,8 @@
   "vi": "Thay vì “tăng nhiều”, hãy viết <span id=\"c\">“tăng 32% so với tháng trước”</span> để người đọc tự đánh giá. Ghi rõ cả mốc so sánh.",
   "uk": "Замість «дуже зросло» напишіть <span id=\"c\">«на 32 % більше, ніж минулого місяця»</span>, щоб читач міг судити сам. Укажіть і базу для порівняння.",
   "nl": "Schrijf niet “flink gegroeid”, maar <span id=\"c\">“32% meer dan vorige maand”</span>, zodat lezers zelf kunnen oordelen. Vermeld ook de uitgangswaarde.",
-  "pt_PT": "Em vez de «cresceu muito», escreva <span id=\"c\">«mais 32% do que no mês passado»</span>, para que o leitor possa julgar por si. Indique também o valor de referência."
+  "pt_PT": "Em vez de «cresceu muito», escreva <span id=\"c\">«mais 32% do que no mês passado»</span>, para que o leitor possa julgar por si. Indique também o valor de referência.",
+  "th": "แทนที่จะเขียนว่า \"เพิ่มขึ้นมาก\" ให้เขียนว่า <span id=\"c\">\"เพิ่มขึ้น 32% จากเดือนที่แล้ว\"</span> เพื่อให้ผู้อ่านตัดสินเองได้ และระบุค่าฐานด้วย"
  },
  {
   "ko": "마지막으로, 다 쓴 글은 <span id=\"d\">소리 내어 한 번 읽어 보세요.</span> 숨이 차는 문장이 고칠 문장입니다.",
@@ -597,7 +626,8 @@
   "vi": "Cuối cùng, <span id=\"d\">hãy đọc to bản nháp một lần.</span> Câu nào khiến bạn hụt hơi là câu cần sửa.",
   "uk": "І наостанок: <span id=\"d\">прочитайте чернетку вголос.</span> Кожне речення, на якому вам забракло подиху, треба виправити.",
   "nl": "Ten slotte: <span id=\"d\">lees je concept één keer hardop voor.</span> Elke zin waarbij je buiten adem raakt, moet je herschrijven.",
-  "pt_PT": "Por fim, <span id=\"d\">leia o rascunho em voz alta uma vez.</span> Qualquer frase que o deixe sem fôlego precisa de ser corrigida."
+  "pt_PT": "Por fim, <span id=\"d\">leia o rascunho em voz alta uma vez.</span> Qualquer frase que o deixe sem fôlego precisa de ser corrigida.",
+  "th": "สุดท้าย <span id=\"d\">อ่านร่างของคุณออกเสียงหนึ่งครั้ง</span> ประโยคไหนที่อ่านแล้วหายใจไม่ทันต้องแก้ไข"
  },
  {
   "ko": "읽기 좋은 글을 쓰는 다섯 가지 습관",
@@ -617,7 +647,8 @@
   "vi": "Năm thói quen để viết dễ đọc",
   "uk": "П’ять звичок, щоб текст легко читався",
   "nl": "Vijf gewoonten voor tekst die prettig leest",
-  "pt_PT": "Cinco hábitos para escrever textos que se leem bem"
+  "pt_PT": "Cinco hábitos para escrever textos que se leem bem",
+  "th": "ห้านิสัยการเขียนที่ทำให้อ่านง่าย"
  },
  {
   "ko": "1. 숫자는 구체적으로",
@@ -637,7 +668,8 @@
   "vi": "1. Dùng con số cụ thể",
   "uk": "1. Називайте конкретні цифри",
   "nl": "1. Wees concreet met cijfers",
-  "pt_PT": "1. Seja concreto com os números"
+  "pt_PT": "1. Seja concreto com os números",
+  "th": "1. ระบุตัวเลขให้ชัดเจน"
  },
  {
   "ko": "8분 읽기 · 편집팀",
@@ -657,7 +689,8 @@
   "vi": "8 phút đọc · Ban biên tập",
   "uk": "8 хв читання · Редакція",
   "nl": "8 min. leestijd · Redactie",
-  "pt_PT": "8 min de leitura · Redação"
+  "pt_PT": "8 min de leitura · Redação",
+  "th": "อ่าน 8 นาที · กองบรรณาธิการ"
  },
  {
   "ko": "글쓰기 노트",
@@ -677,7 +710,8 @@
   "vi": "Sổ tay viết lách",
   "uk": "Нотатки про письмо",
   "nl": "Schrijfnotities",
-  "pt_PT": "Notas de escrita"
+  "pt_PT": "Notas de escrita",
+  "th": "บันทึกการเขียน"
  },
  {
   "ko": "<span>에세이</span>",
@@ -697,7 +731,8 @@
   "vi": "<span>Bài luận</span>",
   "uk": "<span>Есеї</span>",
   "nl": "<span>Essays</span>",
-  "pt_PT": "<span>Ensaios</span>"
+  "pt_PT": "<span>Ensaios</span>",
+  "th": "<span>บทความ</span>"
  },
  {
   "ko": "<span>가이드</span>",
@@ -717,7 +752,8 @@
   "vi": "<span>Hướng dẫn</span>",
   "uk": "<span>Посібники</span>",
   "nl": "<span>Handleidingen</span>",
-  "pt_PT": "<span>Guias</span>"
+  "pt_PT": "<span>Guias</span>",
+  "th": "<span>คู่มือ</span>"
  },
  {
   "ko": "<span>뉴스레터</span>",
@@ -737,7 +773,8 @@
   "vi": "<span>Bản tin</span>",
   "uk": "<span>Розсилка</span>",
   "nl": "<span>Nieuwsbrief</span>",
-  "pt_PT": "<span>Newsletter</span>"
+  "pt_PT": "<span>Newsletter</span>",
+  "th": "<span>จดหมายข่าว</span>"
  },
  {
   "ko": "<div class=\"kicker\">가이드</div>",
@@ -757,7 +794,8 @@
   "vi": "<div class=\"kicker\">Hướng dẫn</div>",
   "uk": "<div class=\"kicker\">Посібник</div>",
   "nl": "<div class=\"kicker\">Handleiding</div>",
-  "pt_PT": "<div class=\"kicker\">Guia</div>"
+  "pt_PT": "<div class=\"kicker\">Guia</div>",
+  "th": "<div class=\"kicker\">คู่มือ</div>"
  },
  {
   "ko": "원래 페이지",
@@ -777,7 +815,8 @@
   "vi": "Bản gốc",
   "uk": "Оригінал",
   "nl": "Origineel",
-  "pt_PT": "Original"
+  "pt_PT": "Original",
+  "th": "ต้นฉบับ"
  },
  {
   "ko": "Dusk 적용",
@@ -797,6 +836,7 @@
   "vi": "Với Dusk",
   "uk": "З Dusk",
   "nl": "Met Dusk",
-  "pt_PT": "Com o Dusk"
+  "pt_PT": "Com o Dusk",
+  "th": "เมื่อใช้ Dusk"
  }
 ]

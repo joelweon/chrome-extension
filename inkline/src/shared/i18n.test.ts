@@ -18,11 +18,12 @@ import vi from '../../public/_locales/vi/messages.json';
 import uk from '../../public/_locales/uk/messages.json';
 import nl from '../../public/_locales/nl/messages.json';
 import pt_PT from '../../public/_locales/pt_PT/messages.json';
+import th from '../../public/_locales/th/messages.json';
 
 type Messages = Record<string, { message: string }>;
 const LOCALES: Record<string, Messages> = {
   en, ko, ja, zh_CN, zh_TW, es, de, fr, pt_BR,
-  ru, id, it: it_IT, pl, tr, vi, uk, nl, pt_PT,
+  ru, id, it: it_IT, pl, tr, vi, uk, nl, pt_PT, th,
 };
 const base: Messages = en;
 const placeholders = (m: string) => [...m.matchAll(/\$(\d)/g)].map((x) => x[1]).sort().join(',');
