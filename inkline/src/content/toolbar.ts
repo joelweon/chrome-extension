@@ -14,12 +14,14 @@ import {
   colorOf,
   customSwatch,
   isColorless,
+  isLockable,
   isShape,
   ptPx,
   sizeKindOf,
   swatchOf,
   textMetrics,
   type InkTool,
+  type LockTool,
   type SizeKind,
   type Swatch,
   type Tool,
@@ -37,6 +39,8 @@ export interface ToolbarState {
   pt: Record<SizeKind, number>;
   /** − + 가 바꿀 크기: 지금 도구의 크기, 손으로 고른 것이 있으면 그것의 굵기·글자 크기. 바꿀 것이 없으면(손, 고른 것 없음) null */
   size: { kind: SizeKind; pt: number } | null;
+  /** 도구마다 반듯하게 고정했는지. 켠 도구는 버튼 아이콘 아래에 짧은 선 */
+  locked: Record<LockTool, boolean>;
   dark: boolean;
   canUndo: boolean;
   hasInk: boolean;
@@ -193,6 +197,11 @@ button:focus-visible { outline: 2px solid #2f6feb; outline-offset: -2px; }
 button[aria-pressed="true"] { background: rgba(47,111,235,.16); color: #2f6feb; }
 .dark button[aria-pressed="true"] { background: rgba(106,161,255,.2); color: #8db8ff; }
 button:disabled { opacity: .35; cursor: default; background: none; }
+/* 반듯하게 고정한 도구: 아이콘 아래 짧은 선 */
+button[data-locked] { position: relative; }
+button[data-locked="true"]::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: 3px; height: 2px; border-radius: 1px; background: currentColor;
+}
 svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .grip { width: 18px; cursor: grab; display: grid; place-items: center; opacity: .55; }
 .grip svg { stroke-width: 2.6; }
@@ -472,7 +481,10 @@ export class Toolbar {
 
   render(s: ToolbarState): void {
     this.state = s;
-    for (const [t, b] of this.toolButtons) b.setAttribute('aria-pressed', String(s.tool === t));
+    for (const [t, b] of this.toolButtons) {
+      b.setAttribute('aria-pressed', String(s.tool === t));
+      if (isLockable(t)) b.dataset.locked = String(s.locked[t]);
+    }
     const sw = currentSwatch(s);
     const color = colorOf(sw, s.dark);
     const colorless = isColorless(s.tool);

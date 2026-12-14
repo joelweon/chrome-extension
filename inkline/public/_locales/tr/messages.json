@@ -15,22 +15,22 @@
     "message": "Taşımak için sürükleyin"
   },
   "toolPen": {
-    "message": "Kalem · Araç değiştir (1) · Düz çizgi için Shift tuşunu veya sağ fare tuşunu basılı tutun"
+    "message": "Kalem · Araç değiştir (1) · Düz çizgiyi açıp kapatmak için tekrar basın · Düz çizgi için Shift tuşunu basılı tutun"
   },
   "toolHighlighter": {
-    "message": "Vurgulayıcı · Araç değiştir (2) · Düz çizgi için Shift tuşunu veya sağ fare tuşunu basılı tutun"
+    "message": "Vurgulayıcı · Araç değiştir (2) · Düz çizgiyi açıp kapatmak için tekrar basın · Düz çizgi için Shift tuşunu basılı tutun"
   },
   "toolEraser": {
     "message": "Silgi · Araç değiştir (3) · Dokunduğu çizgileri siler"
   },
   "toolRect": {
-    "message": "Dikdörtgen · Araç değiştir (4) · Kare için Shift tuşunu veya sağ fare tuşunu basılı tutun"
+    "message": "Dikdörtgen · Araç değiştir (4) · Kareyi açıp kapatmak için tekrar basın · Kare için Shift tuşunu basılı tutun"
   },
   "toolEllipse": {
-    "message": "Elips · Araç değiştir (5) · Daire için Shift tuşunu veya sağ fare tuşunu basılı tutun"
+    "message": "Elips · Araç değiştir (5) · Daireyi açıp kapatmak için tekrar basın · Daire için Shift tuşunu basılı tutun"
   },
   "toolArrow": {
-    "message": "Ok · Araç değiştir (6) · 45°'lik açılara hizalamak için Shift tuşunu veya sağ fare tuşunu basılı tutun"
+    "message": "Ok · Araç değiştir (6) · 45°'lik açıları açıp kapatmak için tekrar basın · 45°'lik açılara hizalamak için Shift tuşunu basılı tutun"
   },
   "toolText": {
     "message": "Metin · Araç değiştir (7) · Yazmak için tıklayın · Bitirmek için Enter, yeni satır için Shift+Enter"

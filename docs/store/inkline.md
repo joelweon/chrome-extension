@@ -17,11 +17,11 @@ Pull out a pen or highlighter on any web page with a single shortcut.
 · Pick from five colors or choose your own. Set the size in points with - +, separately for the pen (shared with shapes), highlighter, text and eraser.
 
 ■ Straight underlines
-· Hold Shift, or draw with the right mouse button, and even a shaky stroke becomes a straight line.
+· Hold Shift and even a shaky stroke becomes a straight line. Press the pen or highlighter once more to keep drawing straight lines, and again to turn it off.
 · The highlighter never hides the text: words show through on both light and dark pages.
 
 ■ Boxes, circles, arrows and notes
-· Drag to draw a rectangle, ellipse or arrow. Hold Shift or the right button for a square, a circle or 45° angles.
+· Drag to draw a rectangle, ellipse or arrow. Hold Shift for a square, a circle or 45° angles, or press the tool once more to keep it that way.
 · With the text tool, click anywhere and type a note. Enter finishes, Shift+Enter starts a new line.
 
 ■ Move and adjust what you added
@@ -52,11 +52,11 @@ Pak op elke webpagina een pen of markeerstift met één sneltoets.
 · Kies uit vijf kleuren of een eigen kleur. Stel de grootte in punten in met - +, apart voor pen (ook voor vormen), markeerstift, tekst en gum.
 
 ■ Rechte onderstrepingen
-· Houd Shift ingedrukt of teken met de rechtermuisknop, en zelfs een bibberige streep wordt een rechte lijn.
+· Houd Shift ingedrukt en zelfs een bibberige streep wordt een rechte lijn. Druk nogmaals op de pen of markeerstift om rechte lijnen vast te zetten, en nog eens om het uit te zetten.
 · De markeerstift bedekt de tekst nooit: woorden blijven zichtbaar op lichte én donkere pagina's.
 
 ■ Kaders, cirkels, pijlen en notities
-· Sleep om een rechthoek, ellips of pijl te tekenen. Houd Shift of de rechtermuisknop ingedrukt voor een vierkant, een cirkel of stappen van 45°.
+· Sleep om een rechthoek, ellips of pijl te tekenen. Houd Shift ingedrukt voor een vierkant, een cirkel of stappen van 45°, of druk nogmaals op het gereedschap om dat vast te zetten.
 · Klik met het tekstgereedschap ergens en typ een notitie. Enter rondt af, Shift+Enter begint een nieuwe regel.
 
 ■ Verplaatsen en aanpassen
@@ -87,11 +87,11 @@ Hol dir auf jeder Webseite mit einem Tastenkürzel Stift oder Textmarker.
 · Wähle aus fünf Farben oder einer eigenen Farbe. Die Größe stellst du mit - + in Punkt ein, getrennt für Stift (gilt auch für Formen), Textmarker, Text und Radierer.
 
 ■ Gerade Unterstreichungen
-· Halte die Umschalttaste oder zeichne mit der rechten Maustaste, dann wird selbst ein zittriger Strich zur geraden Linie.
+· Halte die Umschalttaste, dann wird selbst ein zittriger Strich zur geraden Linie. Drücke Stift oder Textmarker noch einmal, um dauerhaft gerade zu zeichnen, und erneut zum Ausschalten.
 · Der Textmarker verdeckt nie den Text: Wörter bleiben auf hellen und dunklen Seiten sichtbar.
 
 ■ Rahmen, Kreise, Pfeile und Notizen
-· Ziehe, um ein Rechteck, eine Ellipse oder einen Pfeil zu zeichnen. Halte die Umschalttaste oder die rechte Maustaste für ein Quadrat, einen Kreis oder 45°-Schritte.
+· Ziehe, um ein Rechteck, eine Ellipse oder einen Pfeil zu zeichnen. Halte die Umschalttaste für ein Quadrat, einen Kreis oder 45°-Schritte, oder drücke das Werkzeug noch einmal, um das festzulegen.
 · Klicke mit dem Textwerkzeug irgendwohin und tippe eine Notiz. Eingabe beendet, Umschalt+Eingabe beginnt eine neue Zeile.
 
 ■ Verschieben und anpassen
@@ -122,11 +122,11 @@ Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 · Пять цветов или свой собственный. Размер задаётся в пунктах кнопками - + — отдельно для ручки (фигуры рисуются её размером), маркера, текста и ластика.
 
 ■ Ровные подчёркивания
-· Удерживайте Shift или рисуйте правой кнопкой мыши — и даже неровный штрих станет прямой линией.
+· Удерживайте Shift — и даже неровный штрих станет прямой линией. Нажмите ручку или маркер ещё раз, чтобы всегда рисовать прямые, и снова — чтобы выключить.
 · Маркер никогда не скрывает текст: слова видны и на светлых, и на тёмных страницах.
 
 ■ Рамки, круги, стрелки и заметки
-· Чтобы нарисовать прямоугольник, эллипс или стрелку, проведите мышью с нажатой кнопкой. Удерживайте Shift или правую кнопку мыши, чтобы получить квадрат, круг или шаг 45°.
+· Чтобы нарисовать прямоугольник, эллипс или стрелку, проведите мышью с нажатой кнопкой. Удерживайте Shift, чтобы получить квадрат, круг или шаг 45°, или нажмите инструмент ещё раз, чтобы закрепить это.
 · Выберите инструмент «Текст», нажмите в любом месте и напишите заметку. Enter завершает ввод, Shift+Enter — новая строка.
 
 ■ Перемещение и настройка
@@ -157,11 +157,11 @@ Chỉ một phím tắt là có ngay bút hoặc bút dạ quang trên mọi tra
 · Chọn một trong năm màu hoặc màu riêng của bạn. Chỉnh cỡ theo đơn vị pt bằng - +, riêng cho bút (dùng chung cho hình), bút dạ quang, văn bản và tẩy.
 
 ■ Gạch chân thẳng tắp
-· Giữ Shift hoặc vẽ bằng nút chuột phải, nét tay run đến mấy cũng thành đường thẳng.
+· Giữ Shift, nét tay run đến mấy cũng thành đường thẳng. Nhấn bút hoặc bút dạ quang thêm lần nữa để luôn vẽ đường thẳng, nhấn lại để tắt.
 · Bút dạ quang không bao giờ che chữ: chữ vẫn hiện rõ trên cả trang sáng lẫn trang tối.
 
 ■ Khung, hình tròn, mũi tên và ghi chú
-· Kéo chuột để vẽ hình chữ nhật, hình elip hoặc mũi tên. Giữ Shift hoặc nút chuột phải để vẽ hình vuông, hình tròn hoặc bắt theo từng góc 45°.
+· Kéo chuột để vẽ hình chữ nhật, hình elip hoặc mũi tên. Giữ Shift để vẽ hình vuông, hình tròn hoặc bắt theo từng góc 45°, hoặc nhấn công cụ thêm lần nữa để giữ chế độ đó.
 · Với công cụ văn bản, nhấp vào bất kỳ đâu rồi gõ ghi chú. Enter để hoàn tất, Shift+Enter để xuống dòng.
 
 ■ Di chuyển và chỉnh sửa
@@ -192,11 +192,11 @@ Saca un bolígrafo o un resaltador en cualquier página web con un solo atajo.
 · Elige entre cinco colores o uno propio. Ajusta el tamaño en puntos con - +, por separado para el bolígrafo (que también usan las formas), el resaltador, el texto y el borrador.
 
 ■ Subrayados rectos
-· Mantén Mayús o dibuja con el botón derecho del ratón, y hasta un trazo tembloroso se convierte en una línea recta.
+· Mantén Mayús y hasta un trazo tembloroso se convierte en una línea recta. Pulsa otra vez el bolígrafo o el resaltador para dibujar siempre rectas, y de nuevo para desactivarlo.
 · El resaltador nunca tapa el texto: las palabras se ven tanto en páginas claras como oscuras.
 
 ■ Recuadros, círculos, flechas y notas
-· Arrastra para dibujar un rectángulo, una elipse o una flecha. Mantén Mayús o el botón derecho para un cuadrado, un círculo o ángulos de 45°.
+· Arrastra para dibujar un rectángulo, una elipse o una flecha. Mantén Mayús para un cuadrado, un círculo o ángulos de 45°, o pulsa otra vez la herramienta para fijarlo.
 · Con la herramienta de texto, haz clic en cualquier parte y escribe una nota. Intro termina y Mayús+Intro añade una línea nueva.
 
 ■ Mover y ajustar
@@ -227,11 +227,11 @@ Puedes cambiar el atajo en chrome://extensions/shortcuts.
 · П’ять кольорів або власний. Розмір задаєте в пунктах кнопками - + — окремо для ручки (фігури малюються її розміром), маркера, тексту й гумки.
 
 ■ Рівні підкреслення
-· Утримуйте Shift або малюйте правою кнопкою миші — і навіть тремтливий штрих стане прямою лінією.
+· Утримуйте Shift — і навіть тремтливий штрих стане прямою лінією. Натисніть ручку або маркер ще раз, щоб завжди малювати прямі, і знову — щоб вимкнути.
 · Маркер ніколи не закриває текст: слова видно і на світлих, і на темних сторінках.
 
 ■ Рамки, кола, стрілки й нотатки
-· Щоб намалювати прямокутник, еліпс або стрілку, проведіть мишею з натиснутою кнопкою. Утримуйте Shift або праву кнопку миші, щоб отримати квадрат, коло або крок 45°.
+· Щоб намалювати прямокутник, еліпс або стрілку, проведіть мишею з натиснутою кнопкою. Утримуйте Shift, щоб отримати квадрат, коло або крок 45°, або натисніть інструмент ще раз, щоб закріпити це.
 · Виберіть інструмент «Текст», натисніть будь-де й напишіть нотатку. Enter завершує введення, Shift+Enter — новий рядок.
 
 ■ Переміщення й налаштування
@@ -262,11 +262,11 @@ Tira fuori una penna o un evidenziatore su qualsiasi pagina web con una sola sco
 · Scegli tra cinque colori o uno tuo. Regola la dimensione in punti con - +, separatamente per penna (usata anche dalle forme), evidenziatore, testo e gomma.
 
 ■ Sottolineature dritte
-· Tieni premuto Maiusc o disegna con il pulsante destro del mouse: anche un tratto tremolante diventa una linea retta.
+· Tieni premuto Maiusc: anche un tratto tremolante diventa una linea retta. Premi di nuovo la penna o l'evidenziatore per disegnare sempre linee rette, e ancora per disattivarlo.
 · L'evidenziatore non copre mai il testo: le parole restano leggibili sia sulle pagine chiare sia su quelle scure.
 
 ■ Riquadri, cerchi, frecce e note
-· Trascina per disegnare un rettangolo, un'ellisse o una freccia. Tieni premuto Maiusc o il pulsante destro per un quadrato, un cerchio o angoli di 45°.
+· Trascina per disegnare un rettangolo, un'ellisse o una freccia. Tieni premuto Maiusc per un quadrato, un cerchio o angoli di 45°, oppure premi di nuovo lo strumento per fissarlo.
 · Con lo strumento testo, fai clic in un punto qualsiasi e scrivi una nota. Invio termina, Maiusc+Invio va a capo.
 
 ■ Sposta e regola
@@ -297,11 +297,11 @@ Keluarkan pena atau stabilo di halaman web mana pun hanya dengan satu pintasan.
 · Pilih dari lima warna atau warna sendiri. Atur ukuran dalam poin dengan - +, secara terpisah untuk pena (juga dipakai bentuk), stabilo, teks, dan penghapus.
 
 ■ Garis bawah yang lurus
-· Tahan Shift, atau gambar dengan tombol kanan mouse, dan goresan yang goyah pun menjadi garis lurus.
+· Tahan Shift, dan goresan yang goyah pun menjadi garis lurus. Tekan pena atau stabilo sekali lagi untuk selalu menggambar garis lurus, dan tekan lagi untuk mematikannya.
 · Stabilo tidak pernah menutupi teks: kata-kata tetap terlihat di halaman terang maupun gelap.
 
 ■ Kotak, lingkaran, panah, dan catatan
-· Seret untuk menggambar persegi panjang, elips, atau panah. Tahan Shift atau tombol kanan mouse untuk persegi, lingkaran, atau sudut kelipatan 45°.
+· Seret untuk menggambar persegi panjang, elips, atau panah. Tahan Shift untuk persegi, lingkaran, atau sudut kelipatan 45°, atau tekan alatnya sekali lagi untuk menguncinya.
 · Dengan alat teks, klik di mana saja lalu ketik catatan. Enter untuk selesai, Shift+Enter untuk baris baru.
 
 ■ Pindahkan dan sesuaikan
@@ -332,11 +332,11 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · 色は5色か好きな色を選べます。サイズは - + を使ってポイント単位で調整でき、ペン（図形も共通）・蛍光ペン・テキスト・消しゴムごとに個別に保存されます。
 
 ■ まっすぐな下線
-· Shift を押しながら、またはマウスの右ボタンで引くと、手がぶれてもまっすぐな線になります。
+· Shift を押しながら引くと、手がぶれてもまっすぐな線になります。ペンや蛍光ペンをもう一度押すと直線に固定され、さらに押すと解除されます。
 · 蛍光ペンは文字を隠しません。明るいページでも暗いページでも文字が透けて見えます。
 
 ■ 四角・丸・矢印・メモ
-· ドラッグで四角形・楕円・矢印を描けます。Shift か右ボタンを押したままドラッグすると、正方形・正円・45° 単位の矢印になります。
+· ドラッグで四角形・楕円・矢印を描けます。Shift を押したままドラッグすると正方形・正円・45° 単位の矢印になり、ツールをもう一度押すとその形に固定されます。
 · テキストツールでクリックした所にメモを書けます。Enter で確定、Shift+Enter で改行します。
 
 ■ 動かす・整える
@@ -367,11 +367,11 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · 可從五種顏色或自訂顏色中選擇。用 - + 以點（pt）為單位調整大小，畫筆（形狀共用）、螢光筆、文字和橡皮擦可分別設定。
 
 ■ 筆直的底線
-· 按住 Shift 或用滑鼠右鍵拖曳，手抖也能畫出筆直的線。
+· 按住 Shift 拖曳，手抖也能畫出筆直的線。再按一次畫筆或螢光筆可固定畫直線，再按一次即解除。
 · 螢光筆不會遮住文字，無論淺色還是深色頁面，文字都清晰可見。
 
 ■ 方框、圓圈、箭頭與註記
-· 拖曳即可畫出矩形、橢圓或箭頭。按住 Shift 或用右鍵拖曳，可畫正方形、正圓或以 45° 為單位的箭頭。
+· 拖曳即可畫出矩形、橢圓或箭頭。按住 Shift 可畫正方形、正圓或以 45° 為單位的箭頭，再按一次該工具即可固定。
 · 用文字工具在任意處點一下，就能輸入註記。Enter 完成，Shift+Enter 換行。
 
 ■ 移動與調整
@@ -402,11 +402,11 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · 可从五种颜色或自定义颜色中选择。用 - + 以磅（pt）为单位调整大小，画笔（形状共用）、荧光笔、文字和橡皮擦可分别设置。
 
 ■ 笔直的下划线
-· 按住 Shift 或用鼠标右键拖动，手抖也能画出笔直的线。
+· 按住 Shift 拖动，手抖也能画出笔直的线。再按一次画笔或荧光笔可固定画直线，再按一次即取消。
 · 荧光笔不会遮住文字，无论浅色还是深色页面，文字都清晰可见。
 
 ■ 方框、圆圈、箭头和批注
-· 拖动即可画出矩形、椭圆或箭头。按住 Shift 或右键拖动，可画正方形、正圆或以 45° 为单位的箭头。
+· 拖动即可画出矩形、椭圆或箭头。按住 Shift 可画正方形、正圆或以 45° 为单位的箭头，再按一次该工具即可固定。
 · 用文字工具在任意位置点一下，即可输入批注。Enter 完成，Shift+Enter 换行。
 
 ■ 移动与调整
@@ -437,11 +437,11 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · เลือกได้จากห้าสีหรือกำหนดสีเอง ปรับขนาดเป็นหน่วยพอยต์ (pt) ด้วย - + แยกกันสำหรับปากกา (รูปทรงใช้ขนาดเดียวกัน) ปากกาเน้นข้อความ เครื่องมือข้อความ และยางลบ
 
 ■ ขีดเส้นใต้ได้ตรง
-· กด Shift ค้างไว้ หรือวาดด้วยปุ่มขวาของเมาส์ แม้มือสั่นก็ได้เส้นตรง
+· กด Shift ค้างไว้ แม้มือสั่นก็ได้เส้นตรง กดปากกาหรือปากกาเน้นข้อความอีกครั้งเพื่อวาดเส้นตรงตลอด และกดอีกครั้งเพื่อปิด
 · ปากกาเน้นข้อความไม่บังตัวอักษร ข้อความยังมองเห็นได้ทั้งบนหน้าสว่างและหน้ามืด
 
 ■ กรอบ วงกลม ลูกศร และบันทึก
-· ลากเพื่อวาดสี่เหลี่ยม วงรี หรือลูกศร กด Shift หรือปุ่มขวาค้างไว้เพื่อวาดสี่เหลี่ยมจัตุรัส วงกลม หรือมุม 45°
+· ลากเพื่อวาดสี่เหลี่ยม วงรี หรือลูกศร กด Shift ค้างไว้เพื่อวาดสี่เหลี่ยมจัตุรัส วงกลม หรือมุม 45° หรือกดเครื่องมือนั้นอีกครั้งเพื่อล็อกไว้
 · ใช้เครื่องมือข้อความ คลิกที่ใดก็ได้แล้วพิมพ์บันทึก Enter เพื่อจบ, Shift+Enter เพื่อขึ้นบรรทัดใหม่
 
 ■ ย้ายและปรับแต่ง
@@ -472,11 +472,11 @@ Tek bir kısayolla her web sayfasında kalem ya da vurgulayıcı elinizin altın
 · Beş renkten birini ya da kendi renginizi seçin. Boyutu - + ile punto cinsinden ayarlayın; kalem (şekiller de aynı boyutu kullanır), vurgulayıcı, metin ve silgi için ayrı ayrı saklanır.
 
 ■ Dümdüz alt çizgiler
-· Shift tuşunu basılı tutun ya da farenin sağ tuşuyla çizin; titrek bir çizim bile düz bir çizgiye dönüşür.
+· Shift tuşunu basılı tutun; titrek bir çizim bile düz bir çizgiye dönüşür. Hep düz çizmek için kaleme veya vurgulayıcıya bir kez daha basın, kapatmak için yeniden basın.
 · Vurgulayıcı metni asla kapatmaz: Sözcükler hem açık hem koyu sayfalarda görünmeye devam eder.
 
 ■ Kutular, daireler, oklar ve notlar
-· Dikdörtgen, elips veya ok çizmek için sürükleyin. Kare, daire veya 45°'lik açılar için Shift tuşunu ya da sağ fare tuşunu basılı tutun.
+· Dikdörtgen, elips veya ok çizmek için sürükleyin. Kare, daire veya 45°'lik açılar için Shift tuşunu basılı tutun ya da bunu sabitlemek için araca bir kez daha basın.
 · Metin aracıyla herhangi bir yere tıklayıp not yazın. Enter bitirir, Shift+Enter yeni satır açar.
 
 ■ Taşıyın ve ayarlayın
@@ -507,11 +507,11 @@ Pegue uma caneta ou um marca-texto em qualquer página da web com um só atalho.
 · Escolha entre cinco cores ou uma personalizada. Ajuste o tamanho em pontos com - +, separadamente para caneta (usada também pelas formas), marca-texto, texto e borracha.
 
 ■ Sublinhados retos
-· Segure Shift ou desenhe com o botão direito do mouse, e até um traço tremido vira uma linha reta.
+· Segure Shift e até um traço tremido vira uma linha reta. Pressione a caneta ou o marca-texto de novo para desenhar sempre retas, e mais uma vez para desligar.
 · O marca-texto nunca esconde o texto: as palavras aparecem em páginas claras e escuras.
 
 ■ Caixas, círculos, setas e notas
-· Arraste para desenhar um retângulo, uma elipse ou uma seta. Segure Shift ou o botão direito para um quadrado, um círculo ou ângulos de 45°.
+· Arraste para desenhar um retângulo, uma elipse ou uma seta. Segure Shift para um quadrado, um círculo ou ângulos de 45°, ou pressione a ferramenta de novo para fixar.
 · Com a ferramenta de texto, clique em qualquer lugar e digite uma nota. Enter conclui e Shift+Enter cria uma nova linha.
 
 ■ Mover e ajustar
@@ -542,11 +542,11 @@ Pegue numa caneta ou num marcador em qualquer página web com um só atalho.
 · Escolha entre cinco cores ou uma personalizada. Ajuste o tamanho em pontos com - +, separadamente para caneta (usada também pelas formas), marcador, texto e borracha.
 
 ■ Sublinhados retos
-· Mantenha premida a tecla Shift ou desenhe com o botão direito do rato e até um traço tremido se torna uma linha reta.
+· Mantenha premida a tecla Shift e até um traço tremido se torna uma linha reta. Prima novamente a caneta ou o marcador para desenhar sempre retas, e outra vez para desativar.
 · O marcador nunca tapa o texto: as palavras continuam visíveis em páginas claras e escuras.
 
 ■ Caixas, círculos, setas e notas
-· Arraste para desenhar um retângulo, uma elipse ou uma seta. Mantenha Shift ou o botão direito premido para um quadrado, um círculo ou ângulos de 45°.
+· Arraste para desenhar um retângulo, uma elipse ou uma seta. Mantenha Shift premido para um quadrado, um círculo ou ângulos de 45°, ou prima novamente a ferramenta para fixar.
 · Com a ferramenta de texto, clique em qualquer sítio e escreva uma nota. Enter termina e Shift+Enter muda de linha.
 
 ■ Mover e ajustar
@@ -577,11 +577,11 @@ Pióro lub zakreślacz na każdej stronie internetowej – wystarczy jeden skró
 · Wybierz jeden z pięciu kolorów lub własny. Rozmiar ustawiasz w punktach przyciskami - +, osobno dla pióra (kształty używają tego samego rozmiaru), zakreślacza, tekstu i gumki.
 
 ■ Proste podkreślenia
-· Przytrzymaj Shift lub rysuj prawym przyciskiem myszy, a nawet drżąca kreska stanie się prostą linią.
+· Przytrzymaj Shift, a nawet drżąca kreska stanie się prostą linią. Naciśnij pióro lub zakreślacz jeszcze raz, aby zawsze rysować proste linie, i ponownie, aby to wyłączyć.
 · Zakreślacz nigdy nie zasłania tekstu: słowa są widoczne zarówno na jasnych, jak i na ciemnych stronach.
 
 ■ Ramki, koła, strzałki i notatki
-· Przeciągnij, aby narysować prostokąt, elipsę lub strzałkę. Przytrzymaj Shift lub prawy przycisk myszy, aby uzyskać kwadrat, koło lub kąty co 45°.
+· Przeciągnij, aby narysować prostokąt, elipsę lub strzałkę. Przytrzymaj Shift, aby uzyskać kwadrat, koło lub kąty co 45°, albo naciśnij narzędzie jeszcze raz, aby to zablokować.
 · Wybierz narzędzie „Tekst”, kliknij w dowolnym miejscu i wpisz notatkę. Enter kończy, Shift+Enter dodaje nowy wiersz.
 
 ■ Przesuwanie i dopasowanie
@@ -612,11 +612,11 @@ Sortez un stylo ou un surligneur sur n'importe quelle page web d'un seul raccour
 · Choisissez parmi cinq couleurs ou la vôtre. Réglez la taille en points avec - +, séparément pour le stylo (également utilisé par les formes), le surligneur, le texte et la gomme.
 
 ■ Des soulignements droits
-· Maintenez Maj, ou dessinez avec le bouton droit de la souris : même un trait tremblant devient une ligne droite.
+· Maintenez Maj : même un trait tremblant devient une ligne droite. Appuyez à nouveau sur le stylo ou le surligneur pour toujours tracer droit, et encore une fois pour désactiver.
 · Le surligneur ne cache jamais le texte : les mots restent lisibles sur les pages claires comme sombres.
 
 ■ Cadres, cercles, flèches et notes
-· Faites glisser pour tracer un rectangle, une ellipse ou une flèche. Maintenez Maj ou le bouton droit pour un carré, un cercle ou des angles multiples de 45°.
+· Faites glisser pour tracer un rectangle, une ellipse ou une flèche. Maintenez Maj pour un carré, un cercle ou des angles multiples de 45°, ou appuyez à nouveau sur l'outil pour le garder ainsi.
 · Avec l'outil texte, cliquez n'importe où et tapez une note. Entrée termine, Maj+Entrée va à la ligne.
 
 ■ Déplacer et ajuster
@@ -647,11 +647,11 @@ Vous pouvez modifier le raccourci dans chrome://extensions/shortcuts.
 · 색은 기본 5가지와 직접 고른 색입니다. 크기는 - + 를 눌러 pt 단위로 맞추며, 펜(도형 포함)·형광펜·텍스트·지우개마다 따로 기억합니다.
 
 ■ 반듯한 밑줄
-· Shift 를 누른 채, 또는 마우스 오른쪽 버튼으로 그으면 손이 떨려도 반듯한 직선이 됩니다.
+· Shift 를 누른 채 그으면 손이 떨려도 반듯한 직선이 됩니다. 펜·형광펜을 한 번 더 누르면 계속 직선으로 긋고, 또 누르면 풀립니다.
 · 형광펜은 글자를 가리지 않습니다. 밝은 페이지와 어두운 페이지 모두에서 글자가 비쳐 보입니다.
 
 ■ 상자·원·화살표·메모
-· 끌어서 사각형·원·화살표를 그립니다. Shift 나 오른쪽 버튼을 누른 채 끌면 정사각형·정원·45° 단위 화살표가 됩니다.
+· 끌어서 사각형·원·화살표를 그립니다. Shift 를 누른 채 끌면 정사각형·정원·45° 단위 화살표가 되고, 도구를 한 번 더 누르면 그 모양으로 고정됩니다.
 · 텍스트 도구로 아무 곳이나 누르고 메모를 씁니다. Enter 로 끝내고, Shift+Enter 로 줄을 바꿉니다.
 
 ■ 옮기고 다듬기

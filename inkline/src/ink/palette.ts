@@ -13,6 +13,11 @@ export const TOOLS: Tool[] = ['pen', 'highlighter', 'eraser', 'rect', 'ellipse',
 
 export const isShape = (t: Tool): t is Shape => t === 'rect' || t === 'ellipse' || t === 'arrow';
 
+/** 반듯하게 고정할 수 있는 도구: 고른 도구를 한 번 더 누르면 켜고 끈다 (펜·형광펜은 직선, 사각형·원은 정사각형·정원, 화살표는 45°) */
+export type LockTool = InkTool | Shape;
+export const LOCK_TOOLS: LockTool[] = ['pen', 'highlighter', 'rect', 'ellipse', 'arrow'];
+export const isLockable = (t: Tool): t is LockTool => t === 'pen' || t === 'highlighter' || isShape(t);
+
 /** 색을 쓰지 않는 도구 (색 목록을 흐리게, 색을 고르면 직전 묶음의 펜·형광펜으로) */
 export const isColorless = (t: Tool) => t === 'eraser' || t === 'hand';
 

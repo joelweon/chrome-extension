@@ -52,7 +52,7 @@ describe('shapeOutline', () => {
   });
 });
 
-describe('constrain (Shift·오른쪽 버튼)', () => {
+describe('constrain (Shift·반듯하게 고정)', () => {
   it('사각형·원: 긴 변에 맞춘 정사각형, 끈 방향은 그대로', () => {
     expect(constrain('rect', a, { x: 200, y: 140 })).toEqual({ x: 200, y: 200 });
     expect(constrain('ellipse', a, { x: 60, y: 20 })).toEqual({ x: 20, y: 20 });

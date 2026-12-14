@@ -15,22 +15,22 @@
     "message": "Sleep om te verplaatsen"
   },
   "toolPen": {
-    "message": "Pen · Gereedschap wisselen (1) · Houd Shift of de rechtermuisknop ingedrukt voor een rechte lijn"
+    "message": "Pen · Gereedschap wisselen (1) · Druk nogmaals om rechte lijnen aan of uit te zetten · Houd Shift ingedrukt voor een rechte lijn"
   },
   "toolHighlighter": {
-    "message": "Markeerstift · Gereedschap wisselen (2) · Houd Shift of de rechtermuisknop ingedrukt voor een rechte lijn"
+    "message": "Markeerstift · Gereedschap wisselen (2) · Druk nogmaals om rechte lijnen aan of uit te zetten · Houd Shift ingedrukt voor een rechte lijn"
   },
   "toolEraser": {
     "message": "Gum · Gereedschap wisselen (3) · Wist de lijnen die hij raakt"
   },
   "toolRect": {
-    "message": "Rechthoek · Gereedschap wisselen (4) · Houd Shift of de rechtermuisknop ingedrukt voor een vierkant"
+    "message": "Rechthoek · Gereedschap wisselen (4) · Druk nogmaals om vierkanten aan of uit te zetten · Houd Shift ingedrukt voor een vierkant"
   },
   "toolEllipse": {
-    "message": "Ellips · Gereedschap wisselen (5) · Houd Shift of de rechtermuisknop ingedrukt voor een cirkel"
+    "message": "Ellips · Gereedschap wisselen (5) · Druk nogmaals om cirkels aan of uit te zetten · Houd Shift ingedrukt voor een cirkel"
   },
   "toolArrow": {
-    "message": "Pijl · Gereedschap wisselen (6) · Houd Shift of de rechtermuisknop ingedrukt voor stappen van 45°"
+    "message": "Pijl · Gereedschap wisselen (6) · Druk nogmaals om stappen van 45° aan of uit te zetten · Houd Shift ingedrukt voor stappen van 45°"
   },
   "toolText": {
     "message": "Tekst · Gereedschap wisselen (7) · Klik om te typen · Enter om af te ronden, Shift+Enter voor een nieuwe regel"

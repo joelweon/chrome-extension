@@ -15,22 +15,22 @@
     "message": "끌어서 옮기기"
   },
   "toolPen": {
-    "message": "펜 · 도구 변경 (1) · Shift 나 오른쪽 버튼을 누른 채 그으면 직선"
+    "message": "펜 · 도구 변경 (1) · 한 번 더 누르면 직선 고정·해제 · Shift 를 누른 채 그으면 직선"
   },
   "toolHighlighter": {
-    "message": "형광펜 · 도구 변경 (2) · Shift 나 오른쪽 버튼을 누른 채 그으면 직선"
+    "message": "형광펜 · 도구 변경 (2) · 한 번 더 누르면 직선 고정·해제 · Shift 를 누른 채 그으면 직선"
   },
   "toolEraser": {
     "message": "지우개 · 도구 변경 (3) · 닿은 선을 지운다"
   },
   "toolRect": {
-    "message": "사각형 · 도구 변경 (4) · Shift 나 오른쪽 버튼을 누른 채 끌면 정사각형"
+    "message": "사각형 · 도구 변경 (4) · 한 번 더 누르면 정사각형 고정·해제 · Shift 를 누른 채 끌면 정사각형"
   },
   "toolEllipse": {
-    "message": "원 · 도구 변경 (5) · Shift 나 오른쪽 버튼을 누른 채 끌면 정원"
+    "message": "원 · 도구 변경 (5) · 한 번 더 누르면 정원 고정·해제 · Shift 를 누른 채 끌면 정원"
   },
   "toolArrow": {
-    "message": "화살표 · 도구 변경 (6) · Shift 나 오른쪽 버튼을 누른 채 끌면 45° 단위"
+    "message": "화살표 · 도구 변경 (6) · 한 번 더 누르면 45° 단위 고정·해제 · Shift 를 누른 채 끌면 45° 단위"
   },
   "toolText": {
     "message": "텍스트 · 도구 변경 (7) · 누른 곳에 글을 쓴다 · Enter 로 끝내기, Shift+Enter 줄바꿈"

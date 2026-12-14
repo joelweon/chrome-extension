@@ -15,22 +15,22 @@
     "message": "Trascina per spostare"
   },
   "toolPen": {
-    "message": "Penna · Cambia strumento (1) · Tieni premuto Maiusc o il pulsante destro del mouse per una linea retta"
+    "message": "Penna · Cambia strumento (1) · Premi di nuovo per attivare o disattivare la linea retta · Tieni premuto Maiusc per una linea retta"
   },
   "toolHighlighter": {
-    "message": "Evidenziatore · Cambia strumento (2) · Tieni premuto Maiusc o il pulsante destro del mouse per una linea retta"
+    "message": "Evidenziatore · Cambia strumento (2) · Premi di nuovo per attivare o disattivare la linea retta · Tieni premuto Maiusc per una linea retta"
   },
   "toolEraser": {
     "message": "Gomma · Cambia strumento (3) · Cancella le linee che tocca"
   },
   "toolRect": {
-    "message": "Rettangolo · Cambia strumento (4) · Tieni premuto Maiusc o il pulsante destro del mouse per un quadrato"
+    "message": "Rettangolo · Cambia strumento (4) · Premi di nuovo per attivare o disattivare il quadrato · Tieni premuto Maiusc per un quadrato"
   },
   "toolEllipse": {
-    "message": "Ellisse · Cambia strumento (5) · Tieni premuto Maiusc o il pulsante destro del mouse per un cerchio"
+    "message": "Ellisse · Cambia strumento (5) · Premi di nuovo per attivare o disattivare il cerchio · Tieni premuto Maiusc per un cerchio"
   },
   "toolArrow": {
-    "message": "Freccia · Cambia strumento (6) · Tieni premuto Maiusc o il pulsante destro del mouse per vincolare a 45°"
+    "message": "Freccia · Cambia strumento (6) · Premi di nuovo per attivare o disattivare il vincolo a 45° · Tieni premuto Maiusc per vincolare a 45°"
   },
   "toolText": {
     "message": "Testo · Cambia strumento (7) · Fai clic per scrivere · Invio per terminare, Maiusc+Invio per andare a capo"

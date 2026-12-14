@@ -14,6 +14,7 @@ import {
   colorOf,
   inkOf,
   isColorless,
+  isLockable,
   isShape,
   ptPx,
   pxPt,
@@ -107,9 +108,9 @@ export class Inkline {
   private dark = false;
   private readonly strokes = new Set<Stroke>();
   private readonly history: Action[] = [];
-  /** straight: Shift·오른쪽 버튼 (선은 직선, 도형은 정사각형·정원·45° 화살표).
-   *  byButton: 오른쪽 버튼으로 시작. Shift 와 무관하게 끝까지 straight */
-  private drawing: { pointerId: number; stroke: Stroke; straight: boolean; byButton: boolean } | null = null;
+  /** straight: 지금 반듯하게 (선은 직선, 도형은 정사각형·정원·45° 화살표) = locked 이거나 Shift.
+   *  locked: 그 도구를 반듯하게 고정해 두고 시작. Shift 와 무관하게 끝까지 straight */
+  private drawing: { pointerId: number; stroke: Stroke; straight: boolean; locked: boolean } | null = null;
   private erasing: { pointerId: number; last: Point; removed: Stroke[] } | null = null;
   /** 손으로 끄는 중. start: 누른 점, delta: 지금까지 옮긴 거리 (Shift 면 한 방향) */
   private moving: { pointerId: number; stroke: Stroke; start: Point; delta: Point } | null = null;
@@ -143,8 +144,6 @@ export class Inkline {
     // 판이 휠을 가로막으므로 안쪽 스크롤 상자에 대신 굴려 준다 (preventDefault 하려고 passive: false)
     s.addEventListener('wheel', this.onWheel, { passive: false });
     s.addEventListener('lostpointercapture', this.onUp);
-    // 오른쪽 버튼 직선을 긋고 뗄 때 페이지 메뉴가 뜨지 않게
-    s.addEventListener('contextmenu', (e) => e.preventDefault());
     void loadSettings().then((loaded) => {
       this.settings = loaded;
       this.render();
@@ -241,7 +240,13 @@ export class Inkline {
     this.render();
   }
 
-  private setTool(tool: Tool): void {
+  /** 도구를 고른다. 이미 고른 도구를 다시 고르면(버튼·숫자 키) 그 도구의 반듯하게 고정을 켜고 끈다.
+   *  repeat: 숫자 키를 누르고 있어 반복된 것 (켜고 끄기를 되풀이하지 않는다) */
+  private setTool(tool: Tool, repeat = false): void {
+    if (tool === this.settings.tool && isLockable(tool)) {
+      if (!repeat && !this.drawing) this.update({ locked: { ...this.settings.locked, [tool]: !this.settings.locked[tool] } });
+      return;
+    }
     this.finishText();
     if (!this.moving && !this.resizing) this.toolbar.setGrab(null); // 손으로 돌아왔을 때 옛 커서가 남지 않게
     if (tool !== 'hand') this.select(null);
@@ -288,7 +293,7 @@ export class Inkline {
   }
 
   private render(): void {
-    const { tool, inkTool, colors, custom, pt } = this.settings;
+    const { tool, inkTool, colors, custom, pt, locked } = this.settings;
     let size: { kind: SizeKind; pt: number } | null = null;
     if (tool !== 'hand') size = { kind: sizeKindOf(tool), pt: pt[sizeKindOf(tool)] };
     else if (this.selected) {
@@ -302,6 +307,7 @@ export class Inkline {
       custom: custom[inkTool],
       pt,
       size,
+      locked,
       dark: this.dark,
       canUndo: this.history.length > 0,
       hasInk: this.strokes.size > 0,
@@ -316,18 +322,17 @@ export class Inkline {
   }
 
   private readonly onDown = (e: PointerEvent): void => {
-    // 왼쪽: 보통 긋기(Shift 면 직선), 오른쪽: 직선. 지우개는 둘 다 지우기
-    if ((e.button !== 0 && e.button !== 2) || this.drawing || this.erasing || this.moving || this.resizing) return;
+    // 왼쪽 버튼만 (Shift 나 반듯하게 고정이면 직선·정사각형). 오른쪽 버튼은 페이지 메뉴 그대로
+    if (e.button !== 0 || this.drawing || this.erasing || this.moving || this.resizing) return;
     e.preventDefault();
     if (this.toolbar.closeMenus()) return; // 열린 색·크기 목록 밖을 누르면 닫기만
     const { tool } = this.settings;
     if (tool === 'text') {
       // 쓰는 중에 판을 누르면 끝내기만, 아니면 누른 곳에 입력란
       if (this.writing) this.finishText();
-      else if (e.button === 0) this.startText(e);
+      else this.startText(e);
       return;
     }
-    if (tool === 'hand' && e.button !== 0) return;
     this.toolbar.surface.setPointerCapture(e.pointerId);
     this.anchors.refresh();
     const [p] = this.toPoints(e);
@@ -357,8 +362,8 @@ export class Inkline {
     const swatch = this.swatch(ink);
     const el = this.layer.createPath(ink, colorOf(swatch, this.dark), width);
     const stroke: Stroke = { tool: ink, shape: isShape(tool) ? tool : undefined, swatch, width, points: [p], el };
-    const byButton = e.button === 2;
-    this.drawing = { pointerId: e.pointerId, stroke, straight: byButton || e.shiftKey, byButton };
+    const locked = isLockable(tool) && this.settings.locked[tool];
+    this.drawing = { pointerId: e.pointerId, stroke, straight: locked || e.shiftKey, locked };
     this.redraw();
   };
 
@@ -375,7 +380,7 @@ export class Inkline {
       // 도형은 시작점과 지금 점만 있으면 된다
       if (stroke.shape) stroke.points = [stroke.points[0], pts[pts.length - 1]];
       else for (const p of pts) addPoint(stroke.points, p);
-      this.drawing.straight = this.drawing.byButton || e.shiftKey;
+      this.drawing.straight = this.drawing.locked || e.shiftKey;
       this.redraw();
     } else if (this.erasing?.pointerId === e.pointerId) {
       for (const p of this.toPoints(e)) {
@@ -397,7 +402,7 @@ export class Inkline {
 
   private readonly onUp = (e: PointerEvent): void => {
     if (this.drawing?.pointerId === e.pointerId) {
-      if (e.type === 'pointerup') this.drawing.straight = this.drawing.byButton || e.shiftKey;
+      if (e.type === 'pointerup') this.drawing.straight = this.drawing.locked || e.shiftKey;
       this.finishStroke();
     } else if (this.erasing?.pointerId === e.pointerId) {
       this.finishErase();
@@ -421,7 +426,7 @@ export class Inkline {
   }
 
   /** 지금 긋는 모양과 지우개가 판정할 점들.
-   *  선: 지나온 점. Shift 를 누르고 있거나 오른쪽 버튼이면 시작점→현재 점 직선 (수평·수직 근처는 반듯하게).
+   *  선: 지나온 점. Shift 를 누르고 있거나 직선으로 고정했으면 시작점→현재 점 직선 (수평·수직 근처는 반듯하게).
    *  도형: 시작점과 현재 점으로 만든 모양. 아직 너무 작으면 null */
   private shown(): ShapeOutline | null {
     const { stroke, straight } = this.drawing!;
@@ -818,7 +823,7 @@ export class Inkline {
     }
     else if (mod && !e.shiftKey && !e.altKey && k === 'KeyZ') this.undo();
     else if (mod || e.altKey) handled = false;
-    else if (k in KEY_TOOLS) this.setTool(KEY_TOOLS[k]);
+    else if (k in KEY_TOOLS) this.setTool(KEY_TOOLS[k], e.repeat);
     else if (k in KEY_COLORS) {
       const tool = this.settings.inkTool;
       const sw = PALETTE[tool][KEY_COLORS[k]];

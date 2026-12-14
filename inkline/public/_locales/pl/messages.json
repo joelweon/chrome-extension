@@ -15,22 +15,22 @@
     "message": "Przeciągnij, aby przesunąć"
   },
   "toolPen": {
-    "message": "Pióro · Zmień narzędzie (1) · Przytrzymaj Shift lub prawy przycisk myszy, aby narysować prostą linię"
+    "message": "Pióro · Zmień narzędzie (1) · Naciśnij ponownie, aby włączyć lub wyłączyć proste linie · Przytrzymaj Shift, aby narysować prostą linię"
   },
   "toolHighlighter": {
-    "message": "Zakreślacz · Zmień narzędzie (2) · Przytrzymaj Shift lub prawy przycisk myszy, aby narysować prostą linię"
+    "message": "Zakreślacz · Zmień narzędzie (2) · Naciśnij ponownie, aby włączyć lub wyłączyć proste linie · Przytrzymaj Shift, aby narysować prostą linię"
   },
   "toolEraser": {
     "message": "Gumka · Zmień narzędzie (3) · Usuwa linie, których dotknie"
   },
   "toolRect": {
-    "message": "Prostokąt · Zmień narzędzie (4) · Przytrzymaj Shift lub prawy przycisk myszy, aby narysować kwadrat"
+    "message": "Prostokąt · Zmień narzędzie (4) · Naciśnij ponownie, aby włączyć lub wyłączyć kwadrat · Przytrzymaj Shift, aby narysować kwadrat"
   },
   "toolEllipse": {
-    "message": "Elipsa · Zmień narzędzie (5) · Przytrzymaj Shift lub prawy przycisk myszy, aby narysować koło"
+    "message": "Elipsa · Zmień narzędzie (5) · Naciśnij ponownie, aby włączyć lub wyłączyć koło · Przytrzymaj Shift, aby narysować koło"
   },
   "toolArrow": {
-    "message": "Strzałka · Zmień narzędzie (6) · Przytrzymaj Shift lub prawy przycisk myszy, aby rysować co 45°"
+    "message": "Strzałka · Zmień narzędzie (6) · Naciśnij ponownie, aby włączyć lub wyłączyć kąty co 45° · Przytrzymaj Shift, aby rysować co 45°"
   },
   "toolText": {
     "message": "Tekst · Zmień narzędzie (7) · Kliknij, aby pisać · Enter – zakończ, Shift+Enter – nowy wiersz"

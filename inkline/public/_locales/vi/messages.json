@@ -15,22 +15,22 @@
     "message": "Kéo để di chuyển"
   },
   "toolPen": {
-    "message": "Bút · Đổi công cụ (1) · Giữ Shift hoặc nút chuột phải để vẽ đường thẳng"
+    "message": "Bút · Đổi công cụ (1) · Nhấn lần nữa để bật hoặc tắt chế độ đường thẳng · Giữ Shift để vẽ đường thẳng"
   },
   "toolHighlighter": {
-    "message": "Bút dạ quang · Đổi công cụ (2) · Giữ Shift hoặc nút chuột phải để vẽ đường thẳng"
+    "message": "Bút dạ quang · Đổi công cụ (2) · Nhấn lần nữa để bật hoặc tắt chế độ đường thẳng · Giữ Shift để vẽ đường thẳng"
   },
   "toolEraser": {
     "message": "Tẩy · Đổi công cụ (3) · Xóa những nét mà nó chạm vào"
   },
   "toolRect": {
-    "message": "Hình chữ nhật · Đổi công cụ (4) · Giữ Shift hoặc nút chuột phải để vẽ hình vuông"
+    "message": "Hình chữ nhật · Đổi công cụ (4) · Nhấn lần nữa để bật hoặc tắt chế độ hình vuông · Giữ Shift để vẽ hình vuông"
   },
   "toolEllipse": {
-    "message": "Hình elip · Đổi công cụ (5) · Giữ Shift hoặc nút chuột phải để vẽ hình tròn"
+    "message": "Hình elip · Đổi công cụ (5) · Nhấn lần nữa để bật hoặc tắt chế độ hình tròn · Giữ Shift để vẽ hình tròn"
   },
   "toolArrow": {
-    "message": "Mũi tên · Đổi công cụ (6) · Giữ Shift hoặc nút chuột phải để bắt theo từng góc 45°"
+    "message": "Mũi tên · Đổi công cụ (6) · Nhấn lần nữa để bật hoặc tắt chế độ góc 45° · Giữ Shift để bắt theo từng góc 45°"
   },
   "toolText": {
     "message": "Văn bản · Đổi công cụ (7) · Nhấp để nhập chữ · Enter để hoàn tất, Shift+Enter để xuống dòng"

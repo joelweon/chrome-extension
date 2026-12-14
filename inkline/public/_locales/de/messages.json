@@ -15,22 +15,22 @@
     "message": "Zum Verschieben ziehen"
   },
   "toolPen": {
-    "message": "Stift · Werkzeug wechseln (1) · Umschalt oder rechte Maustaste halten für eine gerade Linie"
+    "message": "Stift · Werkzeug wechseln (1) · Erneut drücken: gerade Linien an/aus · Umschalt halten für eine gerade Linie"
   },
   "toolHighlighter": {
-    "message": "Textmarker · Werkzeug wechseln (2) · Umschalt oder rechte Maustaste halten für eine gerade Linie"
+    "message": "Textmarker · Werkzeug wechseln (2) · Erneut drücken: gerade Linien an/aus · Umschalt halten für eine gerade Linie"
   },
   "toolEraser": {
     "message": "Radierer · Werkzeug wechseln (3) · Löscht die berührten Linien"
   },
   "toolRect": {
-    "message": "Rechteck · Werkzeug wechseln (4) · Umschalt oder rechte Maustaste halten für ein Quadrat"
+    "message": "Rechteck · Werkzeug wechseln (4) · Erneut drücken: Quadrat an/aus · Umschalt halten für ein Quadrat"
   },
   "toolEllipse": {
-    "message": "Ellipse · Werkzeug wechseln (5) · Umschalt oder rechte Maustaste halten für einen Kreis"
+    "message": "Ellipse · Werkzeug wechseln (5) · Erneut drücken: Kreis an/aus · Umschalt halten für einen Kreis"
   },
   "toolArrow": {
-    "message": "Pfeil · Werkzeug wechseln (6) · Umschalt oder rechte Maustaste halten für 45°-Schritte"
+    "message": "Pfeil · Werkzeug wechseln (6) · Erneut drücken: 45°-Schritte an/aus · Umschalt halten für 45°-Schritte"
   },
   "toolText": {
     "message": "Text · Werkzeug wechseln (7) · Klicken zum Schreiben · Eingabe zum Beenden, Umschalt+Eingabe für neue Zeile"
