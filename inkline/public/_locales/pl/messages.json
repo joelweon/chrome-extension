@@ -36,7 +36,7 @@
     "message": "Tekst · Zmień narzędzie (7) · Kliknij, aby pisać · Enter – zakończ, Shift+Enter – nowy wiersz"
   },
   "toolHand": {
-    "message": "Rączka · Zmień narzędzie (8) · Przeciągnij tekst, kształty i linie, aby je przesunąć · Z Shift tylko w poziomie lub w pionie"
+    "message": "Rączka · Zmień narzędzie (8) · Przeciągnij tekst, kształty i linie, aby je przesunąć · Kliknij kształt i przeciągnij uchwyty, aby zmienić rozmiar · Shift: tylko w poziomie lub w pionie, kwadrat, koło lub 45° · ↑↓: grubość lub rozmiar tekstu zaznaczenia"
   },
   "undo": {
     "message": "Cofnij (Ctrl+Z)"

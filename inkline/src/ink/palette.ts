@@ -38,6 +38,16 @@ export const DEFAULT_SIZES: Record<SizeKind, number> = { pen: 1, highlighter: 2,
 /** 단계 → 크기. 범위 밖이면 가까운 끝 */
 export const sizeOf = (kind: SizeKind, step: number): number => SIZES[kind][Math.max(0, Math.min(SIZES[kind].length - 1, step))];
 
+/** 지금 크기 value 에서 dir(+1 크게, -1 작게) 한 단계. 단계 표에 없는 값이면 가장 가까운 단계에서 센다. 끝이면 그대로 */
+export function stepSize(kind: SizeKind, value: number, dir: number): number {
+  const list = SIZES[kind];
+  let near = 0;
+  list.forEach((v, i) => {
+    if (Math.abs(v - value) < Math.abs(list[near] - value)) near = i;
+  });
+  return sizeOf(kind, near + dir);
+}
+
 // ── 글 ──────────────────────────────────────────────────────────
 /** 글 글꼴. 입력란과 페이지에 남긴 글이 같은 값을 쓴다 */
 export const TEXT_FONT = {

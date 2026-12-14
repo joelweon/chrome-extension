@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CUSTOM, DEFAULT_SIZES, PALETTE, SIZES, SIZE_KINDS, colorOf, customSwatch, darkHighlight, sizeKindOf, sizeOf, swatchOf, textMetrics } from './palette';
+import { CUSTOM, DEFAULT_SIZES, PALETTE, SIZES, SIZE_KINDS, colorOf, customSwatch, darkHighlight, sizeKindOf, sizeOf, stepSize, swatchOf, textMetrics } from './palette';
 
 // 어두운 페이지의 형광펜은 짙은 색을 mix-blend-mode: lighten 으로 섞는다 (layer.ts).
 // 채널마다 밝은 쪽이 남으므로 칠한 곳의 바탕 = max(형광색, 바탕), 글자 = max(형광색, 글자)
@@ -70,5 +70,19 @@ describe('크기', () => {
   });
   it('글: 20px 이면 줄 높이 25', () => {
     expect(textMetrics(20)).toEqual({ size: 20, line: 25 });
+  });
+});
+
+describe('stepSize', () => {
+  it('한 단계 크게·작게', () => {
+    expect(stepSize('pen', 2.5, 1)).toBe(4);
+    expect(stepSize('text', 20, -1)).toBe(16);
+  });
+  it('끝에서는 그대로', () => {
+    expect(stepSize('pen', 14, 1)).toBe(14);
+    expect(stepSize('highlighter', 8, -1)).toBe(8);
+  });
+  it('표에 없는 값은 가장 가까운 단계에서 센다', () => {
+    expect(stepSize('text', 21, 1)).toBe(28);
   });
 });

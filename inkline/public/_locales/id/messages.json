@@ -36,7 +36,7 @@
     "message": "Teks · Ganti alat (7) · Klik untuk mengetik · Enter untuk selesai, Shift+Enter untuk baris baru"
   },
   "toolHand": {
-    "message": "Tangan · Ganti alat (8) · Seret teks, bentuk, dan garis untuk memindahkannya · Tahan Shift untuk memindahkan hanya mendatar atau tegak"
+    "message": "Tangan · Ganti alat (8) · Seret teks, bentuk, dan garis untuk memindahkannya · Klik bentuk lalu seret pegangannya untuk mengubah ukuran · Shift: pindah hanya mendatar atau tegak, persegi, lingkaran, atau 45° · ↑↓: ketebalan atau ukuran teks yang dipilih"
   },
   "undo": {
     "message": "Urungkan (Ctrl+Z)"

@@ -36,7 +36,7 @@
     "message": "Metin · Araç değiştir (7) · Yazmak için tıklayın · Bitirmek için Enter, yeni satır için Shift+Enter"
   },
   "toolHand": {
-    "message": "El · Araç değiştir (8) · Metinleri, şekilleri ve çizgileri sürükleyerek taşıyın · Shift basılıyken yalnızca yatay veya dikey"
+    "message": "El · Araç değiştir (8) · Metinleri, şekilleri ve çizgileri sürükleyerek taşıyın · Bir şekle tıklayıp tutamaçlarını sürükleyerek boyutlandırın · Shift: yalnızca yatay veya dikey taşı, kare, daire veya 45° · ↑↓: seçilenin kalınlığı veya yazı boyutu"
   },
   "undo": {
     "message": "Geri al (Ctrl+Z)"
