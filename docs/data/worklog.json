@@ -2627,6 +2627,155 @@
         "docs/RELEASE_NOTES.md",
         "docs/STORE_LISTING.md"
       ]
+    },
+    {
+      "id": "W-62",
+      "date": "2026-12-14",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline: 도구를 한 번 더 누르면 직선·정사각형 고정, 오른쪽 버튼 기능 제거",
+      "summary": "고른 펜·형광펜·사각형·원·화살표를 다시 누르면 반듯하게 고정하고, 오른쪽 버튼 그리기를 없앴다.",
+      "cause": "직선·정사각형은 Shift 나 오른쪽 버튼으로만 그릴 수 있어 키보드가 불편하거나 태블릿·터치를 쓰면 어려웠다. 사용자가 도구를 한 번 더 눌러 켜고 끄는 방식을 정했고, 오른쪽 버튼 기능과 그 설명은 빼기로 했다.",
+      "result": "1) 고른 도구 버튼이나 숫자 키를 한 번 더 누르면 고정을 켜고 끈다. 펜·형광펜은 직선, 사각형은 정사각형, 원은 정원, 화살표는 45° 단위\n2) 고정한 도구는 아이콘 아래에 짧은 선이 보인다. 도구마다 설정(`locked`)에 저장되고, 숫자 키를 누르고 있어도 한 번만 바뀐다\n3) Shift 는 그대로 쓴다. 오른쪽 버튼으로 긋기·지우기와 판의 contextmenu 막기를 없앴다\n4) 19개 언어 도구 설명, 스토어 설명(19개 언어), README·ARCHITECTURE·RELEASE_NOTES(1.2.0 진행 중)를 고쳤다",
+      "options": [
+        {
+          "name": "고른 도구를 한 번 더 눌러 고정 켜고 끄기",
+          "chosen": true,
+          "pros": [
+            "켜진 상태가 버튼에 보인다",
+            "키보드·오른쪽 버튼 없이 태블릿·터치에서도 된다",
+            "곡선을 그리다 뜻하지 않게 펴지지 않는다"
+          ],
+          "cons": [
+            "이미 고른 도구를 다시 누르면 모드가 켜진다"
+          ]
+        },
+        {
+          "name": "끝에서 0.5초 멈추면 직선",
+          "chosen": false,
+          "pros": [
+            "따로 누를 것이 없다"
+          ],
+          "cons": [
+            "쉬어 가던 곡선이 펴질 수 있다",
+            "켜진 상태가 보이지 않는다"
+          ]
+        },
+        {
+          "name": "거의 곧으면 자동으로 직선",
+          "chosen": false,
+          "pros": [
+            "아무것도 안 해도 된다"
+          ],
+          "cons": [
+            "손으로 그은 느낌을 살릴 수 없고 끄는 설정이 필요하다"
+          ]
+        },
+        {
+          "name": "직선 도구 따로 두기",
+          "chosen": false,
+          "pros": [
+            "가장 분명하다"
+          ],
+          "cons": [
+            "도구가 9개가 되고 Shift 와 기능이 겹친다"
+          ]
+        }
+      ],
+      "reason": "키보드 없이 쓸 수 있는지와 켜진 상태가 눈에 보이는지를 가장 크게 봤다. 사용자가 고른 방식이기도 하다.",
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline",
+          "result": "오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm test -w inkline",
+          "result": "200 passed (i18n 19개 언어, 고정 설정 저장값 정리 포함)",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build -w inkline && npm run e2e -w inkline",
+          "result": "204/204 passed (오른쪽 버튼은 그리지 않음, 1 키로 직선 고정·밑줄·저장·해제, 사각형 버튼으로 정사각형 고정·4 키로 해제)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/content/app.ts",
+        "inkline/src/content/toolbar.ts",
+        "inkline/src/shared/settings.ts",
+        "inkline/src/ink/palette.ts",
+        "inkline/public/_locales",
+        "inkline/e2e/run.mjs",
+        "docs/store/inkline.md",
+        "docs/RELEASE_NOTES.md"
+      ]
+    },
+    {
+      "id": "W-63",
+      "date": "2026-12-14",
+      "epic": "E5",
+      "category": "설정",
+      "status": "완료",
+      "title": "Inkline 1.1.0 zip·스크린샷 다시 만들기 (반듯하게 고정 포함)",
+      "summary": "1.1.0 제출 전이라 EXT-50 을 같은 번호에 넣어 zip 과 19개 언어 스크린샷을 다시 만들었다.",
+      "cause": "13:40 에 만든 1.1.0 zip 뒤에 반듯하게 고정(EXT-50)이 합쳐졌고, 사용자가 1.1.0 을 아직 제출하지 않았다고 확인했다.",
+      "result": "1) `release/inkline-1.1.0.zip` 다시 만듦 (1.1.0, 19개 언어)\n2) 19개 언어 스크린샷 2장씩 다시 찍음 (판단상 화면 변화는 없었지만 사용자가 고름)\n3) RELEASE_NOTES 의 1.2.0 진행 중 절을 1.1.0 에 합침\n4) EXT-46 을 할 일로 되돌리고 안내 갱신",
+      "tests": [
+        {
+          "cmd": "npm run release -- inkline current",
+          "result": "typecheck·unit·build·E2E 204/204 통과 후 zip",
+          "ok": true
+        },
+        {
+          "cmd": "python zipfile 검사",
+          "result": "manifest 1.1.0, _locales 19, content.js 에 locked",
+          "ok": true
+        },
+        {
+          "cmd": "npm run store-assets -- inkline",
+          "result": "19개 언어 × 2장, zip 보다 뒤, en·ja·th 눈으로 확인",
+          "ok": true
+        }
+      ],
+      "files": [
+        "docs/RELEASE_NOTES.md",
+        "release/inkline-1.1.0.zip",
+        "release/store/inkline/"
+      ]
+    },
+    {
+      "id": "W-64",
+      "date": "2026-12-14",
+      "epic": "E5",
+      "category": "설정",
+      "status": "완료",
+      "title": "Inkline 1.1.0 웹 스토어 제출, 남은 워크트리 정리",
+      "summary": "사용자가 1.1.0 을 대시보드에 제출했고, 릴리즈 노트에 제출 날짜를 적고 합친 브랜치를 지웠다.",
+      "cause": "사용자가 1.1.0 제출을 마쳤다고 알렸고, 합친 브랜치 inkline-store-text 워크트리가 남아 있었다.",
+      "result": "1) docs/RELEASE_NOTES.md 1.1.0 절 제목을 '2026-12-14 스토어 제출'로 바꾸고 검토 대기를 적었다\n2) inkline-store-text 워크트리와 로컬 브랜치를 지웠다 (main 에 합쳐진 상태, 원격 브랜치 없음)\n3) EXT-46 완료",
+      "tests": [
+        {
+          "cmd": "git branch --merged main",
+          "result": "inkline-store-text 포함 (합쳐짐)",
+          "ok": true
+        },
+        {
+          "cmd": "git worktree list",
+          "result": "main 하나만 남음",
+          "ok": true
+        },
+        {
+          "cmd": "git ls-remote --heads origin inkline-store-text",
+          "result": "없음",
+          "ok": true
+        },
+        "실행 안 함: 대시보드 '검토 대기 중' 상태는 사용자 확인"
+      ],
+      "files": [
+        "docs/RELEASE_NOTES.md"
+      ]
     }
   ]
 }

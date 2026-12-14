@@ -1809,7 +1809,7 @@
       "key": "EXT-46",
       "type": "작업",
       "sprint": "S1",
-      "status": "할 일",
+      "status": "완료",
       "priority": "높음",
       "points": 2,
       "epic": "E5",
@@ -1826,10 +1826,10 @@
       "guide": {
         "order": 1,
         "time": "40분",
-        "why": "스토어 1.0.0 에는 손 도구·pt 크기·- + 키·태국어가 없다. 기존 항목에 새 패키지를 올려 사용자에게 자동 업데이트되게 한다",
+        "why": "스토어 1.0.0 에는 손 도구·pt 크기·- + 키·태국어·반듯하게 고정(도구 다시 누르기)이 없다. 기존 항목에 새 패키지를 올려 사용자에게 자동 업데이트되게 한다",
         "steps": [
           {
-            "text": "준비 끝 (2026-12-14, main): release/inkline-1.1.0.zip (버전 1.1.0, 19개 언어) 과 release/store/inkline/ 19개 언어 스크린샷. 같은 빌드에서 만들고 검사했다. 아래 단계만 하면 된다"
+            "text": "준비 끝 (2026-12-14 15:44, main): release/inkline-1.1.0.zip (버전 1.1.0, 19개 언어, 반듯하게 고정 포함) 과 release/store/inkline/ 19개 언어 스크린샷. 같은 빌드에서 다시 만들고 검사했다. 13:40 에 만든 zip 은 덮어썼다. 아래 단계만 하면 된다"
           },
           {
             "text": "대시보드에서 기존 Inkline 항목을 연다. \"새 항목\"은 누르지 않는다 (스토어에 Inkline 이 두 개 생긴다)",
@@ -1861,17 +1861,31 @@
       },
       "reporter": "claude",
       "created": "2026-12-14T04:01:49.516Z",
-      "updated": "2026-12-14T04:43:00.169Z",
+      "updated": "2026-12-14T08:49:07.318Z",
       "comments": [
         {
           "id": "mxmseb8g33df",
           "author": "claude",
           "body": "원인: `/release` 로 Inkline 1.1.0 제출 파일 준비 (zip·스크린샷 둘 다 추천, 사용자가 둘 다 고름, push 없이)\n\n결과\n- `release/inkline-1.1.0.zip`: 버전 1.0.1 → 1.1.0, 19개 언어\n- `release/store/inkline/` 19개 언어 스크린샷 2장씩 다시 찍음 (도구 막대 `− 14pt +`)\n- 이 이슈의 안내 첫 단계를 \"준비 끝\"으로 바꿈, `docs/STORE_LISTING.md`·`docs/RELEASE_NOTES.md` 1.1.0 반영\n\n테스트\n- `npm run release -- inkline 1.1.0` → 타입 검사·단위·빌드·E2E 197/197 통과 후 zip\n- zip `manifest.json` 1.1.0 = `inkline/package.json`, zip `_locales` 19\n- 스크린샷 폴더 19, 폴더마다 2장, 찍은 시각 13:40:20 > zip 13:40:07\n- 영어·일본어·태국어 사진 열어 봄: 글자 깨짐·넘침 없음, 개인정보처리방침 URL 200",
           "created": "2026-12-14T04:43:00.064Z"
+        },
+        {
+          "id": "mxmwttphcc0c",
+          "author": "claude",
+          "body": "원인: 1.1.0 을 아직 제출하지 않아, 그 뒤 합친 반듯하게 고정(EXT-50)을 같은 번호로 넣어 다시 만들었다 (`/release`, 사용자가 zip·스크린샷 둘 다 고름)\n\n결과\n- `release/inkline-1.1.0.zip` 다시 만듦: 버전 1.1.0, 19개 언어, 반듯하게 고정 포함\n- `release/store/inkline/` 19개 언어 스크린샷 2장씩 다시 찍음\n- `docs/RELEASE_NOTES.md` 1.2.0 진행 중 절을 1.1.0 에 합침\n- 제출 전이라 이 이슈를 할 일로 되돌리고 안내 첫 단계를 고침\n\n효과\n- 제출 한 번으로 직선 고정까지 사용자에게 간다\n\n테스트\n- `npm run release -- inkline current` → 타입 검사·단위·빌드·E2E 204/204 통과 후 zip\n- zip `manifest.json` 1.1.0, `_locales` 19, `content.js` 에 고정 기능 있음\n- 스크린샷 폴더 19, 폴더마다 2장, 15:44:22~15:46:21 > zip 15:44:16\n- 영어·일본어·태국어 사진 열어 봄: 글자 깨짐·넘침 없음. 개인정보처리방침 URL 200\n\n남은 일\n- 대시보드 제출은 사용자 (이 이슈 안내)",
+          "created": "2026-12-14T06:47:02.309Z"
+        },
+        {
+          "id": "mxn16tpy0f60",
+          "author": "claude",
+          "body": "원인: 사용자가 Inkline 1.1.0 을 대시보드에 제출했다고 알림\n\n결과\n- 1.1.0(`release/inkline-1.1.0.zip`, 19개 언어, 반듯하게 고정 포함) 제출, 검토 대기\n- `docs/RELEASE_NOTES.md` 1.1.0 절에 제출 날짜 2026-12-14 를 적음\n- 합친 브랜치 `inkline-store-text` 워크트리·로컬 브랜치 삭제\n\n효과\n- 손 도구·크기 막대·반듯하게 고정이 검토를 거쳐 스토어 사용자에게 배포된다\n- 남은 워크트리가 없어 Git 화면이 main 하나로 정리됨\n\n테스트\n- `git branch --merged main` → `inkline-store-text` 가 합쳐진 상태 확인 뒤 삭제\n- `git worktree list` → main 하나\n\n남은 일\n- 대시보드 '검토 대기 중'·패키지 1.1.0 은 사용자 확인 (스토어 화면은 Claude 가 볼 수 없음)\n- 검토 통과·반려 결과가 오면 알려 주기",
+          "created": "2026-12-14T08:49:07.318Z"
         }
       ],
       "worklog": [
-        "W-61"
+        "W-61",
+        "W-63",
+        "W-64"
       ]
     },
     {
@@ -1970,6 +1984,40 @@
       ],
       "worklog": [
         "W-60"
+      ]
+    },
+    {
+      "key": "EXT-50",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 3,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 도구를 다시 누르면 직선·정사각형 고정, 오른쪽 버튼 기능 제거",
+      "desc": "펜·형광펜·사각형·원·화살표 도구를 고른 상태에서 그 도구를 한 번 더 누르면 반듯하게 그리는 모드를 켜고 끈다. 키보드나 오른쪽 버튼 없이도 직선·정사각형을 그리게 한다.\n\n**하는 것**\n- 고른 도구 버튼(또는 숫자 키)을 다시 누르면 켜기/끄기, 도구마다 따로\n- 켜면 버튼 아이콘 아래에 짧은 선이 보인다\n- 펜·형광펜은 직선, 사각형은 정사각형, 원은 정원, 화살표는 45° 단위\n- 상태는 색·크기처럼 저장해 다음에 켜도 남는다. Shift 는 지금처럼 그대로\n- 오른쪽 버튼으로 직선·정사각형 긋기와 지우기를 없애고 안내 문구에서도 뺀다",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "`npm test -w inkline`·`npm run typecheck -w inkline` 통과 (i18n 19개 언어 키 일치 포함)",
+        "`npm run e2e -w inkline` 통과: 같은 도구 다시 누르기로 켜고 끄기, 켜면 펜이 직선·사각형이 정사각형, 오른쪽 버튼으로는 그려지지 않음",
+        "19개 언어 도구 설명·README·`docs/store/inkline.md` 에 오른쪽 버튼 언급이 없고 다시 누르기 안내가 있다"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-14T06:09:32.671Z",
+      "updated": "2026-12-14T06:15:12.016Z",
+      "worklog": [
+        "W-62"
+      ],
+      "comments": [
+        {
+          "id": "mxmvovobc4a0",
+          "author": "claude",
+          "body": "원인: 직선·정사각형이 Shift 나 오른쪽 버튼으로만 돼서 키보드 없이(태블릿·터치) 쓰기 어려웠다\n\n결과\n- 고른 펜·형광펜·사각형·원·화살표를 한 번 더 누르면(버튼·숫자 키) 반듯하게 고정, 또 누르면 해제\n- 고정한 도구는 아이콘 아래 짧은 선. 도구마다 저장되어 다음에 켜도 남는다\n- 오른쪽 버튼 긋기·지우기를 없앴다. 오른쪽 버튼은 페이지 메뉴를 연다\n- 19개 언어 도구 설명·스토어 설명, README·`docs/ARCHITECTURE.md`·`docs/RELEASE_NOTES.md`(1.2.0) 수정\n\n효과\n- 키를 누르고 있지 않아도 밑줄·상자를 계속 반듯하게 그린다\n- 켜진 상태가 버튼에 보여 헷갈리지 않는다\n\n테스트\n- `npm run typecheck -w inkline` → 오류 없음\n- `npm test -w inkline` → 200 passed\n- `npm run e2e -w inkline` → 204/204 passed (고정 켜기·밑줄·저장·해제, 정사각형 고정, 오른쪽 버튼은 안 그림)\n\n남은 일\n- 워크트리 `inkline-lock-tool` 에 있다. 커밋·합치기 뒤 main 에서 빌드하고 확장 카드를 새로고침해 확인\n- 스토어 반영은 1.1.0 제출(EXT-46) 뒤 1.2.0 으로",
+          "created": "2026-12-14T06:15:11.963Z"
+        }
       ]
     }
   ],

@@ -1,4 +1,4 @@
-<!-- dev-studio:rules version=0.24.1 -->
+<!-- dev-studio:rules version=0.25.0 -->
 <!-- dev-studio 가 관리하는 파일이다. Studio 를 시작할 때 라이브러리 버전이 바뀌었으면 새 내용으로 덮어쓴다. 고치지 말고 프로젝트 규칙은 CLAUDE.md 에 쓴다. 관리를 그만두려면 첫 줄을 지운다. -->
 # DEV Studio 작업 규칙
 
@@ -9,7 +9,7 @@
 - 실행: 프로젝트 폴더에서 `dev-studio start` → http://localhost:<포트>. 포트는 `dev-studio port` (설정: `.studio.json`의 `port`, `dev-studio init`이 비어 있는 포트로 정함)
 - Studio 는 이 프로젝트 밖의 라이브러리(dev-studio, `npm link`로 설치)다. 이 저장소에는 데이터(`docs/data/`)와 설정(`.studio.json`, `.studio/ext/`, 이 파일)만 있다. 라이브러리 코드는 이 프로젝트에서 고치지 않는다.
 - 메뉴: 홈 · 내 차례 · 보드 · 백로그 · 작업일지 · 문서(로드맵 · 아키텍처 · 파일 · Claude가 하는 일 · Git) · 터미널(Claude / Shell / 다중창 / 티켓별 Claude) · 설정
-- 서버는 127.0.0.1 에만 바인딩하고 Host/Origin 과 접속 토큰을 검사한다 (웹 터미널 = 원격 셸). 브라우저가 처음이면 `dev-studio open`, API 는 `-H "X-Studio-Token: $(dev-studio token)"`.
+- 서버는 127.0.0.1 에만 바인딩하고 Host/Origin 과 접속 토큰을 검사한다 (웹 터미널 = 원격 셸). 브라우저가 처음이면 `dev-studio open`, API 는 `dev-studio api <메서드> <경로> [본문]` (토큰을 명령줄에 싣지 않는다).
 - tmux 세션은 프로젝트 전용 소켓 `-L dev-<폴더 이름>` 에 있다. 소켓 이름은 서버 시작 로그에 나온다: `tmux -L <소켓> ls`.
 - 사용법 질문(`.studio.json`, 확장 `.studio/ext/`, 자동 실행, 업데이트, 플러그인·스킬, 접속 토큰, 오류)은 `/dev-studio:help` 로 라이브러리 README 를 찾아 답한다. 설정을 바꾸는 일이면 직접 고치고 확인한다.
 
