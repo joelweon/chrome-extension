@@ -36,7 +36,7 @@
     "message": "Văn bản · Đổi công cụ (7) · Nhấp để nhập chữ · Enter để hoàn tất, Shift+Enter để xuống dòng"
   },
   "toolHand": {
-    "message": "Bàn tay · Đổi công cụ (8) · Kéo chữ, hình và nét vẽ để di chuyển · Nhấp vào hình rồi kéo tay nắm để đổi kích thước · Shift: chỉ di chuyển ngang hoặc dọc, hình vuông, hình tròn hoặc 45° · ←↑↓→: di chuyển mục đã chọn (Shift 10px) · - +: độ dày hoặc cỡ chữ của mục đã chọn"
+    "message": "Bàn tay · Đổi công cụ (8) · Kéo chữ, hình và nét vẽ để di chuyển · Nhấp vào hình rồi kéo tay nắm để đổi kích thước · Shift: chỉ di chuyển ngang hoặc dọc, đổi kích thước thành hình vuông, hình tròn hoặc theo từng góc 45° · ←↑↓→: di chuyển mục đã chọn (Shift 10px) · - +: độ dày hoặc cỡ chữ của mục đã chọn"
   },
   "undo": {
     "message": "Hoàn tác (Ctrl+Z)"
@@ -96,13 +96,13 @@
     "message": "$1: $2 · Bảng màu (Q–T)"
   },
   "sizeMenu": {
-    "message": "Cỡ · - nhỏ hơn · + lớn hơn"
+    "message": "Cỡ · - giảm · + tăng"
   },
   "sizeDown": {
-    "message": "Nhỏ hơn (-)"
+    "message": "Giảm cỡ (-)"
   },
   "sizeUp": {
-    "message": "Lớn hơn (+)"
+    "message": "Tăng cỡ (+)"
   },
   "noShortcut": {
     "message": "Chưa có phím tắt: hãy đặt tại chrome://extensions/shortcuts"

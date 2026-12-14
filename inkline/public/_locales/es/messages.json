@@ -36,7 +36,7 @@
     "message": "Texto · Cambiar herramienta (7) · Haz clic para escribir · Intro para terminar, Mayús+Intro para nueva línea"
   },
   "toolHand": {
-    "message": "Mano · Cambiar herramienta (8) · Arrastra textos, formas y trazos para moverlos · Haz clic en una forma y arrastra sus tiradores para cambiar el tamaño · Mayús: mover solo en horizontal o vertical, cuadrado, círculo o 45° · ←↑↓→: mover lo seleccionado (Mayús 10px) · - +: grosor o tamaño de texto de lo seleccionado"
+    "message": "Mano · Cambiar herramienta (8) · Arrastra textos, formas y trazos para moverlos · Haz clic en una forma y arrastra sus tiradores para cambiar el tamaño · Mayús: mover solo en horizontal o vertical; al cambiar el tamaño, cuadrado, círculo o pasos de 45° · ←↑↓→: mover lo seleccionado (Mayús 10px) · - +: grosor o tamaño de texto de lo seleccionado"
   },
   "undo": {
     "message": "Deshacer (Ctrl+Z)"
@@ -96,13 +96,13 @@
     "message": "$1: $2 · Colores (Q–T)"
   },
   "sizeMenu": {
-    "message": "Tamaño · - menor · + mayor"
+    "message": "Tamaño · - reducir · + aumentar"
   },
   "sizeDown": {
-    "message": "Menor (-)"
+    "message": "Reducir (-)"
   },
   "sizeUp": {
-    "message": "Mayor (+)"
+    "message": "Aumentar (+)"
   },
   "noShortcut": {
     "message": "Sin atajo: configúralo en chrome://extensions/shortcuts"
