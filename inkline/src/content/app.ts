@@ -81,8 +81,8 @@ type Action =
   | { kind: 'edit'; strokes: [Stroke]; from: Placement; repeat?: 'size' | 'nudge' };
 
 // 키는 keyName(e) 로 본다: 영문·숫자는 적힌 글자(QWERTZ·AZERTY 에서도 Q·Z), 한글 입력 등은 자판 위치.
-// 숫자 줄 = 도구 1~8 (막대 순서), 그 아래 줄 = 지금 도구의 기본색 1~5, [ ] = 지금 도구의 크기 1pt 작게·크게.
-// 손: [ ] 는 고른 것의 굵기·글자 크기, 방향키는 고른 것 옮기기 (1px, Shift 10px)
+// 숫자 줄 = 도구 1~8 (막대 순서), 그 아래 줄 = 지금 도구의 기본색 1~5, - + = 지금 도구의 크기 1pt 작게·크게 (+ 는 = 키로도).
+// 손: - + 는 고른 것의 굵기·글자 크기, 방향키는 고른 것 옮기기 (1px, Shift 10px)
 const KEY_TOOLS: Record<string, Tool> = Object.fromEntries(
   TOOLS.flatMap((tool, i) => [
     [`Digit${i + 1}`, tool],
@@ -90,7 +90,7 @@ const KEY_TOOLS: Record<string, Tool> = Object.fromEntries(
   ]),
 );
 const KEY_COLORS: Record<string, number> = { KeyQ: 0, KeyW: 1, KeyE: 2, KeyR: 3, KeyT: 4 };
-const KEY_SIZES: Record<string, number> = { BracketLeft: -1, BracketRight: 1 };
+const KEY_SIZES: Record<string, number> = { Minus: -1, Plus: 1 };
 const KEY_NUDGE: Record<string, Point> = { ArrowLeft: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 }, ArrowUp: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 } };
 /** Shift+방향키로 옮기는 거리 (px) */
 const NUDGE_FAR = 10;
@@ -115,7 +115,7 @@ export class Inkline {
   private moving: { pointerId: number; stroke: Stroke; start: Point; delta: Point } | null = null;
   /** 손잡이로 도형 크기를 바꾸는 중. handle: from.box 기준 손잡이 번호 */
   private resizing: { pointerId: number; stroke: Stroke; handle: number; from: Placement } | null = null;
-  /** 손으로 고른 것. 둘레에 점선 상자, 도형이면 손잡이. ▼▲·[ ] 가 굵기·글자 크기를 바꾸고 방향키가 옮긴다 */
+  /** 손으로 고른 것. 둘레에 점선 상자, 도형이면 손잡이. ▼▲·- + 가 굵기·글자 크기를 바꾸고 방향키가 옮긴다 */
   private selected: Stroke | null = null;
   /** 손잡이 (고른 것 바로 뒤) 와 점선 상자 (바로 앞) */
   private readonly handles = this.layer.createHandles();
@@ -261,7 +261,7 @@ export class Inkline {
     });
   }
 
-  /** ▼▲·[ ]: 손으로 고른 것이 있으면 그것의 굵기·글자 크기, 아니면 지금 도구의 크기를 dir pt (손이고 고른 것이 없으면 아무것도) */
+  /** ▼▲·- +: 손으로 고른 것이 있으면 그것의 굵기·글자 크기, 아니면 지금 도구의 크기를 dir pt (손이고 고른 것이 없으면 아무것도) */
   private stepSize(dir: number, repeat: boolean): void {
     if (this.settings.tool === 'hand') {
       if (this.selected) this.stepSelected(dir, repeat);
@@ -824,7 +824,7 @@ export class Inkline {
       const sw = PALETTE[tool][KEY_COLORS[k]];
       if (sw) this.setColor(tool, sw.id);
     } else if (this.settings.tool === 'hand') {
-      // 손: 고른 것이 있으면 방향키로 옮기고(Shift 10px) ] 크게, [ 작게. 없으면 방향키는 페이지 스크롤 그대로
+      // 손: 고른 것이 있으면 방향키로 옮기고(Shift 10px) + 크게, - 작게. 없으면 방향키는 페이지 스크롤 그대로
       const d = KEY_NUDGE[k];
       if (d && this.selected) {
         const n = e.shiftKey ? NUDGE_FAR : 1;

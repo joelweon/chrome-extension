@@ -36,7 +36,7 @@
     "message": "Testo · Cambia strumento (7) · Fai clic per scrivere · Invio per terminare, Maiusc+Invio per andare a capo"
   },
   "toolHand": {
-    "message": "Mano · Cambia strumento (8) · Trascina testi, forme e tratti per spostarli · Fai clic su una forma e trascina le maniglie per ridimensionarla · Maiusc: solo in orizzontale o in verticale, quadrato, cerchio o 45° · ←↑↓→: sposta la selezione (Maiusc 10px) · ▼▲ [ ]: spessore o dimensione del testo selezionato"
+    "message": "Mano · Cambia strumento (8) · Trascina testi, forme e tratti per spostarli · Fai clic su una forma e trascina le maniglie per ridimensionarla · Maiusc: solo in orizzontale o in verticale, quadrato, cerchio o 45° · ←↑↓→: sposta la selezione (Maiusc 10px) · ▼▲ - +: spessore o dimensione del testo dell'elemento selezionato"
   },
   "undo": {
     "message": "Annulla (Ctrl+Z)"
@@ -96,18 +96,18 @@
     "message": "$1: $2 · Colori (Q–T)"
   },
   "sizeMenu": {
-    "message": "Dimensione · [ più piccola · ] più grande"
+    "message": "Dimensione · - più piccola · + più grande"
   },
   "sizeDown": {
-    "message": "Più piccola ([)"
+    "message": "Più piccola (-)"
   },
   "sizeUp": {
-    "message": "Più grande (])"
+    "message": "Più grande (+)"
   },
   "noShortcut": {
     "message": "Nessuna scorciatoia: impostala in chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Cambia strumento 1–7 · Cambia colore Q–T · Dimensione [ ]"
+    "message": "Cambia strumento 1–8 · Cambia colore Q–T · Dimensione - +"
   }
 }

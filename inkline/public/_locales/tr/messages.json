@@ -36,7 +36,7 @@
     "message": "Metin · Araç değiştir (7) · Yazmak için tıklayın · Bitirmek için Enter, yeni satır için Shift+Enter"
   },
   "toolHand": {
-    "message": "El · Araç değiştir (8) · Metinleri, şekilleri ve çizgileri sürükleyerek taşıyın · Bir şekle tıklayıp tutamaçlarını sürükleyerek boyutlandırın · Shift: yalnızca yatay veya dikey taşı, kare, daire veya 45° · ←↑↓→: seçileni taşı (Shift 10px) · ▼▲ [ ]: seçilenin kalınlığı veya yazı boyutu"
+    "message": "El · Araç değiştir (8) · Metinleri, şekilleri ve çizgileri sürükleyerek taşıyın · Bir şekle tıklayıp tutamaçlarını sürükleyerek boyutlandırın · Shift: yalnızca yatay veya dikey taşı, kare, daire veya 45° · ←↑↓→: seçileni taşı (Shift 10px) · ▼▲ - +: seçilenin kalınlığı veya yazı boyutu"
   },
   "undo": {
     "message": "Geri al (Ctrl+Z)"
@@ -96,18 +96,18 @@
     "message": "$1: $2 · Renkler (Q–T)"
   },
   "sizeMenu": {
-    "message": "Boyut · [ küçült · ] büyüt"
+    "message": "Boyut · - küçült · + büyüt"
   },
   "sizeDown": {
-    "message": "Küçült ([)"
+    "message": "Küçült (-)"
   },
   "sizeUp": {
-    "message": "Büyüt (])"
+    "message": "Büyüt (+)"
   },
   "noShortcut": {
     "message": "Kısayol yok: chrome://extensions/shortcuts adresinden ayarlayın"
   },
   "drawKeys": {
-    "message": "Araç değiştir 1–7 · Renk değiştir Q–T · Boyut [ ]"
+    "message": "Araç değiştir 1–8 · Renk değiştir Q–T · Boyut - +"
   }
 }

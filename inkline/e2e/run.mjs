@@ -308,7 +308,7 @@ try {
   const iconTitle = await sw.evaluate(() => chrome.action.getTitle({}));
   check(
     '아이콘에 마우스를 올리면 단축키와 그리기 키가 보인다',
-    iconTitle === `Inkline 펜·형광펜 켜기/끄기 (${SHORTCUT}) · 도구 변경 1~7 · 색 변경 Q~T · 크기 [ ]`,
+    iconTitle === `Inkline 펜·형광펜 켜기/끄기 (${SHORTCUT}) · 도구 변경 1~8 · 색 변경 Q~T · 크기 - +`,
     iconTitle,
   );
   check('밝은 페이지: 형광펜 층은 곱하기', s.blend === 'multiply/1', s.blend);
@@ -899,8 +899,8 @@ try {
   await page.keyboard.press('1');
   await clickUi(page, action('close'));
 
-  // ── 손: 고른 것의 굵기·글자 크기 (▼▲·[ ]), 방향키로 옮기기 ─────
-  // 손으로 선·글도 고른다 (둘레에 점선 상자). 고른 것이 있으면 막대 ▼▲·[ ] 가 그것의 크기를 1pt 씩 바꾸고,
+  // ── 손: 고른 것의 굵기·글자 크기 (▼▲·- +), 방향키로 옮기기 ─────
+  // 손으로 선·글도 고른다 (둘레에 점선 상자). 고른 것이 있으면 막대 ▼▲·- + 가 그것의 크기를 1pt 씩 바꾸고,
   // 방향키는 1px(Shift 10px) 씩 옮긴다. 고른 것이 없으면 방향키는 페이지 스크롤
   await page.goto(`${BASE}/light.html`);
   await page.waitForTimeout(200);
@@ -916,13 +916,13 @@ try {
   const penMove = async () => attr((await inspect(page)).pens[0], 'transform');
   check('굵기: 선을 누르면 둘레에 점선 상자 (손잡이는 없다)', (await frameCount()) === 1 && (await handleCount()) === 0, `frames=${await frameCount()} handles=${await handleCount()}`);
   check('굵기: 고르면 막대 크기가 고른 선의 굵기 (2pt), ▼▲ 가 켜진다', (await sizeText(page)) === '2pt' && attr((await inspect(page)).find(action('size-up')), 'disabled') == null, await sizeText(page));
-  await page.keyboard.press(']');
+  await page.keyboard.press('=');
   const w1 = await penWidth();
   await clickUi(page, action('size-up'));
   const w2 = await penWidth();
   await clickUi(page, action('size-down'));
   const w3 = await penWidth();
-  check('굵기: ] 와 ▲ 는 1pt 굵게, ▼ 는 1pt 가늘게 (2 → 3 → 4 → 3pt = 4·5.33·4px)', `${w1},${w2},${w3}` === '4,5.33,4' && (await sizeText(page)) === '3pt', `${w1},${w2},${w3} ${await sizeText(page)}`);
+  check('굵기: + 와 ▲ 는 1pt 굵게, ▼ 는 1pt 가늘게 (2 → 3 → 4 → 3pt = 4·5.33·4px)', `${w1},${w2},${w3}` === '4,5.33,4' && (await sizeText(page)) === '3pt', `${w1},${w2},${w3} ${await sizeText(page)}`);
   await page.keyboard.press('Control+z');
   const u1 = await penWidth();
   await page.keyboard.press('Control+z');
@@ -949,15 +949,15 @@ try {
   await page.mouse.click(440, 300);
   const fontSize = async () => attr((await inspect(page)).texts[0].node, 'font-size');
   check('굵기: 글을 고르면 막대 크기가 글자 크기 (15pt)', (await sizeText(page)) === '15pt', await sizeText(page));
-  await page.keyboard.press(']');
+  await page.keyboard.press('=');
   const f1 = await fontSize();
   img = await shot(page, 'size-3-text-bigger');
-  check('굵기: 고른 글은 ] 로 글자 크기 1pt (15 → 16pt = 21.33px), 점선 상자도 따라 커진다', f1 === '21.33' && (await frameCount()) === 1, `${f1} frames=${await frameCount()}`);
+  check('굵기: 고른 글은 + 로 글자 크기 1pt (15 → 16pt = 21.33px), 점선 상자도 따라 커진다', f1 === '21.33' && (await frameCount()) === 1, `${f1} frames=${await frameCount()}`);
   await clickUi(page, action('size-down'));
-  await page.keyboard.press('[');
-  check('굵기: ▼·[ 로 작게 (16 → 14pt = 18.67px)', (await fontSize()) === '18.67' && (await sizeText(page)) === '14pt', `${await fontSize()} ${await sizeText(page)}`);
+  await page.keyboard.press('-');
+  check('굵기: ▼·- 로 작게 (16 → 14pt = 18.67px)', (await fontSize()) === '18.67' && (await sizeText(page)) === '14pt', `${await fontSize()} ${await sizeText(page)}`);
   // 커진 글도 새 크기 기준으로 집는다 (상자를 새로 잰다)
-  for (let i = 0; i < 27; i++) await page.keyboard.press(']');
+  for (let i = 0; i < 27; i++) await page.keyboard.press('=');
   await page.mouse.click(700, 650);
   await page.mouse.click(600, 300);
   check('굵기: 커진 글은 넓어진 상자 안을 눌러도 집힌다', (await frameCount()) === 1 && (await fontSize()) === '54.67', `frames=${await frameCount()} ${await fontSize()}`);
@@ -965,7 +965,7 @@ try {
   await drag(page, { x: 60, y: 480 }, { x: 320, y: 480 }, { shift: true });
   await page.keyboard.press('8');
   await page.mouse.click(190, 480);
-  await page.keyboard.press(']');
+  await page.keyboard.press('=');
   check('굵기: 형광펜도 1pt 굵게 (14 → 15pt = 20px)', attr((await inspect(page)).marks[0], 'stroke-width') === '20', attr((await inspect(page)).marks[0], 'stroke-width'));
   await page.keyboard.press('Escape');
   s = await state(page);
@@ -980,7 +980,7 @@ try {
   await clickUi(page, action('close'));
 
   // ── 색 목록·크기 ─────────────────────────────────────────────
-  // 색은 드롭다운: 기본색(줄 끝에 Q~T), 고른 색, 맨 아래 색 고르기. 크기는 ▼ 2pt ▲ 와 [ ] 키 (1pt 씩), 도구 묶음마다 따로
+  // 색은 드롭다운: 기본색(줄 끝에 Q~T), 고른 색, 맨 아래 색 고르기. 크기는 ▼ 2pt ▲ 와 - + 키 (1pt 씩), 도구 묶음마다 따로
   await page.goto(`${BASE}/light.html`);
   await page.waitForTimeout(200);
   await clickIcon(page);
@@ -1035,7 +1035,7 @@ try {
   check('형광펜 목록에는 펜의 고른 색이 없다 (묶음마다 따로)', !cm.find(swatch('custom')) && cm.color === 'yellow', cm.color);
   await page.keyboard.press('1');
 
-  // 크기: ▼ 2pt ▲ 와 [ ] 키 (1pt 씩, 1pt = 4/3 px)
+  // 크기: ▼ 2pt ▲ 와 - + 키 (1pt 씩, 1pt = 4/3 px, + 는 = 키·숫자 키패드로도). [ ] 는 크기 키가 아니다
   await page.keyboard.press('q');
   const widthOf = async (kind) => {
     const list = (await inspect(page))[kind];
@@ -1043,27 +1043,32 @@ try {
   };
   await drag(page, { x: 60, y: 280 }, { x: 320, y: 280 });
   check('처음 펜 굵기는 2pt (2.67px)', (await widthOf('pens')) === 2.67 && (await sizeText(page)) === '2pt', `${await widthOf('pens')} ${await sizeText(page)}`);
-  await page.keyboard.press(']');
+  await page.keyboard.press('=');
   await drag(page, { x: 60, y: 310 }, { x: 320, y: 310 });
-  check('] 키로 1pt 굵게 (3pt = 4px)', (await widthOf('pens')) === 4, String(await widthOf('pens')));
+  check('= 키로 1pt 굵게 (3pt = 4px)', (await widthOf('pens')) === 4, String(await widthOf('pens')));
+  await page.keyboard.press(']');
+  await page.keyboard.press('[');
+  await page.keyboard.press('[');
+  check('[ ] 키는 크기를 바꾸지 않는다', (await sizeText(page)) === '3pt', await sizeText(page));
   cm = await inspect(page);
   const stepTitles = [attr(cm.find(action('size')), 'title'), attr(cm.find(action('size-down')), 'title'), attr(cm.find(action('size-up')), 'title')].join(' | ');
-  check('크기는 ▼ 3pt ▲, 버튼 설명에 [ ] 키', (await sizeText(page)) === '3pt' && stepTitles === '크기 · [ 작게 · ] 크게 | 작게 ([) | 크게 (])', `${await sizeText(page)} ${stepTitles}`);
+  check('크기는 ▼ 3pt ▲, 버튼 설명에 - + 키', (await sizeText(page)) === '3pt' && stepTitles === '크기 · - 작게 · + 크게 | 작게 (-) | 크게 (+)', `${await sizeText(page)} ${stepTitles}`);
   img = await shot(page, 'menu-2-sizes');
   await holdUi(page, action('size-up'), 2500);
   await drag(page, { x: 60, y: 350 }, { x: 320, y: 350 });
   check('▲ 를 누르고 있으면 가장 굵은 20pt (26.67px) 에서 멈추고 ▲ 는 꺼진다',
     (await widthOf('pens')) === 26.67 && attr((await inspect(page)).find(action('size-up')), 'disabled') != null, `${await widthOf('pens')} ${await sizeText(page)}`);
-  for (let i = 0; i < 25; i++) await page.keyboard.press('[');
+  for (let i = 0; i < 24; i++) await page.keyboard.press('-');
+  await page.keyboard.press('NumpadSubtract');
   await drag(page, { x: 60, y: 390 }, { x: 320, y: 390 });
-  check('[ 키는 가장 가는 1pt (1.33px) 에서 멈춘다', (await widthOf('pens')) === 1.33 && attr((await inspect(page)).find(action('size-down')), 'disabled') != null, String(await widthOf('pens')));
+  check('- 키(숫자 키패드 포함)는 가장 가는 1pt (1.33px) 에서 멈춘다', (await widthOf('pens')) === 1.33 && attr((await inspect(page)).find(action('size-down')), 'disabled') != null, String(await widthOf('pens')));
   await page.keyboard.press('4');
-  await page.keyboard.press(']');
-  await page.keyboard.press(']');
+  await page.keyboard.press('+');
+  await page.keyboard.press('NumpadAdd');
   await drag(page, { x: 400, y: 160 }, { x: 600, y: 260 });
   check('도형은 펜 굵기를 함께 쓴다 (3pt → 4px)', (await widthOf('pens')) === 4, String(await widthOf('pens')));
   await page.keyboard.press('2');
-  await page.keyboard.press(']');
+  await page.keyboard.press('=');
   await drag(page, { x: 400, y: 320 }, { x: 600, y: 320 });
   check('형광펜 크기는 따로 (14 → 15pt = 20px)', (await widthOf('marks')) === 20, String(await widthOf('marks')));
   img = await shot(page, 'size-1-lines');
@@ -1094,7 +1099,7 @@ try {
   await page.keyboard.press('3');
   await drag(page, { x: 100, y: 645 }, { x: 280, y: 645 }, { steps: 6 });
   check('지우개 반지름 8pt: 25px 떨어진 선은 남는다', (await state(page)).pens === before2, `pens=${(await state(page)).pens}`);
-  for (let i = 0; i < 19; i++) await page.keyboard.press(']');
+  for (let i = 0; i < 19; i++) await page.keyboard.press('=');
   await drag(page, { x: 100, y: 645 }, { x: 280, y: 645 }, { steps: 6 });
   check('지우개를 키우면(27pt) 닿아서 지운다', (await state(page)).pens === before2 - 1, `pens=${(await state(page)).pens}`);
 
@@ -1109,13 +1114,13 @@ try {
   check('새로고침 뒤에도 펜 크기를 기억한다 (3pt)', (await sizeText(page)) === '3pt', await sizeText(page));
   // 뒤 시험을 위해 처음 크기로 (펜 2, 형광펜 14, 글 15, 지우개 8 pt)
   await page.keyboard.press('3');
-  for (let i = 0; i < 19; i++) await page.keyboard.press('[');
+  for (let i = 0; i < 19; i++) await page.keyboard.press('-');
   await page.keyboard.press('7');
-  for (let i = 0; i < 15; i++) await page.keyboard.press('[');
+  for (let i = 0; i < 15; i++) await page.keyboard.press('-');
   await page.keyboard.press('1');
-  await page.keyboard.press('[');
+  await page.keyboard.press('-');
   await page.keyboard.press('2');
-  await page.keyboard.press('[');
+  await page.keyboard.press('-');
   await page.keyboard.press('1');
   await clickUi(page, action('close'));
 

@@ -36,7 +36,7 @@
     "message": "Tekst · Zmień narzędzie (7) · Kliknij, aby pisać · Enter – zakończ, Shift+Enter – nowy wiersz"
   },
   "toolHand": {
-    "message": "Rączka · Zmień narzędzie (8) · Przeciągnij tekst, kształty i linie, aby je przesunąć · Kliknij kształt i przeciągnij uchwyty, aby zmienić rozmiar · Shift: tylko w poziomie lub w pionie, kwadrat, koło lub 45° · ←↑↓→: przesuń zaznaczenie (Shift 10px) · ▼▲ [ ]: grubość lub rozmiar tekstu zaznaczenia"
+    "message": "Rączka · Zmień narzędzie (8) · Przeciągnij tekst, kształty i linie, aby je przesunąć · Kliknij kształt i przeciągnij uchwyty, aby zmienić rozmiar · Shift: tylko w poziomie lub w pionie, kwadrat, koło lub 45° · ←↑↓→: przesuń zaznaczenie (Shift 10px) · ▼▲ - +: grubość lub rozmiar tekstu zaznaczenia"
   },
   "undo": {
     "message": "Cofnij (Ctrl+Z)"
@@ -96,18 +96,18 @@
     "message": "$1: $2 · Kolory (Q–T)"
   },
   "sizeMenu": {
-    "message": "Rozmiar · [ mniejszy · ] większy"
+    "message": "Rozmiar · - mniejszy · + większy"
   },
   "sizeDown": {
-    "message": "Mniejszy ([)"
+    "message": "Mniejszy (-)"
   },
   "sizeUp": {
-    "message": "Większy (])"
+    "message": "Większy (+)"
   },
   "noShortcut": {
     "message": "Brak skrótu: ustaw go w chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Zmień narzędzie 1–7 · Zmień kolor Q–T · Rozmiar [ ]"
+    "message": "Zmień narzędzie 1–8 · Zmień kolor Q–T · Rozmiar - +"
   }
 }

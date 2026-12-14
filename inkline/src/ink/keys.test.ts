@@ -24,4 +24,18 @@ describe('keyName', () => {
     expect(keyName({ key: 'End', code: 'Numpad1' })).toBe('Numpad1');
   });
   it('숫자 키패드는 숫자로', () => expect(keyName({ key: '2', code: 'Numpad2' })).toBe('Digit2'));
+  it('- 는 Minus, + = 는 Plus: US·독일어 자판, 숫자 키패드', () => {
+    expect(keyName({ key: '-', code: 'Minus' })).toBe('Minus');
+    expect(keyName({ key: '=', code: 'Equal' })).toBe('Plus');
+    expect(keyName({ key: '+', code: 'Equal' })).toBe('Plus');
+    expect(keyName({ key: '+', code: 'BracketRight' })).toBe('Plus');
+    expect(keyName({ key: '-', code: 'Slash' })).toBe('Minus');
+    expect(keyName({ key: '-', code: 'NumpadSubtract' })).toBe('Minus');
+    expect(keyName({ key: '+', code: 'NumpadAdd' })).toBe('Plus');
+  });
+  it('AZERTY 숫자 줄의 - 는 숫자 키(도구)로', () => expect(keyName({ key: '-', code: 'Digit6' })).toBe('Digit6'));
+  it('[ ] 는 크기 키가 아니다', () => {
+    expect(keyName({ key: '[', code: 'BracketLeft' })).toBe('BracketLeft');
+    expect(keyName({ key: ']', code: 'BracketRight' })).toBe('BracketRight');
+  });
 });

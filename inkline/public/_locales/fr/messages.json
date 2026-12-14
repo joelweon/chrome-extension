@@ -36,7 +36,7 @@
     "message": "Texte · Changer d'outil (7) · Cliquez pour écrire · Entrée pour terminer, Maj+Entrée pour aller à la ligne"
   },
   "toolHand": {
-    "message": "Main · Changer d'outil (8) · Faites glisser textes, formes et traits pour les déplacer · Cliquez sur une forme et tirez ses poignées pour la redimensionner · Maj : déplacer seulement à l'horizontale ou à la verticale, carré, cercle ou 45° · ←↑↓→ : déplacer la sélection (Maj 10px) · ▼▲ [ ] : épaisseur ou taille du texte sélectionné"
+    "message": "Main · Changer d'outil (8) · Faites glisser textes, formes et traits pour les déplacer · Cliquez sur une forme et tirez ses poignées pour la redimensionner · Maj : déplacer seulement à l'horizontale ou à la verticale, carré, cercle ou 45° · ←↑↓→ : déplacer la sélection (Maj 10px) · ▼▲ - + : épaisseur ou taille du texte de l'élément sélectionné"
   },
   "undo": {
     "message": "Annuler (Ctrl+Z)"
@@ -96,18 +96,18 @@
     "message": "$1 : $2 · Couleurs (Q–T)"
   },
   "sizeMenu": {
-    "message": "Taille · [ plus petit · ] plus grand"
+    "message": "Taille · - plus petit · + plus grand"
   },
   "sizeDown": {
-    "message": "Plus petit ([)"
+    "message": "Plus petit (-)"
   },
   "sizeUp": {
-    "message": "Plus grand (])"
+    "message": "Plus grand (+)"
   },
   "noShortcut": {
     "message": "Aucun raccourci : définissez-en un dans chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Changer d'outil 1–7 · Changer de couleur Q–T · Taille [ ]"
+    "message": "Changer d'outil 1–8 · Changer de couleur Q–T · Taille - +"
   }
 }
