@@ -35,6 +35,9 @@
   "toolText": {
     "message": "テキスト · ツール切り替え (7) · クリックした所に文字を書く · Enter で確定、Shift+Enter で改行"
   },
+  "toolHand": {
+    "message": "手のひら · ツール切り替え (8) · 文字・図形・線をドラッグして動かす · Shift を押しながらで横・縦のみ"
+  },
   "undo": {
     "message": "元に戻す (Ctrl+Z)"
   },

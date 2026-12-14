@@ -739,6 +739,82 @@ try {
   await page.keyboard.press('1');
   await clickUi(page, action('close'));
 
+  // ── 손 (옮기기) ──────────────────────────────────────────────
+  // 8 = 손. 누른 곳의 맨 위 항목 하나를 끌어 옮긴다 (도형은 테두리, 글은 상자 안). Shift 면 가로·세로 한 방향만. Ctrl+Z 로 제자리
+  await page.goto(`${BASE}/light.html`);
+  await page.waitForTimeout(200);
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible && !!x.tool);
+  const handTitle = attr((await inspect(page)).find(action('hand')), 'title');
+  check('손 버튼에 마우스를 올리면 키 설명이 보인다', handTitle?.startsWith('손 · 도구 변경 (8)'), handTitle);
+  await page.keyboard.press('q');
+  await page.keyboard.press('4');
+  await drag(page, { x: 60, y: 160 }, { x: 320, y: 260 });
+  await page.keyboard.press('7');
+  await page.mouse.click(420, 200);
+  await page.keyboard.type('옮길 글');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('1');
+  await drag(page, { x: 60, y: 420 }, { x: 320, y: 420 }, { shift: true });
+  await page.keyboard.press('8');
+  let hd = await inspect(page);
+  check('8 키로 손, 색·크기 목록은 흐리게', hd.tool === 'hand' && hasClass(hd.find((n) => hasClass(n, 'drop') && (n.children ?? []).some(action('color'))), 'dim'), hd.tool);
+  const surfaceCursor = async () => (await computed(page, (await inspect(page)).find((n) => hasClass(n, 'surface')), 'cursor'))[0];
+  await page.mouse.move(700, 600);
+  const idleCursor = await surfaceCursor();
+  await page.mouse.move(190, 161);
+  const overCursor = await surfaceCursor();
+  check('손: 빈 곳은 기본 커서, 집을 수 있는 것 위에서는 grab', idleCursor === 'default' && overCursor === 'grab', `${idleCursor} / ${overCursor}`);
+  const rectNode = () => inspect(page).then((x) => x.pens.find((n) => attr(n, 'd')?.startsWith('M60 160')));
+  const rectD0 = attr(await rectNode(), 'd');
+  await drag(page, { x: 190, y: 160 }, { x: 290, y: 210 });
+  let rn = await rectNode();
+  check('손: 사각형 테두리를 끌면 끈 만큼 옮겨진다 (모양 그대로)', attr(rn, 'transform') === 'translate(100 50)' && attr(rn, 'd') === rectD0, `${attr(rn, 'transform')} ${attr(rn, 'd')}`);
+  img = await shot(page, 'hand-1-moved');
+  check('손: 옮긴 자리에 빨간 테두리, 옛 자리는 흰색', near(img.at(290, 210), '#e5484d') && near(img.at(190, 160), '#ffffff', 6), `${fmt(img.at(290, 210))} / ${fmt(img.at(190, 160))}`);
+  s = await state(page);
+  check('손: 옮겨도 선 수는 그대로', s.pens === 2 && (await inspect(page)).texts.length === 1, `pens=${s.pens}`);
+  await drag(page, { x: 290, y: 260 }, { x: 340, y: 300 }); // 옮긴 사각형 안쪽 (테두리 아님)
+  await drag(page, { x: 700, y: 600 }, { x: 760, y: 650 }); // 빈 곳
+  rn = await rectNode();
+  check('손: 도형 안쪽·빈 곳을 끌면 아무것도 옮기지 않는다', attr(rn, 'transform') === 'translate(100 50)', attr(rn, 'transform'));
+  await drag(page, { x: 440, y: 200 }, { x: 452, y: 300 }, { shift: true, wobble: 6 });
+  hd = await inspect(page);
+  check('손: 글 상자 안을 Shift 로 끌면 세로로만 옮겨진다', attr(hd.texts[0].node, 'transform') === 'translate(0 100)', attr(hd.texts[0].node, 'transform'));
+  img = await shot(page, 'hand-2-text');
+  let movedRed = 0;
+  for (let x = 420; x < 520; x += 1) for (let y = 290; y < 312; y += 2) if (near(img.at(x, y), '#e5484d', 50)) movedRed++;
+  check('손: 옮긴 글이 새 자리에 보인다', movedRed > 20, `빨간 픽셀 ${movedRed}`);
+  await page.keyboard.press('Control+z');
+  hd = await inspect(page);
+  check('손: Ctrl+Z 로 마지막에 옮긴 글이 제자리로', attr(hd.texts[0].node, 'transform') == null && attr(await rectNode(), 'transform') === 'translate(100 50)', attr(hd.texts[0].node, 'transform'));
+  await page.keyboard.press('Control+z');
+  check('손: 한 번 더 Ctrl+Z 면 사각형도 제자리로', attr(await rectNode(), 'transform') == null, attr(await rectNode(), 'transform'));
+  // 옮긴 뒤에는 새 자리에서 지우개가 닿는다 (판정 좌표도 함께 옮긴다)
+  await drag(page, { x: 190, y: 420 }, { x: 190, y: 520 });
+  await page.keyboard.press('3');
+  await drag(page, { x: 150, y: 400 }, { x: 230, y: 440 }, { steps: 4 });
+  s = await state(page);
+  check('손: 옛 자리를 지우개로 문질러도 옮긴 선은 남는다', s.pens === 2, `pens=${s.pens}`);
+  await drag(page, { x: 150, y: 500 }, { x: 230, y: 540 }, { steps: 4 });
+  s = await state(page);
+  check('손: 옮긴 자리를 지우개로 문지르면 지워진다', s.pens === 1, `pens=${s.pens}`);
+  await page.keyboard.press('Control+z');
+  await page.keyboard.press('8');
+  // 겹치면 맨 위(나중에 놓은 것)를 집고, 옮긴 것은 맨 위로 올라온다
+  await page.keyboard.press('1');
+  await drag(page, { x: 60, y: 600 }, { x: 320, y: 600 }, { shift: true });
+  await drag(page, { x: 60, y: 602 }, { x: 320, y: 602 }, { shift: true });
+  await page.keyboard.press('8');
+  const lineAt = (y) => inspect(page).then((x) => x.pens.find((n) => attr(n, 'd')?.startsWith(`M60 ${y}`)));
+  await drag(page, { x: 190, y: 601 }, { x: 190, y: 661 });
+  check('손: 겹친 선은 나중에 그은 것을 집는다', attr(await lineAt(602), 'transform') === 'translate(0 60)' && attr(await lineAt(600), 'transform') == null,
+    `${attr(await lineAt(602), 'transform')} / ${attr(await lineAt(600), 'transform')}`);
+  await page.keyboard.press('Escape');
+  check('손: Esc 로 모두 지우기', (await state(page)).pens === 0 && (await inspect(page)).texts.length === 0);
+  await page.keyboard.press('1');
+  await clickUi(page, action('close'));
+
   // ── 색 목록·크기 ─────────────────────────────────────────────
   // 색은 드롭다운: 기본색(줄 끝에 Q~T), 고른 색, 맨 아래 색 고르기. 크기는 드롭다운과 [ ] 키, 도구 묶음마다 따로
   await page.goto(`${BASE}/light.html`);
@@ -995,6 +1071,34 @@ try {
   await page.waitForTimeout(150);
   img = await shot(page, 'pin-5-frame');
   check('영역: iframe 문서를 스크롤하면 그 안에 그은 선이 따라간다', isRed(img.at(650, 200)) && !isRed(img.at(650, 300)), `${fmt(img.at(650, 200))} / ${fmt(img.at(650, 300))}`);
+  await clickUi(page, action('close'));
+
+  // 손: 영역에 붙은 선을 옮기면 놓은 자리 기준으로 다시 붙는다 (영역 안 → 영역 안, 영역 → 머리말, 머리말 → 영역)
+  await page.goto(`${BASE}/pin-scroll.html`);
+  await page.waitForTimeout(200);
+  await clickIcon(page);
+  await waitFor(page, (x) => x.visible);
+  await page.keyboard.press('1');
+  await page.keyboard.press('q');
+  await drag(page, { x: 300, y: 400 }, { x: 700, y: 400 }, { shift: true }); // 본문 상자 안
+  await drag(page, { x: 300, y: 600 }, { x: 700, y: 600 }, { shift: true }); // 본문 상자 안 (머리말로 꺼낼 선)
+  await drag(page, { x: 800, y: 60 }, { x: 1000, y: 60 }, { shift: true }); // 머리말 (상자로 넣을 선)
+  await page.keyboard.press('8');
+  await boxTo(100);
+  await drag(page, { x: 500, y: 300 }, { x: 500, y: 350 }); // 스크롤한 뒤 지금 보이는 자리에서 집는다
+  await drag(page, { x: 500, y: 500 }, { x: 500, y: 80 }); // 상자 → 머리말
+  await drag(page, { x: 900, y: 60 }, { x: 900, y: 500 }); // 머리말 → 상자
+  await boxTo(200);
+  img = await shot(page, 'hand-3-pin');
+  check('손: 영역 안에서 옮긴 선은 영역을 따라간다', isRed(img.at(500, 250)) && !isRed(img.at(500, 350)), `${fmt(img.at(500, 250))} / ${fmt(img.at(500, 350))}`);
+  check('손: 영역 밖(머리말)으로 꺼낸 선은 영역을 스크롤해도 그대로', isRed(img.at(500, 80)), fmt(img.at(500, 80)));
+  check('손: 머리말에서 영역 안으로 넣은 선은 영역을 따라간다', isRed(img.at(900, 400)) && !isRed(img.at(900, 500)), `${fmt(img.at(900, 400))} / ${fmt(img.at(900, 500))}`);
+  for (let i = 0; i < 3; i++) await page.keyboard.press('Control+z');
+  await boxTo(0);
+  img = await shot(page, 'hand-4-pin-undo');
+  check('손: 영역 선 옮기기도 Ctrl+Z 로 제자리 (영역에 붙은 채)', isRed(img.at(500, 400)) && isRed(img.at(500, 600)) && isRed(img.at(900, 60)) && !isRed(img.at(500, 80)),
+    `${fmt(img.at(500, 400))} ${fmt(img.at(500, 600))} ${fmt(img.at(900, 60))} ${fmt(img.at(500, 80))}`);
+  await page.keyboard.press('1');
   await clickUi(page, action('close'));
 
   // ── 들어갈 수 없는 페이지 ────────────────────────────────────

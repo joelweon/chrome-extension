@@ -5,15 +5,19 @@ import type { Shape } from './shapes';
 
 /** 색 묶음과 선 층. 도형·글은 펜 색으로 펜 층에 그린다 */
 export type InkTool = 'pen' | 'highlighter';
-export type Tool = InkTool | 'eraser' | Shape | 'text';
+/** hand: 넣은 글자·도형·선을 끌어 옮긴다 (그리지 않는다) */
+export type Tool = InkTool | 'eraser' | Shape | 'text' | 'hand';
 
-/** 도구 막대 순서 = 숫자 키 순서 (1~7) */
-export const TOOLS: Tool[] = ['pen', 'highlighter', 'eraser', 'rect', 'ellipse', 'arrow', 'text'];
+/** 도구 막대 순서 = 숫자 키 순서 (1~8) */
+export const TOOLS: Tool[] = ['pen', 'highlighter', 'eraser', 'rect', 'ellipse', 'arrow', 'text', 'hand'];
 
 export const isShape = (t: Tool): t is Shape => t === 'rect' || t === 'ellipse' || t === 'arrow';
 
-/** 도구가 쓰는 색 묶음. 형광펜만 형광펜 색, 도형·글은 펜 색, 지우개는 직전 묶음(last) 그대로 */
-export const inkOf = (t: Tool, last: InkTool): InkTool => (t === 'eraser' ? last : t === 'highlighter' ? 'highlighter' : 'pen');
+/** 색을 쓰지 않는 도구 (색 목록을 흐리게, 색을 고르면 직전 묶음의 펜·형광펜으로) */
+export const isColorless = (t: Tool) => t === 'eraser' || t === 'hand';
+
+/** 도구가 쓰는 색 묶음. 형광펜만 형광펜 색, 도형·글은 펜 색, 지우개·손은 직전 묶음(last) 그대로 */
+export const inkOf = (t: Tool, last: InkTool): InkTool => (isColorless(t) ? last : t === 'highlighter' ? 'highlighter' : 'pen');
 
 // ── 크기 ────────────────────────────────────────────────────────
 /** 크기 묶음: 펜·도형은 선 굵기를 함께 쓴다. 형광펜은 선 굵기, 글은 글자 크기, 지우개는 반지름 */

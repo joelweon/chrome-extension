@@ -35,6 +35,9 @@
   "toolText": {
     "message": "Text · Werkzeug wechseln (7) · Klicken zum Schreiben · Eingabe zum Beenden, Umschalt+Eingabe für neue Zeile"
   },
+  "toolHand": {
+    "message": "Hand · Werkzeug wechseln (8) · Texte, Formen und Linien ziehen, um sie zu verschieben · Mit Umschalt nur waagerecht oder senkrecht"
+  },
   "undo": {
     "message": "Rückgängig (Strg+Z)"
   },

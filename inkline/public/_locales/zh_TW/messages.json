@@ -35,6 +35,9 @@
   "toolText": {
     "message": "文字 · 切換工具 (7) · 在點擊處輸入文字 · Enter 完成，Shift+Enter 換行"
   },
+  "toolHand": {
+    "message": "抓手 · 切換工具 (8) · 拖曳文字、形狀和線條來移動 · 按住 Shift 只沿水平或垂直方向移動"
+  },
   "undo": {
     "message": "復原 (Ctrl+Z)"
   },

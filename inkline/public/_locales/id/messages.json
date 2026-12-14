@@ -35,6 +35,9 @@
   "toolText": {
     "message": "Teks · Ganti alat (7) · Klik untuk mengetik · Enter untuk selesai, Shift+Enter untuk baris baru"
   },
+  "toolHand": {
+    "message": "Tangan · Ganti alat (8) · Seret teks, bentuk, dan garis untuk memindahkannya · Tahan Shift untuk memindahkan hanya mendatar atau tegak"
+  },
   "undo": {
     "message": "Urungkan (Ctrl+Z)"
   },
