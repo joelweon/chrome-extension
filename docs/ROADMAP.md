@@ -25,7 +25,7 @@ Chrome MV3 확장 모음: TypeScript + Vite로 만들며 확장 API를 익힌다
 - 완료 조건: `npm test -w inkline`·`npm run e2e -w inkline` 통과, 실제 Chrome 에서 단축키로 켜고 밑줄 긋기 확인 (사용자)
 
 ## E5 · 웹 스토어 출시
-- 목표: Dusk·Inkline 0.1.0 이 Chrome 웹 스토어에 공개되어 누구나 설치할 수 있다
+- 목표: Dusk·Inkline 1.0.0 이 Chrome 웹 스토어에 공개되어 누구나 설치할 수 있다
 - 범위: 포함 출시 전 점검 변경 검증·커밋, `main` 병합(개인정보처리방침 링크), zip·스크린샷, 개발자 계정, 두 확장 제출, 심사 반려 대응 / 제외 Edge 애드온 스토어
 - 완료 조건: `npm test`·`npm run e2e` 통과, `npm run pack` 검사 통과, 대시보드에서 두 항목이 "검토 대기 중"을 거쳐 공개됨 (사용자 확인). 첫 스프린트(S1)는 제출까지
 - 선행: E3, E4

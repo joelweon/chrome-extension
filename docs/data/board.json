@@ -271,7 +271,7 @@
       "points": 2,
       "epic": "E5",
       "assignee": "me",
-      "title": "Dusk 0.1.0 웹 스토어 제출",
+      "title": "Dusk 1.0.0 웹 스토어 제출",
       "desc": "개발자 대시보드에 Dusk 항목을 만들고 zip·등록 정보·개인정보 탭을 채워 심사에 보낸다. 칸마다 넣을 값은 `docs/store/dusk.md` 에 있다 (올릴 파일·심사 등 공통 안내는 `docs/STORE_LISTING.md`).",
       "labels": [
         "store",
@@ -298,7 +298,7 @@
             }
           },
           {
-            "text": "올릴 파일: release/dusk-0.1.0.zip (Windows 탐색기에서 프로젝트 폴더 > release)"
+            "text": "올릴 파일: release/dusk-1.0.0.zip (Windows 탐색기에서 프로젝트 폴더 > release)"
           },
           {
             "text": "스토어 등록정보 탭: 위쪽 언어 선택을 18개 언어(영어 다음 대시보드 목록 순서, 튀르키예어는 \"터키어\")로 바꿔 가며 상세 설명과 스크린샷(release/store/dusk/<언어>/)을 넣는다. 설명은 docs/store/dusk.md 의 설명 절"
@@ -316,13 +316,16 @@
       },
       "reporter": "claude",
       "created": "2026-12-09T05:07:27.092Z",
-      "updated": "2026-12-10T06:44:42.387Z"
+      "updated": "2026-12-14T01:02:59.526Z",
+      "worklog": [
+        "W-40"
+      ]
     },
     {
       "key": "EXT-6",
       "type": "작업",
       "sprint": "S1",
-      "status": "할 일",
+      "status": "완료",
       "priority": "높음",
       "points": 2,
       "epic": "E5",
@@ -372,9 +375,17 @@
       },
       "reporter": "claude",
       "created": "2026-12-09T05:07:27.129Z",
-      "updated": "2026-12-10T06:44:42.428Z",
+      "updated": "2026-12-10T08:12:21.078Z",
       "worklog": [
         "W-26"
+      ],
+      "comments": [
+        {
+          "id": "mxha44ofb73c",
+          "author": "claude",
+          "body": "원인: 사용자가 Inkline 1.0.0 을 웹 스토어에 제출했다고 알려 이슈를 닫는다\n\n결과\n- Inkline 1.0.0 제출 완료 (사용자 확인)\n- 추가 수정이 생기면 그때 버전을 올려 새 이슈로 제출한다\n\n테스트\n- 스토어 제출은 사용자가 대시보드에서 직접 했다. Claude 는 대시보드를 확인하지 못했다\n\n남은 일\n- 작업 폴더 `inkline/package.json` 은 이미 1.0.1 이고 `release/inkline-1.0.1.zip` 이 있다. 1.0.0 으로 되돌릴지 정해야 한다",
+          "created": "2026-12-10T08:12:21.039Z"
+        }
       ]
     },
     {
@@ -839,7 +850,7 @@
       "key": "EXT-20",
       "type": "버그",
       "sprint": "S1",
-      "status": "검토",
+      "status": "완료",
       "priority": "낮음",
       "points": 2,
       "epic": "E6",
@@ -855,9 +866,17 @@
       ],
       "reporter": "claude",
       "created": "2026-12-09T05:25:31.750Z",
-      "updated": "2026-12-10T07:55:31.523Z",
+      "updated": "2026-12-10T08:10:17.856Z",
       "worklog": [
         "W-39"
+      ],
+      "comments": [
+        {
+          "id": "mxha1hli3347",
+          "author": "claude",
+          "body": "원인: 설치 직후 content script 가 같은 탭에 두 번 들어가면 물러난 쪽 리스너가 남아 설정 화면이 두 개 떴다\n\n결과\n- 물러날 때 `onMessage`·`storage.onChanged`·색 구성표 리스너를 모두 뗀다 (`dusk/src/content/index.ts`)\n- 설정을 읽는 사이 물러났으면 리스너를 붙이지 않는다\n- E2E 추가: content.js 를 한 번 더 넣어도 패널 1개\n- 스크린샷 스크립트의 1초 대기 우회 삭제\n- main 에 병합됨 (5a9cf58)\n\n효과\n- 처음 설치한 사용자가 겹친 설정 화면을 보지 않는다\n\n테스트\n- 고치기 전 코드: 새 검사 FAIL (패널 2개)\n- 병합 뒤 main: `npm test -w dusk` 196 passed, `npm run e2e -w dusk` 112/112\n- `npm run release -- dusk current` → 병합 코드로 `release/dusk-0.1.0.zip` 재생성\n\n남은 일\n- `chrome://extensions` 에서 Dusk 카드 새로고침",
+          "created": "2026-12-10T08:10:17.814Z"
+        }
       ]
     },
     {
@@ -1407,6 +1426,42 @@
       ],
       "worklog": [
         "W-38"
+      ]
+    },
+    {
+      "key": "EXT-37",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 3,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "태국어(th) 추가 (18개 → 19개 언어)",
+      "desc": "태국은 Chrome 을 태국어로 쓰는 사용자가 많은데 지금은 영어로 보인다. 두 확장과 스토어 자료에 태국어를 더한다.\n\n**하는 것**\n- Dusk·Inkline `_locales/th`\n- `docs/store/dusk.md`·`docs/store/inkline.md` 상세 설명 태국어\n- 스크린샷 데모 문구(`scripts/store/text.json`)와 `store-assets.mjs` 언어 표 (`태국어 – th`)\n- 스크린샷용 태국어 글꼴(Noto Sans Thai)을 `~/.local/share/fonts` 에\n\n**범위 밖**\n- 원어민 검수",
+      "labels": [
+        "i18n",
+        "store"
+      ],
+      "criteria": [
+        "`npm test` 통과 (19개 언어 i18n 키 검사)",
+        "`npm run typecheck` 오류 없음",
+        "`npm run build && npm run e2e` 통과",
+        "`npm run store-assets -- <폴더> th` 로 두 확장 태국어 스크린샷 2장씩 생기고 글자가 깨지거나 넘치지 않음"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-14T01:05:43.914Z",
+      "updated": "2026-12-14T01:11:03.669Z",
+      "worklog": [
+        "W-42"
+      ],
+      "comments": [
+        {
+          "id": "mxmktr666b66",
+          "author": "claude",
+          "body": "원인: 태국 사용자에게 두 확장과 스토어 설명이 영어로 보여 태국어를 더했다\n\n결과\n- 두 확장에 `th`: 18개 → 19개 언어 (Dusk 46키, Inkline 34키)\n- `docs/store/dusk.md`·`inkline.md` 태국어 상세 설명, 대시보드 순서 자리에\n- 스크린샷 언어 표 `태국어 – th`, 데모 문구 40개 태국어\n- 스크린샷용 Noto Sans Thai 를 `~/.local/share/fonts` 에 설치\n- 워크트리 `../chrome-extension.wt/i18n-th` (브랜치 `i18n-th`)\n\n효과\n- 태국어 브라우저 사용자가 자기 언어로 확장 화면과 스토어 설명을 본다\n\n테스트\n- `npm run typecheck` 오류 없음\n- `npm test` Dusk 199/199, Inkline 176/176 (19개 언어 i18n 검사)\n- `npm run e2e` Dusk 112/112, Inkline 148/148\n- `npm run store-assets -- dusk th`·`inkline th` 2장씩, 글자 깨짐·넘침 없음\n\n남은 일\n- 커밋·병합 안 함 (요청 시)\n- 태국어 원어민 검수 전\n- main 에 커밋 안 된 `docs/STORE_LISTING.md` 수정이 있어, 병합 전에 그 변경을 먼저 커밋해야 함",
+          "created": "2026-12-14T01:11:03.630Z"
+        }
       ]
     }
   ],

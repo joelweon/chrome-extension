@@ -1768,6 +1768,100 @@
         "dusk/e2e/run.mjs",
         "scripts/store-assets.mjs"
       ]
+    },
+    {
+      "id": "W-40",
+      "date": "2026-12-14",
+      "epic": "E5",
+      "category": "결정",
+      "status": "완료",
+      "title": "Dusk 첫 출시 버전을 1.0.0 으로 (EXT-5)",
+      "summary": "Dusk 를 0.1.0 대신 1.0.0 으로 스토어에 제출한다",
+      "cause": "사용자 요청: 첫 스토어 제출 버전을 0.1.0 이 아니라 1.0 으로 올린다 (Inkline 도 1.0.0 으로 제출함)",
+      "result": "1) npm run release -- dusk 1.0.0 으로 dusk/package.json·package-lock.json 을 1.0.0 으로 올리고 release/dusk-1.0.0.zip 생성\n2) docs/STORE_LISTING.md 패키지 칸, docs/ROADMAP.md E5 목표를 1.0.0 으로\n3) EXT-5 제목과 안내의 zip 파일 이름을 1.0.0 으로\n4) 커밋 전",
+      "tests": [
+        {
+          "cmd": "npm run release -- dusk 1.0.0",
+          "result": "타입 검사·단위 테스트·빌드 통과, E2E 112/112, zip 35개 파일 76 KB, 버전 1.0.0",
+          "ok": true
+        }
+      ],
+      "files": [
+        "dusk/package.json",
+        "package-lock.json",
+        "docs/STORE_LISTING.md",
+        "docs/ROADMAP.md"
+      ]
+    },
+    {
+      "id": "W-41",
+      "date": "2026-12-14",
+      "epic": "E5",
+      "category": "문서",
+      "status": "완료",
+      "title": "릴리즈 노트 문서 추가 (docs/RELEASE_NOTES.md)",
+      "summary": "Inkline 1.1.0(진행 중)·1.0.0, Dusk 1.0.0 의 변경을 한 문서에 정리했다",
+      "cause": "사용자 요청: Inkline 은 1.0.0 이 스토어에 올라갔고 1.1 을 진행 중이라 릴리즈 노트가 필요하다",
+      "result": "1) docs/RELEASE_NOTES.md 추가: 확장별, 최신 버전이 위\n2) Inkline 1.1.0 (진행 중): release/inkline-1.0.0.zip 과 1.0.1.zip 을 비교해 보니 기능 코드는 같고 번역 문구만 바뀌었다 (13개 언어)\n3) Inkline 1.0.0 (2026-12-10 제출)·Dusk 1.0.0 (제출 전): 스토어 설명 기준 기능 목록",
+      "tests": [
+        {
+          "cmd": "python zipfile 로 inkline-1.0.0.zip / 1.0.1.zip 비교",
+          "result": "content.js 는 build id 만 다름, _locales 13개·manifest 버전만 다름",
+          "ok": true
+        }
+      ],
+      "files": [
+        "docs/RELEASE_NOTES.md"
+      ]
+    },
+    {
+      "id": "W-42",
+      "date": "2026-12-14",
+      "epic": "E5",
+      "category": "구현",
+      "status": "완료",
+      "title": "태국어(th) 추가: 18개 → 19개 언어",
+      "summary": "Dusk·Inkline 화면 문구, 스토어 상세 설명, 스크린샷에 태국어를 더했다",
+      "cause": "태국은 Chrome 을 태국어로 쓰는 사용자가 많은데 두 확장이 영어로 보였다. EXT-28 때 스크린샷 글꼴이 없어 범위 밖으로 미뤄 둔 언어",
+      "result": "1) `dusk/public/_locales/th`(46키), `inkline/public/_locales/th`(34키)\n2) `docs/store/dusk.md`·`inkline.md` 태국어 상세 설명 (대시보드 순서대로 중국어(중국) 다음, 튀르키예어 앞)\n3) 스크린샷: `store-assets.mjs` 언어 표에 `태국어 – th`, 데모 문구 `scripts/store/text.json` 40개\n4) Noto Sans Thai 를 fonts-noto-core 에서 꺼내 `~/.local/share/fonts` 에 설치\n5) i18n 테스트·README·STORE_LISTING·CLAUDE.md 언어 목록 19개로\n6) 워크트리 `../chrome-extension.wt/i18n-th` (브랜치 `i18n-th`), 커밋 안 함",
+      "tests": [
+        {
+          "cmd": "npm run typecheck",
+          "result": "오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm test",
+          "result": "Dusk 199/199, Inkline 176/176",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build && npm run e2e",
+          "result": "Dusk 112/112, Inkline 148/148",
+          "ok": true
+        },
+        {
+          "cmd": "npm run store-assets -- dusk th / inkline th",
+          "result": "2장씩 생성, 태국어 글자 깨짐·넘침 없음, 형광펜 위치 맞음",
+          "ok": true
+        }
+      ],
+      "files": [
+        "dusk/public/_locales/th/messages.json",
+        "inkline/public/_locales/th/messages.json",
+        "docs/store/dusk.md",
+        "docs/store/inkline.md",
+        "scripts/store-assets.mjs",
+        "scripts/store/text.json",
+        "dusk/src/shared/i18n.test.ts",
+        "inkline/src/shared/i18n.test.ts",
+        "README.md",
+        "docs/STORE_LISTING.md",
+        "CLAUDE.md"
+      ],
+      "issues": [
+        "태국어 원어민 검수 전"
+      ]
     }
   ]
 }
