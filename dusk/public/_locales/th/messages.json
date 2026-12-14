@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "Dusk โหมดมืด"
+  },
+  "extDescription": {
+    "message": "เปลี่ยนทุกเว็บไซต์เป็นธีมมืดที่สบายตา เปิด/ปิดแยกตามเว็บไซต์ ปรับความสว่างและคอนทราสต์ได้ ไม่มีแสงขาวกะพริบ"
+  },
+  "cmdSettings": {
+    "message": "เปิด/ปิดการตั้งค่า"
+  },
+  "cmdToggleGlobal": {
+    "message": "เปิด/ปิดโหมดมืดทุกเว็บไซต์"
+  },
+  "cmdToggleSite": {
+    "message": "เปิด/ปิดสำหรับเว็บไซต์ปัจจุบัน"
+  },
+  "tagline": {
+    "message": "โหมดมืด แยกตามเว็บไซต์"
+  },
+  "toggleAll": {
+    "message": "เปิด/ปิดทุกเว็บไซต์"
+  },
+  "close": {
+    "message": "ปิด (Esc)"
+  },
+  "toggleSite": {
+    "message": "เปิด/ปิดสำหรับเว็บไซต์นี้"
+  },
+  "forceApply": {
+    "message": "บังคับใช้กับเว็บไซต์นี้"
+  },
+  "mode": {
+    "message": "โหมด"
+  },
+  "modeDynamic": {
+    "message": "ไดนามิก"
+  },
+  "modeFilter": {
+    "message": "ฟิลเตอร์"
+  },
+  "hintDynamic": {
+    "message": "วิเคราะห์และปรับสีแต่ละสีบนหน้าเว็บ แนะนำสำหรับเว็บไซต์ส่วนใหญ่"
+  },
+  "hintFilter": {
+    "message": "กลับสีทั้งหน้าจอ รวดเร็วและใช้ได้กับทุกเว็บไซต์ แต่รูปพื้นหลังอาจถูกกลับสีด้วย"
+  },
+  "brightness": {
+    "message": "ความสว่าง"
+  },
+  "contrast": {
+    "message": "คอนทราสต์"
+  },
+  "sepia": {
+    "message": "ซีเปีย"
+  },
+  "grayscale": {
+    "message": "โทนสีเทา"
+  },
+  "automation": {
+    "message": "อัตโนมัติ"
+  },
+  "automationAlways": {
+    "message": "ตลอดเวลา"
+  },
+  "automationSystem": {
+    "message": "ตามระบบ"
+  },
+  "detectDark": {
+    "message": "ไม่เปลี่ยนเว็บไซต์ที่มืดอยู่แล้ว"
+  },
+  "shortcuts": {
+    "message": "แป้นพิมพ์ลัด"
+  },
+  "statusBlocked": {
+    "message": "เบราว์เซอร์บล็อกส่วนขยายในหน้านี้"
+  },
+  "statusGlobalOff": {
+    "message": "ปิดทุกเว็บไซต์"
+  },
+  "statusSiteOff": {
+    "message": "ปิดในเว็บไซต์นี้"
+  },
+  "statusNotListed": {
+    "message": "ปิด · เปิดเพื่อจดจำเว็บไซต์นี้"
+  },
+  "statusSystemLight": {
+    "message": "หยุดชั่วคราว: ระบบอยู่ในโหมดสว่าง"
+  },
+  "statusChecking": {
+    "message": "กำลังตรวจสอบ…"
+  },
+  "statusReload": {
+    "message": "โหลดหน้าเว็บใหม่เพื่อใช้งาน"
+  },
+  "statusDarkSite": {
+    "message": "มืดอยู่แล้ว จึงไม่เปลี่ยน"
+  },
+  "statusOnDynamic": {
+    "message": "เปิด · โหมดไดนามิก"
+  },
+  "statusOnFilter": {
+    "message": "เปิด · โหมดฟิลเตอร์"
+  },
+  "statusPreparing": {
+    "message": "กำลังเตรียม…"
+  },
+  "thisPage": {
+    "message": "หน้านี้"
+  },
+  "resetSite": {
+    "message": "รีเซ็ตธีมของเว็บไซต์นี้"
+  },
+  "resetDefault": {
+    "message": "รีเซ็ตธีมเริ่มต้น"
+  },
+  "keySite": {
+    "message": "เว็บไซต์นี้"
+  },
+  "keyAll": {
+    "message": "ทั้งหมด"
+  },
+  "keySettings": {
+    "message": "การตั้งค่า"
+  },
+  "shortcutsUnset": {
+    "message": "แป้นพิมพ์ลัด: chrome://extensions/shortcuts"
+  },
+  "panelTitle": {
+    "message": "การตั้งค่า Dusk"
+  },
+  "titleSite": {
+    "message": "เปิด/ปิดสำหรับเว็บไซต์นี้"
+  },
+  "titleSettings": {
+    "message": "เปิด/ปิดการตั้งค่า"
+  },
+  "noShortcut": {
+    "message": "ไม่มีแป้นพิมพ์ลัด: ตั้งค่าได้ที่ chrome://extensions/shortcuts"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "extName": {
+    "message": "Inkline ปากกาและปากกาเน้นข้อความ"
+  },
+  "extDescription": {
+    "message": "ขีดเส้นใต้ทุกหน้าเว็บด้วยปากกาหรือปากกาเน้นข้อความด้วยแป้นพิมพ์ลัดเดียว ทำงานเฉพาะแท็บที่คุณคลิก ไม่ต้องเข้าถึงทุกเว็บไซต์"
+  },
+  "actionTitle": {
+    "message": "เปิด/ปิด Inkline ปากกาและปากกาเน้นข้อความ"
+  },
+  "cmdToggle": {
+    "message": "เปิด/ปิดปากกาและปากกาเน้นข้อความ"
+  },
+  "grip": {
+    "message": "ลากเพื่อย้าย"
+  },
+  "toolPen": {
+    "message": "ปากกา · เปลี่ยนเครื่องมือ (1) · กด Shift หรือปุ่มขวาของเมาส์ค้างไว้เพื่อวาดเส้นตรง"
+  },
+  "toolHighlighter": {
+    "message": "ปากกาเน้นข้อความ · เปลี่ยนเครื่องมือ (2) · กด Shift หรือปุ่มขวาของเมาส์ค้างไว้เพื่อวาดเส้นตรง"
+  },
+  "toolEraser": {
+    "message": "ยางลบ · เปลี่ยนเครื่องมือ (3) · ลบเส้นที่แตะ"
+  },
+  "toolRect": {
+    "message": "สี่เหลี่ยม · เปลี่ยนเครื่องมือ (4) · กด Shift หรือปุ่มขวาของเมาส์ค้างไว้เพื่อวาดสี่เหลี่ยมจัตุรัส"
+  },
+  "toolEllipse": {
+    "message": "วงรี · เปลี่ยนเครื่องมือ (5) · กด Shift หรือปุ่มขวาของเมาส์ค้างไว้เพื่อวาดวงกลม"
+  },
+  "toolArrow": {
+    "message": "ลูกศร · เปลี่ยนเครื่องมือ (6) · กด Shift หรือปุ่มขวาของเมาส์ค้างไว้เพื่อจัดแนวทีละ 45°"
+  },
+  "toolText": {
+    "message": "ข้อความ · เปลี่ยนเครื่องมือ (7) · คลิกเพื่อพิมพ์ · Enter เพื่อจบ, Shift+Enter เพื่อขึ้นบรรทัดใหม่"
+  },
+  "undo": {
+    "message": "เลิกทำ (Ctrl+Z)"
+  },
+  "clearAll": {
+    "message": "ลบทั้งหมด (Esc)"
+  },
+  "close": {
+    "message": "เสร็จ · เส้นยังคงอยู่ (Esc เมื่อไม่มีเส้น)"
+  },
+  "pen": {
+    "message": "ปากกา"
+  },
+  "highlighter": {
+    "message": "ปากกาเน้นข้อความ"
+  },
+  "swatchTitle": {
+    "message": "$1: $2 · เปลี่ยนสี ($3)"
+  },
+  "colorRed": {
+    "message": "แดง"
+  },
+  "colorBlue": {
+    "message": "น้ำเงิน"
+  },
+  "colorGreen": {
+    "message": "เขียว"
+  },
+  "colorInk": {
+    "message": "ดำ"
+  },
+  "colorWhite": {
+    "message": "ขาว"
+  },
+  "colorYellow": {
+    "message": "เหลือง"
+  },
+  "colorLime": {
+    "message": "เขียวมะนาว"
+  },
+  "colorPink": {
+    "message": "ชมพู"
+  },
+  "colorSky": {
+    "message": "ฟ้า"
+  },
+  "colorOrange": {
+    "message": "ส้ม"
+  },
+  "colorCustom": {
+    "message": "กำหนดเอง"
+  },
+  "pickColor": {
+    "message": "เลือกสี…"
+  },
+  "colorMenu": {
+    "message": "$1: $2 · สี (Q–T)"
+  },
+  "sizeMenu": {
+    "message": "ขนาด · [ เล็กลง · ] ใหญ่ขึ้น"
+  },
+  "noShortcut": {
+    "message": "ไม่มีแป้นพิมพ์ลัด: ตั้งค่าได้ที่ chrome://extensions/shortcuts"
+  },
+  "drawKeys": {
+    "message": "เปลี่ยนเครื่องมือ 1–7 · เปลี่ยนสี Q–T · ขนาด [ ]"
+  }
+}

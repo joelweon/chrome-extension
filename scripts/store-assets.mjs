@@ -5,7 +5,7 @@
 // 결과: release/store/<폴더>/<언어 이름 – 코드>/screenshot-*.png (1280x800), release/store/<폴더>/promo-small.png (440x280)
 // 실행 환경은 E2E 와 같다 (~/.cache/dusk-e2e-libs, Extensions.loadUnpacked, Extensions.triggerAction).
 // 확장 화면 언어는 LANGUAGE 환경변수로 바꾸고(Linux Chromium 은 --lang 을 무시한다), 데모 페이지 글은
-// scripts/store/text.json 의 번역으로 바꿔 내보낸다. 일본어·중국어는 Noto Sans CJK 글꼴이 있어야 제대로 찍힌다.
+// scripts/store/text.json 의 번역으로 바꿔 내보낸다. 일본어·중국어는 Noto Sans CJK, 태국어는 Noto Sans Thai 글꼴이 있어야 제대로 찍힌다.
 import http from 'node:http';
 import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -22,6 +22,7 @@ const H = 800;
  * 스토어 언어 → 브라우저 언어(LANGUAGE), <html lang>, 글꼴.
  * latin: 데모 페이지 글꼴(Noto Sans CJK)에 없는 글자가 있는 언어만, 그 앞에 둘 글꼴. Noto Sans CJK 는 ć·ş·і 같은 글자가 없어
  * Chromium 이 c + 결합 부호로 쪼개 찍으면서 부호가 옆 글자로 밀려난다. Ubuntu Sans 가 없으면 DejaVu Sans
+ * 태국어는 Noto Sans Thai (~/.local/share/fonts, fonts-noto-core 에서 꺼냄)
  */
 const LATIN_EXT = "'Ubuntu Sans', 'DejaVu Sans'";
 const LOCALES = {
@@ -43,6 +44,7 @@ const LOCALES = {
   uk: { name: '우크라이나어', env: 'uk', html: 'uk', cjk: 'KR', latin: LATIN_EXT },
   nl: { name: '네덜란드어', env: 'nl', html: 'nl', cjk: 'KR' },
   pt_PT: { name: '포르투갈어(포르투갈)', env: 'pt_PT', html: 'pt-PT', cjk: 'KR' },
+  th: { name: '태국어', env: 'th', html: 'th', cjk: 'KR', latin: "'Noto Sans Thai'" },
 };
 /** 언어 폴더 이름: 개발자 대시보드 언어 목록과 같게 쓴다 (예: 네덜란드어 – nl). 기본 언어(en)는 뒤에 (기본 언어) */
 const dirOf = (lang) => `${LOCALES[lang].name} – ${lang}${lang === 'en' ? ' (기본 언어)' : ''}`;
