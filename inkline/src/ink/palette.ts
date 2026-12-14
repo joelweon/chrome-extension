@@ -25,7 +25,7 @@ export type SizeKind = 'pen' | 'highlighter' | 'text' | 'eraser';
 export const SIZE_KINDS: SizeKind[] = ['pen', 'highlighter', 'text', 'eraser'];
 export const sizeKindOf = (t: Tool): SizeKind => (t === 'highlighter' || t === 'text' || t === 'eraser' ? t : 'pen');
 
-/** 크기는 pt 로 고르고 저장한다 (1pt = 4/3 CSS px). 도구 막대 ▼▲ 와 [ ] 키가 1pt 씩 바꾼다 */
+/** 크기는 pt 로 고르고 저장한다 (1pt = 4/3 CSS px). 도구 막대 ▼▲ 와 - + 키가 1pt 씩 바꾼다 */
 export const PX_PER_PT = 4 / 3;
 /** 크기 묶음마다 고를 수 있는 범위 [최소, 최대] (pt) */
 export const SIZE_RANGE: Record<SizeKind, [number, number]> = {

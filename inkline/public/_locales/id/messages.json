@@ -36,7 +36,7 @@
     "message": "Teks · Ganti alat (7) · Klik untuk mengetik · Enter untuk selesai, Shift+Enter untuk baris baru"
   },
   "toolHand": {
-    "message": "Tangan · Ganti alat (8) · Seret teks, bentuk, dan garis untuk memindahkannya · Klik bentuk lalu seret pegangannya untuk mengubah ukuran · Shift: pindah hanya mendatar atau tegak, persegi, lingkaran, atau 45° · ←↑↓→: pindahkan yang dipilih (Shift 10px) · ▼▲ [ ]: ketebalan atau ukuran teks yang dipilih"
+    "message": "Tangan · Ganti alat (8) · Seret teks, bentuk, dan garis untuk memindahkannya · Klik bentuk lalu seret pegangannya untuk mengubah ukuran · Shift: pindah hanya mendatar atau tegak, persegi, lingkaran, atau 45° · ←↑↓→: pindahkan yang dipilih (Shift 10px) · ▼▲ - +: ketebalan atau ukuran teks item yang dipilih"
   },
   "undo": {
     "message": "Urungkan (Ctrl+Z)"
@@ -96,18 +96,18 @@
     "message": "$1: $2 · Warna (Q–T)"
   },
   "sizeMenu": {
-    "message": "Ukuran · [ kecilkan · ] besarkan"
+    "message": "Ukuran · - kecilkan · + besarkan"
   },
   "sizeDown": {
-    "message": "Kecilkan ([)"
+    "message": "Kecilkan (-)"
   },
   "sizeUp": {
-    "message": "Besarkan (])"
+    "message": "Besarkan (+)"
   },
   "noShortcut": {
     "message": "Tidak ada pintasan: atur di chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Ganti alat 1–7 · Ganti warna Q–T · Ukuran [ ]"
+    "message": "Ganti alat 1–8 · Ganti warna Q–T · Ukuran - +"
   }
 }

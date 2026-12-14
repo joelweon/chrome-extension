@@ -36,7 +36,7 @@
     "message": "文字 · 切换工具 (7) · 在点击处输入文字 · Enter 完成，Shift+Enter 换行"
   },
   "toolHand": {
-    "message": "抓手 · 切换工具 (8) · 拖动文字、形状和线条来移动 · 点击形状后拖动控制点调整大小 · Shift：只沿水平或垂直方向移动，调整为正方形、正圆或 45° · ←↑↓→：移动所选内容 (Shift 10px) · ▼▲ [ ]：所选内容的粗细或文字大小"
+    "message": "抓手 · 切换工具 (8) · 拖动文字、形状和线条来移动 · 点击形状后拖动控制点调整大小 · Shift：只沿水平或垂直方向移动，调整为正方形、正圆或 45° · ←↑↓→：移动所选内容 (Shift 10px) · ▼▲ - +：所选内容的粗细或文字大小"
   },
   "undo": {
     "message": "撤销 (Ctrl+Z)"
@@ -96,18 +96,18 @@
     "message": "$1 $2 · 颜色列表 (Q~T)"
   },
   "sizeMenu": {
-    "message": "大小 · [ 缩小 · ] 放大"
+    "message": "大小 · - 缩小 · + 放大"
   },
   "sizeDown": {
-    "message": "缩小 ([)"
+    "message": "缩小 (-)"
   },
   "sizeUp": {
-    "message": "放大 (])"
+    "message": "放大 (+)"
   },
   "noShortcut": {
     "message": "未设置快捷键：可在 chrome://extensions/shortcuts 中设置"
   },
   "drawKeys": {
-    "message": "切换工具 1~7 · 更换颜色 Q~T · 大小 [ ]"
+    "message": "切换工具 1~8 · 更换颜色 Q~T · 大小 - +"
   }
 }

@@ -13,8 +13,8 @@ Pull out a pen or highlighter on any web page with a single shortcut.
 
 ■ Ready when you are
 · Press Ctrl+Shift+X or click the toolbar icon to show the toolbar on the page. Press it again to close.
-· 1 pen, 2 highlighter, 3 eraser, 4 rectangle, 5 ellipse, 6 arrow, 7 text. Q to T switch colors, and [ and ] change the size.
-· Pick from five colors or choose your own, and from six sizes for the pen, highlighter, text and eraser.
+· 1 pen, 2 highlighter, 3 eraser, 4 rectangle, 5 ellipse, 6 arrow, 7 text, 8 hand. Q to T switch colors, and - and + change the size.
+· Pick from five colors or choose your own. Set the size in points with ▼ ▲, separately for the pen (shared with shapes), highlighter, text and eraser.
 
 ■ Straight underlines
 · Hold Shift, or draw with the right mouse button, and even a shaky stroke becomes a straight line.
@@ -24,12 +24,16 @@ Pull out a pen or highlighter on any web page with a single shortcut.
 · Drag to draw a rectangle, ellipse or arrow. Hold Shift or the right button for a square, a circle or 45° angles.
 · With the text tool, click anywhere and type a note. Enter finishes, Shift+Enter starts a new line.
 
+■ Move and adjust what you added
+· With the hand tool, drag text, shapes and lines to a new spot. Hold Shift to move only horizontally or vertically, or nudge the selected item with the arrow keys (Shift+arrow: 10px).
+· Click a shape and drag its handles to resize it. ▼ ▲ or - + change the thickness or text size of the selected item.
+
 ■ Lines that stay with the page
 Lines follow the text as you scroll the page or a panel inside it. Ctrl+Z undoes, and the trash button clears everything.
 (On some sites, lines and notes may not follow.)
 
 ■ Only the access it needs
-It runs only on the tab you click (activeTab). It doesn't ask for access to all sites and isn't present on any page until you call it.
+It runs only on the tab where you click the icon or press the shortcut (activeTab). It doesn't ask for access to all sites and isn't present on any page until you call it.
 
 ■ Privacy
 Only your last tool, colors and sizes are remembered, in this browser. Your lines and page content are never stored or sent anywhere.
@@ -44,8 +48,8 @@ Pak op elke webpagina een pen of markeerstift met één sneltoets.
 
 ■ Altijd bij de hand
 · Druk op Ctrl+Shift+X of klik op het pictogram in de werkbalk om de balk op de pagina te tonen. Druk nog een keer om hem te sluiten.
-· 1 pen, 2 markeerstift, 3 gum, 4 rechthoek, 5 ellips, 6 pijl, 7 tekst. Met Q t/m T wissel je van kleur, met [ en ] van grootte.
-· Kies uit vijf kleuren of een eigen kleur, en uit zes groottes voor pen, markeerstift, tekst en gum.
+· 1 pen, 2 markeerstift, 3 gum, 4 rechthoek, 5 ellips, 6 pijl, 7 tekst, 8 hand. Met Q t/m T wissel je van kleur, met - en + van grootte.
+· Kies uit vijf kleuren of een eigen kleur. Stel de grootte in punten in met ▼ ▲, apart voor pen (ook voor vormen), markeerstift, tekst en gum.
 
 ■ Rechte onderstrepingen
 · Houd Shift ingedrukt of teken met de rechtermuisknop, en zelfs een bibberige streep wordt een rechte lijn.
@@ -54,6 +58,10 @@ Pak op elke webpagina een pen of markeerstift met één sneltoets.
 ■ Kaders, cirkels, pijlen en notities
 · Sleep om een rechthoek, ellips of pijl te tekenen. Houd Shift of de rechtermuisknop ingedrukt voor een vierkant, een cirkel of stappen van 45°.
 · Klik met het tekstgereedschap ergens en typ een notitie. Enter rondt af, Shift+Enter begint een nieuwe regel.
+
+■ Verplaatsen en aanpassen
+· Sleep met het handgereedschap tekst, vormen en lijnen naar een andere plek. Houd Shift ingedrukt om alleen horizontaal of verticaal te verplaatsen, of verschuif de selectie met de pijltoetsen (Shift+pijl: 10px).
+· Klik op een vorm en sleep de grepen om het formaat te wijzigen. Met ▼ ▲ of - + verander je de dikte of tekstgrootte van de selectie.
 
 ■ Lijnen die bij de pagina blijven
 Lijnen volgen de tekst als je door de pagina of door een paneel daarin scrolt. Ctrl+Z maakt ongedaan en de prullenbakknop wist alles.
@@ -75,8 +83,8 @@ Hol dir auf jeder Webseite mit einem Tastenkürzel Stift oder Textmarker.
 
 ■ Sofort bereit
 · Drücke Strg+Umschalt+X oder klicke auf das Symbol in der Symbolleiste, um die Werkzeugleiste auf der Seite einzublenden. Erneut drücken schließt sie.
-· 1 Stift, 2 Textmarker, 3 Radierer, 4 Rechteck, 5 Ellipse, 6 Pfeil, 7 Text. Q bis T wechseln die Farbe, [ und ] die Größe.
-· Wähle aus fünf Farben oder einer eigenen Farbe und aus sechs Größen für Stift, Textmarker, Text und Radierer.
+· 1 Stift, 2 Textmarker, 3 Radierer, 4 Rechteck, 5 Ellipse, 6 Pfeil, 7 Text, 8 Hand. Q bis T wechseln die Farbe, - und + die Größe.
+· Wähle aus fünf Farben oder einer eigenen Farbe. Die Größe stellst du mit ▼ ▲ in Punkt ein, getrennt für Stift (gilt auch für Formen), Textmarker, Text und Radierer.
 
 ■ Gerade Unterstreichungen
 · Halte die Umschalttaste oder zeichne mit der rechten Maustaste, dann wird selbst ein zittriger Strich zur geraden Linie.
@@ -85,6 +93,10 @@ Hol dir auf jeder Webseite mit einem Tastenkürzel Stift oder Textmarker.
 ■ Rahmen, Kreise, Pfeile und Notizen
 · Ziehe, um ein Rechteck, eine Ellipse oder einen Pfeil zu zeichnen. Halte die Umschalttaste oder die rechte Maustaste für ein Quadrat, einen Kreis oder 45°-Schritte.
 · Klicke mit dem Textwerkzeug irgendwohin und tippe eine Notiz. Eingabe beendet, Umschalt+Eingabe beginnt eine neue Zeile.
+
+■ Verschieben und anpassen
+· Ziehe mit dem Hand-Werkzeug Texte, Formen und Linien an eine andere Stelle. Mit gedrückter Umschalttaste geht es nur waagerecht oder senkrecht, mit den Pfeiltasten verschiebst du die Auswahl schrittweise (Umschalt+Pfeil: 10px).
+· Klicke eine Form an und ziehe an den Griffen, um die Größe zu ändern. ▼ ▲ oder - + ändern die Strichstärke oder Textgröße der Auswahl.
 
 ■ Linien, die bei der Seite bleiben
 Linien folgen dem Text, wenn du die Seite oder einen Bereich darin scrollst. Strg+Z macht rückgängig, der Papierkorb löscht alles.
@@ -106,8 +118,8 @@ Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 
 ■ Всегда под рукой
 · Нажмите Ctrl+Shift+X или значок на панели инструментов браузера, чтобы показать на странице панель Inkline. Повторное нажатие закрывает её.
-· 1 — ручка, 2 — маркер, 3 — ластик, 4 — прямоугольник, 5 — эллипс, 6 — стрелка, 7 — текст. Клавиши от Q до T меняют цвет, [ и ] — размер.
-· Пять цветов или свой собственный, а у ручки, маркера, текста и ластика — по шесть размеров.
+· 1 — ручка, 2 — маркер, 3 — ластик, 4 — прямоугольник, 5 — эллипс, 6 — стрелка, 7 — текст, 8 — рука. Клавиши от Q до T меняют цвет, - и + — размер.
+· Пять цветов или свой собственный. Размер задаётся в пунктах кнопками ▼ ▲ — отдельно для ручки (фигуры рисуются её размером), маркера, текста и ластика.
 
 ■ Ровные подчёркивания
 · Удерживайте Shift или рисуйте правой кнопкой мыши — и даже неровный штрих станет прямой линией.
@@ -117,12 +129,16 @@ Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 · Чтобы нарисовать прямоугольник, эллипс или стрелку, проведите мышью с нажатой кнопкой. Удерживайте Shift или правую кнопку мыши, чтобы получить квадрат, круг или шаг 45°.
 · Выберите инструмент «Текст», нажмите в любом месте и напишите заметку. Enter завершает ввод, Shift+Enter — новая строка.
 
+■ Перемещение и настройка
+· Инструментом «Рука» перетаскивайте текст, фигуры и линии на новое место. С Shift — только по горизонтали или вертикали, а стрелками можно понемногу сдвигать выбранное (Shift+стрелка — на 10px).
+· Нажмите на фигуру и потяните за точки по краям, чтобы изменить размер. ▼ ▲ или - + меняют толщину или размер текста выбранного элемента.
+
 ■ Линии привязаны к странице
 Линии движутся вместе с текстом при прокрутке — и всей страницы, и панели внутри неё. Ctrl+Z отменяет действие, а кнопка с корзиной стирает всё.
 (На некоторых сайтах линии и заметки могут не двигаться вместе с текстом.)
 
 ■ Только необходимый доступ
-Расширение работает только во вкладке, где вы нажали его значок (activeTab). Оно не запрашивает доступ ко всем сайтам и не появляется ни на одной странице, пока вы его не вызовете.
+Расширение работает только во вкладке, где вы нажали его значок или сочетание клавиш (activeTab). Оно не запрашивает доступ ко всем сайтам и не появляется ни на одной странице, пока вы его не вызовете.
 
 ■ Конфиденциальность
 В этом браузере запоминаются только последние выбранные инструмент, цвета и размеры. Ваши линии и содержимое страниц никогда не сохраняются и никуда не отправляются.
@@ -137,8 +153,8 @@ Chỉ một phím tắt là có ngay bút hoặc bút dạ quang trên mọi tra
 
 ■ Sẵn sàng khi bạn cần
 · Nhấn Ctrl+Shift+X hoặc nhấp vào biểu tượng trên thanh công cụ để hiện thanh công cụ vẽ trên trang. Nhấn lần nữa để đóng.
-· 1 là bút, 2 là bút dạ quang, 3 là tẩy, 4 là hình chữ nhật, 5 là hình elip, 6 là mũi tên, 7 là văn bản. Q đến T để đổi màu, [ và ] để đổi cỡ.
-· Chọn một trong năm màu hoặc màu riêng của bạn, cùng sáu cỡ cho bút, bút dạ quang, văn bản và tẩy.
+· 1 là bút, 2 là bút dạ quang, 3 là tẩy, 4 là hình chữ nhật, 5 là hình elip, 6 là mũi tên, 7 là văn bản, 8 là bàn tay. Q đến T để đổi màu, - và + để đổi cỡ.
+· Chọn một trong năm màu hoặc màu riêng của bạn. Chỉnh cỡ theo đơn vị pt bằng ▼ ▲, riêng cho bút (dùng chung cho hình), bút dạ quang, văn bản và tẩy.
 
 ■ Gạch chân thẳng tắp
 · Giữ Shift hoặc vẽ bằng nút chuột phải, nét tay run đến mấy cũng thành đường thẳng.
@@ -148,12 +164,16 @@ Chỉ một phím tắt là có ngay bút hoặc bút dạ quang trên mọi tra
 · Kéo chuột để vẽ hình chữ nhật, hình elip hoặc mũi tên. Giữ Shift hoặc nút chuột phải để vẽ hình vuông, hình tròn hoặc bắt theo từng góc 45°.
 · Với công cụ văn bản, nhấp vào bất kỳ đâu rồi gõ ghi chú. Enter để hoàn tất, Shift+Enter để xuống dòng.
 
+■ Di chuyển và chỉnh sửa
+· Dùng công cụ bàn tay để kéo chữ, hình và nét vẽ sang chỗ khác. Giữ Shift để chỉ di chuyển ngang hoặc dọc, hoặc dùng phím mũi tên để nhích mục đã chọn (Shift+mũi tên: 10px).
+· Nhấp vào hình rồi kéo tay nắm để đổi kích thước. ▼ ▲ hoặc - + đổi độ dày hoặc cỡ chữ của mục đã chọn.
+
 ■ Nét vẽ bám theo trang
 Nét vẽ đi theo văn bản khi bạn cuộn, dù là cả trang hay một khung bên trong. Ctrl+Z để hoàn tác, nút thùng rác để xóa tất cả.
 (Trên một số trang, nét vẽ và ghi chú có thể không đi theo.)
 
 ■ Chỉ dùng quyền cần thiết
-Chỉ chạy trên thẻ bạn nhấp (activeTab). Không xin quyền truy cập mọi trang web và không có mặt trên trang nào cho đến khi bạn gọi.
+Chỉ chạy trên thẻ mà bạn nhấp vào biểu tượng hoặc nhấn phím tắt (activeTab). Không xin quyền truy cập mọi trang web và không có mặt trên trang nào cho đến khi bạn gọi.
 
 ■ Quyền riêng tư
 Chỉ công cụ, màu và cỡ bạn dùng gần nhất được ghi nhớ, trong trình duyệt này. Nét vẽ và nội dung trang của bạn không bao giờ được lưu hay gửi đi đâu cả.
@@ -168,8 +188,8 @@ Saca un bolígrafo o un resaltador en cualquier página web con un solo atajo.
 
 ■ Listo cuando lo necesitas
 · Pulsa Ctrl+Shift+X o haz clic en el icono de la barra de herramientas para mostrar la barra en la página. Púlsalo otra vez para cerrarla.
-· 1 bolígrafo, 2 resaltador, 3 borrador, 4 rectángulo, 5 elipse, 6 flecha, 7 texto. De Q a T cambian el color, y [ y ] el tamaño.
-· Elige entre cinco colores o uno propio, y entre seis tamaños para el bolígrafo, el resaltador, el texto y el borrador.
+· 1 bolígrafo, 2 resaltador, 3 borrador, 4 rectángulo, 5 elipse, 6 flecha, 7 texto, 8 mano. De Q a T cambian el color, y - y + el tamaño.
+· Elige entre cinco colores o uno propio. Ajusta el tamaño en puntos con ▼ ▲, por separado para el bolígrafo (que también usan las formas), el resaltador, el texto y el borrador.
 
 ■ Subrayados rectos
 · Mantén Mayús o dibuja con el botón derecho del ratón, y hasta un trazo tembloroso se convierte en una línea recta.
@@ -179,12 +199,16 @@ Saca un bolígrafo o un resaltador en cualquier página web con un solo atajo.
 · Arrastra para dibujar un rectángulo, una elipse o una flecha. Mantén Mayús o el botón derecho para un cuadrado, un círculo o ángulos de 45°.
 · Con la herramienta de texto, haz clic en cualquier parte y escribe una nota. Intro termina y Mayús+Intro añade una línea nueva.
 
+■ Mover y ajustar
+· Con la herramienta Mano, arrastra textos, formas y trazos a otro sitio. Mantén Mayús para moverlos solo en horizontal o vertical, o desplaza lo seleccionado con las flechas (Mayús+flecha: 10px).
+· Haz clic en una forma y arrastra sus tiradores para cambiar el tamaño. ▼ ▲ o - + cambian el grosor o el tamaño de texto de lo seleccionado.
+
 ■ Líneas que siguen a la página
 Las líneas siguen al texto al desplazar la página o un panel dentro de ella. Ctrl+Z deshace y el botón de la papelera lo borra todo.
 (En algunos sitios, es posible que las líneas y las notas no sigan al texto.)
 
 ■ Solo el acceso necesario
-Solo actúa en la pestaña en la que haces clic (activeTab). No pide acceso a todos los sitios y no está presente en ninguna página hasta que lo activas.
+Solo actúa en la pestaña en la que haces clic en el icono o pulsas el atajo (activeTab). No pide acceso a todos los sitios y no está presente en ninguna página hasta que lo activas.
 
 ■ Privacidad
 Solo se recuerdan tu última herramienta, colores y tamaños, en este navegador. Tus líneas y el contenido de las páginas nunca se guardan ni se envían.
@@ -199,8 +223,8 @@ Puedes cambiar el atajo en chrome://extensions/shortcuts.
 
 ■ Завжди напоготові
 · Натисніть Ctrl+Shift+X або значок на панелі інструментів браузера, щоб показати на сторінці панель Inkline. Повторне натискання закриває її.
-· 1 — ручка, 2 — маркер, 3 — гумка, 4 — прямокутник, 5 — еліпс, 6 — стрілка, 7 — текст. Клавіші від Q до T змінюють колір, [ і ] — розмір.
-· П’ять кольорів або власний, а в ручки, маркера, тексту й гумки — по шість розмірів.
+· 1 — ручка, 2 — маркер, 3 — гумка, 4 — прямокутник, 5 — еліпс, 6 — стрілка, 7 — текст, 8 — рука. Клавіші від Q до T змінюють колір, - і + — розмір.
+· П’ять кольорів або власний. Розмір задаєте в пунктах кнопками ▼ ▲ — окремо для ручки (фігури малюються її розміром), маркера, тексту й гумки.
 
 ■ Рівні підкреслення
 · Утримуйте Shift або малюйте правою кнопкою миші — і навіть тремтливий штрих стане прямою лінією.
@@ -210,12 +234,16 @@ Puedes cambiar el atajo en chrome://extensions/shortcuts.
 · Щоб намалювати прямокутник, еліпс або стрілку, проведіть мишею з натиснутою кнопкою. Утримуйте Shift або праву кнопку миші, щоб отримати квадрат, коло або крок 45°.
 · Виберіть інструмент «Текст», натисніть будь-де й напишіть нотатку. Enter завершує введення, Shift+Enter — новий рядок.
 
+■ Переміщення й налаштування
+· Інструментом «Рука» перетягуйте текст, фігури й лінії на нове місце. Із Shift — лише по горизонталі або вертикалі, а стрілками можна потроху зсувати вибране (Shift+стрілка — на 10px).
+· Натисніть на фігуру й потягніть за точки по краях, щоб змінити розмір. ▼ ▲ або - + змінюють товщину або розмір тексту вибраного елемента.
+
 ■ Лінії прив’язані до сторінки
 Лінії рухаються разом із текстом під час прокручування — і всієї сторінки, і панелі всередині неї. Ctrl+Z скасовує дію, а кнопка з кошиком стирає все.
 (На деяких сайтах лінії й нотатки можуть не рухатися разом із текстом.)
 
 ■ Лише потрібний доступ
-Розширення працює лише у вкладці, де ви натиснули його значок (activeTab). Воно не запитує доступу до всіх сайтів і не з’являється на жодній сторінці, доки ви його не викличете.
+Розширення працює лише у вкладці, де ви натиснули його значок або комбінацію клавіш (activeTab). Воно не запитує доступу до всіх сайтів і не з’являється на жодній сторінці, доки ви його не викличете.
 
 ■ Конфіденційність
 У цьому браузері запам’ятовуються лише останні вибрані інструмент, кольори й розміри. Ваші лінії та вміст сторінок ніколи не зберігаються й нікуди не надсилаються.
@@ -230,8 +258,8 @@ Tira fuori una penna o un evidenziatore su qualsiasi pagina web con una sola sco
 
 ■ Pronto quando vuoi
 · Premi Ctrl+Maiusc+X o fai clic sull'icona nella barra degli strumenti per mostrare la barra sulla pagina. Premi di nuovo per chiuderla.
-· 1 penna, 2 evidenziatore, 3 gomma, 4 rettangolo, 5 ellisse, 6 freccia, 7 testo. Da Q a T cambiano colore, [ e ] la dimensione.
-· Scegli tra cinque colori o uno tuo, e tra sei dimensioni per penna, evidenziatore, testo e gomma.
+· 1 penna, 2 evidenziatore, 3 gomma, 4 rettangolo, 5 ellisse, 6 freccia, 7 testo, 8 mano. Da Q a T cambiano colore, - e + la dimensione.
+· Scegli tra cinque colori o uno tuo. Regola la dimensione in punti con ▼ ▲, separatamente per penna (usata anche dalle forme), evidenziatore, testo e gomma.
 
 ■ Sottolineature dritte
 · Tieni premuto Maiusc o disegna con il pulsante destro del mouse: anche un tratto tremolante diventa una linea retta.
@@ -241,12 +269,16 @@ Tira fuori una penna o un evidenziatore su qualsiasi pagina web con una sola sco
 · Trascina per disegnare un rettangolo, un'ellisse o una freccia. Tieni premuto Maiusc o il pulsante destro per un quadrato, un cerchio o angoli di 45°.
 · Con lo strumento testo, fai clic in un punto qualsiasi e scrivi una nota. Invio termina, Maiusc+Invio va a capo.
 
+■ Sposta e regola
+· Con lo strumento Mano, trascina testi, forme e tratti in un altro punto. Tieni premuto Maiusc per spostarli solo in orizzontale o in verticale, oppure sposta la selezione con i tasti freccia (Maiusc+freccia: 10px).
+· Fai clic su una forma e trascina le maniglie per ridimensionarla. ▼ ▲ o - + cambiano lo spessore o la dimensione del testo dell'elemento selezionato.
+
 ■ Linee che seguono la pagina
 Le linee seguono il testo mentre scorri la pagina o un pannello al suo interno. Ctrl+Z annulla e il pulsante del cestino cancella tutto.
 (Su alcuni siti, linee e note potrebbero non seguire il testo.)
 
 ■ Solo l'accesso necessario
-Funziona solo nella scheda in cui fai clic (activeTab). Non chiede l'accesso a tutti i siti e non è presente su nessuna pagina finché non lo richiami.
+Funziona solo nella scheda in cui fai clic sull'icona o premi la scorciatoia (activeTab). Non chiede l'accesso a tutti i siti e non è presente su nessuna pagina finché non lo richiami.
 
 ■ Privacy
 Vengono ricordati solo l'ultimo strumento, i colori e le dimensioni, in questo browser. Le tue linee e i contenuti delle pagine non vengono mai salvati né inviati.
@@ -261,8 +293,8 @@ Keluarkan pena atau stabilo di halaman web mana pun hanya dengan satu pintasan.
 
 ■ Siap kapan saja
 · Tekan Ctrl+Shift+X atau klik ikon di toolbar untuk menampilkan bilah alat di halaman. Tekan sekali lagi untuk menutupnya.
-· 1 pena, 2 stabilo, 3 penghapus, 4 persegi panjang, 5 elips, 6 panah, 7 teks. Q sampai T untuk mengganti warna, [ dan ] untuk mengganti ukuran.
-· Pilih dari lima warna atau warna sendiri, serta enam ukuran untuk pena, stabilo, teks, dan penghapus.
+· 1 pena, 2 stabilo, 3 penghapus, 4 persegi panjang, 5 elips, 6 panah, 7 teks, 8 tangan. Q sampai T untuk mengganti warna, - dan + untuk mengganti ukuran.
+· Pilih dari lima warna atau warna sendiri. Atur ukuran dalam poin dengan ▼ ▲, secara terpisah untuk pena (juga dipakai bentuk), stabilo, teks, dan penghapus.
 
 ■ Garis bawah yang lurus
 · Tahan Shift, atau gambar dengan tombol kanan mouse, dan goresan yang goyah pun menjadi garis lurus.
@@ -272,12 +304,16 @@ Keluarkan pena atau stabilo di halaman web mana pun hanya dengan satu pintasan.
 · Seret untuk menggambar persegi panjang, elips, atau panah. Tahan Shift atau tombol kanan mouse untuk persegi, lingkaran, atau sudut kelipatan 45°.
 · Dengan alat teks, klik di mana saja lalu ketik catatan. Enter untuk selesai, Shift+Enter untuk baris baru.
 
+■ Pindahkan dan sesuaikan
+· Dengan alat tangan, seret teks, bentuk, dan garis ke tempat lain. Tahan Shift untuk memindahkan hanya mendatar atau tegak, atau geser yang dipilih dengan tombol panah (Shift+panah: 10px).
+· Klik bentuk lalu seret pegangannya untuk mengubah ukuran. ▼ ▲ atau - + mengubah ketebalan atau ukuran teks item yang dipilih.
+
 ■ Garis yang tetap menempel di halaman
 Garis mengikuti teks saat Anda menggulir, baik seluruh halaman maupun panel di dalamnya. Ctrl+Z untuk mengurungkan, dan tombol tempat sampah untuk menghapus semuanya.
 (Di beberapa situs, garis dan catatan mungkin tidak ikut bergerak.)
 
 ■ Hanya akses yang diperlukan
-Hanya berjalan di tab yang Anda klik (activeTab). Tidak meminta akses ke semua situs dan tidak ada di halaman mana pun sampai Anda memanggilnya.
+Hanya berjalan di tab tempat Anda mengklik ikon atau menekan pintasan (activeTab). Tidak meminta akses ke semua situs dan tidak ada di halaman mana pun sampai Anda memanggilnya.
 
 ■ Privasi
 Hanya alat, warna, dan ukuran terakhir Anda yang diingat, di browser ini. Garis dan konten halaman Anda tidak pernah disimpan atau dikirim ke mana pun.
@@ -292,8 +328,8 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ すぐに使える
 · Ctrl+Shift+X またはツールバーのアイコンを押すと、ページ上にツールバーが表示されます。もう一度押すと閉じます。
-· 1 ペン、2 蛍光ペン、3 消しゴム、4 四角形、5 楕円、6 矢印、7 テキスト。Q〜T で色を、[ ] でサイズを変えます。
-· 色は5色か好きな色を選べ、ペン・蛍光ペン・テキスト・消しゴムのサイズはそれぞれ6段階です。
+· 1 ペン、2 蛍光ペン、3 消しゴム、4 四角形、5 楕円、6 矢印、7 テキスト、8 手のひら。Q〜T で色を、- + でサイズを変えます。
+· 色は5色か好きな色を選べます。サイズは ▼ ▲ を使ってポイント単位で調整でき、ペン（図形も共通）・蛍光ペン・テキスト・消しゴムごとに個別に保存されます。
 
 ■ まっすぐな下線
 · Shift を押しながら、またはマウスの右ボタンで引くと、手がぶれてもまっすぐな線になります。
@@ -303,12 +339,16 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · ドラッグで四角形・楕円・矢印を描けます。Shift か右ボタンを押したままドラッグすると、正方形・正円・45° 単位の矢印になります。
 · テキストツールでクリックした所にメモを書けます。Enter で確定、Shift+Enter で改行します。
 
+■ 動かす・整える
+· 手のひらツールで、文字・図形・線をドラッグして好きな場所へ動かせます。Shift を押しながらドラッグすると水平・垂直方向だけに動き、選んだものは矢印キーで少しずつ動かせます（Shift+矢印で 10px）。
+· 図形をクリックしてハンドルをドラッグするとサイズが変わります。▼ ▲ または - + で、選んだものの太さ・文字サイズを変えます。
+
 ■ ページと一緒に動く線
 引いた線は、ページ全体でもページ内の領域でも、スクロールすると文字についていきます。Ctrl+Z で元に戻し、ゴミ箱ボタンですべて消せます。
 （一部のサイトでは、線やメモがついていかないことがあります。）
 
 ■ 必要な権限だけ
-クリックしたタブでのみ動作します（activeTab）。すべてのサイトへのアクセス権限は求めず、呼び出すまではどのページでも動作しません。
+アイコンをクリックするかショートカットを押したタブでのみ動作します（activeTab）。すべてのサイトへのアクセス権限は求めず、呼び出すまではどのページでも動作しません。
 
 ■ プライバシー
 最後に選んだツール・色・サイズだけをこのブラウザ内に記憶します。引いた線やページの内容は保存も送信もしません。
@@ -323,8 +363,8 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ 隨叫隨用
 · 按 Ctrl+Shift+X 或點選工具列圖示，頁面上會出現工具列。再按一次即可關閉。
-· 1 畫筆，2 螢光筆，3 橡皮擦，4 矩形，5 橢圓，6 箭頭，7 文字。按 Q 到 T 切換顏色，按 [ ] 調整大小。
-· 可從五種顏色或自訂顏色中選擇，畫筆、螢光筆、文字和橡皮擦各有六種大小。
+· 1 畫筆，2 螢光筆，3 橡皮擦，4 矩形，5 橢圓，6 箭頭，7 文字，8 手形。按 Q 到 T 切換顏色，按 - + 調整大小。
+· 可從五種顏色或自訂顏色中選擇。用 ▼ ▲ 以點（pt）為單位調整大小，畫筆（形狀共用）、螢光筆、文字和橡皮擦可分別設定。
 
 ■ 筆直的底線
 · 按住 Shift 或用滑鼠右鍵拖曳，手抖也能畫出筆直的線。
@@ -334,12 +374,16 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · 拖曳即可畫出矩形、橢圓或箭頭。按住 Shift 或用右鍵拖曳，可畫正方形、正圓或以 45° 為單位的箭頭。
 · 用文字工具在任意處點一下，就能輸入註記。Enter 完成，Shift+Enter 換行。
 
+■ 移動與調整
+· 用手形工具拖曳文字、形狀和線條，移到其他位置。按住 Shift 可只沿水平或垂直方向移動，也可以用方向鍵微調所選內容（Shift+方向鍵移動 10px）。
+· 點選形狀後拖曳控點即可調整大小。按 ▼ ▲ 或 - + 調整所選內容的粗細或文字大小。
+
 ■ 跟著頁面移動的線
 無論捲動整個頁面還是頁面內的區域，畫好的線都會跟著文字移動。按 Ctrl+Z 復原，點垃圾桶按鈕全部清除。
 （在部分網站上，線和註記可能不會跟著移動。）
 
 ■ 只需要必要的權限
-只在你點選的分頁中執行（activeTab）。不需要存取所有網站的權限，在你叫出之前，不會在任何頁面上執行。
+只在你點選圖示或按下快速鍵的分頁中執行（activeTab）。不需要存取所有網站的權限，在你叫出之前，不會在任何頁面上執行。
 
 ■ 隱私
 只在這個瀏覽器中記住你最後選擇的工具、顏色和大小。畫的線和頁面內容不會被儲存或傳送。
@@ -354,8 +398,8 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ 随用随取
 · 按 Ctrl+Shift+X 或点击工具栏图标，页面上会出现工具栏。再按一次即可关闭。
-· 1 画笔，2 荧光笔，3 橡皮擦，4 矩形，5 椭圆，6 箭头，7 文字。按 Q 到 T 切换颜色，按 [ ] 调整大小。
-· 可从五种颜色或自定义颜色中选择，画笔、荧光笔、文字和橡皮擦各有六种大小。
+· 1 画笔，2 荧光笔，3 橡皮擦，4 矩形，5 椭圆，6 箭头，7 文字，8 抓手。按 Q 到 T 切换颜色，按 - + 调整大小。
+· 可从五种颜色或自定义颜色中选择。用 ▼ ▲ 以磅（pt）为单位调整大小，画笔（形状共用）、荧光笔、文字和橡皮擦可分别设置。
 
 ■ 笔直的下划线
 · 按住 Shift 或用鼠标右键拖动，手抖也能画出笔直的线。
@@ -365,12 +409,16 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · 拖动即可画出矩形、椭圆或箭头。按住 Shift 或右键拖动，可画正方形、正圆或以 45° 为单位的箭头。
 · 用文字工具在任意位置点一下，即可输入批注。Enter 完成，Shift+Enter 换行。
 
+■ 移动与调整
+· 用抓手工具拖动文字、形状和线条，移到其他位置。按住 Shift 可只沿水平或垂直方向移动，也可以用方向键微调所选内容（Shift+方向键移动 10px）。
+· 点击形状后拖动控制点即可调整大小。按 ▼ ▲ 或 - + 调整所选内容的粗细或文字大小。
+
 ■ 随页面移动的线
 无论滚动整个页面还是页面内的区域，画好的线都会跟着文字移动。按 Ctrl+Z 撤销，点垃圾桶按钮全部清除。
 （在部分网站上，线和批注可能不会跟着移动。）
 
 ■ 只需必要的权限
-只在你点击的标签页中运行（activeTab）。不需要访问所有网站的权限，在你调用之前，不会在任何页面上运行。
+只在你点击图标或按下快捷键的标签页中运行（activeTab）。不需要访问所有网站的权限，在你调用之前，不会在任何页面上运行。
 
 ■ 隐私
 只在本浏览器中记住你最后选择的工具、颜色和大小。画的线和页面内容不会被保存或发送。
@@ -385,8 +433,8 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ พร้อมใช้ทันที
 · กด Ctrl+Shift+X หรือคลิกไอคอนบนแถบเครื่องมือเพื่อแสดงแถบเครื่องมือบนหน้า กดอีกครั้งเพื่อปิด
-· 1 ปากกา, 2 ปากกาเน้นข้อความ, 3 ยางลบ, 4 สี่เหลี่ยม, 5 วงรี, 6 ลูกศร, 7 ข้อความ ปุ่ม Q ถึง T เปลี่ยนสี และ [ กับ ] เปลี่ยนขนาด
-· เลือกได้จากห้าสีหรือกำหนดสีเอง และหกขนาดสำหรับปากกา ปากกาเน้นข้อความ ข้อความ และยางลบ
+· 1 ปากกา, 2 ปากกาเน้นข้อความ, 3 ยางลบ, 4 สี่เหลี่ยม, 5 วงรี, 6 ลูกศร, 7 ข้อความ, 8 มือ ปุ่ม Q ถึง T เปลี่ยนสี และ - กับ + เปลี่ยนขนาด
+· เลือกได้จากห้าสีหรือกำหนดสีเอง ปรับขนาดเป็นหน่วยพอยต์ (pt) ด้วย ▼ ▲ แยกกันสำหรับปากกา (รูปทรงใช้ขนาดเดียวกัน) ปากกาเน้นข้อความ เครื่องมือข้อความ และยางลบ
 
 ■ ขีดเส้นใต้ได้ตรง
 · กด Shift ค้างไว้ หรือวาดด้วยปุ่มขวาของเมาส์ แม้มือสั่นก็ได้เส้นตรง
@@ -396,12 +444,16 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · ลากเพื่อวาดสี่เหลี่ยม วงรี หรือลูกศร กด Shift หรือปุ่มขวาค้างไว้เพื่อวาดสี่เหลี่ยมจัตุรัส วงกลม หรือมุม 45°
 · ใช้เครื่องมือข้อความ คลิกที่ใดก็ได้แล้วพิมพ์บันทึก Enter เพื่อจบ, Shift+Enter เพื่อขึ้นบรรทัดใหม่
 
+■ ย้ายและปรับแต่ง
+· ใช้เครื่องมือ “มือ” ลากข้อความ รูปทรง และเส้นไปยังตำแหน่งอื่น กด Shift ค้างไว้เพื่อย้ายเฉพาะแนวนอนหรือแนวตั้ง หรือใช้ปุ่มลูกศรเลื่อนสิ่งที่เลือกทีละน้อย (Shift+ลูกศร: 10px)
+· คลิกรูปทรงแล้วลากจุดจับเพื่อปรับขนาด ▼ ▲ หรือ - + เปลี่ยนความหนาหรือขนาดตัวอักษรของสิ่งที่เลือก
+
 ■ เส้นอยู่กับหน้าเว็บ
 เส้นจะเลื่อนตามข้อความเมื่อคุณเลื่อนหน้าหรือแผงที่อยู่ภายในหน้า Ctrl+Z เพื่อเลิกทำ และปุ่มถังขยะจะลบทั้งหมด
 (ในบางเว็บไซต์ เส้นและบันทึกอาจไม่เลื่อนตาม)
 
 ■ ขอสิทธิ์เท่าที่จำเป็น
-ทำงานเฉพาะแท็บที่คุณคลิก (activeTab) ไม่ขอสิทธิ์เข้าถึงทุกเว็บไซต์ และไม่อยู่บนหน้าใดเลยจนกว่าคุณจะเรียกใช้
+ทำงานเฉพาะแท็บที่คุณคลิกไอคอนหรือกดแป้นพิมพ์ลัด (activeTab) ไม่ขอสิทธิ์เข้าถึงทุกเว็บไซต์ และไม่อยู่บนหน้าใดเลยจนกว่าคุณจะเรียกใช้
 
 ■ ความเป็นส่วนตัว
 จดจำเฉพาะเครื่องมือ สี และขนาดที่ใช้ล่าสุดในเบราว์เซอร์นี้ เส้นและเนื้อหาของหน้าไม่ถูกเก็บหรือส่งไปที่ใด
@@ -416,8 +468,8 @@ Tek bir kısayolla her web sayfasında kalem ya da vurgulayıcı elinizin altın
 
 ■ İstediğiniz an hazır
 · Sayfada araç çubuğunu göstermek için Ctrl+Shift+X tuşlarına basın veya tarayıcı araç çubuğundaki simgeyi tıklayın. Kapatmak için tekrar basın.
-· 1 kalem, 2 vurgulayıcı, 3 silgi, 4 dikdörtgen, 5 elips, 6 ok, 7 metin. Q ile T arası rengi, [ ve ] boyutu değiştirir.
-· Beş renkten birini ya da kendi renginizi seçin; kalem, vurgulayıcı, metin ve silgi için altı boyut vardır.
+· 1 kalem, 2 vurgulayıcı, 3 silgi, 4 dikdörtgen, 5 elips, 6 ok, 7 metin, 8 el. Q ile T arası rengi, - ve + boyutu değiştirir.
+· Beş renkten birini ya da kendi renginizi seçin. Boyutu ▼ ▲ ile punto cinsinden ayarlayın; kalem (şekiller de aynı boyutu kullanır), vurgulayıcı, metin ve silgi için ayrı ayrı saklanır.
 
 ■ Dümdüz alt çizgiler
 · Shift tuşunu basılı tutun ya da farenin sağ tuşuyla çizin; titrek bir çizim bile düz bir çizgiye dönüşür.
@@ -427,12 +479,16 @@ Tek bir kısayolla her web sayfasında kalem ya da vurgulayıcı elinizin altın
 · Dikdörtgen, elips veya ok çizmek için sürükleyin. Kare, daire veya 45°'lik açılar için Shift tuşunu ya da sağ fare tuşunu basılı tutun.
 · Metin aracıyla herhangi bir yere tıklayıp not yazın. Enter bitirir, Shift+Enter yeni satır açar.
 
+■ Taşıyın ve ayarlayın
+· El aracıyla metinleri, şekilleri ve çizgileri başka bir yere sürükleyin. Yalnızca yatay veya dikey taşımak için Shift tuşunu basılı tutun ya da seçileni ok tuşlarıyla kaydırın (Shift+ok: 10px).
+· Bir şekle tıklayıp tutamaçlarını sürükleyerek boyutlandırın. ▼ ▲ veya - + seçilenin kalınlığını ya da yazı boyutunu değiştirir.
+
 ■ Sayfayla birlikte kalan çizgiler
 Çizgiler, ister sayfanın tamamını ister içindeki bir paneli kaydırın, metni takip eder. Ctrl+Z geri alır, çöp kutusu düğmesi her şeyi temizler.
 (Bazı sitelerde çizgiler ve notlar metni takip etmeyebilir.)
 
 ■ Yalnızca gereken erişim
-Yalnızca tıkladığınız sekmede çalışır (activeTab). Tüm sitelere erişim istemez ve siz çağırana kadar hiçbir sayfada bulunmaz.
+Yalnızca simgeyi tıkladığınız veya kısayola bastığınız sekmede çalışır (activeTab). Tüm sitelere erişim istemez ve siz çağırana kadar hiçbir sayfada bulunmaz.
 
 ■ Gizlilik
 Bu tarayıcıda yalnızca son kullandığınız araç, renkler ve boyutlar hatırlanır. Çizgileriniz ve sayfa içerikleriniz asla saklanmaz veya hiçbir yere gönderilmez.
@@ -447,8 +503,8 @@ Pegue uma caneta ou um marca-texto em qualquer página da web com um só atalho.
 
 ■ Pronto quando você quiser
 · Pressione Ctrl+Shift+X ou clique no ícone da barra de ferramentas para mostrar a barra na página. Pressione de novo para fechar.
-· 1 caneta, 2 marca-texto, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto. De Q a T trocam a cor, e [ e ] o tamanho.
-· Escolha entre cinco cores ou uma personalizada, e entre seis tamanhos para caneta, marca-texto, texto e borracha.
+· 1 caneta, 2 marca-texto, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto, 8 mão. De Q a T trocam a cor, e - e + o tamanho.
+· Escolha entre cinco cores ou uma personalizada. Ajuste o tamanho em pontos com ▼ ▲, separadamente para caneta (usada também pelas formas), marca-texto, texto e borracha.
 
 ■ Sublinhados retos
 · Segure Shift ou desenhe com o botão direito do mouse, e até um traço tremido vira uma linha reta.
@@ -458,12 +514,16 @@ Pegue uma caneta ou um marca-texto em qualquer página da web com um só atalho.
 · Arraste para desenhar um retângulo, uma elipse ou uma seta. Segure Shift ou o botão direito para um quadrado, um círculo ou ângulos de 45°.
 · Com a ferramenta de texto, clique em qualquer lugar e digite uma nota. Enter conclui e Shift+Enter cria uma nova linha.
 
+■ Mover e ajustar
+· Com a ferramenta Mão, arraste textos, formas e traços para outro lugar. Segure Shift para mover só na horizontal ou vertical, ou mova o selecionado com as setas do teclado (Shift+seta: 10px).
+· Clique em uma forma e arraste as alças para redimensionar. ▼ ▲ ou - + mudam a espessura ou o tamanho do texto do item selecionado.
+
 ■ Linhas que acompanham a página
 As linhas acompanham o texto quando você rola a página ou um painel dentro dela. Ctrl+Z desfaz e o botão da lixeira apaga tudo.
 (Em alguns sites, as linhas e as notas podem não acompanhar.)
 
 ■ Só o acesso necessário
-Funciona só na guia em que você clica (activeTab). Não pede acesso a todos os sites e não está presente em nenhuma página até você ativá-lo.
+Funciona só na guia em que você clica no ícone ou usa o atalho (activeTab). Não pede acesso a todos os sites e não está presente em nenhuma página até você ativá-lo.
 
 ■ Privacidade
 Só a última ferramenta, as cores e os tamanhos são lembrados, neste navegador. Suas linhas e o conteúdo das páginas nunca são salvos nem enviados.
@@ -478,8 +538,8 @@ Pegue numa caneta ou num marcador em qualquer página web com um só atalho.
 
 ■ Pronto quando precisar
 · Prima Ctrl+Shift+X ou clique no ícone da barra de ferramentas para mostrar a barra na página. Prima novamente para fechar.
-· 1 caneta, 2 marcador, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto. De Q a T mudam a cor, e [ e ] o tamanho.
-· Escolha entre cinco cores ou uma à sua escolha, e entre seis tamanhos para caneta, marcador, texto e borracha.
+· 1 caneta, 2 marcador, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto, 8 mão. De Q a T mudam a cor, e - e + o tamanho.
+· Escolha entre cinco cores ou uma personalizada. Ajuste o tamanho em pontos com ▼ ▲, separadamente para caneta (usada também pelas formas), marcador, texto e borracha.
 
 ■ Sublinhados retos
 · Mantenha premida a tecla Shift ou desenhe com o botão direito do rato e até um traço tremido se torna uma linha reta.
@@ -489,12 +549,16 @@ Pegue numa caneta ou num marcador em qualquer página web com um só atalho.
 · Arraste para desenhar um retângulo, uma elipse ou uma seta. Mantenha Shift ou o botão direito premido para um quadrado, um círculo ou ângulos de 45°.
 · Com a ferramenta de texto, clique em qualquer sítio e escreva uma nota. Enter termina e Shift+Enter muda de linha.
 
+■ Mover e ajustar
+· Com a ferramenta Mão, arraste textos, formas e traços para outro sítio. Mantenha Shift premido para mover só na horizontal ou na vertical, ou desloque o selecionado com as teclas de seta (Shift+seta: 10px).
+· Clique numa forma e arraste as pegas para redimensionar. ▼ ▲ ou - + alteram a espessura ou o tamanho do texto do item selecionado.
+
 ■ Linhas que acompanham a página
 As linhas acompanham o texto quando desloca a página ou um painel dentro dela. Ctrl+Z anula e o botão do caixote do lixo apaga tudo.
 (Em alguns sites, as linhas e as notas podem não acompanhar.)
 
 ■ Só o acesso necessário
-Funciona apenas no separador em que clica (activeTab). Não pede acesso a todos os sites e não está presente em nenhuma página até o ativar.
+Funciona apenas no separador em que clica no ícone ou usa o atalho (activeTab). Não pede acesso a todos os sites e não está presente em nenhuma página até o ativar.
 
 ■ Privacidade
 Só a última ferramenta, as cores e os tamanhos são memorizados, neste navegador. As suas linhas e o conteúdo das páginas nunca são guardados nem enviados.
@@ -509,8 +573,8 @@ Pióro lub zakreślacz na każdej stronie internetowej – wystarczy jeden skró
 
 ■ Zawsze pod ręką
 · Naciśnij Ctrl+Shift+X lub kliknij ikonę na pasku narzędzi przeglądarki, aby wyświetlić na stronie pasek Inkline. Ponowne naciśnięcie go zamyka.
-· 1 – pióro, 2 – zakreślacz, 3 – gumka, 4 – prostokąt, 5 – elipsa, 6 – strzałka, 7 – tekst. Klawisze od Q do T zmieniają kolor, a [ i ] rozmiar.
-· Wybierz jeden z pięciu kolorów lub własny oraz jeden z sześciu rozmiarów pióra, zakreślacza, tekstu i gumki.
+· 1 – pióro, 2 – zakreślacz, 3 – gumka, 4 – prostokąt, 5 – elipsa, 6 – strzałka, 7 – tekst, 8 – rączka. Klawisze od Q do T zmieniają kolor, a - i + rozmiar.
+· Wybierz jeden z pięciu kolorów lub własny. Rozmiar ustawiasz w punktach przyciskami ▼ ▲, osobno dla pióra (kształty używają tego samego rozmiaru), zakreślacza, tekstu i gumki.
 
 ■ Proste podkreślenia
 · Przytrzymaj Shift lub rysuj prawym przyciskiem myszy, a nawet drżąca kreska stanie się prostą linią.
@@ -520,12 +584,16 @@ Pióro lub zakreślacz na każdej stronie internetowej – wystarczy jeden skró
 · Przeciągnij, aby narysować prostokąt, elipsę lub strzałkę. Przytrzymaj Shift lub prawy przycisk myszy, aby uzyskać kwadrat, koło lub kąty co 45°.
 · Wybierz narzędzie „Tekst”, kliknij w dowolnym miejscu i wpisz notatkę. Enter kończy, Shift+Enter dodaje nowy wiersz.
 
+■ Przesuwanie i dopasowanie
+· Narzędziem „Rączka” przeciągnij tekst, kształty i linie w inne miejsce. Z wciśniętym Shift – tylko w poziomie lub w pionie, a strzałkami przesuniesz zaznaczenie po trochu (Shift+strzałka: 10px).
+· Kliknij kształt i przeciągnij uchwyty, aby zmienić rozmiar. ▼ ▲ lub - + zmieniają grubość lub rozmiar tekstu zaznaczenia.
+
 ■ Linie, które przesuwają się ze stroną
 Linie podążają za tekstem podczas przewijania – zarówno całej strony, jak i panelu wewnątrz niej. Ctrl+Z cofa, a przycisk kosza czyści wszystko.
 (W niektórych witrynach linie i notatki mogą nie podążać za tekstem.)
 
 ■ Tylko niezbędny dostęp
-Rozszerzenie działa tylko na karcie, na której klikniesz jego ikonę (activeTab). Nie prosi o dostęp do wszystkich witryn i nie pojawia się na żadnej stronie, dopóki go nie wywołasz.
+Rozszerzenie działa tylko na karcie, na której klikniesz jego ikonę lub użyjesz skrótu klawiszowego (activeTab). Nie prosi o dostęp do wszystkich witryn i nie pojawia się na żadnej stronie, dopóki go nie wywołasz.
 
 ■ Prywatność
 W tej przeglądarce zapamiętywane są tylko ostatnio używane narzędzie, kolory i rozmiary. Twoje linie i zawartość stron nigdy nie są zapisywane ani nigdzie wysyłane.
@@ -540,8 +608,8 @@ Sortez un stylo ou un surligneur sur n'importe quelle page web d'un seul raccour
 
 ■ Toujours à portée de main
 · Appuyez sur Ctrl+Maj+X ou cliquez sur l'icône de la barre d'outils pour afficher la barre sur la page. Appuyez de nouveau pour la fermer.
-· 1 stylo, 2 surligneur, 3 gomme, 4 rectangle, 5 ellipse, 6 flèche, 7 texte. De Q à T pour changer la couleur, [ et ] pour la taille.
-· Choisissez parmi cinq couleurs ou la vôtre, et parmi six tailles pour le stylo, le surligneur, le texte et la gomme.
+· 1 stylo, 2 surligneur, 3 gomme, 4 rectangle, 5 ellipse, 6 flèche, 7 texte, 8 main. De Q à T pour changer la couleur, - et + pour la taille (sur un clavier AZERTY, le - du pavé numérique).
+· Choisissez parmi cinq couleurs ou la vôtre. Réglez la taille en points avec ▼ ▲, séparément pour le stylo (également utilisé par les formes), le surligneur, le texte et la gomme.
 
 ■ Des soulignements droits
 · Maintenez Maj, ou dessinez avec le bouton droit de la souris : même un trait tremblant devient une ligne droite.
@@ -550,6 +618,10 @@ Sortez un stylo ou un surligneur sur n'importe quelle page web d'un seul raccour
 ■ Cadres, cercles, flèches et notes
 · Faites glisser pour tracer un rectangle, une ellipse ou une flèche. Maintenez Maj ou le bouton droit pour un carré, un cercle ou des angles multiples de 45°.
 · Avec l'outil texte, cliquez n'importe où et tapez une note. Entrée termine, Maj+Entrée va à la ligne.
+
+■ Déplacer et ajuster
+· Avec l'outil Main, faites glisser textes, formes et traits vers un autre endroit. Maintenez Maj pour déplacer seulement à l'horizontale ou à la verticale, ou décalez la sélection avec les flèches du clavier (Maj+flèche : 10px).
+· Cliquez sur une forme et tirez ses poignées pour la redimensionner. ▼ ▲ ou - + changent l'épaisseur ou la taille du texte de l'élément sélectionné.
 
 ■ Des lignes qui suivent la page
 Les lignes suivent le texte quand vous faites défiler la page ou un panneau à l'intérieur. Ctrl+Z annule, la corbeille efface tout.
@@ -571,8 +643,8 @@ Vous pouvez modifier le raccourci dans chrome://extensions/shortcuts.
 
 ■ 바로 꺼내 쓰기
 · Ctrl+Shift+X 또는 툴바 아이콘을 누르면 페이지 위에 도구 막대가 뜹니다. 한 번 더 누르면 닫힙니다.
-· 1 펜, 2 형광펜, 3 지우개, 4 사각형, 5 원, 6 화살표, 7 텍스트. Q~T 로 색을, [ ] 로 크기를 바꿉니다.
-· 색은 기본 5가지와 직접 고른 색, 크기는 펜·형광펜·글자·지우개마다 6단계입니다.
+· 1 펜, 2 형광펜, 3 지우개, 4 사각형, 5 원, 6 화살표, 7 텍스트, 8 손. Q~T 로 색을, - + 로 크기를 바꿉니다.
+· 색은 기본 5가지와 직접 고른 색입니다. 크기는 ▼ ▲ 를 눌러 pt 단위로 맞추며, 펜(도형 포함)·형광펜·텍스트·지우개마다 따로 기억합니다.
 
 ■ 반듯한 밑줄
 · Shift 를 누른 채, 또는 마우스 오른쪽 버튼으로 그으면 손이 떨려도 반듯한 직선이 됩니다.
@@ -582,12 +654,16 @@ Vous pouvez modifier le raccourci dans chrome://extensions/shortcuts.
 · 끌어서 사각형·원·화살표를 그립니다. Shift 나 오른쪽 버튼을 누른 채 끌면 정사각형·정원·45° 단위 화살표가 됩니다.
 · 텍스트 도구로 아무 곳이나 누르고 메모를 씁니다. Enter 로 끝내고, Shift+Enter 로 줄을 바꿉니다.
 
+■ 옮기고 다듬기
+· 손 도구로 글자·도형·선을 끌어 다른 자리로 옮깁니다. Shift 를 누른 채 끌면 가로·세로로만 움직이고, 고른 것은 방향키로 조금씩 옮깁니다(Shift+방향키는 10px).
+· 도형을 누르면 나오는 손잡이를 끌어 크기를 바꿉니다. ▼ ▲ 또는 - + 로 고른 것의 굵기·글자 크기를 바꿉니다.
+
 ■ 페이지와 함께 움직이는 선
 그은 선은 페이지 전체든 페이지 안의 영역이든 스크롤하면 글자를 따라갑니다. Ctrl+Z 로 되돌리고, 휴지통 버튼으로 모두 지웁니다.
 (일부 사이트에서는 선이나 메모가 따라가지 않을 수 있습니다.)
 
 ■ 필요한 권한만
-누른 탭에만 들어갑니다(activeTab). 모든 사이트 접근 권한을 요구하지 않고, 평소에는 어떤 페이지에도 들어가 있지 않습니다.
+아이콘이나 단축키를 누른 탭에만 들어갑니다(activeTab). 모든 사이트 접근 권한을 요구하지 않고, 평소에는 어떤 페이지에도 들어가 있지 않습니다.
 
 ■ 개인정보
 마지막으로 고른 도구·색·크기만 이 브라우저 안에 기억합니다. 그은 선과 페이지 내용은 저장하거나 보내지 않습니다.

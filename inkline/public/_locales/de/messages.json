@@ -36,7 +36,7 @@
     "message": "Text · Werkzeug wechseln (7) · Klicken zum Schreiben · Eingabe zum Beenden, Umschalt+Eingabe für neue Zeile"
   },
   "toolHand": {
-    "message": "Hand · Werkzeug wechseln (8) · Texte, Formen und Linien ziehen, um sie zu verschieben · Form anklicken und an den Griffen die Größe ändern · Umschalt: nur waagerecht oder senkrecht verschieben, Quadrat, Kreis oder 45° · ←↑↓→: Auswahl verschieben (Umschalt 10px) · ▼▲ [ ]: Strichstärke oder Textgröße der Auswahl"
+    "message": "Hand · Werkzeug wechseln (8) · Texte, Formen und Linien ziehen, um sie zu verschieben · Form anklicken und an den Griffen die Größe ändern · Umschalt: nur waagerecht oder senkrecht verschieben, Quadrat, Kreis oder 45° · ←↑↓→: Auswahl verschieben (Umschalt 10px) · ▼▲ - +: Strichstärke oder Textgröße der Auswahl"
   },
   "undo": {
     "message": "Rückgängig (Strg+Z)"
@@ -96,18 +96,18 @@
     "message": "$1: $2 · Farben (Q–T)"
   },
   "sizeMenu": {
-    "message": "Größe · [ kleiner · ] größer"
+    "message": "Größe · - kleiner · + größer"
   },
   "sizeDown": {
-    "message": "Kleiner ([)"
+    "message": "Kleiner (-)"
   },
   "sizeUp": {
-    "message": "Größer (])"
+    "message": "Größer (+)"
   },
   "noShortcut": {
     "message": "Kein Tastenkürzel: unter chrome://extensions/shortcuts festlegen"
   },
   "drawKeys": {
-    "message": "Werkzeug wechseln 1–7 · Farbe wechseln Q–T · Größe [ ]"
+    "message": "Werkzeug wechseln 1–8 · Farbe wechseln Q–T · Größe - +"
   }
 }

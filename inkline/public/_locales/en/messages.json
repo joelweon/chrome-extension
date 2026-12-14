@@ -36,7 +36,7 @@
     "message": "Text · Switch tool (7) · Click to type · Enter to finish, Shift+Enter for a new line"
   },
   "toolHand": {
-    "message": "Hand · Switch tool (8) · Drag text, shapes and lines to move them · Click a shape and drag its handles to resize · Shift: move only horizontally or vertically, resize to a square, circle or 45° · ←↑↓→: move the selected item (Shift 10px) · ▼▲ [ ]: thickness or text size of the selected item"
+    "message": "Hand · Switch tool (8) · Drag text, shapes and lines to move them · Click a shape and drag its handles to resize · Shift: move only horizontally or vertically, resize to a square, circle or 45° · ←↑↓→: move the selected item (Shift 10px) · ▼▲ - +: thickness or text size of the selected item"
   },
   "undo": {
     "message": "Undo (Ctrl+Z)"
@@ -96,18 +96,18 @@
     "message": "$1: $2 · Colors (Q–T)"
   },
   "sizeMenu": {
-    "message": "Size · [ smaller · ] larger"
+    "message": "Size · - smaller · + larger"
   },
   "sizeDown": {
-    "message": "Smaller ([)"
+    "message": "Smaller (-)"
   },
   "sizeUp": {
-    "message": "Larger (])"
+    "message": "Larger (+)"
   },
   "noShortcut": {
     "message": "No shortcut: set one at chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Switch tool 1–7 · Change color Q–T · Size [ ]"
+    "message": "Switch tool 1–8 · Change color Q–T · Size - +"
   }
 }

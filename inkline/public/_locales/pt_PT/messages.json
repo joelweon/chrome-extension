@@ -36,7 +36,7 @@
     "message": "Texto · Mudar de ferramenta (7) · Clique para escrever · Enter para terminar, Shift+Enter para nova linha"
   },
   "toolHand": {
-    "message": "Mão · Mudar de ferramenta (8) · Arraste textos, formas e traços para os mover · Clique numa forma e arraste as pegas para redimensionar · Shift: mover só na horizontal ou vertical, quadrado, círculo ou 45° · ←↑↓→: mover o selecionado (Shift 10px) · ▼▲ [ ]: espessura ou tamanho do texto selecionado"
+    "message": "Mão · Mudar de ferramenta (8) · Arraste textos, formas e traços para os mover · Clique numa forma e arraste as pegas para redimensionar · Shift: mover só na horizontal ou vertical, quadrado, círculo ou 45° · ←↑↓→: mover o selecionado (Shift 10px) · ▼▲ - +: espessura ou tamanho do texto do item selecionado"
   },
   "undo": {
     "message": "Anular (Ctrl+Z)"
@@ -96,18 +96,18 @@
     "message": "$1: $2 · Cores (Q–T)"
   },
   "sizeMenu": {
-    "message": "Tamanho · [ menor · ] maior"
+    "message": "Tamanho · - menor · + maior"
   },
   "sizeDown": {
-    "message": "Menor ([)"
+    "message": "Menor (-)"
   },
   "sizeUp": {
-    "message": "Maior (])"
+    "message": "Maior (+)"
   },
   "noShortcut": {
     "message": "Sem atalho: defina um em chrome://extensions/shortcuts"
   },
   "drawKeys": {
-    "message": "Mudar de ferramenta 1–7 · Mudar de cor Q–T · Tamanho [ ]"
+    "message": "Mudar de ferramenta 1–8 · Mudar de cor Q–T · Tamanho - +"
   }
 }
