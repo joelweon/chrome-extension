@@ -10,13 +10,33 @@
 - 머지 뒤 빌드: 브랜치를 main 에 합쳤으면(사용자가 "머지했어"라고 하거나 Claude 가 합쳤을 때) 묻지 않고 프로젝트 폴더에서 바로 빌드한다. 사용자는 늘 프로젝트 폴더의 `<폴더>/dist/` 를 Chrome 에 올려 쓰므로, 빌드하지 않으면 합친 기능이 보이지 않는다
   - 먼저 `git log -1` 로 머지 커밋이 main 에 있는지 확인하고, `git diff --name-only HEAD^1 HEAD` 에 바뀐 확장 폴더(`dusk/`·`inkline/`)만 `npm run build -w <폴더>` (둘 다 바뀌었거나 루트 `package.json`·`scripts/` 가 바뀌었으면 루트 `npm run build`)
   - 이어서 같은 범위로 `npm test`·`npm run e2e` 를 돌려 결과를 알리고, 사용자에게 `chrome://extensions` 에서 그 확장 카드를 새로고침하라고 안내한다
-- 배포: 새 버전은 루트 `npm run release -- <폴더> <patch|minor|major|x.y.z|current>` (검사·E2E 통과 뒤 버전 올리고 zip, git 은 안 건드림). `npm run pack` → `release/<폴더>-<버전>.zip` (웹 스토어용), `npm run store-assets -- <폴더> [언어...]` → `release/store/<폴더>/<언어 이름 – 코드>/` 스크린샷 (작업한 확장만 찍는다. 폴더를 빼면 실패) (폴더 이름은 대시보드 언어 목록과 같게, 예 `네덜란드어 – nl`) (일본어·중국어는 `~/.local/share/fonts` 의 Noto Sans CJK, 태국어는 Noto Sans Thai 필요). 등록 안내 `docs/STORE_LISTING.md`(공통), 확장별 등록 문구 `docs/store/<폴더>.md`, 개인정보처리방침 `docs/privacy/<폴더>.md`
+- 배포: 절차는 아래 "릴리즈" 절. 새 버전은 루트 `npm run release -- <폴더> <patch|minor|major|x.y.z|current>` (검사·E2E 통과 뒤 버전 올리고 zip, git 은 안 건드림). `npm run pack` → `release/<폴더>-<버전>.zip` (웹 스토어용), `npm run store-assets -- <폴더> [언어...]` → `release/store/<폴더>/<언어 이름 – 코드>/` 스크린샷 (작업한 확장만 찍는다. 폴더를 빼면 실패) (폴더 이름은 대시보드 언어 목록과 같게, 예 `네덜란드어 – nl`) (일본어·중국어는 `~/.local/share/fonts` 의 Noto Sans CJK, 태국어는 Noto Sans Thai 필요). 등록 안내 `docs/STORE_LISTING.md`(공통), 확장별 등록 문구 `docs/store/<폴더>.md`, 개인정보처리방침 `docs/privacy/<폴더>.md`
 - 테스트: 루트에서 `npm test`·`npm run typecheck`·`npm run e2e` 는 두 확장 모두, 하나만은 `-w dusk` / `-w inkline`
   - E2E 는 빌드한 `<폴더>/dist/` 를 Playwright Chromium 에 올려 `<폴더>/e2e/pages/` 를 판정, 스크린샷 `<폴더>/e2e/out/`
   - E2E 의 Chromium 은 WSL 에 없는 라이브러리(libnss3 등)를 `~/.cache/dusk-e2e-libs` 에서 읽는다 (root 없이 `apt-get download` 로 풀어 둠, 두 확장 공용). 한글 글꼴은 `~/.local/share/fonts`
   - 최근 Chromium 은 `--load-extension` 을 무시해서 DevTools 프로토콜 `Extensions.loadUnpacked` 로 올린다
   - headless 는 CDP 키 입력을 확장 단축키로 처리하지 않는다. 툴바 아이콘 클릭은 `Extensions.triggerAction`(tab 타깃)으로 흉내 낸다 (activeTab 도 준다)
 - 설계 근거: `docs/DARK_MODE_RESEARCH.md` (Dusk: 경쟁 확장 분석과 결정), 구조: `docs/ARCHITECTURE.md`
+
+## 릴리즈 (웹 스토어에 낼 zip·스크린샷)
+사용자가 릴리즈·배포·zip·제출을 말하거나 "배포해도 돼?"라고 물으면 이 순서로 하고, 4) 검사를 실제로 돌린 뒤 답한다.
+1. 기준: **프로젝트 폴더의 main** 에서만 만든다. `git status` 에 그 확장 폴더의 커밋 안 된 변경이 없고, `git rev-list --left-right --count origin/main...main` 이 `0 0` 이어야 한다. 워크트리·진행 중 브랜치의 작업은 넣지 않는다
+2. 버전: 스토어에 낸 버전·날짜는 `docs/RELEASE_NOTES.md` 에서 본다. 이미 낸 버전이면 올리고(스토어는 더 높은 번호만 받는다, 릴리즈 노트 "진행 중" 절에 적힌 번호), 아직 안 냈으면 `current`
+3. 만들기: 무조건 둘 다 만들지 않는다. zip·스크린샷이 각각 필요한지 판단해 보여 주고, 체크박스(`1) 릴리즈 zip` / `2) 스크린샷`, 필요한 것에 "추천")로 고른 것만 만든다. 절차는 `/release` (`.claude/skills/release/SKILL.md`)
+   - zip: `npm run release -- <폴더> <버전>` (타입 검사·단위·빌드·E2E 가 통과해야 zip)
+   - 스크린샷: 같은 빌드로 `npm run store-assets -- <폴더>` (**모든 언어**). 마지막으로 찍은 뒤 화면(`<폴더>/src`·`public`·`scripts/store`)이 바뀌었으면 필요, 버전만 바뀌었으면 불필요
+4. 검사 (하나라도 어긋나면 다시 만든다)
+   - zip 의 `manifest.json` 버전 = `<폴더>/package.json`, zip 안 `_locales` 수 = 지원 언어 수 (`pack` 출력의 언어 목록)
+   - `release/store/<폴더>/` 언어 폴더 수 = 지원 언어 수, 폴더마다 2장, 찍은 시각이 zip 보다 뒤
+   - 몇 언어(영어·새로 더한 언어·CJK)는 이미지를 열어 글자 깨짐·넘침을 본다
+   - `docs/store/<폴더>.md` 상세 설명이 지원 언어 수만큼 있고 지금 기능과 맞는다, 개인정보처리방침 URL 이 열린다
+5. 문서·보드: `docs/RELEASE_NOTES.md` 의 "진행 중" 절을 그 버전으로 정리(제출 날짜는 사용자가 제출했다고 하면 적는다), `docs/STORE_LISTING.md` 패키지 칸의 zip 이름, 보드 제출 이슈 `guide` 의 zip 이름·언어 수
+6. 제출은 사용자가 대시보드에서 한다 (보드 이슈 `guide`). 커밋·태그·push 는 사용자가 요청할 때만
+
+주의
+- `release/` 는 git 에 없다 (`.gitignore`). 워크트리에서 만든 zip·스크린샷은 병합해도 프로젝트 폴더로 오지 않고, 워크트리를 지우면 함께 사라진다. 워크트리에서는 확인용으로만 찍고, 제출용은 병합 뒤 프로젝트 폴더에서 다시 만든다
+- `release/` 에 zip·스크린샷이 있어도 마지막 병합보다 먼저 만든 것이면 다시 만든다 (새 언어·고친 문구가 빠진다). 비교: 파일 시각 vs `git log -1 --format=%ci -- <폴더>/ scripts/store/`
+- 언어를 더할 때 고칠 곳: 두 확장 `public/_locales/<코드>/`, 두 `i18n.test.ts`, `docs/store/<폴더>.md`(대시보드 언어 목록 순서), `scripts/store-assets.mjs` `LOCALES`, `scripts/store/text.json`, 스크린샷 글꼴(`~/.local/share/fonts`), 언어 목록·개수를 적은 README·`docs/STORE_LISTING.md`·이 파일·`docs/RELEASE_NOTES.md`
 
 ## 스택
 | 역할 | 선택 | 비고 |

@@ -266,13 +266,13 @@
       "key": "EXT-5",
       "type": "작업",
       "sprint": "S1",
-      "status": "할 일",
+      "status": "완료",
       "priority": "높음",
       "points": 2,
       "epic": "E5",
       "assignee": "me",
       "title": "Dusk 1.0.0 웹 스토어 제출",
-      "desc": "개발자 대시보드에 Dusk 항목을 만들고 zip·등록 정보·개인정보 탭을 채워 심사에 보낸다. 칸마다 넣을 값은 `docs/store/dusk.md` 에 있다 (올릴 파일·심사 등 공통 안내는 `docs/STORE_LISTING.md`).",
+      "desc": "스토어에 공개된 Dusk 0.1.0(9개 언어)을 1.0.0(19개 언어)으로 업데이트해 심사에 보낸다. 기존 항목에 새 패키지를 올리고, 칸마다 넣을 값은 `docs/store/dusk.md` 에 있다 (공통 안내 `docs/STORE_LISTING.md`).",
       "labels": [
         "store",
         "dusk"
@@ -288,26 +288,22 @@
       "guide": {
         "order": 2,
         "time": "30분",
-        "why": "Dusk 를 스토어에 올려 누구나 설치하게 한다.",
+        "why": "스토어에 나가 있는 Dusk 0.1.0(9개 언어)을 1.0.0(19개 언어)으로 업데이트한다. 새 항목을 만들면 스토어에 Dusk 가 두 개 생기므로 기존 항목에 새 패키지를 올린다",
         "steps": [
           {
-            "text": "대시보드에서 \"새 항목\"을 누르고 zip 을 올린다",
-            "link": {
-              "href": "https://chrome.google.com/webstore/devconsole",
-              "label": "개발자 대시보드"
-            }
+            "text": "대시보드에서 기존 Dusk 항목(ID hfhamkbkofcpfomefgehknhdmnbjoomm)을 연다. \"새 항목\"은 누르지 않는다"
           },
           {
-            "text": "올릴 파일: release/dusk-1.0.0.zip (Windows 탐색기에서 프로젝트 폴더 > release)"
+            "text": "패키지 탭 > 새 패키지 업로드: release/dusk-1.0.0.zip (Windows 탐색기에서 프로젝트 폴더 > release). dusk-0.1.0.zip 과 헷갈리지 않게 버전을 확인한다. 권한은 0.1.0 과 같다"
           },
           {
-            "text": "스토어 등록정보 탭: 위쪽 언어 선택을 18개 언어(영어 다음 대시보드 목록 순서, 튀르키예어는 \"터키어\")로 바꿔 가며 상세 설명과 스크린샷(release/store/dusk/<언어>/)을 넣는다. 설명은 docs/store/dusk.md 의 설명 절"
+            "text": "스토어 등록정보 탭: 위쪽 언어 선택에서 이미 있는 9개 언어는 상세 설명·스크린샷을 새 것으로 바꾸고, 새 10개 언어(네덜란드어·러시아어·베트남어·우크라이나어·이탈리아어·인도네시아어·태국어·터키어·포르투갈어(포르투갈)·폴란드어)는 추가해서 넣는다. 설명은 docs/store/dusk.md 의 설명 절, 스크린샷은 release/store/dusk/<언어>/ 2장"
           },
           {
-            "text": "개인정보 보호 탭: docs/store/dusk.md 의 개인정보 보호 탭 절의 영어 문장을 넣는다. 개인정보처리방침 URL: https://github.com/joelweon/chrome-extension/blob/main/docs/privacy/dusk.md"
+            "text": "개인정보 보호 탭: 0.1.0 때 넣은 값 그대로인지만 확인한다 (권한이 같아 바꿀 것 없음). 문장은 docs/store/dusk.md 의 개인정보 보호 탭 절"
           },
           {
-            "text": "배포 탭: 공개, 모든 지역. \"검토를 위해 제출\"을 누른다"
+            "text": "\"검토를 위해 제출\"을 누른다. 심사가 끝나면 기존 사용자에게 자동으로 업데이트된다"
           }
         ],
         "think": [
@@ -316,9 +312,20 @@
       },
       "reporter": "claude",
       "created": "2026-12-09T05:07:27.092Z",
-      "updated": "2026-12-14T01:02:59.526Z",
+      "updated": "2026-12-14T02:02:16.120Z",
       "worklog": [
-        "W-40"
+        "W-40",
+        "W-47"
+      ],
+      "comments": [
+        {
+          "id": "mxmmlb4f117b",
+          "author": "claude",
+          "body": "원인: 사용자가 Dusk 웹 스토어 공개를 알림\n\n결과\n- Dusk 0.1.0 (9개 언어) 웹 스토어 공개, 스토어 업데이트 날짜 2026-12-11\n- 대시보드 작업은 사용자가 했다\n- 스토어: https://chromewebstore.google.com/detail/dusk-dark-mode/hfhamkbkofcpfomefgehknhdmnbjoomm\n\n효과\n- 누구나 웹 스토어에서 Dusk 를 설치할 수 있다\n\n테스트\n- 스토어 페이지 확인: 버전 0.1.0, 업데이트 2026-12-11, 언어 9개",
+          "created": "2026-12-14T02:00:28.815Z",
+          "updated": "2026-12-14T02:02:16.120Z",
+          "updatedBy": "claude"
+        }
       ]
     },
     {
@@ -1451,9 +1458,10 @@
       ],
       "reporter": "claude",
       "created": "2026-12-14T01:05:43.914Z",
-      "updated": "2026-12-14T01:11:03.669Z",
+      "updated": "2026-12-14T01:30:20.473Z",
       "worklog": [
-        "W-42"
+        "W-42",
+        "W-44"
       ],
       "comments": [
         {
@@ -1462,6 +1470,499 @@
           "body": "원인: 태국 사용자에게 두 확장과 스토어 설명이 영어로 보여 태국어를 더했다\n\n결과\n- 두 확장에 `th`: 18개 → 19개 언어 (Dusk 46키, Inkline 34키)\n- `docs/store/dusk.md`·`inkline.md` 태국어 상세 설명, 대시보드 순서 자리에\n- 스크린샷 언어 표 `태국어 – th`, 데모 문구 40개 태국어\n- 스크린샷용 Noto Sans Thai 를 `~/.local/share/fonts` 에 설치\n- 워크트리 `../chrome-extension.wt/i18n-th` (브랜치 `i18n-th`)\n\n효과\n- 태국어 브라우저 사용자가 자기 언어로 확장 화면과 스토어 설명을 본다\n\n테스트\n- `npm run typecheck` 오류 없음\n- `npm test` Dusk 199/199, Inkline 176/176 (19개 언어 i18n 검사)\n- `npm run e2e` Dusk 112/112, Inkline 148/148\n- `npm run store-assets -- dusk th`·`inkline th` 2장씩, 글자 깨짐·넘침 없음\n\n남은 일\n- 커밋·병합 안 함 (요청 시)\n- 태국어 원어민 검수 전\n- main 에 커밋 안 된 `docs/STORE_LISTING.md` 수정이 있어, 병합 전에 그 변경을 먼저 커밋해야 함",
           "created": "2026-12-14T01:11:03.630Z"
         }
+      ]
+    },
+    {
+      "key": "EXT-38",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 5,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 손 도구로 글자·도형·선 옮기기",
+      "desc": "도구 막대에 손 도구를 더해, 이미 넣은 글자·도형·선을 끌어서 다른 자리로 옮긴다.\n\n**하는 것**\n- 손 도구(단축키 8)로 누른 곳의 맨 위 항목 하나를 집어 상하좌우로 옮긴다\n- Shift 를 누르고 끌면 가로 또는 세로 한 방향으로만 옮긴다\n- 옮긴 것은 Ctrl+Z 로 원래 자리로 돌아간다\n- 스크롤 영역에 붙은 선도 옮기고, 놓은 자리 기준으로 다시 붙인다\n\n**범위 밖**\n- 회전·크기 조절, 여러 개 선택, 글 다시 고치기",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "`npm test -w inkline` 통과 (집기 판정·이동 단위 테스트 포함)",
+        "`npm run typecheck -w inkline` 통과",
+        "`npm run e2e -w inkline` 에서 도형·글을 끌어 옮기면 위치가 바뀌고 Ctrl+Z 로 돌아온다",
+        "스크롤 영역 안 선을 옮긴 뒤 영역을 스크롤해도 선이 글자를 따라간다 (E2E)",
+        "손 도구 문구가 19개 언어에 있다 (`i18n.test.ts`)"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-14T01:32:58.412Z",
+      "updated": "2026-12-14T01:41:32.793Z",
+      "worklog": [
+        "W-45"
+      ],
+      "comments": [
+        {
+          "id": "mxmlwyiy93eb",
+          "author": "claude",
+          "body": "원인: 넣은 글자·도형의 자리가 어긋나면 지우고 다시 그려야 했다. 손 도구로 끌어 옮기고 싶다는 요청\n\n결과\n- 손 도구(8): 누른 곳의 맨 위 항목 하나를 상하좌우로 옮긴다 (회전·크기 조절 없음)\n- 선·도형은 테두리, 글은 상자 안을 눌러 집는다. 옮긴 것은 맨 위로 올라온다\n- Shift 를 누르고 끌면 가로 또는 세로 한 방향으로만\n- Ctrl+Z 로 옮기기 전 자리로. 옮긴 뒤 지우개는 새 자리에서 닿는다\n- 스크롤 영역에 붙은 선은 놓은 자리 기준으로 다시 붙는다 (영역 안팎으로 옮겨도 맞게)\n- 커서: 집을 수 있는 것 위 grab, 끄는 동안 grabbing. 19개 언어 문구\n- `inkline/src/ink/move.ts` 집기·이동 계산, `app.ts` 손 처리, `toolbar.ts` 버튼·커서\n- 워크트리 `inkline-hand` 브랜치 (아직 커밋 전)\n\n효과\n- 자리가 어긋난 메모·도형을 지우지 않고 바로 옮길 수 있다\n- 끄는 동안 transform 하나만 바꿔 평소 메모리 사용은 그대로다\n\n테스트\n- `npm test -w inkline` → 182 passed (move.test.ts 포함)\n- `npm run typecheck -w inkline` → 오류 없음\n- `npm run e2e -w inkline` → 167/167 passed (손 20개 판정 추가)\n\n남은 일\n- 실제 Chrome 에서 손으로 옮겨 보기 (E2E 는 headless Chromium)\n- 커밋·main 합치기는 사용자 확인 뒤\n- 스토어 설명·릴리즈 노트 반영: EXT-39",
+          "created": "2026-12-14T01:41:32.746Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-39",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "낮음",
+      "points": 2,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "Inkline 스토어 설명·릴리즈 노트에 손 도구(8) 반영",
+      "desc": "스토어 상세 설명과 앱 안 안내가 도구 1~7, 크기 6단계로 남아 있다. 손 도구(8)·pt 크기 조절에 맞춘다.\n\n**하는 것**\n- `docs/store/inkline.md` 19개 언어: 도구 줄에 8(손), 크기 줄을 ▼▲ pt 로, 옮기기·다듬기 절 추가\n- 툴바 아이콘 설명(`drawKeys`) 19개 언어 1~7 → 1~8\n- `docs/RELEASE_NOTES.md` Inkline 1.1.0 진행 중 절에 손 도구·크기",
+      "labels": [
+        "store",
+        "inkline",
+        "i18n"
+      ],
+      "criteria": [
+        "docs/store/inkline.md 19개 언어 모두 도구 줄에 8(손), 크기 줄이 pt ▼▲, \"옮기기·다듬기\" 절이 있다 (■ 절 133개 = 19×7)",
+        "툴바 아이콘 설명 drawKeys 가 19개 언어 모두 1–8",
+        "docs/RELEASE_NOTES.md Inkline 1.1.0 진행 중 절에 손 도구·pt 크기가 있다",
+        "npm run typecheck·test·e2e -w inkline 통과"
+      ],
+      "blockedBy": [
+        "EXT-38",
+        "EXT-40",
+        "EXT-41"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-14T01:41:21.007Z",
+      "updated": "2026-12-14T03:31:20.572Z",
+      "comments": [
+        {
+          "id": "mxmnybsvc32f",
+          "author": "claude",
+          "body": "메모: EXT-43 으로 크기가 6단계에서 ▼ 1pt ▲ (pt 단위) 로 바뀐다. 스토어 설명(docs/store/inkline.md 의 \"크기는 … 6단계\")과 릴리즈 노트의 \"크기 6단계\" 문구도 이 이슈에서 함께 고친다. 손으로 고른 것 방향키 옮기기(Shift 10px)도 넣는다",
+          "created": "2026-12-14T02:38:35.839Z"
+        },
+        {
+          "id": "mxmpu5p6d34b",
+          "author": "claude",
+          "body": "원인: 스토어 상세 설명과 툴바 아이콘 설명이 도구 1~7, 크기 6단계로 남아 손 도구·pt 크기 조절이 빠져 있었다\n\n결과\n- 스토어 상세 설명 19개 언어: 도구 줄에 8(손), 크기 줄을 ▼ ▲ pt 로, \"옮기고 다듬기\" 절 추가 (`docs/store/inkline.md`)\n- 툴바 아이콘 설명의 도구 범위 1~7 → 1~8, 19개 언어 (`_locales/*/messages.json`, E2E 기대값)\n- 릴리즈 노트 Inkline 1.1.0 진행 중 절에 손 도구·크기 항목 (프로젝트 폴더 `docs/RELEASE_NOTES.md`)\n- 브랜치 `inkline-store-text` (워크트리, 커밋 안 함)\n\n효과\n- 스토어 방문자가 언어와 상관없이 새 기능(옮기기·크기 조절·방향키)을 설명에서 본다\n- 아이콘에 마우스를 올리면 손 도구 키 8 까지 안내된다\n\n테스트\n- 19개 언어 설명 구조 검사 → 19/19 (절 7개, 도구 줄 8, ▼ ▲ 두 번)\n- `npm run typecheck -w inkline` → 통과\n- `npm test -w inkline` → 196 passed\n- `npm run e2e -w inkline` → 196/196 passed\n\n남은 일\n- 커밋·머지는 사용자 요청 때. 머지 뒤 main 에서 빌드·검사\n- 대시보드 반영은 1.1.0 릴리즈 때 이 설명을 붙여 넣는다",
+          "created": "2026-12-14T03:31:20.538Z"
+        }
+      ],
+      "worklog": [
+        "W-54"
+      ]
+    },
+    {
+      "key": "EXT-40",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 5,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 손 도구로 도형 크기 조절",
+      "desc": "손 도구로 고른 도형(사각형·원·화살표)의 크기를 손잡이로 바꾼다.\n\n**하는 것**\n- 손으로 도형을 누르면 골라지고, 손잡이가 보인다. 사각형·원은 네 모서리, 화살표는 양 끝\n- 모서리를 끌면 맞은편 모서리를 고정한 채 크기가 바뀐다. 화살표는 끝점을 옮긴다\n- Shift 를 누르고 끌면 정사각형·정원·45° 화살표 (그릴 때와 같다)\n- Ctrl+Z 로 바꾸기 전 크기로. 빈 곳을 누르거나 다른 도구로 바꾸면 고르기를 푼다\n\n**범위 밖**\n- 글·펜 선 크기 조절, 회전, 여러 개 고르기",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "`npm test -w inkline` 통과 (손잡이 위치·크기 계산 단위 테스트 포함)",
+        "`npm run typecheck -w inkline` 통과",
+        "`npm run e2e -w inkline` 에서 사각형·원 모서리, 화살표 끝을 끌면 모양이 바뀌고 Ctrl+Z 로 돌아온다",
+        "Shift 로 끌면 정사각형이 된다 (E2E)",
+        "손잡이는 선 수(path)에 섞이지 않고, 고르기를 풀면 사라진다 (E2E)"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-14T01:57:25.205Z",
+      "updated": "2026-12-14T02:05:39.232Z",
+      "worklog": [
+        "W-49"
+      ],
+      "comments": [
+        {
+          "id": "mxmmrym06f30",
+          "author": "claude",
+          "body": "원인: 손 도구로 옮기기만 되고, 도형 크기를 바꾸려면 다시 그려야 했다\n\n결과\n- 손으로 도형을 누르면 골라지고 손잡이가 보인다 (사각형·원 네 모서리, 화살표 양 끝)\n- 모서리를 끌면 맞은편 고정, 화살표는 반대쪽 끝 고정. Shift 면 정사각형·정원·45°\n- 빈 곳·글·선을 누르거나 다른 도구로 바꾸면 고르기가 풀린다\n- Ctrl+Z 로 바꾸기 전 크기. 영역에 붙은 도형도 바꾼 뒤 영역을 따라간다\n- 원만 점선 상자 (도형 아래), 손잡이는 위. 사각형은 테두리가 곧 상자\n- `inkline/src/ink/resize.ts` 손잡이·상자 계산, `app.ts` 고르기·크기 조절\n- 워크트리 `inkline-resize` 브랜치 (아직 커밋 전)\n\n효과\n- 크기가 안 맞는 도형을 지우지 않고 바로 고칠 수 있다\n\n테스트\n- `npm test -w inkline` → 193 passed\n- `npm run typecheck -w inkline` → 오류 없음\n- `npm run e2e -w inkline` → 182/182 passed (크기 15개 판정 추가)\n\n남은 일\n- 실제 Chrome 에서 손잡이로 크기 바꿔 보기\n- 커밋·main 합치기는 사용자 확인 뒤",
+          "created": "2026-12-14T02:05:39.192Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-41",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 3,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 손으로 고른 선·도형 굵기, 글자 크기를 ↑↓ 로",
+      "desc": "손 도구로 고른 것의 굵기(선·도형)나 글자 크기(글)를 키로 한 단계씩 바꾼다.\n\n**하는 것**\n- 손으로 선·형광펜·글도 고를 수 있다. 고른 것 둘레에 점선 상자 (도형은 지금처럼 손잡이)\n- 고른 것이 있으면 ↑·`]` 한 단계 크게, ↓·`[` 한 단계 작게. 단계는 크기 목록과 같다\n- 고른 것이 없으면 ↑↓ 는 페이지 스크롤 그대로\n- 키 한 번이 Ctrl+Z 한 단위. Esc 는 고르기가 있으면 고르기만 푼다\n\n**범위 밖**\n- 고른 것 지우기(Delete), 여러 개 고르기",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "`npm test -w inkline` 통과 (크기 단계 계산 단위 테스트 포함)",
+        "`npm run typecheck -w inkline` 통과",
+        "`npm run e2e -w inkline` 에서 고른 선·도형 굵기, 글 크기가 ↑↓·[ ] 로 바뀌고 Ctrl+Z 로 돌아온다",
+        "고른 것이 없으면 ↑↓ 가 페이지를 스크롤한다 (E2E)",
+        "손 도구 설명 19개 언어에 ↑↓ 안내"
+      ],
+      "blockedBy": [
+        "EXT-40"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-14T02:06:46.036Z",
+      "updated": "2026-12-14T02:10:05.606Z",
+      "worklog": [
+        "W-50"
+      ],
+      "comments": [
+        {
+          "id": "mxmmxo597c4a",
+          "author": "claude",
+          "body": "원인: 선 굵기·글자 크기는 다시 그려야 바뀌었다. 손으로 고르고 up/down 으로 바꾸자는 제안\n\n결과\n- 손으로 선·형광펜·글도 고른다. 둘레에 점선 상자 (도형은 지금처럼 손잡이)\n- 고른 것이 있으면 ↑·] 한 단계 크게, ↓·[ 작게 (크기 목록과 같은 단계)\n- 글은 첫 줄 자리 그대로 글자 크기·줄 간격이 바뀌고, 집는 상자도 새 크기로\n- 고른 것이 없으면 ↑↓ 는 페이지 스크롤 그대로\n- Esc 는 고른 것이 있으면 고르기만 푼다 (없으면 지금처럼 모두 지우기)\n- 키 한 번이 Ctrl+Z 한 단위. 손 도구 설명 19개 언어에 ↑↓ 안내\n- 같은 워크트리 `inkline-resize` 브랜치 (아직 커밋 전)\n\n효과\n- 굵기나 글자 크기를 잘못 고른 채 넣어도 다시 그리지 않고 고칠 수 있다\n\n테스트\n- `npm test -w inkline` → 196 passed\n- `npm run typecheck -w inkline` → 오류 없음\n- `npm run e2e -w inkline` → 192/192 passed (굵기 9개 판정 추가)\n\n남은 일\n- 실제 Chrome 에서 ↑↓ 로 바꿔 보기\n- 커밋·main 합치기는 사용자 확인 뒤",
+          "created": "2026-12-14T02:10:05.565Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-42",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 1,
+      "epic": "E6",
+      "assignee": "me",
+      "title": "Inkline 손 도구(옮기기·크기 조절·↑↓) 실제 Chrome 에서 확인",
+      "desc": "머지 전에 워크트리 `inkline-resize` 빌드를 Chrome 에 따로 올려 손 도구를 직접 써 본다. E2E 는 headless Chromium 이라 실제 마우스·키 느낌은 사람이 봐야 한다.",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "옮기기·도형 크기 조절·↑↓ 굵기·글자 크기를 실제 Chrome 에서 써 보고 이상 여부를 알려 준다"
+      ],
+      "blockedBy": [
+        "EXT-40",
+        "EXT-41"
+      ],
+      "guide": {
+        "order": 1,
+        "time": "10분",
+        "why": "머지 전에 실제 Chrome 에서 손 도구가 생각한 대로 움직이는지 본다",
+        "steps": [
+          {
+            "text": "Chrome 주소창에 chrome://extensions 를 열고, 지금 쓰는 Inkline 카드의 스위치를 끈다 (둘 다 켜 두면 단축키 Ctrl+Shift+X 를 한쪽만 받는다)"
+          },
+          {
+            "text": "오른쪽 위 개발자 모드가 켜져 있는지 보고, '압축해제된 확장 프로그램을 로드합니다' 에서 아래 폴더를 고른다. 카드가 하나 더 생기면 그게 테스트용이다",
+            "code": "C:\\Users\\VNTG-LEON\\Projects\\chrome-extension.wt\\inkline-resize\\inkline\\dist"
+          },
+          {
+            "text": "아무 페이지에서 Ctrl+Shift+X (또는 툴바의 새 Inkline 아이콘) → 사각형(4)·원(5)·화살표(6)·텍스트(7)·펜(1)으로 몇 개 그린다"
+          },
+          {
+            "text": "8 로 손 도구: 테두리·글을 끌어 옮기기, Shift 로 가로·세로만, Ctrl+Z 로 제자리"
+          },
+          {
+            "text": "도형을 눌러 손잡이를 끌어 크기 바꾸기 (Shift 면 정사각형·정원·45°), Ctrl+Z"
+          },
+          {
+            "text": "선·도형·글을 누르고 ↑↓ 또는 [ ] 로 굵기·글자 크기 바꾸기. 아무것도 안 고르고 ↓ 면 페이지가 스크롤되는지, Esc 가 고르기만 푸는지"
+          },
+          {
+            "text": "확인이 끝나면 테스트용 카드는 '삭제', 원래 Inkline 카드는 다시 켠다 (머지 뒤에는 원래 카드에서 새로고침만 하면 된다)"
+          }
+        ],
+        "think": [
+          "커서·손잡이 크기가 잡기 편한지",
+          "스크롤되는 영역(Gmail·Notion 본문 등) 안에서 옮겨도 글자를 따라가는지"
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-14T02:13:29.669Z",
+      "updated": "2026-12-14T03:25:20.998Z",
+      "comments": [
+        {
+          "id": "mxmpltjv22da",
+          "author": "claude",
+          "body": "원인: 손 도구(옮기기·도형 크기 조절·크기 바꾸기)를 실제 Chrome 에서 확인하는 사용자 차례\n확인: 사용자가 실제 Chrome 에서 직접 써 보고 이상 없음을 확인했다 (2026-12-14). 옮기기, 도형 크기 조절(화살표 양 끝 포함), EXT-43 으로 바뀐 ▼ pt ▲·[ ] 크기 바꾸기와 방향키 옮기기까지\n결과: 확인 뒤 main 에 머지했다 (687eb73). 완료 기준의 ↑↓ 굵기는 EXT-43 에서 ▼ pt ▲·[ ] 로 바뀌었다\n효과: 손 도구가 main 빌드와 19개 언어 스토어 스크린샷에 들어갔다\n테스트: main 에서 npm test -w inkline 196 passed, npm run e2e -w inkline 196/196 passed\n남은 일: 스토어 설명·릴리즈 노트 반영은 EXT-39",
+          "created": "2026-12-14T03:24:51.547Z",
+          "updated": "2026-12-14T03:25:20.998Z",
+          "updatedBy": "claude"
+        }
+      ]
+    },
+    {
+      "key": "EXT-43",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 3,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 크기를 ▼ 1pt ▲ 로, 방향키로 고른 것 옮기기",
+      "desc": "도구 막대의 크기 드롭다운(6단계)을 ▼ 값 ▲ 모양으로 바꾸고 1pt 씩 조절한다. 손으로 고른 것은 방향키로 옮긴다 (사용자 요청).\n\n**하는 것**\n- 도구 막대 크기: `▼ 2pt ▲`. 한 번 누르면 1pt, 누르고 있으면 계속. `[ ]` 키도 1pt 씩\n- 크기는 pt 로 저장한다 (1pt = 4/3 CSS px). 범위 펜·도형 1~20, 형광펜·지우개 4~40, 글 8~72\n- 손으로 고른 것이 있으면 ▼▲·`[ ]` 가 그것의 굵기·글자 크기를 바꾸고 막대에 그 값을 보인다\n- 손으로 고른 것은 방향키로 1px, Shift+방향키로 10px 옮긴다. 고른 것이 없으면 방향키는 페이지 스크롤\n- 누르고 있는 동안(키 반복·버튼 반복)은 Ctrl+Z 한 단위\n- 예전 저장값(단계)은 가까운 pt 로 옮긴다\n\n**범위 밖**\n- 값 직접 입력, 여러 개 고르기",
+      "descBy": "me",
+      "labels": [
+        "inkline"
+      ],
+      "reporter": "me",
+      "created": "2026-12-14T02:31:16.334Z",
+      "updated": "2026-12-14T02:38:35.944Z",
+      "comments": [
+        {
+          "id": "mxmnybqa88ef",
+          "author": "claude",
+          "body": "원인: 사용자 요청. 크기를 드롭다운 6단계 대신 ▼ 1pt ▲ 로 바꾸고, 손으로 고른 것은 방향키로 옮기기\n결과: 도구 막대 크기를 ▼ 값 ▲ 로 바꿨다 (1pt 씩, 누르고 있으면 반복, [ ] 키도 1pt). 크기는 pt 로 저장한다(1pt = 4/3 px). 예전 단계 저장값은 가까운 pt 로 옮긴다. 손으로 고르면 막대가 그것의 크기를 보이고 ▼▲·[ ] 가 그것을 바꾼다. 방향키는 1px, Shift 는 10px 옮긴다. 누르고 있는 동안은 Ctrl+Z 한 단위다. 19개 언어 문구와 ARCHITECTURE 도 고쳤다. 브랜치 inkline-size-stepper (워크트리, 아직 커밋 안 함)\n효과: 크기를 원하는 값으로 1pt 씩 맞추고 지금 값을 숫자로 본다. 고른 것을 방향키로 정밀하게 옮긴다\n테스트: npm run typecheck -w inkline 통과, npm test -w inkline 196 passed, npm run e2e -w inkline 196/196 passed\n남은 일: 실제 Chrome 에서 확인, 커밋·main 머지는 사용자 요청 때. 스토어 설명·릴리즈 노트의 \"크기 6단계\" 문구는 EXT-39 에서 함께 고친다",
+          "created": "2026-12-14T02:38:35.746Z"
+        }
+      ],
+      "worklog": [
+        "W-52"
+      ]
+    },
+    {
+      "key": "EXT-44",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 크기 단축키를 [ ] 에서 - + 로",
+      "desc": "크기 단축키를 `[` `]` 대신 `-` `+` 로 바꾼다 (사용자 요청). `[` `]` 는 없앤다.\n\n**하는 것**\n- `-` 작게, `+`·`=` 크게, 숫자 키패드 `-` `+` 도 같다. 1pt 씩, 손으로 고른 것이 있으면 그것의 크기\n- Ctrl+`-`/`+` 는 브라우저 확대·축소 그대로\n- AZERTY 숫자 줄처럼 숫자 키에서 나오는 `-` 는 도구 키(숫자) 그대로\n- 19개 언어 화면 문구·스토어 설명·릴리즈 노트의 `[ ]` 를 `- +` 로",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "`-`·`=`·`+`·키패드로 크기가 1pt 씩 바뀌고 `[` `]` 는 아무 일도 하지 않는다 (E2E)",
+        "keyName 단위 테스트: US·독일어·키패드·AZERTY 숫자 줄",
+        "19개 언어 sizeMenu·sizeDown·sizeUp·drawKeys·toolHand 와 스토어 설명에 [ ] 가 없다",
+        "npm run typecheck·test·e2e -w inkline 통과"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-14T03:37:53.128Z",
+      "updated": "2026-12-14T03:40:24.798Z",
+      "worklog": [
+        "W-55"
+      ],
+      "comments": [
+        {
+          "id": "mxmq5tmmdada",
+          "author": "claude",
+          "body": "원인: 사용자 요청. 크기 단축키를 [ ] 대신 - + 로, [ ] 는 없앤다\n\n결과\n- `-` 작게, `+`·`=` 크게, 숫자 키패드 `-` `+` 도 같다. `[` `]` 는 아무 일도 하지 않는다\n- 손으로 고른 것이 있으면 - + 가 그것의 굵기·글자 크기를 바꾼다 (전과 같은 동작)\n- Ctrl+- / Ctrl++ 는 브라우저 확대·축소 그대로. AZERTY 숫자 줄의 - 는 도구 키 6 그대로\n- 19개 언어 크기 버튼·아이콘·손 도구 설명, 스토어 설명, ARCHITECTURE, 릴리즈 노트의 [ ] 를 - + 로\n- `inkline/src/ink/keys.ts` 에서 - 를 Minus, + = 를 Plus 로 읽는다\n\n효과\n- 크기를 키우고 줄이는 키가 + - 라서 외우기 쉽다. 한 손으로 숫자 키패드에서도 된다\n\n테스트\n- `npm run typecheck -w inkline` → 통과\n- `npm test -w inkline` → 199 passed (키 이름 3건 추가)\n- `npm run e2e -w inkline` → 197/197 passed (=·+·키패드, [ ] 무반응 확인 추가)\n\n남은 일\n- 브랜치 `inkline-store-text` (EXT-39 와 함께, 커밋 안 함). 커밋·머지는 사용자 요청 때",
+          "created": "2026-12-14T03:40:24.766Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-45",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline 스토어 설명·화면 문구 다국어 검수 (손 도구·pt 크기·- + 키)",
+      "desc": "스토어 상세 설명 19개 언어에 새로 넣은 손 도구·pt 크기 문구를 검수하고, 크기 키 `- +` 반영 상태를 확인한다.\n\n**하는 것**\n- 실제 동작과 다른 설명 고치기 (도형은 펜 크기를 같이 쓴다)\n- 도구 이름이 \"손으로\"로 읽히는 표현, 겹치는 용어 바로잡기\n- 스토어 설명과 같은 표현을 쓰는 화면 문구(`toolHand`·`toolText`)도 함께",
+      "labels": [
+        "inkline",
+        "i18n"
+      ],
+      "criteria": [
+        "`docs/store/inkline.md` 19개 언어에 검수 지적이 반영됨",
+        "`npm run typecheck -w inkline`·`npm test -w inkline`·`npm run e2e -w inkline` 통과"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-14T03:47:43.319Z",
+      "updated": "2026-12-14T04:02:06.862Z",
+      "comments": [
+        {
+          "id": "mxmqf81rab75",
+          "author": "claude",
+          "body": "원인: 스토어 설명 19개 언어에 손 도구·pt 크기 문구를 새로 넣어 다국어 검수가 필요했다\n\n결과\n- 사실 수정(19개 언어): 크기를 따로 맞추는 단위는 펜·형광펜·텍스트·지우개 넷, 도형은 펜 크기를 같이 쓴다고 고쳤다\n- \"손으로\"로 읽히던 nl·de·es·it·fr·pt 도구 이름을 \"손 도구\"로 고쳤다\n- ru·uk: 손잡이 \"маркеры\"가 형광펜과 겹쳐 \"점\"으로 바꿨다. zh_TW: 抓手 → 手形, 點擊 → 點選\n- fr·it·pt·id: \"선택한 텍스트\"로 좁게 읽히던 문구 → \"선택한 항목\". th·ja·ko·tr·pl·vi·zh 문장도 다듬었다\n- 같은 표현을 쓰는 화면 문구 `toolHand`(ru·uk·zh_TW·fr·it·pt_BR·pt_PT·id)·`toolText`(zh_TW)도 함께 고쳤다\n- `- +` 크기 키는 다른 세션(EXT-44)이 이미 반영해 두었다. 19개 언어 문법을 확인했고 고칠 곳은 없었다\n- 작업 위치: 워크트리 `inkline-store-text` (커밋 전)\n\n효과\n- 스토어 설명이 실제 동작과 맞고, 언어마다 자연스러운 용어로 읽힌다\n- 화면 문구와 스토어 설명이 같은 용어를 쓴다\n\n테스트\n- `npm run typecheck -w inkline` → 오류 없음\n- `npm test -w inkline` → 199 passed\n- `npm run e2e -w inkline` → 197/197 passed\n\n남은 일\n- 커밋·main 합치기는 사용자 확인 뒤\n- 합친 뒤 프로젝트 폴더에서 스토어 스크린샷을 다시 찍는다 (화면 문구가 바뀌었다)",
+          "created": "2026-12-14T03:47:43.359Z"
+        },
+        {
+          "id": "mxmqxf9914c8",
+          "author": "claude",
+          "body": "원인: 검수에서 찾은 스토어 설명 두 곳을 사용자가 고치라고 했다\n\n결과\n- 권한 문장을 19개 언어 모두 \"아이콘이나 단축키를 쓴 탭\"으로 통일 (16개 언어 수정)\n- 프랑스어 단축키 줄에 AZERTY 는 숫자 키패드의 - 를 쓰라고 덧붙임\n- `docs/store/inkline.md` (워크트리 `inkline-store-text`, 커밋 전)\n\n효과\n- 개인정보 보호 탭의 권한 사유와 설명이 어긋나지 않는다\n- 프랑스 사용자가 - 를 눌러 화살표 도구로 바뀌는 혼란을 줄인다\n\n테스트\n- `npm run typecheck/test/build/e2e -w inkline` (워크트리) → 단위 199 passed, E2E 197/197 passed\n\n남은 일\n- 제출은 EXT-46",
+          "created": "2026-12-14T04:01:52.509Z"
+        }
+      ],
+      "worklog": [
+        "W-56",
+        "W-57"
+      ]
+    },
+    {
+      "key": "EXT-46",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "높음",
+      "points": 2,
+      "epic": "E5",
+      "assignee": "me",
+      "title": "Inkline 1.1.0 웹 스토어 제출",
+      "desc": "스토어의 Inkline 1.0.0(18개 언어)을 1.1.0(19개 언어)으로 업데이트해 심사에 보낸다.\n\n**1.0.0 에서 바뀐 것**\n- 손 도구(8): 옮기기·크기 조절·방향키·고른 것의 굵기\n- 크기는 `▼ 2pt ▲` 막대, 단축키 `- +`\n- 태국어 추가\n\n칸마다 넣을 값은 `docs/store/inkline.md`, 공통 안내는 `docs/STORE_LISTING.md`.",
+      "labels": [
+        "store",
+        "inkline"
+      ],
+      "criteria": [
+        "대시보드의 Inkline 항목 상태가 \"검토 대기 중\"이고 패키지 버전이 1.1.0 이다 (사용자 확인)"
+      ],
+      "guide": {
+        "order": 1,
+        "time": "40분",
+        "why": "스토어 1.0.0 에는 손 도구·pt 크기·- + 키·태국어가 없다. 기존 항목에 새 패키지를 올려 사용자에게 자동 업데이트되게 한다",
+        "steps": [
+          {
+            "text": "먼저 Git 화면에서 inkline-store-text 브랜치를 커밋하고 Merge, main 을 push 한 뒤 Claude 에게 \"머지했어\"라고 알린다. Claude 가 main 에서 release/inkline-1.1.0.zip 과 19개 언어 스크린샷을 만들고 검사한다",
+            "link": {
+              "href": "#/git",
+              "label": "Git 화면"
+            }
+          },
+          {
+            "text": "대시보드에서 기존 Inkline 항목을 연다. \"새 항목\"은 누르지 않는다 (스토어에 Inkline 이 두 개 생긴다)",
+            "link": {
+              "href": "https://chrome.google.com/webstore/devconsole",
+              "label": "개발자 대시보드"
+            }
+          },
+          {
+            "text": "패키지 탭 > 새 패키지 업로드: release/inkline-1.1.0.zip (Windows 탐색기에서 프로젝트 폴더 > release). inkline-1.0.0·1.0.1.zip 과 헷갈리지 않게 버전을 확인한다. 권한은 1.0.0 과 같다 (activeTab·scripting·storage)"
+          },
+          {
+            "text": "스토어 등록정보 탭, 이미 있는 18개 언어: 위쪽 언어 선택을 바꿔 가며 상세 설명을 docs/store/inkline.md 설명 절의 새 글로 통째로 바꾸고, 스크린샷 2장을 release/store/inkline/<언어>/ 의 새 것으로 바꾼다 (옛 스크린샷은 지운다)"
+          },
+          {
+            "text": "스토어 등록정보 탭, 새 언어 태국어: 언어 추가에서 태국어를 넣고 설명(ไทย (th) 절)과 스크린샷(release/store/inkline/태국어 – th/) 2장을 넣는다. 이름·요약은 zip 에서 자동으로 들어간다"
+          },
+          {
+            "text": "개인정보 보호 탭: 바꿀 것 없음. 단일 목적·권한 사유·개인정보처리방침 URL 이 1.0.0 그대로인지만 본다"
+          },
+          {
+            "text": "\"검토를 위해 제출\"을 누른다. 심사가 끝나면 설치한 사용자에게 자동으로 업데이트된다"
+          }
+        ],
+        "think": [
+          "1.0.0 이 아직 검토 중이면 새 패키지를 올릴 수 없다. 검토가 끝난 뒤 하거나, 대시보드에서 검토를 취소하고 1.1.0 으로 다시 낸다",
+          "제출 뒤 상태가 \"검토 대기 중\"인지 본다. 반려 메일이 오면 사유를 Claude 에게 알려 준다"
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-14T04:01:49.516Z",
+      "updated": "2026-12-14T04:01:49.516Z"
+    },
+    {
+      "key": "EXT-47",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 1,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 도구 막대 크기 버튼을 ▼▲ 에서 − + 로",
+      "desc": "방향키가 고른 것 옮기기가 되어 ▼▲ 모양은 ↑↓ 키로 크기를 바꿀 것처럼 보인다. 크기 키도 - + 이므로 버튼도 − + 로 맞춘다 (사용자 요청).\n\n**하는 것**\n- 도구 막대 `− 2pt +` (동작·1pt·누르고 있으면 반복은 그대로)\n- 19개 언어 손 도구 설명의 `▼▲ - +` 를 `- +` 로\n- 스토어 설명(docs/store/inkline.md) 19개 언어의 ▼ ▲ 를 - + 로\n\n**범위 밖**\n- 크기 동작 변경",
+      "descBy": "me",
+      "labels": [
+        "inkline"
+      ],
+      "reporter": "me",
+      "created": "2026-12-14T04:20:27.533Z",
+      "updated": "2026-12-14T04:20:27.734Z",
+      "comments": [
+        {
+          "id": "mxmrlbob0295",
+          "author": "claude",
+          "body": "원인: 방향키가 고른 것 옮기기가 되어 ▼▲ 버튼은 ↑↓ 키로 크기를 바꿀 것처럼 보였다. 크기 키도 - + 로 바뀌어 버튼도 맞췄다 (사용자 요청)\n결과: 도구 막대 크기를 − 2pt + 로 바꿨다 (선 아이콘, 동작은 그대로). 19개 언어 손 도구 설명의 ▼▲ - + 를 - + 로, 스토어 설명 19개 언어의 ▼ ▲ 를 - + 로, ARCHITECTURE·코드 주석·E2E 설명도 고쳤다. 브랜치 inkline-size-plusminus (워크트리, 아직 커밋 안 함)\n효과: 크기 버튼과 크기 키가 같은 모양(- +)이라 헷갈리지 않고, 방향키(옮기기)와도 겹치지 않는다\n테스트: npm run typecheck -w inkline 통과, npm test -w inkline 199 passed, npm run e2e -w inkline 197/197 passed, E2E 스크린샷에서 막대 − 3pt + 확인\n남은 일: 커밋·main 머지는 사용자 요청 때, 머지 뒤 Inkline 스토어 스크린샷 다시 찍기. 프로젝트 폴더의 커밋 안 된 docs/RELEASE_NOTES.md 에 ▼▲ 문구 두 줄이 남아 있다",
+          "created": "2026-12-14T04:20:27.611Z"
+        }
+      ],
+      "worklog": [
+        "W-58"
+      ]
+    },
+    {
+      "key": "EXT-48",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline 다국어 문구 재검수 (− + 반영, 자연스러운 표현)",
+      "desc": "− + 크기 버튼으로 바꾼 뒤 main 기준으로 19개 언어 화면 문구와 스토어 설명을 다시 검수하고, 어색한 표현을 고친다.",
+      "labels": [
+        "inkline",
+        "i18n"
+      ],
+      "criteria": [
+        "`npm test -w inkline` 통과 (i18n 키 19개 언어 일치)",
+        "`npm run e2e -w inkline` 통과",
+        "남은 ▼▲·[ ] 표기 없음 (`grep`)"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-14T04:26:53.965Z",
+      "updated": "2026-12-14T04:27:16.046Z",
+      "comments": [
+        {
+          "id": "mxmrtuj12b99",
+          "author": "claude",
+          "body": "원인: 크기 버튼을 − + 로 바꾼 뒤 main 기준 19개 언어 문구가 맞는지, 자연스러운지 다시 확인 요청\n\n결과\n- 검수 범위: `_locales` 19개 언어 전체 키, `docs/store/inkline.md` 19개 언어 설명. ▼▲·[ ] 표기는 남은 곳 없음\n- 손 도구 Shift 설명: 13개 언어에서 \"크기 조절\" 동사가 빠져 \"가로·세로로만, 정사각형, 원, 45°\"로 읽히던 것을 고침 (en·ja·zh·ko·th 는 다듬기)\n- 크기 버튼 설명: es·fr·it·pt·pl·ru·uk·vi 를 형용사(더 작은)에서 그 언어 버튼 관례인 동사(Reducir·Réduire·Уменьшить 등)로\n- 스토어 설명: es·it·pt \"De Q a T cambian…, y - y + el tamaño\" 처럼 주어가 빠진 문장, fr 관사 빠짐을 고침\n- 작업은 워크트리 브랜치 `inkline-i18n-review` (커밋 전)\n\n효과\n- 손 도구 툴팁이 Shift 가 옮기기·크기 조절에 각각 무엇을 하는지 모든 언어에서 바로 읽힌다\n- 크기 버튼 툴팁이 같은 파일의 다른 버튼(되돌리기·모두 지우기)과 말투가 맞는다\n\n테스트\n- `npm run typecheck -w inkline` → 통과\n- `npm test -w inkline` → 199 passed (i18n 키 일치 포함)\n- `npm run build -w inkline` → 성공, `npm run e2e -w inkline` → 197/197 passed\n\n남은 일\n- 커밋·머지는 사용자 요청 시. 머지 뒤 프로젝트 폴더에서 빌드\n- 제출용 zip·스크린샷은 머지 뒤 프로젝트 폴더에서 다시 만들어야 한다 (문구가 바뀜)",
+          "created": "2026-12-14T04:27:05.293Z"
+        }
+      ],
+      "worklog": [
+        "W-59"
+      ]
+    },
+    {
+      "key": "EXT-49",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "/release 명령: zip·스크린샷 필요 여부를 판단하고 체크박스로 골라 만들기",
+      "desc": "릴리즈 때 zip 과 스크린샷을 무조건 둘 다 만들지 않고, 필요 여부를 판단해 보여 준 뒤 `1) 릴리즈 zip` / `2) 스크린샷` 체크박스로 고른 것만 만든다.",
+      "labels": [
+        "release"
+      ],
+      "criteria": [
+        "`.claude/skills/release/SKILL.md` 가 있고 체크박스(multiSelect) 질문 절차를 담는다",
+        "CLAUDE.md 릴리즈 3) 이 새 방식과 맞는다"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-14T04:36:25.676Z",
+      "updated": "2026-12-14T04:36:25.864Z",
+      "comments": [
+        {
+          "id": "mxms5uz0de29",
+          "author": "claude",
+          "body": "원인: 릴리즈 때 zip·스크린샷을 늘 둘 다 만들지 말고, 필요 여부를 판단한 뒤 1·2 체크박스로 골라 만들자는 요청\n\n결과\n- `/release [폴더] [버전]` 명령 추가: `.claude/skills/release/SKILL.md`\n- 순서: main·push 상태 확인 → zip·스크린샷 필요 여부를 근거와 함께 판단 → 체크박스 질문(필요한 것에 \"추천\") → 고른 것만 만들기 → 검사 → 문서·보드\n- 스크린샷 판단 기준: 마지막으로 찍은 뒤 `<폴더>/src`·`public`·`scripts/store` 가 바뀌었는지 (버전만 바뀐 것은 불필요)\n- `CLAUDE.md` 릴리즈 3) 을 \"무조건 둘 다\"에서 \"판단해서 체크박스로 고르기\"로\n\n효과\n- 사진에 안 보이는 변경(버전·문서)마다 19개 언어 스크린샷을 다시 찍는 시간이 줄어든다\n- 왜 추천하는지 근거가 질문에 보여서 골라야 할 것이 분명하다\n\n테스트\n- 머지 뒤 빌드: `npm run build -w inkline` 성공, `npm test -w inkline` 199 passed, `npm run e2e -w inkline` 197/197\n- 현재 상태로 판단 기준 확인: Inkline 스크린샷 12:17 < − + 변경 13:21 → 스크린샷 필요로 나온다\n\n남은 일\n- `/release` 를 실제로 실행해 질문 창을 확인하는 것은 사용자가 할 일 (새 명령은 Claude Code 를 다시 열어야 보일 수 있음)\n- main 이 origin 보다 12커밋 앞서 있음: `/release` 가 push 할지 묻는다",
+          "created": "2026-12-14T04:36:25.740Z"
+        }
+      ],
+      "worklog": [
+        "W-60"
       ]
     }
   ],
