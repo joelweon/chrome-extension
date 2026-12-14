@@ -1,6 +1,6 @@
 // 그리기 모드 화면: 페이지 전체를 덮어 포인터를 받는 투명 판(surface)과 도구 막대, 글 입력란.
 // 막대의 색은 드롭다운: 버튼을 누르면 목록이 막대 아래(막대가 화면 아래쪽이면 위)에 열린다.
-// 색 목록 맨 아래는 색 고르기(input type=color, 브라우저의 색 선택 창)다. 크기는 ▼ 2pt ▲ (1pt 씩, 누르고 있으면 계속).
+// 색 목록 맨 아래는 색 고르기(input type=color, 브라우저의 색 선택 창)다. 크기는 − 2pt + (1pt 씩, 누르고 있으면 계속).
 // 닫힌 shadow DOM 안에 두어 페이지 CSS·스크립트, 다른 확장의 색 바꾸기와 섞이지 않는다. DOM 은 문자열(innerHTML) 없이 만든다
 // (Trusted Types 를 쓰는 페이지에서도 동작).
 // 켜 있는 동안 판과 막대는 최상위 층(top layer)에 올린다: 모달 <dialog>·전체 화면 요소 위에서도 보이고 눌린다.
@@ -35,7 +35,7 @@ export interface ToolbarState {
   custom: string | null;
   /** 크기 묶음마다 고른 크기 (pt) */
   pt: Record<SizeKind, number>;
-  /** ▼▲ 가 바꿀 크기: 지금 도구의 크기, 손으로 고른 것이 있으면 그것의 굵기·글자 크기. 바꿀 것이 없으면(손, 고른 것 없음) null */
+  /** − + 가 바꿀 크기: 지금 도구의 크기, 손으로 고른 것이 있으면 그것의 굵기·글자 크기. 바꿀 것이 없으면(손, 고른 것 없음) null */
   size: { kind: SizeKind; pt: number } | null;
   dark: boolean;
   canUndo: boolean;
@@ -47,7 +47,7 @@ export interface ToolbarHandlers {
   color(tool: InkTool, id: string): void;
   /** 색 고르기로 고른 색 (#rrggbb) */
   pick(tool: InkTool, hex: string): void;
-  /** ▼▲: dir -1 작게, +1 크게 (1pt). repeat: 누르고 있어서 반복된 것 (되돌리기는 누른 동안을 한 단위로) */
+  /** − +: dir -1 작게, +1 크게 (1pt). repeat: 누르고 있어서 반복된 것 (되돌리기는 누른 동안을 한 단위로) */
   size(dir: number, repeat: boolean): void;
   undo(): void;
   clear(): void;
@@ -95,11 +95,11 @@ const ICONS = {
   clear: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   close: 'M6 6l12 12M18 6L6 18',
   chevron: 'M7 10l5 5 5-5',
-  // 크기 ▼▲: 색 목록의 꺾쇠와 헷갈리지 않게 채운 삼각형
-  sizeDown: 'M7 9.5h10l-5 6z',
-  sizeUp: 'M7 14.5h10l-5-6z',
+  // 크기 − +: 방향키(고른 것 옮기기)·색 목록의 꺾쇠와 헷갈리지 않게 빼기·더하기
+  sizeDown: 'M6.5 12h11',
+  sizeUp: 'M6.5 12h11M12 6.5v11',
 };
-/** ▼▲ 를 누르고 있으면 이만큼(ms) 뒤부터 REPEAT_MS 마다 1pt 씩 */
+/** − + 를 누르고 있으면 이만큼(ms) 뒤부터 REPEAT_MS 마다 1pt 씩 */
 const REPEAT_DELAY_MS = 400;
 const REPEAT_MS = 70;
 
@@ -231,10 +231,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 .menu hr { all: unset; display: block; height: 1px; margin: 3px 2px; background: rgba(128,128,128,.3); }
 .menu .hint { padding: 5px 8px 4px; font-size: 11px; opacity: .65; white-space: nowrap; }
-/* 크기: ▼ 2pt ▲ */
+/* 크기: − 2pt + */
 .stepper { display: flex; align-items: center; }
 .stepper button { width: 22px; }
-.stepper button svg { fill: currentColor; stroke: none; }
+.stepper button svg { stroke-width: 2.2; }
 .stepper .value {
   min-width: 34px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
@@ -265,12 +265,12 @@ export class Toolbar {
   private readonly bar: HTMLDivElement;
   private readonly toolButtons = new Map<Tool, HTMLButtonElement>();
   private readonly colorDrop: Drop;
-  /** 크기 ▼ 값 ▲ */
+  /** 크기 − 값 + */
   private readonly stepper: HTMLDivElement;
   private readonly sizeDown: HTMLButtonElement;
   private readonly sizeUp: HTMLButtonElement;
   private readonly sizeValue: HTMLSpanElement;
-  /** ▼▲ 를 누르고 있는 동안의 반복 타이머 */
+  /** − + 를 누르고 있는 동안의 반복 타이머 */
   private repeatTimer = 0;
   /** 색 목록의 기본색·고른 색 줄과 그 색 */
   private readonly colorItems = new Map<HTMLButtonElement, Swatch>();
@@ -486,7 +486,7 @@ export class Toolbar {
     this.colorDrop.button.style.setProperty('--c', color);
     this.colorDrop.button.title = t('colorMenu', label, t(sw.name));
     this.colorDrop.wrap.classList.toggle('dim', colorless);
-    // 크기: ▼ 2pt ▲ (바꿀 것이 없으면 흐리게)
+    // 크기: − 2pt + (바꿀 것이 없으면 흐리게)
     const size = s.size;
     const [min, max] = size ? SIZE_RANGE[size.kind] : [0, 0];
     this.sizeValue.textContent = `${size?.pt ?? s.pt[sizeKindOf(s.tool)]}pt`;
@@ -598,7 +598,7 @@ export class Toolbar {
     this.colorDrop.menu.replaceChildren(...rows);
   }
 
-  /** ▼ 또는 ▲ 버튼: 누르면 1pt, 누르고 있으면 REPEAT_DELAY_MS 뒤부터 계속. 키보드(Enter·Space)는 click 으로 한 번 */
+  /** − 또는 + 버튼: 누르면 1pt, 누르고 있으면 REPEAT_DELAY_MS 뒤부터 계속. 키보드(Enter·Space)는 click 으로 한 번 */
   private makeStep(name: string, title: string, iconPath: string, dir: number): HTMLButtonElement {
     const b = button(name, title, iconPath, () => {});
     b.addEventListener('pointerdown', (e) => {

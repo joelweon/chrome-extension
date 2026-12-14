@@ -14,7 +14,7 @@ Pull out a pen or highlighter on any web page with a single shortcut.
 ■ Ready when you are
 · Press Ctrl+Shift+X or click the toolbar icon to show the toolbar on the page. Press it again to close.
 · 1 pen, 2 highlighter, 3 eraser, 4 rectangle, 5 ellipse, 6 arrow, 7 text, 8 hand. Q to T switch colors, and - and + change the size.
-· Pick from five colors or choose your own. Set the size in points with ▼ ▲, separately for the pen (shared with shapes), highlighter, text and eraser.
+· Pick from five colors or choose your own. Set the size in points with - +, separately for the pen (shared with shapes), highlighter, text and eraser.
 
 ■ Straight underlines
 · Hold Shift, or draw with the right mouse button, and even a shaky stroke becomes a straight line.
@@ -26,7 +26,7 @@ Pull out a pen or highlighter on any web page with a single shortcut.
 
 ■ Move and adjust what you added
 · With the hand tool, drag text, shapes and lines to a new spot. Hold Shift to move only horizontally or vertically, or nudge the selected item with the arrow keys (Shift+arrow: 10px).
-· Click a shape and drag its handles to resize it. ▼ ▲ or - + change the thickness or text size of the selected item.
+· Click a shape and drag its handles to resize it. - + change the thickness or text size of the selected item.
 
 ■ Lines that stay with the page
 Lines follow the text as you scroll the page or a panel inside it. Ctrl+Z undoes, and the trash button clears everything.
@@ -49,7 +49,7 @@ Pak op elke webpagina een pen of markeerstift met één sneltoets.
 ■ Altijd bij de hand
 · Druk op Ctrl+Shift+X of klik op het pictogram in de werkbalk om de balk op de pagina te tonen. Druk nog een keer om hem te sluiten.
 · 1 pen, 2 markeerstift, 3 gum, 4 rechthoek, 5 ellips, 6 pijl, 7 tekst, 8 hand. Met Q t/m T wissel je van kleur, met - en + van grootte.
-· Kies uit vijf kleuren of een eigen kleur. Stel de grootte in punten in met ▼ ▲, apart voor pen (ook voor vormen), markeerstift, tekst en gum.
+· Kies uit vijf kleuren of een eigen kleur. Stel de grootte in punten in met - +, apart voor pen (ook voor vormen), markeerstift, tekst en gum.
 
 ■ Rechte onderstrepingen
 · Houd Shift ingedrukt of teken met de rechtermuisknop, en zelfs een bibberige streep wordt een rechte lijn.
@@ -61,7 +61,7 @@ Pak op elke webpagina een pen of markeerstift met één sneltoets.
 
 ■ Verplaatsen en aanpassen
 · Sleep met het handgereedschap tekst, vormen en lijnen naar een andere plek. Houd Shift ingedrukt om alleen horizontaal of verticaal te verplaatsen, of verschuif de selectie met de pijltoetsen (Shift+pijl: 10px).
-· Klik op een vorm en sleep de grepen om het formaat te wijzigen. Met ▼ ▲ of - + verander je de dikte of tekstgrootte van de selectie.
+· Klik op een vorm en sleep de grepen om het formaat te wijzigen. Met - + verander je de dikte of tekstgrootte van de selectie.
 
 ■ Lijnen die bij de pagina blijven
 Lijnen volgen de tekst als je door de pagina of door een paneel daarin scrolt. Ctrl+Z maakt ongedaan en de prullenbakknop wist alles.
@@ -84,7 +84,7 @@ Hol dir auf jeder Webseite mit einem Tastenkürzel Stift oder Textmarker.
 ■ Sofort bereit
 · Drücke Strg+Umschalt+X oder klicke auf das Symbol in der Symbolleiste, um die Werkzeugleiste auf der Seite einzublenden. Erneut drücken schließt sie.
 · 1 Stift, 2 Textmarker, 3 Radierer, 4 Rechteck, 5 Ellipse, 6 Pfeil, 7 Text, 8 Hand. Q bis T wechseln die Farbe, - und + die Größe.
-· Wähle aus fünf Farben oder einer eigenen Farbe. Die Größe stellst du mit ▼ ▲ in Punkt ein, getrennt für Stift (gilt auch für Formen), Textmarker, Text und Radierer.
+· Wähle aus fünf Farben oder einer eigenen Farbe. Die Größe stellst du mit - + in Punkt ein, getrennt für Stift (gilt auch für Formen), Textmarker, Text und Radierer.
 
 ■ Gerade Unterstreichungen
 · Halte die Umschalttaste oder zeichne mit der rechten Maustaste, dann wird selbst ein zittriger Strich zur geraden Linie.
@@ -96,7 +96,7 @@ Hol dir auf jeder Webseite mit einem Tastenkürzel Stift oder Textmarker.
 
 ■ Verschieben und anpassen
 · Ziehe mit dem Hand-Werkzeug Texte, Formen und Linien an eine andere Stelle. Mit gedrückter Umschalttaste geht es nur waagerecht oder senkrecht, mit den Pfeiltasten verschiebst du die Auswahl schrittweise (Umschalt+Pfeil: 10px).
-· Klicke eine Form an und ziehe an den Griffen, um die Größe zu ändern. ▼ ▲ oder - + ändern die Strichstärke oder Textgröße der Auswahl.
+· Klicke eine Form an und ziehe an den Griffen, um die Größe zu ändern. - + ändern die Strichstärke oder Textgröße der Auswahl.
 
 ■ Linien, die bei der Seite bleiben
 Linien folgen dem Text, wenn du die Seite oder einen Bereich darin scrollst. Strg+Z macht rückgängig, der Papierkorb löscht alles.
@@ -119,7 +119,7 @@ Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 ■ Всегда под рукой
 · Нажмите Ctrl+Shift+X или значок на панели инструментов браузера, чтобы показать на странице панель Inkline. Повторное нажатие закрывает её.
 · 1 — ручка, 2 — маркер, 3 — ластик, 4 — прямоугольник, 5 — эллипс, 6 — стрелка, 7 — текст, 8 — рука. Клавиши от Q до T меняют цвет, - и + — размер.
-· Пять цветов или свой собственный. Размер задаётся в пунктах кнопками ▼ ▲ — отдельно для ручки (фигуры рисуются её размером), маркера, текста и ластика.
+· Пять цветов или свой собственный. Размер задаётся в пунктах кнопками - + — отдельно для ручки (фигуры рисуются её размером), маркера, текста и ластика.
 
 ■ Ровные подчёркивания
 · Удерживайте Shift или рисуйте правой кнопкой мыши — и даже неровный штрих станет прямой линией.
@@ -131,7 +131,7 @@ Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 
 ■ Перемещение и настройка
 · Инструментом «Рука» перетаскивайте текст, фигуры и линии на новое место. С Shift — только по горизонтали или вертикали, а стрелками можно понемногу сдвигать выбранное (Shift+стрелка — на 10px).
-· Нажмите на фигуру и потяните за точки по краям, чтобы изменить размер. ▼ ▲ или - + меняют толщину или размер текста выбранного элемента.
+· Нажмите на фигуру и потяните за точки по краям, чтобы изменить размер. - + меняют толщину или размер текста выбранного элемента.
 
 ■ Линии привязаны к странице
 Линии движутся вместе с текстом при прокрутке — и всей страницы, и панели внутри неё. Ctrl+Z отменяет действие, а кнопка с корзиной стирает всё.
@@ -154,7 +154,7 @@ Chỉ một phím tắt là có ngay bút hoặc bút dạ quang trên mọi tra
 ■ Sẵn sàng khi bạn cần
 · Nhấn Ctrl+Shift+X hoặc nhấp vào biểu tượng trên thanh công cụ để hiện thanh công cụ vẽ trên trang. Nhấn lần nữa để đóng.
 · 1 là bút, 2 là bút dạ quang, 3 là tẩy, 4 là hình chữ nhật, 5 là hình elip, 6 là mũi tên, 7 là văn bản, 8 là bàn tay. Q đến T để đổi màu, - và + để đổi cỡ.
-· Chọn một trong năm màu hoặc màu riêng của bạn. Chỉnh cỡ theo đơn vị pt bằng ▼ ▲, riêng cho bút (dùng chung cho hình), bút dạ quang, văn bản và tẩy.
+· Chọn một trong năm màu hoặc màu riêng của bạn. Chỉnh cỡ theo đơn vị pt bằng - +, riêng cho bút (dùng chung cho hình), bút dạ quang, văn bản và tẩy.
 
 ■ Gạch chân thẳng tắp
 · Giữ Shift hoặc vẽ bằng nút chuột phải, nét tay run đến mấy cũng thành đường thẳng.
@@ -166,7 +166,7 @@ Chỉ một phím tắt là có ngay bút hoặc bút dạ quang trên mọi tra
 
 ■ Di chuyển và chỉnh sửa
 · Dùng công cụ bàn tay để kéo chữ, hình và nét vẽ sang chỗ khác. Giữ Shift để chỉ di chuyển ngang hoặc dọc, hoặc dùng phím mũi tên để nhích mục đã chọn (Shift+mũi tên: 10px).
-· Nhấp vào hình rồi kéo tay nắm để đổi kích thước. ▼ ▲ hoặc - + đổi độ dày hoặc cỡ chữ của mục đã chọn.
+· Nhấp vào hình rồi kéo tay nắm để đổi kích thước. - + đổi độ dày hoặc cỡ chữ của mục đã chọn.
 
 ■ Nét vẽ bám theo trang
 Nét vẽ đi theo văn bản khi bạn cuộn, dù là cả trang hay một khung bên trong. Ctrl+Z để hoàn tác, nút thùng rác để xóa tất cả.
@@ -189,7 +189,7 @@ Saca un bolígrafo o un resaltador en cualquier página web con un solo atajo.
 ■ Listo cuando lo necesitas
 · Pulsa Ctrl+Shift+X o haz clic en el icono de la barra de herramientas para mostrar la barra en la página. Púlsalo otra vez para cerrarla.
 · 1 bolígrafo, 2 resaltador, 3 borrador, 4 rectángulo, 5 elipse, 6 flecha, 7 texto, 8 mano. De Q a T cambian el color, y - y + el tamaño.
-· Elige entre cinco colores o uno propio. Ajusta el tamaño en puntos con ▼ ▲, por separado para el bolígrafo (que también usan las formas), el resaltador, el texto y el borrador.
+· Elige entre cinco colores o uno propio. Ajusta el tamaño en puntos con - +, por separado para el bolígrafo (que también usan las formas), el resaltador, el texto y el borrador.
 
 ■ Subrayados rectos
 · Mantén Mayús o dibuja con el botón derecho del ratón, y hasta un trazo tembloroso se convierte en una línea recta.
@@ -201,7 +201,7 @@ Saca un bolígrafo o un resaltador en cualquier página web con un solo atajo.
 
 ■ Mover y ajustar
 · Con la herramienta Mano, arrastra textos, formas y trazos a otro sitio. Mantén Mayús para moverlos solo en horizontal o vertical, o desplaza lo seleccionado con las flechas (Mayús+flecha: 10px).
-· Haz clic en una forma y arrastra sus tiradores para cambiar el tamaño. ▼ ▲ o - + cambian el grosor o el tamaño de texto de lo seleccionado.
+· Haz clic en una forma y arrastra sus tiradores para cambiar el tamaño. - + cambian el grosor o el tamaño de texto de lo seleccionado.
 
 ■ Líneas que siguen a la página
 Las líneas siguen al texto al desplazar la página o un panel dentro de ella. Ctrl+Z deshace y el botón de la papelera lo borra todo.
@@ -224,7 +224,7 @@ Puedes cambiar el atajo en chrome://extensions/shortcuts.
 ■ Завжди напоготові
 · Натисніть Ctrl+Shift+X або значок на панелі інструментів браузера, щоб показати на сторінці панель Inkline. Повторне натискання закриває її.
 · 1 — ручка, 2 — маркер, 3 — гумка, 4 — прямокутник, 5 — еліпс, 6 — стрілка, 7 — текст, 8 — рука. Клавіші від Q до T змінюють колір, - і + — розмір.
-· П’ять кольорів або власний. Розмір задаєте в пунктах кнопками ▼ ▲ — окремо для ручки (фігури малюються її розміром), маркера, тексту й гумки.
+· П’ять кольорів або власний. Розмір задаєте в пунктах кнопками - + — окремо для ручки (фігури малюються її розміром), маркера, тексту й гумки.
 
 ■ Рівні підкреслення
 · Утримуйте Shift або малюйте правою кнопкою миші — і навіть тремтливий штрих стане прямою лінією.
@@ -236,7 +236,7 @@ Puedes cambiar el atajo en chrome://extensions/shortcuts.
 
 ■ Переміщення й налаштування
 · Інструментом «Рука» перетягуйте текст, фігури й лінії на нове місце. Із Shift — лише по горизонталі або вертикалі, а стрілками можна потроху зсувати вибране (Shift+стрілка — на 10px).
-· Натисніть на фігуру й потягніть за точки по краях, щоб змінити розмір. ▼ ▲ або - + змінюють товщину або розмір тексту вибраного елемента.
+· Натисніть на фігуру й потягніть за точки по краях, щоб змінити розмір. - + змінюють товщину або розмір тексту вибраного елемента.
 
 ■ Лінії прив’язані до сторінки
 Лінії рухаються разом із текстом під час прокручування — і всієї сторінки, і панелі всередині неї. Ctrl+Z скасовує дію, а кнопка з кошиком стирає все.
@@ -259,7 +259,7 @@ Tira fuori una penna o un evidenziatore su qualsiasi pagina web con una sola sco
 ■ Pronto quando vuoi
 · Premi Ctrl+Maiusc+X o fai clic sull'icona nella barra degli strumenti per mostrare la barra sulla pagina. Premi di nuovo per chiuderla.
 · 1 penna, 2 evidenziatore, 3 gomma, 4 rettangolo, 5 ellisse, 6 freccia, 7 testo, 8 mano. Da Q a T cambiano colore, - e + la dimensione.
-· Scegli tra cinque colori o uno tuo. Regola la dimensione in punti con ▼ ▲, separatamente per penna (usata anche dalle forme), evidenziatore, testo e gomma.
+· Scegli tra cinque colori o uno tuo. Regola la dimensione in punti con - +, separatamente per penna (usata anche dalle forme), evidenziatore, testo e gomma.
 
 ■ Sottolineature dritte
 · Tieni premuto Maiusc o disegna con il pulsante destro del mouse: anche un tratto tremolante diventa una linea retta.
@@ -271,7 +271,7 @@ Tira fuori una penna o un evidenziatore su qualsiasi pagina web con una sola sco
 
 ■ Sposta e regola
 · Con lo strumento Mano, trascina testi, forme e tratti in un altro punto. Tieni premuto Maiusc per spostarli solo in orizzontale o in verticale, oppure sposta la selezione con i tasti freccia (Maiusc+freccia: 10px).
-· Fai clic su una forma e trascina le maniglie per ridimensionarla. ▼ ▲ o - + cambiano lo spessore o la dimensione del testo dell'elemento selezionato.
+· Fai clic su una forma e trascina le maniglie per ridimensionarla. - + cambiano lo spessore o la dimensione del testo dell'elemento selezionato.
 
 ■ Linee che seguono la pagina
 Le linee seguono il testo mentre scorri la pagina o un pannello al suo interno. Ctrl+Z annulla e il pulsante del cestino cancella tutto.
@@ -294,7 +294,7 @@ Keluarkan pena atau stabilo di halaman web mana pun hanya dengan satu pintasan.
 ■ Siap kapan saja
 · Tekan Ctrl+Shift+X atau klik ikon di toolbar untuk menampilkan bilah alat di halaman. Tekan sekali lagi untuk menutupnya.
 · 1 pena, 2 stabilo, 3 penghapus, 4 persegi panjang, 5 elips, 6 panah, 7 teks, 8 tangan. Q sampai T untuk mengganti warna, - dan + untuk mengganti ukuran.
-· Pilih dari lima warna atau warna sendiri. Atur ukuran dalam poin dengan ▼ ▲, secara terpisah untuk pena (juga dipakai bentuk), stabilo, teks, dan penghapus.
+· Pilih dari lima warna atau warna sendiri. Atur ukuran dalam poin dengan - +, secara terpisah untuk pena (juga dipakai bentuk), stabilo, teks, dan penghapus.
 
 ■ Garis bawah yang lurus
 · Tahan Shift, atau gambar dengan tombol kanan mouse, dan goresan yang goyah pun menjadi garis lurus.
@@ -306,7 +306,7 @@ Keluarkan pena atau stabilo di halaman web mana pun hanya dengan satu pintasan.
 
 ■ Pindahkan dan sesuaikan
 · Dengan alat tangan, seret teks, bentuk, dan garis ke tempat lain. Tahan Shift untuk memindahkan hanya mendatar atau tegak, atau geser yang dipilih dengan tombol panah (Shift+panah: 10px).
-· Klik bentuk lalu seret pegangannya untuk mengubah ukuran. ▼ ▲ atau - + mengubah ketebalan atau ukuran teks item yang dipilih.
+· Klik bentuk lalu seret pegangannya untuk mengubah ukuran. - + mengubah ketebalan atau ukuran teks item yang dipilih.
 
 ■ Garis yang tetap menempel di halaman
 Garis mengikuti teks saat Anda menggulir, baik seluruh halaman maupun panel di dalamnya. Ctrl+Z untuk mengurungkan, dan tombol tempat sampah untuk menghapus semuanya.
@@ -329,7 +329,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 ■ すぐに使える
 · Ctrl+Shift+X またはツールバーのアイコンを押すと、ページ上にツールバーが表示されます。もう一度押すと閉じます。
 · 1 ペン、2 蛍光ペン、3 消しゴム、4 四角形、5 楕円、6 矢印、7 テキスト、8 手のひら。Q〜T で色を、- + でサイズを変えます。
-· 色は5色か好きな色を選べます。サイズは ▼ ▲ を使ってポイント単位で調整でき、ペン（図形も共通）・蛍光ペン・テキスト・消しゴムごとに個別に保存されます。
+· 色は5色か好きな色を選べます。サイズは - + を使ってポイント単位で調整でき、ペン（図形も共通）・蛍光ペン・テキスト・消しゴムごとに個別に保存されます。
 
 ■ まっすぐな下線
 · Shift を押しながら、またはマウスの右ボタンで引くと、手がぶれてもまっすぐな線になります。
@@ -341,7 +341,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ 動かす・整える
 · 手のひらツールで、文字・図形・線をドラッグして好きな場所へ動かせます。Shift を押しながらドラッグすると水平・垂直方向だけに動き、選んだものは矢印キーで少しずつ動かせます（Shift+矢印で 10px）。
-· 図形をクリックしてハンドルをドラッグするとサイズが変わります。▼ ▲ または - + で、選んだものの太さ・文字サイズを変えます。
+· 図形をクリックしてハンドルをドラッグするとサイズが変わります。- + で、選んだものの太さ・文字サイズを変えます。
 
 ■ ページと一緒に動く線
 引いた線は、ページ全体でもページ内の領域でも、スクロールすると文字についていきます。Ctrl+Z で元に戻し、ゴミ箱ボタンですべて消せます。
@@ -364,7 +364,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 ■ 隨叫隨用
 · 按 Ctrl+Shift+X 或點選工具列圖示，頁面上會出現工具列。再按一次即可關閉。
 · 1 畫筆，2 螢光筆，3 橡皮擦，4 矩形，5 橢圓，6 箭頭，7 文字，8 手形。按 Q 到 T 切換顏色，按 - + 調整大小。
-· 可從五種顏色或自訂顏色中選擇。用 ▼ ▲ 以點（pt）為單位調整大小，畫筆（形狀共用）、螢光筆、文字和橡皮擦可分別設定。
+· 可從五種顏色或自訂顏色中選擇。用 - + 以點（pt）為單位調整大小，畫筆（形狀共用）、螢光筆、文字和橡皮擦可分別設定。
 
 ■ 筆直的底線
 · 按住 Shift 或用滑鼠右鍵拖曳，手抖也能畫出筆直的線。
@@ -376,7 +376,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ 移動與調整
 · 用手形工具拖曳文字、形狀和線條，移到其他位置。按住 Shift 可只沿水平或垂直方向移動，也可以用方向鍵微調所選內容（Shift+方向鍵移動 10px）。
-· 點選形狀後拖曳控點即可調整大小。按 ▼ ▲ 或 - + 調整所選內容的粗細或文字大小。
+· 點選形狀後拖曳控點即可調整大小。按 - + 調整所選內容的粗細或文字大小。
 
 ■ 跟著頁面移動的線
 無論捲動整個頁面還是頁面內的區域，畫好的線都會跟著文字移動。按 Ctrl+Z 復原，點垃圾桶按鈕全部清除。
@@ -399,7 +399,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 ■ 随用随取
 · 按 Ctrl+Shift+X 或点击工具栏图标，页面上会出现工具栏。再按一次即可关闭。
 · 1 画笔，2 荧光笔，3 橡皮擦，4 矩形，5 椭圆，6 箭头，7 文字，8 抓手。按 Q 到 T 切换颜色，按 - + 调整大小。
-· 可从五种颜色或自定义颜色中选择。用 ▼ ▲ 以磅（pt）为单位调整大小，画笔（形状共用）、荧光笔、文字和橡皮擦可分别设置。
+· 可从五种颜色或自定义颜色中选择。用 - + 以磅（pt）为单位调整大小，画笔（形状共用）、荧光笔、文字和橡皮擦可分别设置。
 
 ■ 笔直的下划线
 · 按住 Shift 或用鼠标右键拖动，手抖也能画出笔直的线。
@@ -411,7 +411,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ 移动与调整
 · 用抓手工具拖动文字、形状和线条，移到其他位置。按住 Shift 可只沿水平或垂直方向移动，也可以用方向键微调所选内容（Shift+方向键移动 10px）。
-· 点击形状后拖动控制点即可调整大小。按 ▼ ▲ 或 - + 调整所选内容的粗细或文字大小。
+· 点击形状后拖动控制点即可调整大小。按 - + 调整所选内容的粗细或文字大小。
 
 ■ 随页面移动的线
 无论滚动整个页面还是页面内的区域，画好的线都会跟着文字移动。按 Ctrl+Z 撤销，点垃圾桶按钮全部清除。
@@ -434,7 +434,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 ■ พร้อมใช้ทันที
 · กด Ctrl+Shift+X หรือคลิกไอคอนบนแถบเครื่องมือเพื่อแสดงแถบเครื่องมือบนหน้า กดอีกครั้งเพื่อปิด
 · 1 ปากกา, 2 ปากกาเน้นข้อความ, 3 ยางลบ, 4 สี่เหลี่ยม, 5 วงรี, 6 ลูกศร, 7 ข้อความ, 8 มือ ปุ่ม Q ถึง T เปลี่ยนสี และ - กับ + เปลี่ยนขนาด
-· เลือกได้จากห้าสีหรือกำหนดสีเอง ปรับขนาดเป็นหน่วยพอยต์ (pt) ด้วย ▼ ▲ แยกกันสำหรับปากกา (รูปทรงใช้ขนาดเดียวกัน) ปากกาเน้นข้อความ เครื่องมือข้อความ และยางลบ
+· เลือกได้จากห้าสีหรือกำหนดสีเอง ปรับขนาดเป็นหน่วยพอยต์ (pt) ด้วย - + แยกกันสำหรับปากกา (รูปทรงใช้ขนาดเดียวกัน) ปากกาเน้นข้อความ เครื่องมือข้อความ และยางลบ
 
 ■ ขีดเส้นใต้ได้ตรง
 · กด Shift ค้างไว้ หรือวาดด้วยปุ่มขวาของเมาส์ แม้มือสั่นก็ได้เส้นตรง
@@ -446,7 +446,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ ย้ายและปรับแต่ง
 · ใช้เครื่องมือ “มือ” ลากข้อความ รูปทรง และเส้นไปยังตำแหน่งอื่น กด Shift ค้างไว้เพื่อย้ายเฉพาะแนวนอนหรือแนวตั้ง หรือใช้ปุ่มลูกศรเลื่อนสิ่งที่เลือกทีละน้อย (Shift+ลูกศร: 10px)
-· คลิกรูปทรงแล้วลากจุดจับเพื่อปรับขนาด ▼ ▲ หรือ - + เปลี่ยนความหนาหรือขนาดตัวอักษรของสิ่งที่เลือก
+· คลิกรูปทรงแล้วลากจุดจับเพื่อปรับขนาด - + เปลี่ยนความหนาหรือขนาดตัวอักษรของสิ่งที่เลือก
 
 ■ เส้นอยู่กับหน้าเว็บ
 เส้นจะเลื่อนตามข้อความเมื่อคุณเลื่อนหน้าหรือแผงที่อยู่ภายในหน้า Ctrl+Z เพื่อเลิกทำ และปุ่มถังขยะจะลบทั้งหมด
@@ -469,7 +469,7 @@ Tek bir kısayolla her web sayfasında kalem ya da vurgulayıcı elinizin altın
 ■ İstediğiniz an hazır
 · Sayfada araç çubuğunu göstermek için Ctrl+Shift+X tuşlarına basın veya tarayıcı araç çubuğundaki simgeyi tıklayın. Kapatmak için tekrar basın.
 · 1 kalem, 2 vurgulayıcı, 3 silgi, 4 dikdörtgen, 5 elips, 6 ok, 7 metin, 8 el. Q ile T arası rengi, - ve + boyutu değiştirir.
-· Beş renkten birini ya da kendi renginizi seçin. Boyutu ▼ ▲ ile punto cinsinden ayarlayın; kalem (şekiller de aynı boyutu kullanır), vurgulayıcı, metin ve silgi için ayrı ayrı saklanır.
+· Beş renkten birini ya da kendi renginizi seçin. Boyutu - + ile punto cinsinden ayarlayın; kalem (şekiller de aynı boyutu kullanır), vurgulayıcı, metin ve silgi için ayrı ayrı saklanır.
 
 ■ Dümdüz alt çizgiler
 · Shift tuşunu basılı tutun ya da farenin sağ tuşuyla çizin; titrek bir çizim bile düz bir çizgiye dönüşür.
@@ -481,7 +481,7 @@ Tek bir kısayolla her web sayfasında kalem ya da vurgulayıcı elinizin altın
 
 ■ Taşıyın ve ayarlayın
 · El aracıyla metinleri, şekilleri ve çizgileri başka bir yere sürükleyin. Yalnızca yatay veya dikey taşımak için Shift tuşunu basılı tutun ya da seçileni ok tuşlarıyla kaydırın (Shift+ok: 10px).
-· Bir şekle tıklayıp tutamaçlarını sürükleyerek boyutlandırın. ▼ ▲ veya - + seçilenin kalınlığını ya da yazı boyutunu değiştirir.
+· Bir şekle tıklayıp tutamaçlarını sürükleyerek boyutlandırın. - + seçilenin kalınlığını ya da yazı boyutunu değiştirir.
 
 ■ Sayfayla birlikte kalan çizgiler
 Çizgiler, ister sayfanın tamamını ister içindeki bir paneli kaydırın, metni takip eder. Ctrl+Z geri alır, çöp kutusu düğmesi her şeyi temizler.
@@ -504,7 +504,7 @@ Pegue uma caneta ou um marca-texto em qualquer página da web com um só atalho.
 ■ Pronto quando você quiser
 · Pressione Ctrl+Shift+X ou clique no ícone da barra de ferramentas para mostrar a barra na página. Pressione de novo para fechar.
 · 1 caneta, 2 marca-texto, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto, 8 mão. De Q a T trocam a cor, e - e + o tamanho.
-· Escolha entre cinco cores ou uma personalizada. Ajuste o tamanho em pontos com ▼ ▲, separadamente para caneta (usada também pelas formas), marca-texto, texto e borracha.
+· Escolha entre cinco cores ou uma personalizada. Ajuste o tamanho em pontos com - +, separadamente para caneta (usada também pelas formas), marca-texto, texto e borracha.
 
 ■ Sublinhados retos
 · Segure Shift ou desenhe com o botão direito do mouse, e até um traço tremido vira uma linha reta.
@@ -516,7 +516,7 @@ Pegue uma caneta ou um marca-texto em qualquer página da web com um só atalho.
 
 ■ Mover e ajustar
 · Com a ferramenta Mão, arraste textos, formas e traços para outro lugar. Segure Shift para mover só na horizontal ou vertical, ou mova o selecionado com as setas do teclado (Shift+seta: 10px).
-· Clique em uma forma e arraste as alças para redimensionar. ▼ ▲ ou - + mudam a espessura ou o tamanho do texto do item selecionado.
+· Clique em uma forma e arraste as alças para redimensionar. - + mudam a espessura ou o tamanho do texto do item selecionado.
 
 ■ Linhas que acompanham a página
 As linhas acompanham o texto quando você rola a página ou um painel dentro dela. Ctrl+Z desfaz e o botão da lixeira apaga tudo.
@@ -539,7 +539,7 @@ Pegue numa caneta ou num marcador em qualquer página web com um só atalho.
 ■ Pronto quando precisar
 · Prima Ctrl+Shift+X ou clique no ícone da barra de ferramentas para mostrar a barra na página. Prima novamente para fechar.
 · 1 caneta, 2 marcador, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto, 8 mão. De Q a T mudam a cor, e - e + o tamanho.
-· Escolha entre cinco cores ou uma personalizada. Ajuste o tamanho em pontos com ▼ ▲, separadamente para caneta (usada também pelas formas), marcador, texto e borracha.
+· Escolha entre cinco cores ou uma personalizada. Ajuste o tamanho em pontos com - +, separadamente para caneta (usada também pelas formas), marcador, texto e borracha.
 
 ■ Sublinhados retos
 · Mantenha premida a tecla Shift ou desenhe com o botão direito do rato e até um traço tremido se torna uma linha reta.
@@ -551,7 +551,7 @@ Pegue numa caneta ou num marcador em qualquer página web com um só atalho.
 
 ■ Mover e ajustar
 · Com a ferramenta Mão, arraste textos, formas e traços para outro sítio. Mantenha Shift premido para mover só na horizontal ou na vertical, ou desloque o selecionado com as teclas de seta (Shift+seta: 10px).
-· Clique numa forma e arraste as pegas para redimensionar. ▼ ▲ ou - + alteram a espessura ou o tamanho do texto do item selecionado.
+· Clique numa forma e arraste as pegas para redimensionar. - + alteram a espessura ou o tamanho do texto do item selecionado.
 
 ■ Linhas que acompanham a página
 As linhas acompanham o texto quando desloca a página ou um painel dentro dela. Ctrl+Z anula e o botão do caixote do lixo apaga tudo.
@@ -574,7 +574,7 @@ Pióro lub zakreślacz na każdej stronie internetowej – wystarczy jeden skró
 ■ Zawsze pod ręką
 · Naciśnij Ctrl+Shift+X lub kliknij ikonę na pasku narzędzi przeglądarki, aby wyświetlić na stronie pasek Inkline. Ponowne naciśnięcie go zamyka.
 · 1 – pióro, 2 – zakreślacz, 3 – gumka, 4 – prostokąt, 5 – elipsa, 6 – strzałka, 7 – tekst, 8 – rączka. Klawisze od Q do T zmieniają kolor, a - i + rozmiar.
-· Wybierz jeden z pięciu kolorów lub własny. Rozmiar ustawiasz w punktach przyciskami ▼ ▲, osobno dla pióra (kształty używają tego samego rozmiaru), zakreślacza, tekstu i gumki.
+· Wybierz jeden z pięciu kolorów lub własny. Rozmiar ustawiasz w punktach przyciskami - +, osobno dla pióra (kształty używają tego samego rozmiaru), zakreślacza, tekstu i gumki.
 
 ■ Proste podkreślenia
 · Przytrzymaj Shift lub rysuj prawym przyciskiem myszy, a nawet drżąca kreska stanie się prostą linią.
@@ -586,7 +586,7 @@ Pióro lub zakreślacz na każdej stronie internetowej – wystarczy jeden skró
 
 ■ Przesuwanie i dopasowanie
 · Narzędziem „Rączka” przeciągnij tekst, kształty i linie w inne miejsce. Z wciśniętym Shift – tylko w poziomie lub w pionie, a strzałkami przesuniesz zaznaczenie po trochu (Shift+strzałka: 10px).
-· Kliknij kształt i przeciągnij uchwyty, aby zmienić rozmiar. ▼ ▲ lub - + zmieniają grubość lub rozmiar tekstu zaznaczenia.
+· Kliknij kształt i przeciągnij uchwyty, aby zmienić rozmiar. - + zmieniają grubość lub rozmiar tekstu zaznaczenia.
 
 ■ Linie, które przesuwają się ze stroną
 Linie podążają za tekstem podczas przewijania – zarówno całej strony, jak i panelu wewnątrz niej. Ctrl+Z cofa, a przycisk kosza czyści wszystko.
@@ -609,7 +609,7 @@ Sortez un stylo ou un surligneur sur n'importe quelle page web d'un seul raccour
 ■ Toujours à portée de main
 · Appuyez sur Ctrl+Maj+X ou cliquez sur l'icône de la barre d'outils pour afficher la barre sur la page. Appuyez de nouveau pour la fermer.
 · 1 stylo, 2 surligneur, 3 gomme, 4 rectangle, 5 ellipse, 6 flèche, 7 texte, 8 main. De Q à T pour changer la couleur, - et + pour la taille (sur un clavier AZERTY, le - du pavé numérique).
-· Choisissez parmi cinq couleurs ou la vôtre. Réglez la taille en points avec ▼ ▲, séparément pour le stylo (également utilisé par les formes), le surligneur, le texte et la gomme.
+· Choisissez parmi cinq couleurs ou la vôtre. Réglez la taille en points avec - +, séparément pour le stylo (également utilisé par les formes), le surligneur, le texte et la gomme.
 
 ■ Des soulignements droits
 · Maintenez Maj, ou dessinez avec le bouton droit de la souris : même un trait tremblant devient une ligne droite.
@@ -621,7 +621,7 @@ Sortez un stylo ou un surligneur sur n'importe quelle page web d'un seul raccour
 
 ■ Déplacer et ajuster
 · Avec l'outil Main, faites glisser textes, formes et traits vers un autre endroit. Maintenez Maj pour déplacer seulement à l'horizontale ou à la verticale, ou décalez la sélection avec les flèches du clavier (Maj+flèche : 10px).
-· Cliquez sur une forme et tirez ses poignées pour la redimensionner. ▼ ▲ ou - + changent l'épaisseur ou la taille du texte de l'élément sélectionné.
+· Cliquez sur une forme et tirez ses poignées pour la redimensionner. - + changent l'épaisseur ou la taille du texte de l'élément sélectionné.
 
 ■ Des lignes qui suivent la page
 Les lignes suivent le texte quand vous faites défiler la page ou un panneau à l'intérieur. Ctrl+Z annule, la corbeille efface tout.
@@ -644,7 +644,7 @@ Vous pouvez modifier le raccourci dans chrome://extensions/shortcuts.
 ■ 바로 꺼내 쓰기
 · Ctrl+Shift+X 또는 툴바 아이콘을 누르면 페이지 위에 도구 막대가 뜹니다. 한 번 더 누르면 닫힙니다.
 · 1 펜, 2 형광펜, 3 지우개, 4 사각형, 5 원, 6 화살표, 7 텍스트, 8 손. Q~T 로 색을, - + 로 크기를 바꿉니다.
-· 색은 기본 5가지와 직접 고른 색입니다. 크기는 ▼ ▲ 를 눌러 pt 단위로 맞추며, 펜(도형 포함)·형광펜·텍스트·지우개마다 따로 기억합니다.
+· 색은 기본 5가지와 직접 고른 색입니다. 크기는 - + 를 눌러 pt 단위로 맞추며, 펜(도형 포함)·형광펜·텍스트·지우개마다 따로 기억합니다.
 
 ■ 반듯한 밑줄
 · Shift 를 누른 채, 또는 마우스 오른쪽 버튼으로 그으면 손이 떨려도 반듯한 직선이 됩니다.
@@ -656,7 +656,7 @@ Vous pouvez modifier le raccourci dans chrome://extensions/shortcuts.
 
 ■ 옮기고 다듬기
 · 손 도구로 글자·도형·선을 끌어 다른 자리로 옮깁니다. Shift 를 누른 채 끌면 가로·세로로만 움직이고, 고른 것은 방향키로 조금씩 옮깁니다(Shift+방향키는 10px).
-· 도형을 누르면 나오는 손잡이를 끌어 크기를 바꿉니다. ▼ ▲ 또는 - + 로 고른 것의 굵기·글자 크기를 바꿉니다.
+· 도형을 누르면 나오는 손잡이를 끌어 크기를 바꿉니다. - + 로 고른 것의 굵기·글자 크기를 바꿉니다.
 
 ■ 페이지와 함께 움직이는 선
 그은 선은 페이지 전체든 페이지 안의 영역이든 스크롤하면 글자를 따라갑니다. Ctrl+Z 로 되돌리고, 휴지통 버튼으로 모두 지웁니다.
