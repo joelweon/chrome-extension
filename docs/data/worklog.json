@@ -1862,6 +1862,62 @@
       "issues": [
         "태국어 원어민 검수 전"
       ]
+    },
+    {
+      "id": "W-43",
+      "date": "2026-12-14",
+      "category": "설정",
+      "status": "완료",
+      "title": "push 403: 저장소 git 설정에 joelweon 토큰 사용",
+      "summary": "Studio·Claude 에서 push 하면 회사 계정(vntg-leon)으로 가서 403 이 나던 것을 저장소 설정으로 고쳤다",
+      "cause": "gh 기본 계정이 vntg-leon 이고, joelweon 토큰을 담은 .envrc 는 direnv hook 이 대화형 셸 프롬프트에서만 읽는다. 자동 실행된 Studio 와 그 아래 tmux·Claude 에는 GH_TOKEN 이 없어 push 가 403",
+      "result": "1) .git/config 에 credential.https://github.com.helper 를 비우고 gh auth token -u joelweon 을 내주는 helper 를 넣었다 (이 저장소와 워크트리만, 전역 설정은 그대로)\n2) push 는 하지 않았다",
+      "tests": [
+        {
+          "cmd": "git push --dry-run origin main (설정 전)",
+          "result": "403 denied to vntg-leon",
+          "ok": true
+        },
+        {
+          "cmd": "git push --dry-run origin main (설정 뒤)",
+          "result": "5a9cf58..c770725 main -> main",
+          "ok": true
+        }
+      ],
+      "files": [
+        ".git/config"
+      ],
+      "options": [
+        {
+          "name": "저장소 git 설정에 joelweon helper",
+          "pros": [
+            "Studio·Claude·터미널 어디서나 동작",
+            "회사 저장소는 vntg-leon 유지"
+          ],
+          "cons": [
+            "저장소마다 넣어야 함"
+          ]
+        },
+        {
+          "name": "gh auth switch -u joelweon",
+          "pros": [
+            "명령 하나"
+          ],
+          "cons": [
+            "전역이라 회사 저장소 push 가 막힘"
+          ]
+        },
+        {
+          "name": "Studio 가 direnv 를 읽게",
+          "pros": [
+            ".envrc 하나로 관리"
+          ],
+          "cons": [
+            "Studio 는 외부 라이브러리라 이 프로젝트에서 고치지 않음"
+          ]
+        }
+      ],
+      "reason": "어느 프로세스에서 push 해도 같은 계정을 쓰고, 다른 저장소에 영향이 없는 쪽을 골랐다"
     }
   ]
 }
