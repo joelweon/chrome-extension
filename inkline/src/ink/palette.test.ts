@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CUSTOM, DEFAULT_SIZES, PALETTE, SIZES, SIZE_KINDS, colorOf, customSwatch, darkHighlight, sizeKindOf, sizeOf, stepSize, swatchOf, textMetrics } from './palette';
+import { CUSTOM, DEFAULT_PT, PALETTE, SIZE_KINDS, SIZE_RANGE, clampPt, colorOf, customSwatch, darkHighlight, ptPx, pxPt, sizeKindOf, swatchOf, textMetrics } from './palette';
 
 // 어두운 페이지의 형광펜은 짙은 색을 mix-blend-mode: lighten 으로 섞는다 (layer.ts).
 // 채널마다 밝은 쪽이 남으므로 칠한 곳의 바탕 = max(형광색, 바탕), 글자 = max(형광색, 글자)
@@ -56,13 +56,25 @@ describe('고른 색', () => {
 });
 
 describe('크기', () => {
-  it('단계는 작은 것부터 커지고, 처음 단계는 예전 고정값', () => {
-    for (const k of SIZE_KINDS) expect([...SIZES[k]].sort((a, b) => a - b)).toEqual(SIZES[k]);
-    expect(SIZE_KINDS.map((k) => sizeOf(k, DEFAULT_SIZES[k]))).toEqual([2.5, 18, 20, 10]);
+  it('처음 크기는 범위 안, 예전 고정값과 가깝다 (펜 2.5·형광펜 18·글 20·지우개 10 px)', () => {
+    for (const k of SIZE_KINDS) {
+      const [min, max] = SIZE_RANGE[k];
+      expect(DEFAULT_PT[k]).toBeGreaterThanOrEqual(min);
+      expect(DEFAULT_PT[k]).toBeLessThanOrEqual(max);
+    }
+    expect(SIZE_KINDS.map((k) => pxPt([2.5, 18, 20, 10][SIZE_KINDS.indexOf(k)]))).toEqual(SIZE_KINDS.map((k) => DEFAULT_PT[k]));
   });
-  it('범위 밖 단계는 끝 값', () => {
-    expect(sizeOf('pen', -3)).toBe(SIZES.pen[0]);
-    expect(sizeOf('pen', 99)).toBe(SIZES.pen[SIZES.pen.length - 1]);
+  it('pt ↔ px: 1pt = 4/3 px, 15pt 글은 20px', () => {
+    expect(ptPx(15)).toBe(20);
+    expect(ptPx(3)).toBe(4);
+    expect(pxPt(20)).toBe(15);
+    expect(pxPt(2.5)).toBe(2);
+  });
+  it('범위 밖·소수 pt 는 범위 안의 정수로', () => {
+    expect(clampPt('pen', 0)).toBe(1);
+    expect(clampPt('pen', 99)).toBe(20);
+    expect(clampPt('text', 12.4)).toBe(12);
+    expect(clampPt('highlighter', 2)).toBe(4);
   });
   it('도형은 펜 굵기를 함께 쓴다', () => {
     expect(['pen', 'rect', 'ellipse', 'arrow'].map((t) => sizeKindOf(t as never))).toEqual(['pen', 'pen', 'pen', 'pen']);
@@ -70,19 +82,5 @@ describe('크기', () => {
   });
   it('글: 20px 이면 줄 높이 25', () => {
     expect(textMetrics(20)).toEqual({ size: 20, line: 25 });
-  });
-});
-
-describe('stepSize', () => {
-  it('한 단계 크게·작게', () => {
-    expect(stepSize('pen', 2.5, 1)).toBe(4);
-    expect(stepSize('text', 20, -1)).toBe(16);
-  });
-  it('끝에서는 그대로', () => {
-    expect(stepSize('pen', 14, 1)).toBe(14);
-    expect(stepSize('highlighter', 8, -1)).toBe(8);
-  });
-  it('표에 없는 값은 가장 가까운 단계에서 센다', () => {
-    expect(stepSize('text', 21, 1)).toBe(28);
   });
 });

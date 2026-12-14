@@ -36,7 +36,7 @@
     "message": "文字 · 切換工具 (7) · 在點擊處輸入文字 · Enter 完成，Shift+Enter 換行"
   },
   "toolHand": {
-    "message": "抓手 · 切換工具 (8) · 拖曳文字、形狀和線條來移動 · 點擊形狀後拖曳控點調整大小 · Shift：只沿水平或垂直方向移動，調整為正方形、正圓或 45° · ↑↓：所選內容的粗細或文字大小"
+    "message": "抓手 · 切換工具 (8) · 拖曳文字、形狀和線條來移動 · 點擊形狀後拖曳控點調整大小 · Shift：只沿水平或垂直方向移動，調整為正方形、正圓或 45° · ←↑↓→：移動所選內容 (Shift 10px) · ▼▲ [ ]：所選內容的粗細或文字大小"
   },
   "undo": {
     "message": "復原 (Ctrl+Z)"
@@ -97,6 +97,12 @@
   },
   "sizeMenu": {
     "message": "大小 · [ 縮小 · ] 放大"
+  },
+  "sizeDown": {
+    "message": "縮小 ([)"
+  },
+  "sizeUp": {
+    "message": "放大 (])"
   },
   "noShortcut": {
     "message": "未設定快速鍵：可在 chrome://extensions/shortcuts 設定"

@@ -25,28 +25,27 @@ export type SizeKind = 'pen' | 'highlighter' | 'text' | 'eraser';
 export const SIZE_KINDS: SizeKind[] = ['pen', 'highlighter', 'text', 'eraser'];
 export const sizeKindOf = (t: Tool): SizeKind => (t === 'highlighter' || t === 'text' || t === 'eraser' ? t : 'pen');
 
-/** 크기 단계 (CSS px). 도구 막대의 크기 목록과 [ ] 키가 한 단계씩 고른다 */
-export const SIZES: Record<SizeKind, number[]> = {
-  pen: [1.5, 2.5, 4, 6, 9, 14],
-  highlighter: [8, 12, 18, 26, 36, 48],
-  text: [12, 16, 20, 28, 40, 56],
-  eraser: [5, 10, 16, 24, 36, 50],
+/** 크기는 pt 로 고르고 저장한다 (1pt = 4/3 CSS px). 도구 막대 ▼▲ 와 [ ] 키가 1pt 씩 바꾼다 */
+export const PX_PER_PT = 4 / 3;
+/** 크기 묶음마다 고를 수 있는 범위 [최소, 최대] (pt) */
+export const SIZE_RANGE: Record<SizeKind, [number, number]> = {
+  pen: [1, 20],
+  highlighter: [4, 40],
+  text: [8, 72],
+  eraser: [4, 40],
 };
-/** 처음 고른 단계: 크기를 고르기 전의 고정값 (펜 2.5, 형광펜 18, 글 20, 지우개 10) */
-export const DEFAULT_SIZES: Record<SizeKind, number> = { pen: 1, highlighter: 2, text: 2, eraser: 1 };
+/** 처음 크기 (pt): 펜 2(2.7px), 형광펜 14(18.7px), 글 15(20px), 지우개 8(반지름 10.7px) */
+export const DEFAULT_PT: Record<SizeKind, number> = { pen: 2, highlighter: 14, text: 15, eraser: 8 };
 
-/** 단계 → 크기. 범위 밖이면 가까운 끝 */
-export const sizeOf = (kind: SizeKind, step: number): number => SIZES[kind][Math.max(0, Math.min(SIZES[kind].length - 1, step))];
-
-/** 지금 크기 value 에서 dir(+1 크게, -1 작게) 한 단계. 단계 표에 없는 값이면 가장 가까운 단계에서 센다. 끝이면 그대로 */
-export function stepSize(kind: SizeKind, value: number, dir: number): number {
-  const list = SIZES[kind];
-  let near = 0;
-  list.forEach((v, i) => {
-    if (Math.abs(v - value) < Math.abs(list[near] - value)) near = i;
-  });
-  return sizeOf(kind, near + dir);
-}
+/** pt → CSS px (선 굵기·글자 크기·지우개 반지름). 소수 둘째 자리까지 (2pt → 2.67) */
+export const ptPx = (pt: number): number => Math.round(pt * PX_PER_PT * 100) / 100;
+/** CSS px → 가장 가까운 pt (예전 단계 값이나 그려 둔 선의 굵기를 막대에 보일 때) */
+export const pxPt = (px: number): number => Math.round(px / PX_PER_PT);
+/** 범위 안의 정수 pt 로 */
+export const clampPt = (kind: SizeKind, pt: number): number => {
+  const [min, max] = SIZE_RANGE[kind];
+  return Math.max(min, Math.min(max, Math.round(pt)));
+};
 
 // ── 글 ──────────────────────────────────────────────────────────
 /** 글 글꼴. 입력란과 페이지에 남긴 글이 같은 값을 쓴다 */

@@ -9,15 +9,15 @@ import { handleAt, handleCursor, handlesOf, resizeBox, type Box } from '../ink/r
 import {
   CUSTOM,
   PALETTE,
-  SIZES,
   TOOLS,
+  clampPt,
   colorOf,
   inkOf,
   isColorless,
   isShape,
+  ptPx,
+  pxPt,
   sizeKindOf,
-  sizeOf,
-  stepSize,
   swatchOf,
   type InkTool,
   type SizeKind,
@@ -73,14 +73,16 @@ const placementOf = (s: Stroke): Placement => ({
   textSize: s.text ? Number(s.el.getAttribute('font-size')) : undefined,
 });
 
-/** 되돌리기 단위: 선 하나 추가, 지우개 한 번·모두 지우기로 사라진 선들, 손으로 하나 옮기기·크기 조절·굵기 바꾸기 (from: 그 전 자리·모양) */
+/** 되돌리기 단위: 선 하나 추가, 지우개 한 번·모두 지우기로 사라진 선들, 손으로 하나 옮기기·크기 조절·굵기 바꾸기 (from: 그 전 자리·모양).
+ *  repeat: 키·▼▲ 를 누르고 있어 반복된 굵기 바꾸기(size)·방향키 옮기기(nudge)는 앞 단위에 합친다 */
 type Action =
   | { kind: 'add'; strokes: Stroke[] }
   | { kind: 'remove'; strokes: Stroke[] }
-  | { kind: 'edit'; strokes: [Stroke]; from: Placement };
+  | { kind: 'edit'; strokes: [Stroke]; from: Placement; repeat?: 'size' | 'nudge' };
 
 // 키는 keyName(e) 로 본다: 영문·숫자는 적힌 글자(QWERTZ·AZERTY 에서도 Q·Z), 한글 입력 등은 자판 위치.
-// 숫자 줄 = 도구 1~8 (막대 순서), 그 아래 줄 = 지금 도구의 기본색 1~5, [ ] = 지금 도구의 크기 한 단계 작게·크게
+// 숫자 줄 = 도구 1~8 (막대 순서), 그 아래 줄 = 지금 도구의 기본색 1~5, [ ] = 지금 도구의 크기 1pt 작게·크게.
+// 손: [ ] 는 고른 것의 굵기·글자 크기, 방향키는 고른 것 옮기기 (1px, Shift 10px)
 const KEY_TOOLS: Record<string, Tool> = Object.fromEntries(
   TOOLS.flatMap((tool, i) => [
     [`Digit${i + 1}`, tool],
@@ -89,6 +91,9 @@ const KEY_TOOLS: Record<string, Tool> = Object.fromEntries(
 );
 const KEY_COLORS: Record<string, number> = { KeyQ: 0, KeyW: 1, KeyE: 2, KeyR: 3, KeyT: 4 };
 const KEY_SIZES: Record<string, number> = { BracketLeft: -1, BracketRight: 1 };
+const KEY_NUDGE: Record<string, Point> = { ArrowLeft: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 }, ArrowUp: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 } };
+/** Shift+방향키로 옮기는 거리 (px) */
+const NUDGE_FAR = 10;
 
 /** 선이 속한 페이지: # 뒤만 바뀐 것은 같은 페이지 */
 const routeOf = () => location.href.split('#')[0];
@@ -110,7 +115,7 @@ export class Inkline {
   private moving: { pointerId: number; stroke: Stroke; start: Point; delta: Point } | null = null;
   /** 손잡이로 도형 크기를 바꾸는 중. handle: from.box 기준 손잡이 번호 */
   private resizing: { pointerId: number; stroke: Stroke; handle: number; from: Placement } | null = null;
-  /** 손으로 고른 것. 둘레에 점선 상자, 도형이면 손잡이. ↑↓·[ ] 가 굵기·글자 크기를 바꾼다 */
+  /** 손으로 고른 것. 둘레에 점선 상자, 도형이면 손잡이. ▼▲·[ ] 가 굵기·글자 크기를 바꾸고 방향키가 옮긴다 */
   private selected: Stroke | null = null;
   /** 손잡이 (고른 것 바로 뒤) 와 점선 상자 (바로 앞) */
   private readonly handles = this.layer.createHandles();
@@ -125,7 +130,7 @@ export class Inkline {
       tool: (t) => this.setTool(t),
       color: (t, id) => this.setColor(t, id),
       pick: (t, hex) => this.setColor(t, CUSTOM, hex),
-      size: (k, step) => this.setSize(k, step),
+      size: (dir, repeat) => this.stepSize(dir, repeat),
       undo: () => this.undo(),
       clear: () => this.clear(),
       close: () => this.deactivate(),
@@ -256,13 +261,26 @@ export class Inkline {
     });
   }
 
-  private setSize(kind: SizeKind, step: number): void {
-    this.update({ sizes: { ...this.settings.sizes, [kind]: Math.max(0, Math.min(SIZES[kind].length - 1, step)) } });
+  /** ▼▲·[ ]: 손으로 고른 것이 있으면 그것의 굵기·글자 크기, 아니면 지금 도구의 크기를 dir pt (손이고 고른 것이 없으면 아무것도) */
+  private stepSize(dir: number, repeat: boolean): void {
+    if (this.settings.tool === 'hand') {
+      if (this.selected) this.stepSelected(dir, repeat);
+      return;
+    }
+    const kind = sizeKindOf(this.settings.tool);
+    const pt = clampPt(kind, this.settings.pt[kind] + dir);
+    if (pt !== this.settings.pt[kind]) this.update({ pt: { ...this.settings.pt, [kind]: pt } });
   }
 
-  /** 지금 도구의 크기 (선 굵기·글자 크기·지우개 반지름) */
+  /** 지금 도구의 크기 (CSS px: 선 굵기·글자 크기·지우개 반지름) */
   private size(kind: SizeKind): number {
-    return sizeOf(kind, this.settings.sizes[kind]);
+    return ptPx(this.settings.pt[kind]);
+  }
+
+  /** 고른 것의 크기 묶음과 지금 크기 (CSS px) */
+  private sizeOfStroke(s: Stroke): { kind: SizeKind; px: number } {
+    if (s.text) return { kind: 'text', px: Number(s.el.getAttribute('font-size')) };
+    return { kind: s.tool === 'highlighter' ? 'highlighter' : 'pen', px: s.width };
   }
 
   private swatch(ink: InkTool): Swatch {
@@ -270,13 +288,20 @@ export class Inkline {
   }
 
   private render(): void {
-    const { tool, inkTool, colors, custom, sizes } = this.settings;
+    const { tool, inkTool, colors, custom, pt } = this.settings;
+    let size: { kind: SizeKind; pt: number } | null = null;
+    if (tool !== 'hand') size = { kind: sizeKindOf(tool), pt: pt[sizeKindOf(tool)] };
+    else if (this.selected) {
+      const { kind, px } = this.sizeOfStroke(this.selected);
+      size = { kind, pt: clampPt(kind, pxPt(px)) };
+    }
     this.toolbar.render({
       tool,
       inkTool,
       colorId: colors[inkTool],
       custom: custom[inkTool],
-      sizes,
+      pt,
+      size,
       dark: this.dark,
       canUndo: this.history.length > 0,
       hasInk: this.strokes.size > 0,
@@ -504,8 +529,10 @@ export class Inkline {
   // ── 고르기·크기 조절·굵기 ────────────────────────────────────
   /** 손으로 누른 항목을 고른다 (빈 곳이면 null 로 풀기). 도형이면 손잡이도 생긴다 */
   private select(s: Stroke | null): void {
+    const changed = s !== this.selected;
     this.selected = s;
     this.showHandles();
+    if (changed) this.render(); // 막대의 크기가 고른 것의 크기를 보인다
   }
 
   /** 고른 도형 앞뒤에 점선 상자·손잡이를 그린다 (같은 영역을 따른다). 고른 도형이 사라졌으면 고르기를 푼다.
@@ -513,6 +540,7 @@ export class Inkline {
   private showHandles(extra?: Point): void {
     const s = this.selected;
     if (!s || !this.strokes.has(s) || !s.el.isConnected) {
+      if (s) queueMicrotask(() => this.render()); // 고른 것이 사라졌다: 막대의 크기를 도구 쪽으로 (부른 쪽이 그리는 중일 수 있어 뒤로)
       this.selected = null;
       this.handles.remove();
       this.frame.remove();
@@ -544,19 +572,36 @@ export class Inkline {
     ];
   }
 
-  /** 고른 것의 굵기(선·도형)나 글자 크기(글)를 dir(+1 크게, -1 작게) 한 단계. 키 한 번이 되돌리기 한 단위 */
-  private stepSelected(dir: number): void {
+  /** 고른 것의 굵기(선·도형)나 글자 크기(글)를 dir pt (+1 크게, -1 작게). 그려 둔 크기가 pt 로 떨어지지 않으면 가까운 pt 에서 센다.
+   *  누를 때마다 되돌리기 한 단위, 누르고 있는 동안(repeat)은 한 단위 */
+  private stepSelected(dir: number, repeat: boolean): void {
     const s = this.selected;
     if (!s || this.moving || this.resizing) return;
-    const kind: SizeKind = s.text ? 'text' : s.tool === 'highlighter' ? 'highlighter' : 'pen';
-    const now = s.text ? Number(s.el.getAttribute('font-size')) : s.width;
-    const next = stepSize(kind, now, dir);
-    if (next === now) return;
+    const { kind, px } = this.sizeOfStroke(s);
+    const next = ptPx(clampPt(kind, pxPt(px) + dir));
+    if (Math.abs(next - px) < 1e-6) return;
     const from = placementOf(s);
     this.applySize(s, next);
     this.settle(s, { x: 0, y: 0 }); // 커져서 영역 밖으로 나가면 문서에 붙는다
-    this.history.push({ kind: 'edit', strokes: [s], from });
+    this.record(s, from, 'size', repeat);
     this.render();
+  }
+
+  /** 방향키: 고른 것을 d 만큼 옮긴다 (놓은 자리 기준으로 영역에 다시 붙인다). 누르고 있는 동안은 되돌리기 한 단위 */
+  private nudge(d: Point, repeat: boolean): void {
+    const s = this.selected;
+    if (!s || this.moving || this.resizing) return;
+    const from = placementOf(s);
+    this.settle(s, d);
+    this.record(s, from, 'nudge', repeat);
+    this.render();
+  }
+
+  /** 바꾸기 하나를 되돌리기에 남긴다. repeat 이고 바로 앞이 같은 것의 같은 바꾸기면 앞 단위에 합친다 (처음 자리로 한 번에 돌아간다) */
+  private record(s: Stroke, from: Placement, kind: 'size' | 'nudge', repeat: boolean): void {
+    const last = this.history.at(-1);
+    if (repeat && last?.kind === 'edit' && last.repeat === kind && last.strokes[0] === s) return;
+    this.history.push({ kind: 'edit', strokes: [s], from, repeat: kind });
   }
 
   /** 선·도형은 굵기, 글은 글자 크기 (첫 줄 자리는 그대로, 지우개·손 판정 상자는 새로 잰다) */
@@ -779,14 +824,15 @@ export class Inkline {
       const sw = PALETTE[tool][KEY_COLORS[k]];
       if (sw) this.setColor(tool, sw.id);
     } else if (this.settings.tool === 'hand') {
-      // 손: 고른 것이 있으면 ↑·] 크게, ↓·[ 작게. 없으면 ↑↓ 는 페이지 스크롤 그대로 ([ ] 로 바꿀 도구 크기도 없다)
-      const dir = k === 'ArrowUp' || k === 'BracketRight' ? 1 : k === 'ArrowDown' || k === 'BracketLeft' ? -1 : 0;
-      if (dir && this.selected) this.stepSelected(dir);
+      // 손: 고른 것이 있으면 방향키로 옮기고(Shift 10px) ] 크게, [ 작게. 없으면 방향키는 페이지 스크롤 그대로
+      const d = KEY_NUDGE[k];
+      if (d && this.selected) {
+        const n = e.shiftKey ? NUDGE_FAR : 1;
+        this.nudge({ x: d.x * n, y: d.y * n }, e.repeat);
+      } else if (k in KEY_SIZES && this.selected) this.stepSelected(KEY_SIZES[k], e.repeat);
       else handled = false;
-    } else if (k in KEY_SIZES) {
-      const kind = sizeKindOf(this.settings.tool);
-      this.setSize(kind, this.settings.sizes[kind] + KEY_SIZES[k]);
-    } else handled = false;
+    } else if (k in KEY_SIZES) this.stepSize(KEY_SIZES[k], e.repeat);
+    else handled = false;
     if (handled) {
       e.preventDefault();
       e.stopImmediatePropagation();

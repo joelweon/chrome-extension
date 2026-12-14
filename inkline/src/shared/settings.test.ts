@@ -30,8 +30,18 @@ describe('normalizeSettings', () => {
     expect(s.custom).toEqual({ pen: '#ff8800', highlighter: null });
     expect(s.colors).toEqual({ pen: 'custom', highlighter: 'yellow' });
   });
-  it('크기 단계: 범위 밖·정수 아님은 기본값', () => {
-    const s = normalizeSettings({ sizes: { pen: 5, highlighter: 99, text: 1.5, eraser: 0 } });
-    expect(s.sizes).toEqual({ ...DEFAULT_SETTINGS.sizes, pen: 5, eraser: 0 });
+  it('크기(pt): 범위 밖·정수 아님은 기본값', () => {
+    const s = normalizeSettings({ pt: { pen: 5, highlighter: 99, text: 1.5, eraser: 4 } });
+    expect(s.pt).toEqual({ ...DEFAULT_SETTINGS.pt, pen: 5, eraser: 4 });
+  });
+  it('예전 크기 단계(sizes)는 그 단계 px 에 가까운 pt 로 옮긴다', () => {
+    // 펜 5단계 14px → 11pt, 형광펜 0단계 8px → 6pt, 글 4단계 40px → 30pt, 지우개 범위 밖 → 기본값
+    const s = normalizeSettings({ sizes: { pen: 5, highlighter: 0, text: 4, eraser: 9 } });
+    expect(s.pt).toEqual({ pen: 11, highlighter: 6, text: 30, eraser: DEFAULT_SETTINGS.pt.eraser });
+    expect(s).not.toHaveProperty('sizes');
+  });
+  it('pt 가 저장돼 있으면 예전 sizes 는 보지 않는다', () => {
+    expect(normalizeSettings({ pt: { pen: 3 }, sizes: { pen: 5 } }).pt.pen).toBe(3);
+    expect(normalizeSettings({ pt: { pen: 99 }, sizes: { pen: 5 } }).pt.pen).toBe(DEFAULT_SETTINGS.pt.pen);
   });
 });
