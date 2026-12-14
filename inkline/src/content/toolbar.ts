@@ -1,6 +1,6 @@
 // 그리기 모드 화면: 페이지 전체를 덮어 포인터를 받는 투명 판(surface)과 도구 막대, 글 입력란.
-// 막대의 색·크기는 드롭다운: 버튼을 누르면 목록이 막대 아래(막대가 화면 아래쪽이면 위)에 열린다.
-// 색 목록 맨 아래는 색 고르기(input type=color, 브라우저의 색 선택 창)다.
+// 막대의 색은 드롭다운: 버튼을 누르면 목록이 막대 아래(막대가 화면 아래쪽이면 위)에 열린다.
+// 색 목록 맨 아래는 색 고르기(input type=color, 브라우저의 색 선택 창)다. 크기는 ▼ 2pt ▲ (1pt 씩, 누르고 있으면 계속).
 // 닫힌 shadow DOM 안에 두어 페이지 CSS·스크립트, 다른 확장의 색 바꾸기와 섞이지 않는다. DOM 은 문자열(innerHTML) 없이 만든다
 // (Trusted Types 를 쓰는 페이지에서도 동작).
 // 켜 있는 동안 판과 막대는 최상위 층(top layer)에 올린다: 모달 <dialog>·전체 화면 요소 위에서도 보이고 눌린다.
@@ -8,15 +8,15 @@
 // 그 위로 간다. popover 를 <dialog> 에 바로 달지 않는 까닭: dialog 는 popover 로 열어도 초점을 가져가 페이지 입력란의 초점을 뺏는다.
 import {
   PALETTE,
-  SIZES,
+  SIZE_RANGE,
   TEXT_FONT,
   TOOLS,
   colorOf,
   customSwatch,
   isColorless,
   isShape,
+  ptPx,
   sizeKindOf,
-  sizeOf,
   swatchOf,
   textMetrics,
   type InkTool,
@@ -33,8 +33,10 @@ export interface ToolbarState {
   colorId: string;
   /** 지금 색 묶음에서 색 고르기로 고른 색 (없으면 null) */
   custom: string | null;
-  /** 크기 묶음마다 고른 단계 */
-  sizes: Record<SizeKind, number>;
+  /** 크기 묶음마다 고른 크기 (pt) */
+  pt: Record<SizeKind, number>;
+  /** ▼▲ 가 바꿀 크기: 지금 도구의 크기, 손으로 고른 것이 있으면 그것의 굵기·글자 크기. 바꿀 것이 없으면(손, 고른 것 없음) null */
+  size: { kind: SizeKind; pt: number } | null;
   dark: boolean;
   canUndo: boolean;
   hasInk: boolean;
@@ -45,7 +47,8 @@ export interface ToolbarHandlers {
   color(tool: InkTool, id: string): void;
   /** 색 고르기로 고른 색 (#rrggbb) */
   pick(tool: InkTool, hex: string): void;
-  size(kind: SizeKind, step: number): void;
+  /** ▼▲: dir -1 작게, +1 크게 (1pt). repeat: 누르고 있어서 반복된 것 (되돌리기는 누른 동안을 한 단위로) */
+  size(dir: number, repeat: boolean): void;
   undo(): void;
   clear(): void;
   close(): void;
@@ -55,7 +58,7 @@ interface Drop {
   wrap: HTMLDivElement;
   button: HTMLButtonElement;
   menu: HTMLDivElement;
-  /** 버튼 안 얼굴 (지금 색 점, 지금 크기 견본) */
+  /** 버튼 안 얼굴 (지금 색 점) */
   face: HTMLSpanElement;
 }
 
@@ -92,7 +95,13 @@ const ICONS = {
   clear: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   close: 'M6 6l12 12M18 6L6 18',
   chevron: 'M7 10l5 5 5-5',
+  // 크기 ▼▲: 색 목록의 꺾쇠와 헷갈리지 않게 채운 삼각형
+  sizeDown: 'M7 9.5h10l-5 6z',
+  sizeUp: 'M7 14.5h10l-5-6z',
 };
+/** ▼▲ 를 누르고 있으면 이만큼(ms) 뒤부터 REPEAT_MS 마다 1pt 씩 */
+const REPEAT_DELAY_MS = 400;
+const REPEAT_MS = 70;
 
 function icon(d: string, size = 18): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, 'svg');
@@ -123,8 +132,7 @@ const currentSwatch = (s: ToolbarState): Swatch => swatchOf(s.inkTool, s.colorId
 function cursorFor(state: ToolbarState): string {
   const enc = (svg: string, half: number) =>
     `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${half} ${half}, crosshair`;
-  const kind = sizeKindOf(state.tool);
-  const size = sizeOf(kind, state.sizes[kind]);
+  const size = ptPx(state.pt[sizeKindOf(state.tool)]);
   if (state.tool === 'eraser') {
     const s = size * 2 + 4;
     const c = s / 2;
@@ -151,38 +159,6 @@ function cursorFor(state: ToolbarState): string {
     `<svg xmlns="${SVG_NS}" width="${s}" height="${s}"><circle cx="${c}" cy="${c}" r="${r}" fill="${color}" fill-opacity="${fillOpacity}" stroke="#fff" stroke-width="1"/></svg>`,
     c,
   );
-}
-
-/** 크기 목록 한 줄의 견본. 펜은 실제 굵기, 나머지는 단계만큼 커진다 (형광펜·큰 글은 줄에 다 들어가지 않는다) */
-function sizePreview(kind: SizeKind, step: number, value: number): Element {
-  if (kind === 'text') return icon(ICONS.text, 10 + step * 2.8);
-  const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('width', '44');
-  svg.setAttribute('height', '24');
-  const el = document.createElementNS(SVG_NS, kind === 'eraser' ? 'circle' : 'line');
-  if (kind === 'eraser') {
-    el.setAttribute('cx', '22');
-    el.setAttribute('cy', '12');
-    el.setAttribute('r', String(3 + step * 1.8));
-    el.setAttribute('stroke-width', '1.5');
-  } else {
-    for (const [k, v] of Object.entries({ x1: 8, y1: 12, x2: 36, y2: 12 })) el.setAttribute(k, String(v));
-    el.setAttribute('stroke-width', String(kind === 'pen' ? value : 4 + step * 3.6));
-    (el as SVGElement).style.stroke = 'var(--c)';
-    if (kind === 'highlighter') el.setAttribute('stroke-opacity', '.55');
-  }
-  svg.append(el);
-  return svg;
-}
-
-/** 크기 버튼 얼굴: 글은 단계만큼 큰 T, 지우개는 원, 나머지는 색 점 */
-function sizeFace(kind: SizeKind, step: number): Element {
-  if (kind === 'text') return icon(ICONS.text, 10 + step * 1.6);
-  const dot = document.createElement('span');
-  dot.className = kind === 'eraser' ? 'dot ring' : 'dot';
-  const d = 4 + step * 2.4;
-  dot.style.width = dot.style.height = `${d}px`;
-  return dot;
 }
 
 const CSS = `
@@ -249,14 +225,20 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .menu .item[aria-checked="true"] { background: rgba(47,111,235,.16); }
 .dark .menu .item[aria-checked="true"] { background: rgba(106,161,255,.2); }
 .menu .name { flex: 1; white-space: nowrap; }
-.menu .size .name { text-align: right; font-variant-numeric: tabular-nums; opacity: .8; }
-.menu .size svg { flex: none; }
 .menu kbd {
   font: inherit; font-size: 11px; min-width: 12px; padding: 2px 4px; border-radius: 4px; text-align: center;
   background: rgba(128,128,128,.16); opacity: .85;
 }
 .menu hr { all: unset; display: block; height: 1px; margin: 3px 2px; background: rgba(128,128,128,.3); }
 .menu .hint { padding: 5px 8px 4px; font-size: 11px; opacity: .65; white-space: nowrap; }
+/* 크기: ▼ 2pt ▲ */
+.stepper { display: flex; align-items: center; }
+.stepper button { width: 22px; }
+.stepper button svg { fill: currentColor; stroke: none; }
+.stepper .value {
+  min-width: 34px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.stepper.dim .value { opacity: .45; }
 /* 색 고르기: 투명한 input 이 줄 전체를 덮는다 (누르면 브라우저의 색 선택 창) */
 .pick { position: relative; cursor: pointer; border-radius: 8px; }
 .pick:hover { background: rgba(128,128,128,.16); }
@@ -283,7 +265,13 @@ export class Toolbar {
   private readonly bar: HTMLDivElement;
   private readonly toolButtons = new Map<Tool, HTMLButtonElement>();
   private readonly colorDrop: Drop;
-  private readonly sizeDrop: Drop;
+  /** 크기 ▼ 값 ▲ */
+  private readonly stepper: HTMLDivElement;
+  private readonly sizeDown: HTMLButtonElement;
+  private readonly sizeUp: HTMLButtonElement;
+  private readonly sizeValue: HTMLSpanElement;
+  /** ▼▲ 를 누르고 있는 동안의 반복 타이머 */
+  private repeatTimer = 0;
   /** 색 목록의 기본색·고른 색 줄과 그 색 */
   private readonly colorItems = new Map<HTMLButtonElement, Swatch>();
   /** 색 목록을 만든 묶음·고른 색 (바뀌면 다시 만든다) */
@@ -291,8 +279,6 @@ export class Toolbar {
   /** 색 목록 맨 아래 색 고르기 (input type=color) */
   private readonly picker: HTMLInputElement;
   private readonly pickRow: HTMLLabelElement;
-  private sizesFor: SizeKind | null = null;
-  private faceFor = '';
   private readonly undoButton: HTMLButtonElement;
   private readonly clearButton: HTMLButtonElement;
   /** 마지막으로 그린 상태 (목록을 누를 때 지금 묶음을 안다) */
@@ -303,7 +289,7 @@ export class Toolbar {
   private readonly editor: HTMLTextAreaElement;
   /** 입력란 첫 줄 왼쪽 가운데의 화면 좌표 (글자 크기가 바뀌면 이 점에 맞춰 다시 놓는다) */
   private editorAt = { x: 0, y: 0 };
-  private textLine = textMetrics(sizeOf('text', 0)).line;
+  private textLine = 0;
 
   constructor(private readonly on: ToolbarHandlers) {
     this.host = document.createElement('inkline-ui');
@@ -341,7 +327,13 @@ export class Toolbar {
     const toolGroup = (g: number) => TOOLS.filter((x) => groupOf(x) === g).map((x) => this.toolButtons.get(x)!);
 
     this.colorDrop = this.makeDrop('color', Object.assign(document.createElement('span'), { className: 'dot' }));
-    this.sizeDrop = this.makeDrop('size');
+    this.sizeDown = this.makeStep('size-down', t('sizeDown'), ICONS.sizeDown, -1);
+    this.sizeUp = this.makeStep('size-up', t('sizeUp'), ICONS.sizeUp, 1);
+    this.sizeValue = Object.assign(document.createElement('span'), { className: 'value' });
+    this.stepper = document.createElement('div');
+    this.stepper.className = 'stepper';
+    this.stepper.dataset.action = 'size';
+    this.stepper.append(this.sizeDown, this.sizeValue, this.sizeUp);
     this.picker = document.createElement('input');
     this.picker.type = 'color';
     this.picker.setAttribute('aria-label', t('pickColor'));
@@ -367,7 +359,7 @@ export class Toolbar {
     const sep = () => Object.assign(document.createElement('div'), { className: 'sep' });
     this.bar.append(
       grip, ...toolGroup(0), sep(), ...toolGroup(1), sep(), ...toolGroup(2), sep(),
-      this.colorDrop.wrap, this.sizeDrop.wrap, sep(), this.undoButton, this.clearButton, sep(), close,
+      this.colorDrop.wrap, this.stepper, sep(), this.undoButton, this.clearButton, sep(), close,
     );
     // 막대를 눌러도 초점을 가져가지 않는다: 쓰는 중에 색을 바꿔도 입력란에 계속 쓴다.
     // 색 고르기만 예외 (초점이 없으면 색 선택 창이 열리지 않는다)
@@ -376,7 +368,8 @@ export class Toolbar {
     });
     // 열린 목록 밖(막대의 다른 버튼)을 누르면 목록을 닫는다
     this.bar.addEventListener('pointerdown', (e) => {
-      for (const d of [this.colorDrop, this.sizeDrop]) if (!d.menu.hidden && !d.wrap.contains(e.target as Node)) this.closeDrop(d);
+      const d = this.colorDrop;
+      if (!d.menu.hidden && !d.wrap.contains(e.target as Node)) this.closeDrop(d);
     });
 
     this.editor = document.createElement('textarea');
@@ -406,6 +399,7 @@ export class Toolbar {
 
   hide(): void {
     this.closeMenus();
+    this.stopRepeat();
     removeEventListener('resize', this.clamp);
     this.lower();
     this.host.style.setProperty('display', 'none', 'important');
@@ -492,28 +486,22 @@ export class Toolbar {
     this.colorDrop.button.style.setProperty('--c', color);
     this.colorDrop.button.title = t('colorMenu', label, t(sw.name));
     this.colorDrop.wrap.classList.toggle('dim', colorless);
-    // 크기
-    const kind = sizeKindOf(s.tool);
-    const step = s.sizes[kind];
-    if (this.sizesFor !== kind) this.buildSizes(kind);
-    for (const b of this.sizeDrop.menu.querySelectorAll<HTMLButtonElement>('.size')) {
-      b.setAttribute('aria-checked', String(Number(b.dataset.size) === step));
-    }
-    this.sizeDrop.menu.style.setProperty('--c', color);
-    if (this.faceFor !== `${kind}|${step}`) {
-      this.faceFor = `${kind}|${step}`;
-      this.sizeDrop.face.replaceChildren(sizeFace(kind, step));
-    }
-    this.sizeDrop.button.style.setProperty('--c', color);
-    this.sizeDrop.button.title = `${t('sizeMenu')} · ${sizeOf(kind, step)}px`;
+    // 크기: ▼ 2pt ▲ (바꿀 것이 없으면 흐리게)
+    const size = s.size;
+    const [min, max] = size ? SIZE_RANGE[size.kind] : [0, 0];
+    this.sizeValue.textContent = `${size?.pt ?? s.pt[sizeKindOf(s.tool)]}pt`;
+    this.stepper.title = t('sizeMenu');
+    this.stepper.classList.toggle('dim', !size);
+    this.sizeDown.disabled = !size || size.pt <= min;
+    this.sizeUp.disabled = !size || size.pt >= max;
+    if (this.sizeDown.disabled && this.sizeUp.disabled) this.stopRepeat();
 
     this.undoButton.disabled = !s.canUndo;
     this.clearButton.disabled = !s.hasInk;
     this.bar.classList.toggle('dark', s.dark);
-    this.sizeDrop.wrap.classList.toggle('dim', s.tool === 'hand');
     this.surface.style.cursor = s.tool === 'hand' ? (this.grab ?? 'default') : cursorFor(s);
     // 글 입력란: 남길 글과 같은 색·크기 (쓰는 중에 크기를 바꾸면 첫 줄 자리에 맞춰 다시 놓는다)
-    const text = textMetrics(sizeOf('text', s.sizes.text));
+    const text = textMetrics(ptPx(s.pt.text));
     const pen = colorOf(swatchOf('pen', s.colorId, s.custom), s.dark);
     const e = this.editor.style;
     e.setProperty('--c', pen);
@@ -528,10 +516,9 @@ export class Toolbar {
   /** 열린 목록을 닫는다. 열려 있었으면 true (Esc·판 누르기가 닫기만 하고 끝나게) */
   closeMenus(): boolean {
     let was = false;
-    for (const d of [this.colorDrop, this.sizeDrop]) {
-      if (!d.menu.hidden) was = true;
-      this.closeDrop(d);
-    }
+    const d = this.colorDrop;
+    if (!d.menu.hidden) was = true;
+    this.closeDrop(d);
     return was;
   }
 
@@ -611,24 +598,30 @@ export class Toolbar {
     this.colorDrop.menu.replaceChildren(...rows);
   }
 
-  /** 크기 목록: 위에 [ ] 키 안내, 단계마다 견본과 px */
-  private buildSizes(kind: SizeKind): void {
-    this.sizesFor = kind;
-    const hint = Object.assign(document.createElement('div'), { className: 'hint', textContent: t('sizeMenu') });
-    const rows = SIZES[kind].map((value, step) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'item size';
-      b.dataset.size = String(step);
-      b.setAttribute('role', 'menuitemradio');
-      b.append(sizePreview(kind, step, value), Object.assign(document.createElement('span'), { className: 'name', textContent: `${value}px` }));
-      b.addEventListener('click', () => {
-        this.closeMenus();
-        this.on.size(kind, step);
-      });
-      return b;
+  /** ▼ 또는 ▲ 버튼: 누르면 1pt, 누르고 있으면 REPEAT_DELAY_MS 뒤부터 계속. 키보드(Enter·Space)는 click 으로 한 번 */
+  private makeStep(name: string, title: string, iconPath: string, dir: number): HTMLButtonElement {
+    const b = button(name, title, iconPath, () => {});
+    b.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || b.disabled) return;
+      this.stopRepeat();
+      this.on.size(dir, false);
+      const tick = () => {
+        if (b.disabled) return this.stopRepeat(); // 끝에 닿아 꺼진 버튼은 pointerup 을 받지 못한다
+        this.on.size(dir, true);
+        this.repeatTimer = window.setTimeout(tick, REPEAT_MS);
+      };
+      this.repeatTimer = window.setTimeout(tick, REPEAT_DELAY_MS);
     });
-    this.sizeDrop.menu.replaceChildren(hint, ...rows);
+    for (const type of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(type, () => this.stopRepeat());
+    b.addEventListener('click', (e) => {
+      if (e.detail === 0) this.on.size(dir, false); // 포인터로 누른 것은 pointerdown 에서 이미 바꿨다
+    });
+    return b;
+  }
+
+  private stopRepeat(): void {
+    clearTimeout(this.repeatTimer);
+    this.repeatTimer = 0;
   }
 
   /** 옮긴 막대를 화면 안에 둔다 */
