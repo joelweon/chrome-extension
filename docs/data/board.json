@@ -2019,6 +2019,179 @@
           "created": "2026-12-14T06:15:11.963Z"
         }
       ]
+    },
+    {
+      "key": "EXT-51",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "assignee": "claude",
+      "title": "프로젝트 폴더를 WSL ~/workspace/chrome-extension 으로 옮기기",
+      "desc": "`/mnt/c`(Windows 디스크)에서는 npm·Vite·git·E2E 가 느리다. 프로젝트 폴더를 WSL 디스크 `~/workspace/chrome-extension` 으로 옮기고 Studio 도 새 폴더에서 띄운다.",
+      "labels": [
+        "환경"
+      ],
+      "criteria": [
+        "새 폴더의 `git log -1` 이 옛 폴더와 같고, 복사로 생긴 변경이 없다 (`git status`)",
+        "새 폴더에서 `npm run typecheck`·`npm test`·`npm run build`·`npm run e2e` 통과",
+        "Studio(7702)가 새 폴더에서 떠 있다 (`ss -ltnp` 의 pid cwd)",
+        "Windows 에서 `\\\\wsl.localhost\\Ubuntu-24.04\\...\\<폴더>\\dist\\manifest.json` 을 읽을 수 있다"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-15T01:13:38.313Z",
+      "updated": "2026-12-15T01:14:23.877Z",
+      "worklog": [
+        "W-65"
+      ],
+      "comments": [
+        {
+          "id": "mxo0dwb94f39",
+          "author": "claude",
+          "body": "원인: `/mnt/c`(Windows 디스크)에서는 npm·Vite·git·E2E 가 느려 프로젝트를 WSL 디스크로 옮김\n\n결과\n- 프로젝트 폴더가 `/home/joel/workspace/chrome-extension` 으로 옮겨짐 (옛 폴더는 남겨 둠)\n- git 에 없는 `.claude/skills`·`.envrc`·`.studio`·`release` 도 함께 옮김, 의존성은 `npm ci` 로 다시 설치\n- Studio(7702)를 새 폴더에서 다시 띄움, Claude 메모리·대화 기록도 새 경로로 복사\n- `inkline/e2e/run.mjs`: 도구 막대가 보이기만 하면 판정하던 대기 3곳이 설정 로드까지 기다리게 고침 (커밋 안 함)\n\n효과\n- 빌드·테스트·git 이 WSL 디스크에서 돌아 빨라짐 (`npm ci` 1.5초, typecheck+test+build 3초)\n- 빠른 환경에서 드러난 E2E 타이밍 경쟁이 없어져 결과가 안정됨\n\n테스트\n- `npm run typecheck && npm test` → Dusk 199, Inkline 200 passed\n- `npm run e2e` (수정 전) → Inkline 201/204, 같은 코드가 옛 폴더에서는 204/204\n- `npm run e2e` (수정 후 4회) → Dusk 112/112, Inkline 204/204\n- Windows `Test-Path \\\\wsl.localhost\\Ubuntu-24.04\\...\\dist\\manifest.json` → True\n- 7702 포트 pid 의 cwd → `/home/joel/workspace/chrome-extension`\n\n남은 일\n- Chrome 확장 경로 바꾸기, 옛 Claude 세션 닫기, 옛 폴더 삭제는 사용자 차례: EXT-52\n- 경로가 바뀌면 확장 ID 가 바뀌어 Dusk·Inkline 저장 설정이 초기화됨 (manifest 에 `key` 없음)\n- `inkline/e2e/run.mjs` 수정은 커밋하지 않음",
+          "created": "2026-12-15T01:14:23.829Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-52",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "높음",
+      "points": 1,
+      "assignee": "me",
+      "title": "폴더 이전 마무리: Chrome 확장 경로 바꾸기·옛 세션 정리",
+      "desc": "프로젝트 폴더가 `~/workspace/chrome-extension` 으로 옮겨졌다. Chrome 이 새 폴더의 `dist` 를 읽게 하고, 옛 폴더에서 돌던 Claude 세션을 닫는다.",
+      "labels": [
+        "환경"
+      ],
+      "criteria": [
+        "Chrome `chrome://extensions` 의 Dusk·Inkline 이 `\\\\wsl.localhost\\Ubuntu-24.04\\home\\joel\\workspace\\chrome-extension\\<폴더>\\dist` 를 가리킨다",
+        "Studio Claude 터미널이 `/home/joel/workspace/chrome-extension` 에서 돈다"
+      ],
+      "guide": {
+        "order": 1,
+        "time": "10분",
+        "why": "Chrome(Default 프로필)에는 웹 스토어판 Dusk·Inkline 만 있고, 새 폴더에서 빌드한 dist 를 불러온 개발판이 없다. 그래서 새로 빌드한 기능이 보이지 않는다.",
+        "steps": [
+          {
+            "text": "Chrome 확장 관리 화면에서 웹 스토어판 Dusk·Inkline 카드는 삭제하지 말고 스위치만 끈다 (삭제하면 스토어판 설정이 사라진다). 켜 둔 채 개발판을 더하면 단축키·화면이 겹친다. 오른쪽 위 '개발자 모드'를 켠다",
+            "cmd": "chrome://extensions",
+            "where": "windows"
+          },
+          {
+            "text": "'압축해제된 확장 프로그램 로드'로 Dusk 새 경로를 고른다",
+            "code": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joel\\workspace\\chrome-extension\\dusk\\dist"
+          },
+          {
+            "text": "같은 방법으로 Inkline 새 경로를 고른다",
+            "code": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joel\\workspace\\chrome-extension\\inkline\\dist"
+          },
+          {
+            "text": "옛 폴더에서 돌던 Claude 창(dev-c-1, dev-c-2)에서 /exit 로 Claude 를 끝낸 뒤 창을 닫는다. 다시 열면 새 폴더에서 시작한다"
+          },
+          {
+            "text": "새 폴더에서 Claude 를 처음 열면 'Yes, I trust this folder' 를 고른다",
+            "link": {
+              "href": "#/term/claude",
+              "label": "Claude 터미널 열기"
+            }
+          }
+        ],
+        "think": [
+          "Chrome 카드의 '세부정보'에서 경로가 \\\\wsl.localhost 로 시작하는지 본다",
+          "release zip·스크린샷도 같은 \\\\wsl.localhost 경로의 release 폴더에서 올린다"
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-15T01:13:38.365Z",
+      "updated": "2026-12-15T01:19:37.946Z",
+      "comments": [
+        {
+          "id": "mxo0g94q7661",
+          "author": "claude",
+          "body": "메모\n- 사용자 요청으로 옛 폴더 `/mnt/c/Users/VNTG-LEON/Projects/chrome-extension` 과 빈 `chrome-extension.wt` 를 Claude 가 지움\n- 지우기 전 확인: 옛 폴더 `git status` 깨끗, 새 폴더에 없는 변경 없음, Chrome 프로필에 옛 경로에서 불러온 Dusk·Inkline 없음\n- 안내에서 옛 폴더 삭제 단계를 뺌",
+          "created": "2026-12-15T01:16:13.754Z"
+        },
+        {
+          "id": "mxo0jxeob639",
+          "author": "claude",
+          "body": "완료 기준 검증 (2026-12-15 10:20) — 미완료, 상태 유지\n\n1) Chrome 경로: 통과 못 함\n- 마지막으로 쓴 프로필(Default)과 Profile 5 의 Preferences 에 '압축해제' 로 불러온 Dusk·Inkline 이 없다 (Preferences 는 10:18 에 다시 저장됨, 반영 지연 아님)\n- 남아 있는 것은 웹 스토어판뿐: Dusk 0.1.0(Default)/1.0.0(Profile 5), Inkline 1.0.0(Default)/1.1.0(Profile 5)\n- 할 일: 개발에 쓰는 프로필에서 guide 2)·3) 단계로 `\\\\wsl.localhost\\...\\<폴더>\\dist` 를 불러온다. 스토어판과 함께 켜 두면 단축키·화면이 겹치므로 개발판을 쓰는 동안 스토어판은 끈다\n\n2) Studio Claude 터미널: 통과\n- dev-claude, dev-c-1, dev-c-2 모두 `/home/joel/workspace/chrome-extension` 에서 돈다\n- 참고: dev-usage 창의 claude(pid 15312)는 지운 옛 폴더 `/mnt/c/.../chrome-extension (deleted)` 에 머물러 있다. 기준 대상은 아니지만 다시 열면 정리된다",
+          "created": "2026-12-15T01:19:05.184Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-53",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "검토",
+      "priority": "보통",
+      "points": 3,
+      "epic": "E6",
+      "assignee": "me",
+      "title": "Inkline: 영역 캡처 (끌어서 고른 사각형을 이미지로)",
+      "desc": "도구 막대의 캡처 버튼을 누르고 화면을 끌어 사각형을 고르면 그 부분을 그린 선과 함께 이미지로 만든다. 찍은 것은 캡처 기록에 남아 다시 복사·저장한다.\n\n**하는 것**\n- 캡처 버튼을 누르면 화면이 어두워지고, 끄는 동안 고른 사각형만 밝게 보인다\n- 놓으면 도구 막대·사각형을 숨기고 `chrome.tabs.captureVisibleTab`(activeTab)으로 찍어 그 부분만 잘라 클립보드에 복사\n- 클립보드를 못 쓰는 페이지(http 등)는 PNG 파일로 저장. 알림에 \"파일로 저장\" 버튼\n- Esc·캡처 버튼 다시 누르기로 취소, 찍은 뒤 원래 도구로\n- 캡처 기록: 최근 10장을 확장 IndexedDB 에 두고, 캡처 버튼에 붙은 꺾쇠(▾)로 목록을 연다. 사진을 누르면 크게 보기, 줄마다 복사·다운로드·삭제, 맨 아래 모두 지우기\n\n**범위 밖**\n- 화면 밖(스크롤) 영역 이어 찍기, 새 권한 추가, 모든 복사를 모으는 클립보드 관리자, 릴리즈 zip·스토어 스크린샷",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "`npm test -w inkline`·`npm run typecheck -w inkline` 통과 (i18n 19개 언어 키 일치 포함)",
+        "`npm run e2e -w inkline` 통과: 캡처 버튼 → 끌기 → 고른 크기의 PNG 가 만들어지고 도구 막대는 찍히지 않음, Esc 취소",
+        "`npm run e2e -w inkline` 통과: 캡처 기록 목록에 남고, 누르면 다시 복사, 저장, 기록 지우기",
+        "`manifest.json` 권한이 그대로 (activeTab·scripting·storage)",
+        "`npm run e2e -w inkline` 통과: 캡처 버튼 꺾쇠로 기록 열기, 사진을 누르면 크게 보기, 줄의 복사·다운로드·삭제, 크게 보기 화면의 복사·삭제·Esc 닫기"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-15T01:19:19.760Z",
+      "updated": "2026-12-15T02:20:32.690Z",
+      "worklog": [
+        "W-66",
+        "W-67",
+        "W-68",
+        "W-69",
+        "W-70",
+        "W-71"
+      ],
+      "guide": {
+        "order": 1,
+        "time": "15분",
+        "why": "영역 캡처와 캡처 기록이 실제 Chrome(기기 배율·여러 사이트)에서 잘 되는지 사용자가 직접 본다. 코드는 워크트리에만 있고 main 에 합치지 않았다.",
+        "steps": [
+          {
+            "text": "chrome://extensions 에서 지금 쓰는 Inkline 카드 스위치를 끈다 (단축키가 겹치지 않게)",
+            "cmd": "chrome://extensions",
+            "where": "windows"
+          },
+          {
+            "text": "'압축해제된 확장 프로그램 로드'로 워크트리 빌드를 고른다 (이미 불러왔으면 그 카드의 새로고침만)",
+            "code": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joel\\workspace\\chrome-extension.wt\\inkline-capture\\inkline\\dist"
+          },
+          {
+            "text": "아무 페이지에서 Ctrl+Shift+X → 선을 긋고, 막대의 캡처 버튼(네 귀퉁이) → 화면을 끌어 사각형을 고른다. 다른 곳에 Ctrl+V 로 붙여 넣어 본다"
+          },
+          {
+            "text": "캡처를 몇 번 더 한 뒤 캡처 아이콘 오른쪽 꺾쇠(▾)를 눌러 기록을 연다. 사진을 누르면 크게 보기, 줄 끝 버튼으로 복사·다운로드·삭제. 크게 보기 화면의 버튼과 Esc·바탕 누르기로 닫기도 본다"
+          },
+          {
+            "text": "Esc 로 캡처 취소, http:// 페이지(클립보드 불가)에서는 파일로 저장되는지 본다"
+          }
+        ],
+        "think": [
+          "다 보고 나면 워크트리 카드는 지우고 원래 Inkline 카드를 다시 켠다",
+          "고칠 점이 있으면 'EXT-53 이렇게 바꿔줘', 괜찮으면 'EXT-53 머지해줘'"
+        ]
+      },
+      "comments": [
+        {
+          "id": "mxo1yxmsb419",
+          "author": "claude",
+          "body": "브랜치 이름을 inkline-capture 에서 EXT-53-inkline-capture 로 바꿨다 (커밋 전, 원격 없음). 워크트리 폴더 ../chrome-extension.wt/inkline-capture 는 그대로라 Chrome 에 불러온 dist 경로도 그대로.",
+          "created": "2026-12-15T01:58:44.932Z"
+        }
+      ]
     }
   ],
   "deleted": [

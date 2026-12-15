@@ -2776,6 +2776,391 @@
       "files": [
         "docs/RELEASE_NOTES.md"
       ]
+    },
+    {
+      "id": "W-65",
+      "date": "2026-12-15",
+      "category": "설정",
+      "status": "완료",
+      "title": "프로젝트 폴더를 WSL ~/workspace/chrome-extension 으로 이전",
+      "summary": "/mnt/c 의 프로젝트를 WSL 디스크로 복사하고 의존성 설치, 검사·E2E 확인, Studio 를 새 폴더에서 다시 띄웠다.",
+      "cause": "/mnt/c(Windows 디스크)는 WSL 에서 느려 npm·Vite·git·E2E 가 오래 걸렸고, 다른 프로젝트는 이미 ~/workspace 에 있었다.",
+      "result": "1) rsync 로 복사 (node_modules·dist·e2e/out 제외, .claude/skills·.envrc·.studio·release 포함). 권한은 644/755 로 정리, git core.filemode=true·ignorecase=false\n2) 새 폴더에서 npm ci, 빈 ../chrome-extension.wt 폴더 생성 (.studio.json files.extra)\n3) Claude 프로젝트 기록·메모리를 ~/.claude/projects/-home-joel-workspace-chrome-extension 으로 복사\n4) 옛 Studio(7702) 를 끄고 새 폴더에서 dev-studio start --background\n5) Inkline E2E 3건이 빨라진 환경에서 타이밍 경쟁으로 실패: 도구 막대가 보이기만 하면 판정하던 대기 조건에 도구·혼합 모드·선 수까지 기다리게 고침 (inkline/e2e/run.mjs)\n6) Chrome 은 \\\\wsl.localhost\\Ubuntu-24.04\\...\\<폴더>\\dist 에서 직접 불러오기로 함. 경로가 바뀌면 확장 ID 가 바뀌어 저장된 설정이 초기화됨 (manifest 에 key 없음)",
+      "tests": [
+        {
+          "cmd": "git status / git log -1 (새 폴더)",
+          "result": "a643eb1, 옛 폴더와 같음. 변경은 board.json·E2E 수정뿐",
+          "ok": true
+        },
+        {
+          "cmd": "npm run typecheck && npm test",
+          "result": "Dusk 199, Inkline 200 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build",
+          "result": "dusk/dist·inkline/dist 생성",
+          "ok": true
+        },
+        {
+          "cmd": "npm run e2e (수정 전)",
+          "result": "Dusk 112/112, Inkline 201/204 (옛 폴더에서는 204/204)",
+          "ok": false
+        },
+        {
+          "cmd": "npm run e2e (수정 후, 4회)",
+          "result": "Dusk 112/112, Inkline 204/204",
+          "ok": true
+        },
+        {
+          "cmd": "powershell Test-Path \\\\wsl.localhost\\...\\dist\\manifest.json",
+          "result": "True (dusk·inkline·release)",
+          "ok": true
+        },
+        {
+          "cmd": "ss -ltnp 7702 → pid cwd",
+          "result": "/home/joel/workspace/chrome-extension",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/e2e/run.mjs",
+        ".git/config"
+      ],
+      "options": [
+        {
+          "name": "Chrome 이 \\\\wsl.localhost 경로의 dist 를 직접 불러오기",
+          "chosen": true,
+          "pros": [
+            "추가 스크립트 없음",
+            "빌드하면 바로 반영"
+          ],
+          "cons": [
+            "경로가 바뀌어 확장 ID·저장 설정이 초기화됨"
+          ]
+        },
+        {
+          "name": "빌드 뒤 dist 를 Windows 폴더로 복사",
+          "chosen": false,
+          "pros": [
+            "옛 경로를 유지하면 ID·설정 유지"
+          ],
+          "cons": [
+            "빌드 스크립트가 늘고 복사를 잊으면 옛 코드가 돈다"
+          ]
+        }
+      ],
+      "reason": "Windows 에서 새 경로를 읽을 수 있음을 확인했고, 스크립트를 늘리지 않는 쪽을 택했다.",
+      "issues": [
+        "Chrome 확장 경로 바꾸기·옛 Claude 세션 정리·옛 폴더 삭제는 사용자가 한다 (EXT-52)"
+      ]
+    },
+    {
+      "id": "W-66",
+      "date": "2026-12-15",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline 영역 캡처: 끌어서 고른 사각형을 그린 선과 함께 클립보드로",
+      "summary": "도구 막대에 캡처 버튼을 더해, 화면을 끌어 고른 부분을 PNG 로 클립보드에 복사(못 쓰면 파일 저장)하게 했다. 워크트리 inkline-capture (커밋 전)",
+      "cause": "사용자 요청: 버튼을 누르면 사각형이 나와 드래그로 부분 캡처하는 기능. 릴리즈 준비(zip·스토어 스크린샷)는 하지 않는다",
+      "result": "1) 막대 끝(닫기 앞)에 캡처 버튼. 누르면 화면이 어두워지고 끄는 동안 고른 사각형만 밝게, 아래에 크기(320 × 110)\n2) 놓으면 막대·판을 visibility:hidden 으로 숨기고 두 프레임 뒤 service worker 가 captureVisibleTab(activeTab) → OffscreenCanvas 로 잘라 data URL 로 돌려준다. 그린 선 층은 함께 찍힌다\n3) 클립보드 쓰기는 놓는 순간 Promise 이미지로 시작 (사용자 동작이 끊기지 않게). 실패하면(http 페이지 등) a[download] 로 inkline-날짜-시각.png 저장\n4) 결과 알림 4초, \"파일로 저장\" 버튼. Esc·버튼 다시 누르기·다른 도구로 취소, 누르기만 하면 계속 고르기\n5) 배율은 이미지 너비 / 창 너비 (기기 배율·페이지 확대 함께), 순수 함수 src/ink/capture.ts\n6) 권한 추가 없음 (activeTab·scripting·storage 그대로), 19개 언어 문구 5개 추가\n7) 막대가 버튼 하나만큼 넓어져(613px) E2E 창 줄이기 판정 폭을 600 → 660",
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline (워크트리)",
+          "result": "오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm test -w inkline (워크트리)",
+          "result": "208 passed (capture.test.ts 8개 포함)",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build -w inkline && npm run e2e -w inkline (워크트리)",
+          "result": "211/215. 캡처 11개 통과, 실패 3개는 main 의 커밋 안 된 run.mjs 대기 조건 수정(W-65)이 워크트리에 없어서",
+          "ok": false
+        },
+        {
+          "cmd": "같은 E2E 에 main 의 run.mjs 수정을 잠시 적용",
+          "result": "215/215 passed (확인 뒤 되돌림)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/ink/capture.ts",
+        "inkline/src/ink/capture.test.ts",
+        "inkline/src/shared/messages.ts",
+        "inkline/src/background/index.ts",
+        "inkline/src/content/app.ts",
+        "inkline/src/content/toolbar.ts",
+        "inkline/public/_locales/",
+        "inkline/e2e/run.mjs",
+        "docs/ARCHITECTURE.md",
+        "README.md"
+      ],
+      "options": [
+        {
+          "name": "클립보드 복사 + 알림의 파일로 저장 (실패 시 자동 저장)",
+          "chosen": true,
+          "pros": [
+            "붙여 넣기가 가장 빠르다",
+            "권한 추가 없음"
+          ],
+          "cons": [
+            "http 페이지는 클립보드를 못 써 파일로만"
+          ]
+        },
+        {
+          "name": "chrome.downloads 로 바로 파일 저장",
+          "chosen": false,
+          "pros": [
+            "저장 위치·이름 제어"
+          ],
+          "cons": [
+            "downloads 권한 추가 → 업데이트 때 권한 경고로 확장이 꺼진다"
+          ]
+        }
+      ],
+      "reason": "새 권한 없이 activeTab 만으로 되는 쪽을 골랐다. 권한이 늘면 기존 사용자에게 다시 허락을 받아야 한다",
+      "issues": [
+        "main 의 커밋 안 된 inkline/e2e/run.mjs 수정과 이 브랜치의 run.mjs 가 겹친다. 합치기 전에 main 쪽을 먼저 커밋해야 한다"
+      ]
+    },
+    {
+      "id": "W-67",
+      "date": "2026-12-15",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline 캡처 기록: 최근 10장을 다시 복사·저장",
+      "summary": "캡처 버튼 옆에 기록 버튼을 더해, 최근 캡처 10장을 작은 그림으로 보고 다시 클립보드에 복사하거나 파일로 저장하게 했다. 워크트리 inkline-capture (커밋 전)",
+      "cause": "사용자 요청: 클립보드 히스토리. 모든 복사를 모으는 관리자는 전체 사이트·clipboardRead 권한이 필요해 빼고, Inkline 캡처 기록으로 정했다",
+      "result": "1) service worker 가 캡처를 잘라 돌려줄 때 확장 출처 IndexedDB 에 남긴다: shots(시각·크기·192×116 작은 그림), images(원본 PNG). 10장을 넘으면 오래된 것부터 지운다\n2) 막대의 캡처 버튼 옆 기록 드롭다운: 열 때마다 목록을 읽고 닫으면 비운다. 줄마다 작은 그림·시각·크기, 누르면 다시 복사, 오른쪽 버튼은 파일 저장, 맨 아래 기록 지우기\n3) 작은 그림은 <img> 대신 canvas 에 그린다 (페이지 CSP img-src 와 무관)\n4) 클립보드 복사·실패 시 파일 저장 흐름을 deliver() 하나로 합쳐 캡처와 기록이 같이 쓴다. 이미지 도우미는 content/image.ts\n5) 메시지를 종류별 타입(Request·ReplyOf)으로 정리, 우리 content script(sender.tab)만 받는다\n6) 19개 언어 문구 5개, docs/privacy/inkline.md 에 캡처 기록 저장을 적었다 (시행일은 그대로), ARCHITECTURE·README 갱신",
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline (워크트리)",
+          "result": "오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm test -w inkline (워크트리)",
+          "result": "214 passed (overflowIds·thumbSize 6개 추가)",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build -w inkline && npm run e2e -w inkline (main 의 run.mjs 대기 조건 수정을 잠시 적용)",
+          "result": "222/222 passed, 캡처 기록 7개 포함 (목록·작은 그림·다시 복사·저장·지우기)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/background/shots.ts",
+        "inkline/src/background/index.ts",
+        "inkline/src/content/image.ts",
+        "inkline/src/content/app.ts",
+        "inkline/src/content/toolbar.ts",
+        "inkline/src/shared/messages.ts",
+        "inkline/src/ink/capture.ts",
+        "inkline/src/ink/capture.test.ts",
+        "inkline/public/_locales/",
+        "inkline/e2e/run.mjs",
+        "docs/privacy/inkline.md",
+        "docs/ARCHITECTURE.md",
+        "README.md"
+      ],
+      "options": [
+        {
+          "name": "Inkline 캡처 기록 (확장 IndexedDB, 최근 10장)",
+          "chosen": true,
+          "pros": [
+            "새 권한 없음",
+            "페이지가 읽을 수 없는 확장 저장소",
+            "목록은 작은 그림만 읽어 가볍다"
+          ],
+          "cons": [
+            "Inkline 으로 찍은 것만 남는다"
+          ]
+        },
+        {
+          "name": "모든 복사를 모으는 클립보드 관리자",
+          "chosen": false,
+          "pros": [
+            "다른 앱·사이트 복사까지"
+          ],
+          "cons": [
+            "전체 사이트·clipboardRead 권한 경고, 업데이트 때 확장이 꺼진다",
+            "상주 스크립트로 가벼움 원칙에 어긋난다",
+            "Windows Win+V 와 겹친다"
+          ]
+        }
+      ],
+      "reason": "권한을 늘리지 않고 가볍게 유지하는 것을 더 중요하게 봤다. 전체 클립보드 기록은 Win+V 가 이미 한다"
+    },
+    {
+      "id": "W-68",
+      "date": "2026-12-15",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline 캡처 기록: 크게 보기·복사·다운로드·삭제 버튼",
+      "summary": "캡처 기록의 줄마다 크게 보기·복사·다운로드·삭제 버튼을 두고, 크게 보기 화면에서도 같은 일을 하게 했다. 줄을 누르면 복사는 그대로. 워크트리 inkline-capture (커밋 전)",
+      "cause": "사용자 요청: 누르면 복사는 좋으니 두고, 확대해서 이미지 확인·복사·삭제·다운로드가 있으면 좋겠다",
+      "result": "1) 줄 오른쪽에 버튼 넷: 크게 보기, 복사, 다운로드, 삭제. 삭제는 그 한 장만 지우고 목록은 열어 둔다\n2) 크게 보기: 어두운 바탕 가운데에 원본을 원본 크기까지(화면 90%·78% 안으로 줄임) canvas 로 그리고, 아래 막대에 크기·복사·파일로 저장·삭제·닫기. 바탕을 누르거나 Esc 로 닫힌다. 닫으면 canvas 를 0 크기로 해 메모리를 놓는다\n3) service worker 에 한 장 지우기(inkline-shot-delete)\n4) 버그 수정: 기록 목록을 빈 채로 잰 뒤 내용이 차면 오른쪽 화면 밖으로 넘쳤다. 너비를 340px 로 고정하고 채운 뒤 다시 자리를 잡는다 (E2E 가 화면 밖 삭제 버튼을 못 눌러 찾음)\n5) 알림은 크게 보기 위에 보이게\n6) 19개 언어 문구 4개, 개인정보처리방침·ARCHITECTURE·README 에 한 장씩 지우기·크게 보기",
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline (워크트리)",
+          "result": "오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm test -w inkline (워크트리)",
+          "result": "214 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build -w inkline && npm run e2e -w inkline (main 의 run.mjs 대기 조건 수정을 잠시 적용)",
+          "result": "231/231 passed: 복사 버튼, 크게 보기(320×110 가운데·선 보임·어두운 바탕·복사·Esc), 두 장 중 한 장 삭제, 크게 보기에서 삭제",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/content/toolbar.ts",
+        "inkline/src/content/app.ts",
+        "inkline/src/background/shots.ts",
+        "inkline/src/background/index.ts",
+        "inkline/src/shared/messages.ts",
+        "inkline/public/_locales/",
+        "inkline/e2e/run.mjs",
+        "docs/privacy/inkline.md",
+        "docs/ARCHITECTURE.md",
+        "README.md"
+      ]
+    },
+    {
+      "id": "W-69",
+      "date": "2026-12-15",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline 캡처 기록: 캡처 버튼 꺾쇠로 열기, 사진을 누르면 크게 보기",
+      "summary": "캡처 기록 버튼(시계 아이콘)을 캡처 버튼에 붙은 꺾쇠로 바꾸고, 목록에서 사진을 누르면 크게 보기가 열리게 했다. 워크트리 EXT-53-inkline-capture (커밋 전)",
+      "cause": "사용자 검토 요청: 시계 아이콘이 캡처의 기록이라는 것을 나타내지 못하고, 같은 막대의 되돌리기(반시계 화살표)와 헷갈린다. 목록에서 사진을 누르면 크게 보이게 해 달라는 요청",
+      "result": "1) 캡처 버튼 오른쪽에 꺾쇠(▾)를 붙여 한 덩어리로: 아이콘은 캡처, 꺾쇠는 기록 목록. 시계 아이콘을 없애 막대가 버튼 하나만큼 좁아졌다\n2) 목록 맨 위에 제목 '캡처 기록 · 최근 10장' (스크롤해도 위에 남는다)\n3) 사진(줄)을 누르면 크게 보기. 그래서 돋보기 버튼은 뺐고 줄 끝은 복사·다운로드·삭제\n4) 캡처 아이콘을 누르면 열린 기록 목록을 닫는다 (같은 묶음이라 '목록 밖 누르기'로 닫히지 않음)\n5) 문구: captureHistory 를 제목·툴팁 겸용 '캡처 기록 · 최근 10장'으로 19개 언어, 안 쓰게 된 captureHistoryCopy 삭제",
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline (워크트리)",
+          "result": "오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm test -w inkline (워크트리)",
+          "result": "214 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build -w inkline && npm run e2e -w inkline (main 의 run.mjs 대기 조건 수정을 잠시 적용)",
+          "result": "232/232 passed: 꺾쇠가 캡처 버튼 바로 오른쪽, 목록 제목, 사진 누르면 크게 보기, 복사·저장·삭제",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/content/toolbar.ts",
+        "inkline/public/_locales/",
+        "inkline/e2e/run.mjs",
+        "docs/ARCHITECTURE.md",
+        "README.md"
+      ],
+      "options": [
+        {
+          "name": "캡처 버튼에 꺾쇠 붙이기",
+          "chosen": true,
+          "pros": [
+            "무엇의 기록인지 자리로 보인다",
+            "되돌리기와 헷갈리지 않는다",
+            "막대가 좁아진다"
+          ],
+          "cons": [
+            "꺾쇠가 작아 누르는 자리가 좁다 (16px)"
+          ]
+        },
+        {
+          "name": "겹친 사진 아이콘으로 바꾸기",
+          "chosen": false,
+          "pros": [
+            "저장된 이미지라는 뜻은 보인다"
+          ],
+          "cons": [
+            "캡처와의 관계는 여전히 위치에 기댄다"
+          ]
+        },
+        {
+          "name": "시계 아이콘 유지",
+          "chosen": false,
+          "pros": [
+            "바꿀 것 없음"
+          ],
+          "cons": [
+            "되돌리기와 헷갈리고 캡처 기록이라는 뜻이 없다"
+          ]
+        }
+      ],
+      "reason": "스크린샷 도구에서 흔한 '버튼 + 꺾쇠' 모양이 아이콘 뜻을 따로 익히지 않아도 캡처의 목록이라는 것을 보여 준다"
+    },
+    {
+      "id": "W-70",
+      "date": "2026-12-15",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline 캡처: 직접 누른 저장은 알림 없이, 자동 저장만 이유를 알림",
+      "summary": "캡처 기록·크게 보기의 저장 버튼을 눌렀을 때 뜨던 '이미지 파일로 저장했습니다' 알림을 없애고, 클립보드를 못 써 자동으로 파일 저장할 때만 이유를 알리게 했다. 워크트리 EXT-53-inkline-capture (커밋 전)",
+      "cause": "사용자 지적: 저장을 누르면 폴더 창이 뜨는데 '저장했습니다' 알림이 또 뜬다. a[download] 는 폴더 창에서 취소해도 알 수 없어 알림이 틀릴 수도 있다",
+      "result": "1) 기록 줄·크게 보기의 저장 버튼: 알림 없음 (Chrome 이 폴더 창이나 다운로드 표시로 알린다). 기록에서 지워져 못 받을 때만 알림\n2) 캡처를 클립보드에 못 넣어(http 페이지 등) 자동으로 파일 저장할 때는 알림 유지, 문구를 '이 페이지는 클립보드를 쓸 수 없어 파일로 저장합니다'로 (19개 언어)",
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline && npm test -w inkline (워크트리)",
+          "result": "오류 없음, 214 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run build -w inkline && npm run e2e -w inkline (main 의 run.mjs 대기 조건 수정을 잠시 적용)",
+          "result": "234/234 passed: 기록·크게 보기 저장 버튼이 파일을 받고 '저장' 알림 없음",
+          "ok": true
+        },
+        "실행 안 함: http 페이지 자동 저장 알림. E2E 서버가 127.0.0.1(보안 출처)이라 클립보드가 늘 된다"
+      ],
+      "files": [
+        "inkline/src/content/app.ts",
+        "inkline/public/_locales/",
+        "inkline/e2e/run.mjs"
+      ]
+    },
+    {
+      "id": "W-71",
+      "date": "2026-12-15",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline 도구 막대: 닫기(✕) 앞에 구분선",
+      "summary": "캡처 버튼·꺾쇠와 닫기 버튼 사이에 구분선을 넣었다. 워크트리 EXT-53-inkline-capture (커밋 전)",
+      "cause": "사용자 검토: 꺾쇠(▾)와 닫기(✕)가 붙어 있어 한 덩어리로 보이고 잘못 누를 수 있다. 닫기는 도구가 아니라 그리기 끝내기",
+      "result": "막대 끝을 ⛶▾ | ✕ 로. 다른 묶음과 같은 구분선, 폭 9px 늘어 막대 640px",
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline && npm run build -w inkline",
+          "result": "오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "npm run e2e -w inkline (main 의 run.mjs 대기 조건 수정을 잠시 적용)",
+          "result": "234/234 passed, 창 줄이기 판정(660px 창)에서 막대 640px 로 화면 안",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/content/toolbar.ts"
+      ]
     }
   ]
 }

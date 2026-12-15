@@ -470,7 +470,7 @@ try {
   await page.reload();
   await page.waitForTimeout(200);
   await clickIcon(page);
-  s = await waitFor(page, (x) => x.visible);
+  s = await waitFor(page, (x) => x.visible && !!x.tool);
   const blue = (await inspect(page)).color;
   check('새로고침 뒤 마지막 도구·색이 그대로 (펜·파랑)', s.tool === 'pen' && blue === 'blue', `${s.tool}/${blue}`);
   check('새로고침하면 그린 선은 사라진다 (저장하지 않음)', s.pens === 0 && s.marks === 0);
@@ -479,7 +479,7 @@ try {
   await page.goto(`${BASE}/dark.html`);
   await page.waitForTimeout(200);
   await clickIcon(page);
-  s = await waitFor(page, (x) => x.visible);
+  s = await waitFor(page, (x) => x.visible && !!x.tool && !!x.blend);
   check('어두운 페이지: 형광펜 층은 밝게(lighten)', s.blend === 'lighten/1', s.blend);
   check('어두운 페이지: 도구 막대도 어두운 색', (await inspect(page)).barDark);
   check('shadow root 가 닫혀 있다 (페이지·다른 확장이 선 색을 못 바꾼다)', await page.evaluate(() =>
@@ -641,7 +641,7 @@ try {
   await clickUi(page, action('close'));
   await page.evaluate(() => history.pushState(null, '', '/light.html?route=3'));
   await clickIcon(page);
-  s = await waitFor(page, (x) => x.visible);
+  s = await waitFor(page, (x) => x.visible && !!x.tool && x.pens === 0);
   check('SPA: 꺼 둔 사이 주소가 바뀌었으면 켤 때 지운다', s.pens === 0, `pens=${s.pens}`);
   await clickUi(page, action('close'));
 
