@@ -47,6 +47,45 @@
   "close": {
     "message": "終了 · 引いた線は残る (線がないときは Esc)"
   },
+  "capture": {
+    "message": "範囲キャプチャ · ドラッグで選んだ部分を線ごとクリップボードにコピー (Esc で取り消し)"
+  },
+  "captureCopied": {
+    "message": "クリップボードにコピーしました"
+  },
+  "captureSaved": {
+    "message": "このページではクリップボードを使えないため、ファイルに保存します"
+  },
+  "captureSave": {
+    "message": "ファイルに保存"
+  },
+  "captureFailed": {
+    "message": "このページはキャプチャできませんでした"
+  },
+  "captureHistory": {
+    "message": "キャプチャ履歴 · 最近の10枚"
+  },
+  "captureHistoryEmpty": {
+    "message": "キャプチャ履歴はありません"
+  },
+  "captureHistoryClear": {
+    "message": "履歴を消去"
+  },
+  "captureGone": {
+    "message": "このキャプチャは履歴から削除されています"
+  },
+  "captureView": {
+    "message": "拡大して見る"
+  },
+  "captureCopy": {
+    "message": "クリップボードにコピー"
+  },
+  "captureDelete": {
+    "message": "削除"
+  },
+  "captureViewClose": {
+    "message": "閉じる (Esc)"
+  },
   "pen": {
     "message": "ペン"
   },

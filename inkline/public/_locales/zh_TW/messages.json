@@ -47,6 +47,45 @@
   "close": {
     "message": "結束 · 已畫的線會保留 (沒有線時按 Esc)"
   },
+  "capture": {
+    "message": "區域擷取 · 拖曳選取，連同繪製的線條複製到剪貼簿 (Esc 取消)"
+  },
+  "captureCopied": {
+    "message": "已複製到剪貼簿"
+  },
+  "captureSaved": {
+    "message": "此頁面無法使用剪貼簿，改為儲存為檔案"
+  },
+  "captureSave": {
+    "message": "儲存為檔案"
+  },
+  "captureFailed": {
+    "message": "無法擷取此頁面"
+  },
+  "captureHistory": {
+    "message": "擷取記錄 · 最近 10 張"
+  },
+  "captureHistoryEmpty": {
+    "message": "還沒有擷取記錄"
+  },
+  "captureHistoryClear": {
+    "message": "清除記錄"
+  },
+  "captureGone": {
+    "message": "此擷取已不在記錄中"
+  },
+  "captureView": {
+    "message": "放大檢視"
+  },
+  "captureCopy": {
+    "message": "複製到剪貼簿"
+  },
+  "captureDelete": {
+    "message": "刪除"
+  },
+  "captureViewClose": {
+    "message": "關閉 (Esc)"
+  },
   "pen": {
     "message": "畫筆"
   },

@@ -47,6 +47,45 @@
   "close": {
     "message": "Fertig · Linien bleiben (Esc, wenn keine Linien da sind)"
   },
+  "capture": {
+    "message": "Bereich aufnehmen · Ziehen zum Auswählen, wird mit deinen Linien in die Zwischenablage kopiert (Esc bricht ab)"
+  },
+  "captureCopied": {
+    "message": "In die Zwischenablage kopiert"
+  },
+  "captureSaved": {
+    "message": "Auf dieser Seite ist die Zwischenablage nicht verfügbar, daher wird als Datei gespeichert"
+  },
+  "captureSave": {
+    "message": "Datei speichern"
+  },
+  "captureFailed": {
+    "message": "Diese Seite konnte nicht aufgenommen werden"
+  },
+  "captureHistory": {
+    "message": "Aufnahmeverlauf · Letzte 10"
+  },
+  "captureHistoryEmpty": {
+    "message": "Noch keine Aufnahmen"
+  },
+  "captureHistoryClear": {
+    "message": "Verlauf löschen"
+  },
+  "captureGone": {
+    "message": "Diese Aufnahme ist nicht mehr im Verlauf"
+  },
+  "captureView": {
+    "message": "Größer ansehen"
+  },
+  "captureCopy": {
+    "message": "In die Zwischenablage kopieren"
+  },
+  "captureDelete": {
+    "message": "Löschen"
+  },
+  "captureViewClose": {
+    "message": "Schließen (Esc)"
+  },
   "pen": {
     "message": "Stift"
   },

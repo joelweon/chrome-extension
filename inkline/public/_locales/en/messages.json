@@ -47,6 +47,45 @@
   "close": {
     "message": "Done · Lines stay (Esc when there are no lines)"
   },
+  "capture": {
+    "message": "Capture area · Drag to select, copied to the clipboard with your lines (Esc to cancel)"
+  },
+  "captureCopied": {
+    "message": "Copied to the clipboard"
+  },
+  "captureSaved": {
+    "message": "Can't use the clipboard on this page, so saving it as a file"
+  },
+  "captureSave": {
+    "message": "Save file"
+  },
+  "captureFailed": {
+    "message": "Couldn't capture this page"
+  },
+  "captureHistory": {
+    "message": "Capture history · Last 10"
+  },
+  "captureHistoryEmpty": {
+    "message": "No captures yet"
+  },
+  "captureHistoryClear": {
+    "message": "Clear history"
+  },
+  "captureGone": {
+    "message": "This capture is no longer in the history"
+  },
+  "captureView": {
+    "message": "View larger"
+  },
+  "captureCopy": {
+    "message": "Copy to clipboard"
+  },
+  "captureDelete": {
+    "message": "Delete"
+  },
+  "captureViewClose": {
+    "message": "Close (Esc)"
+  },
   "pen": {
     "message": "Pen"
   },

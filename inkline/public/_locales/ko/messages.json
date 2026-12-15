@@ -47,6 +47,45 @@
   "close": {
     "message": "끝내기 · 그린 선은 남는다 (선이 없을 때 Esc)"
   },
+  "capture": {
+    "message": "영역 캡처 · 끌어서 고른 부분을 그린 선과 함께 클립보드에 복사 (Esc 취소)"
+  },
+  "captureCopied": {
+    "message": "클립보드에 복사했습니다"
+  },
+  "captureSaved": {
+    "message": "이 페이지는 클립보드를 쓸 수 없어 파일로 저장합니다"
+  },
+  "captureSave": {
+    "message": "파일로 저장"
+  },
+  "captureFailed": {
+    "message": "이 페이지는 캡처하지 못했습니다"
+  },
+  "captureHistory": {
+    "message": "캡처 기록 · 최근 10장"
+  },
+  "captureHistoryEmpty": {
+    "message": "캡처 기록이 없습니다"
+  },
+  "captureHistoryClear": {
+    "message": "기록 지우기"
+  },
+  "captureGone": {
+    "message": "기록에서 지워진 캡처입니다"
+  },
+  "captureView": {
+    "message": "크게 보기"
+  },
+  "captureCopy": {
+    "message": "클립보드에 복사"
+  },
+  "captureDelete": {
+    "message": "삭제"
+  },
+  "captureViewClose": {
+    "message": "닫기 (Esc)"
+  },
   "pen": {
     "message": "펜"
   },

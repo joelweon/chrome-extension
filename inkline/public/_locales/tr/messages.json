@@ -47,6 +47,45 @@
   "close": {
     "message": "Bitti · Çizgiler kalır (çizgi yokken Esc)"
   },
+  "capture": {
+    "message": "Alan yakala · Seçmek için sürükleyin, çizgilerinizle birlikte panoya kopyalanır (iptal için Esc)"
+  },
+  "captureCopied": {
+    "message": "Panoya kopyalandı"
+  },
+  "captureSaved": {
+    "message": "Bu sayfada pano kullanılamıyor, bu yüzden dosya olarak kaydediliyor"
+  },
+  "captureSave": {
+    "message": "Dosyayı kaydet"
+  },
+  "captureFailed": {
+    "message": "Bu sayfa yakalanamadı"
+  },
+  "captureHistory": {
+    "message": "Yakalama geçmişi · Son 10"
+  },
+  "captureHistoryEmpty": {
+    "message": "Henüz yakalama yok"
+  },
+  "captureHistoryClear": {
+    "message": "Geçmişi temizle"
+  },
+  "captureGone": {
+    "message": "Bu yakalama artık geçmişte değil"
+  },
+  "captureView": {
+    "message": "Büyük görüntüle"
+  },
+  "captureCopy": {
+    "message": "Panoya kopyala"
+  },
+  "captureDelete": {
+    "message": "Sil"
+  },
+  "captureViewClose": {
+    "message": "Kapat (Esc)"
+  },
   "pen": {
     "message": "Kalem"
   },

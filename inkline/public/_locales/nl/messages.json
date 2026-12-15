@@ -47,6 +47,45 @@
   "close": {
     "message": "Klaar · Lijnen blijven staan (Esc als er geen lijnen zijn)"
   },
+  "capture": {
+    "message": "Gebied vastleggen · Sleep om te selecteren, wordt met je lijnen naar het klembord gekopieerd (Esc om te annuleren)"
+  },
+  "captureCopied": {
+    "message": "Gekopieerd naar het klembord"
+  },
+  "captureSaved": {
+    "message": "Het klembord is op deze pagina niet beschikbaar, dus wordt het als bestand opgeslagen"
+  },
+  "captureSave": {
+    "message": "Bestand opslaan"
+  },
+  "captureFailed": {
+    "message": "Deze pagina kon niet worden vastgelegd"
+  },
+  "captureHistory": {
+    "message": "Vastleggeschiedenis · Laatste 10"
+  },
+  "captureHistoryEmpty": {
+    "message": "Nog geen vastleggingen"
+  },
+  "captureHistoryClear": {
+    "message": "Geschiedenis wissen"
+  },
+  "captureGone": {
+    "message": "Deze vastlegging staat niet meer in de geschiedenis"
+  },
+  "captureView": {
+    "message": "Groter bekijken"
+  },
+  "captureCopy": {
+    "message": "Naar klembord kopiëren"
+  },
+  "captureDelete": {
+    "message": "Verwijderen"
+  },
+  "captureViewClose": {
+    "message": "Sluiten (Esc)"
+  },
   "pen": {
     "message": "Pen"
   },

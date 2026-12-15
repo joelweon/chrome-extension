@@ -1,8 +1,12 @@
 // service worker: 단축키나 툴바 아이콘을 누르면 그 탭에 content script 를 실행한다.
 // activeTab 권한은 사용자가 단축키·아이콘을 누른 탭에만 잠깐 접근을 준다.
 // 그래서 "모든 사이트의 데이터 읽기·변경" 권한 없이 동작한다.
+// 영역 캡처도 같은 activeTab 으로 그 탭의 보이는 화면을 찍는다 (captureVisibleTab). 캡처 기록은 shots.ts.
 
+import { cropBox, thumbSize } from '../ink/capture';
 import { t } from '../shared/i18n';
+import type { CaptureRequest, ErrorReply, ImageReply, ReplyOf, Request } from '../shared/messages';
+import { addShot, clearShots, deleteShot, getShot, listShots } from './shots';
 
 const COMMAND = 'toggle-ink';
 
@@ -30,6 +34,72 @@ async function updateTitle(): Promise<void> {
   // drawKeys: 그리기 화면에서 쓰는 키 (content/app.ts KEY_TOOLS·KEY_COLORS 와 같다)
   await chrome.action.setTitle({ title: `${t('actionTitle')} (${shortcut || t('noShortcut')}) · ${t('drawKeys')}` });
 }
+
+/** 작은 그림 최대 크기 (px). 목록에 96×58 로 보이고 배율 2 화면에서도 선명하게 */
+const THUMB = { width: 192, height: 116 };
+
+/** 영역 캡처: 그 탭의 보이는 화면을 찍어(activeTab 이 허락) 고른 사각형만 PNG 로 자르고 캡처 기록에 남긴다 */
+async function capture(windowId: number, req: CaptureRequest): Promise<ImageReply | ErrorReply> {
+  const shot = await chrome.tabs.captureVisibleTab(windowId, { format: 'png' });
+  const image = await createImageBitmap(await (await fetch(shot)).blob());
+  let png: Blob;
+  let thumb: Blob;
+  let box;
+  try {
+    box = cropBox(req.rect, req.viewW, image.width, image.height);
+    if (!box.width || !box.height) return { error: 'empty' };
+    const canvas = new OffscreenCanvas(box.width, box.height);
+    canvas.getContext('2d')!.drawImage(image, box.x, box.y, box.width, box.height, 0, 0, box.width, box.height);
+    png = await canvas.convertToBlob({ type: 'image/png' });
+    const size = thumbSize(box.width, box.height, THUMB.width, THUMB.height);
+    const small = new OffscreenCanvas(size.width, size.height);
+    const g = small.getContext('2d')!;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(canvas, 0, 0, size.width, size.height);
+    thumb = await small.convertToBlob({ type: 'image/png' });
+  } finally {
+    image.close();
+  }
+  // 기록에 못 남겨도(저장소 오류) 캡처는 돌려준다
+  await addShot(png, thumb, box.width, box.height).catch((err: unknown) => console.warn('Inkline: 캡처 기록 저장 실패', err));
+  return { url: await toDataUrl(png) };
+}
+
+async function toDataUrl(blob: Blob): Promise<string> {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let bin = '';
+  const CHUNK = 0x8000; // String.fromCharCode 인자 수 제한
+  for (let i = 0; i < bytes.length; i += CHUNK) bin += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
+  return `data:${blob.type || 'image/png'};base64,${btoa(bin)}`;
+}
+
+async function answer(msg: Request, tab: chrome.tabs.Tab): Promise<ReplyOf<Request>> {
+  switch (msg.type) {
+    case 'inkline-capture':
+      return capture(tab.windowId, msg);
+    case 'inkline-shots':
+      return { shots: await listShots(toDataUrl) };
+    case 'inkline-shot': {
+      const png = await getShot(msg.id);
+      return png ? { url: await toDataUrl(png) } : { error: 'gone' };
+    }
+    case 'inkline-shot-delete':
+      await deleteShot(msg.id);
+      return { ok: true };
+    case 'inkline-shots-clear':
+      await clearShots();
+      return { ok: true };
+  }
+}
+
+const TYPES = new Set<string>(['inkline-capture', 'inkline-shots', 'inkline-shot', 'inkline-shot-delete', 'inkline-shots-clear']);
+
+// 우리 content script 에서 온 것만 (탭 안에서 보낸 것). 페이지 스크립트는 이 통로에 닿지 못한다
+chrome.runtime.onMessage.addListener((msg: Request, sender, reply: (r: ReplyOf<Request>) => void) => {
+  if (!TYPES.has(msg?.type) || sender.id !== chrome.runtime.id || !sender.tab) return;
+  answer(msg, sender.tab).then(reply, (err: unknown) => reply({ error: String(err) }));
+  return true; // 비동기로 답한다
+});
 
 chrome.action.onClicked.addListener((tab) => void toggle(tab));
 chrome.commands.onCommand.addListener((command, tab) => {

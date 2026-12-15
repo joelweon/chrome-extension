@@ -47,6 +47,45 @@
   "close": {
     "message": "Selesai · Garis tetap ada (Esc jika tidak ada garis)"
   },
+  "capture": {
+    "message": "Tangkap area · Seret untuk memilih, disalin ke papan klip bersama garis Anda (Esc untuk batal)"
+  },
+  "captureCopied": {
+    "message": "Disalin ke papan klip"
+  },
+  "captureSaved": {
+    "message": "Papan klip tidak dapat dipakai di halaman ini, jadi disimpan sebagai file"
+  },
+  "captureSave": {
+    "message": "Simpan file"
+  },
+  "captureFailed": {
+    "message": "Tidak dapat menangkap halaman ini"
+  },
+  "captureHistory": {
+    "message": "Riwayat tangkapan · 10 terakhir"
+  },
+  "captureHistoryEmpty": {
+    "message": "Belum ada tangkapan"
+  },
+  "captureHistoryClear": {
+    "message": "Hapus riwayat"
+  },
+  "captureGone": {
+    "message": "Tangkapan ini sudah tidak ada di riwayat"
+  },
+  "captureView": {
+    "message": "Lihat lebih besar"
+  },
+  "captureCopy": {
+    "message": "Salin ke papan klip"
+  },
+  "captureDelete": {
+    "message": "Hapus"
+  },
+  "captureViewClose": {
+    "message": "Tutup (Esc)"
+  },
   "pen": {
     "message": "Pena"
   },
