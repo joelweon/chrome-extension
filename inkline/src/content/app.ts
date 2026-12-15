@@ -1,7 +1,10 @@
 // 그리기 모드 본체: 도구 상태, 포인터로 선·도형 긋기·글 쓰기·지우기·옮기기(손), 되돌리기, 키보드.
 // 켜면 도구 막대와 투명 판이 페이지를 덮고, 끄면(닫기 버튼·단축키, 또는 선이 없을 때 Esc) 판만 걷어
 // 페이지를 다시 쓸 수 있다. 그린 선은 남는다.
+// 캡처 버튼을 누르면 화면을 끌어 사각형을 고르고, 놓으면 그 부분을 그린 선과 함께 PNG 로 클립보드에 복사한다.
+// 찍은 것은 service worker 가 캡처 기록에 남기고, 기록 목록에서 다시 복사·저장한다.
 // 켜 있는 동안만 듣는 이벤트: 키, 전체 화면·모달 열림(최상위 층에 다시 올리기), SPA 주소 바뀜. 끄면 모두 뗀다.
+import { isShot, shotRect, type Rect } from '../ink/capture';
 import { addPoint, hitsBox, hitsStroke, smoothPath, straighten, type Point } from '../ink/geometry';
 import { keyName } from '../ink/keys';
 import { grabs, moveDelta, offset } from '../ink/move';
@@ -26,8 +29,11 @@ import {
   type Tool,
 } from '../ink/palette';
 import { shapeEnd, shapeOutline, type Shape, type ShapeOutline } from '../ink/shapes';
+import { t } from '../shared/i18n';
+import type { ShotInfo } from '../shared/messages';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, type Settings } from '../shared/settings';
 import { Anchors, type Pin } from './anchor';
+import { ask, dataUrlBlob, download } from './image';
 import { InkLayer } from './layer';
 import { pageIsDark } from './page';
 import { forwardWheel } from './scroll';
@@ -96,6 +102,9 @@ const KEY_NUDGE: Record<string, Point> = { ArrowLeft: { x: -1, y: 0 }, ArrowRigh
 /** Shift+방향키로 옮기는 거리 (px) */
 const NUDGE_FAR = 10;
 
+/** 다음 화면이 그려질 때까지 (숨긴 막대가 실제로 화면에서 빠진 뒤 찍게 두 프레임) */
+const nextPaint = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+
 /** 선이 속한 페이지: # 뒤만 바뀐 것은 같은 페이지 */
 const routeOf = () => location.href.split('#')[0];
 
@@ -125,6 +134,12 @@ export class Inkline {
   private writing: { at: Point } | null = null;
   /** 지금 선을 그린 페이지 주소 (routeOf) */
   private route = '';
+  /** 영역 캡처: 캡처 버튼을 눌러 사각형을 고르는 중 (도구는 그대로, 찍거나 취소하면 돌아간다) */
+  private capturing = false;
+  /** 사각형을 끄는 중. start: 누른 곳 (화면 좌표) */
+  private shooting: { pointerId: number; start: Point } | null = null;
+  /** 찍어서 자르는 중 (그동안 다시 캡처하지 않는다) */
+  private shotBusy = false;
 
   constructor(readonly build: string) {
     this.toolbar = new Toolbar({
@@ -134,6 +149,12 @@ export class Inkline {
       size: (dir, repeat) => this.stepSize(dir, repeat),
       undo: () => this.undo(),
       clear: () => this.clear(),
+      capture: () => this.setCapture(!this.capturing),
+      shots: () => ask({ type: 'inkline-shots' }).then((r) => r.shots),
+      reuse: (shot, save) => this.reuse(shot, save),
+      forget: () => ask({ type: 'inkline-shots-clear' }).then(() => {}),
+      image: (shot) => ask({ type: 'inkline-shot', id: shot.id }).then((r) => dataUrlBlob(r.url)),
+      remove: (shot) => ask({ type: 'inkline-shot-delete', id: shot.id }).then(() => {}),
       close: () => this.deactivate(),
     });
     const s = this.toolbar.surface;
@@ -182,6 +203,7 @@ export class Inkline {
 
   deactivate(): void {
     if (!this.active) return;
+    this.setCapture(false);
     this.finishStroke();
     this.finishErase();
     this.finishMove();
@@ -243,6 +265,10 @@ export class Inkline {
   /** 도구를 고른다. 이미 고른 도구를 다시 고르면(버튼·숫자 키) 그 도구의 반듯하게 고정을 켜고 끈다.
    *  repeat: 숫자 키를 누르고 있어 반복된 것 (켜고 끄기를 되풀이하지 않는다) */
   private setTool(tool: Tool, repeat = false): void {
+    if (this.capturing) {
+      this.setCapture(false); // 캡처를 그만두고 그 도구로. 지금 도구를 눌렀으면 캡처 취소만 (고정을 바꾸지 않는다)
+      if (tool === this.settings.tool) return;
+    }
     if (tool === this.settings.tool && isLockable(tool)) {
       if (!repeat && !this.drawing) this.update({ locked: { ...this.settings.locked, [tool]: !this.settings.locked[tool] } });
       return;
@@ -256,6 +282,7 @@ export class Inkline {
   /** 색을 고르면 그 색을 쓰는 도구로: 도형·글이면 그대로, 지우개·손이면 직전 묶음의 펜·형광펜으로.
    *  custom: 색 고르기로 고른 색 (id 는 CUSTOM) */
   private setColor(ink: InkTool, id: string, custom?: string): void {
+    this.setCapture(false);
     const { tool } = this.settings;
     const keep = !isColorless(tool) && inkOf(tool, ink) === ink;
     this.update({
@@ -309,6 +336,7 @@ export class Inkline {
       size,
       locked,
       dark: this.dark,
+      capturing: this.capturing,
       canUndo: this.history.length > 0,
       hasInk: this.strokes.size > 0,
     });
@@ -326,6 +354,12 @@ export class Inkline {
     if (e.button !== 0 || this.drawing || this.erasing || this.moving || this.resizing) return;
     e.preventDefault();
     if (this.toolbar.closeMenus()) return; // 열린 색·크기 목록 밖을 누르면 닫기만
+    if (this.capturing) {
+      if (this.shooting || this.shotBusy) return;
+      this.toolbar.surface.setPointerCapture(e.pointerId);
+      this.shooting = { pointerId: e.pointerId, start: { x: e.clientX, y: e.clientY } };
+      return;
+    }
     const { tool } = this.settings;
     if (tool === 'text') {
       // 쓰는 중에 판을 누르면 끝내기만, 아니면 누른 곳에 입력란
@@ -374,7 +408,10 @@ export class Inkline {
   };
 
   private readonly onMove = (e: PointerEvent): void => {
-    if (this.drawing?.pointerId === e.pointerId) {
+    if (this.shooting?.pointerId === e.pointerId) {
+      const r = this.shotOf(e);
+      this.toolbar.showShot(r.width || r.height ? r : null);
+    } else if (this.drawing?.pointerId === e.pointerId) {
       const { stroke } = this.drawing;
       const pts = this.toPoints(e);
       // 도형은 시작점과 지금 점만 있으면 된다
@@ -391,7 +428,7 @@ export class Inkline {
       this.dragTo(e);
     } else if (this.resizing?.pointerId === e.pointerId) {
       this.resizeTo(e);
-    } else if (this.settings.tool === 'hand' && !this.drawing && !this.erasing && !this.moving && !this.resizing) {
+    } else if (this.settings.tool === 'hand' && !this.capturing && !this.drawing && !this.erasing && !this.moving && !this.resizing) {
       // 손잡이 위에서는 크기 조절 커서, 집을 수 있는 것 위에서는 손 커서
       const p = this.toPoints(e).at(-1)!;
       const handle = this.selected ? this.handleUnder(this.selected, p) : -1;
@@ -401,7 +438,13 @@ export class Inkline {
   };
 
   private readonly onUp = (e: PointerEvent): void => {
-    if (this.drawing?.pointerId === e.pointerId) {
+    if (this.shooting?.pointerId === e.pointerId) {
+      const r = this.shotOf(e);
+      this.shooting = null;
+      this.toolbar.showShot(null);
+      // 누르기만 했으면(너무 작으면) 고르기를 계속한다. 끌다가 취소된 것(pointercancel 등)도 다시 고르게
+      if (e.type === 'pointerup' && isShot(r)) this.capture(r);
+    } else if (this.drawing?.pointerId === e.pointerId) {
       if (e.type === 'pointerup') this.drawing.straight = this.drawing.locked || e.shiftKey;
       this.finishStroke();
     } else if (this.erasing?.pointerId === e.pointerId) {
@@ -663,6 +706,81 @@ export class Inkline {
     this.render();
   }
 
+  // ── 영역 캡처 ───────────────────────────────────────────────
+  /** 캡처 고르기를 켜고 끈다. 켜면 쓰던 글을 남기고 손으로 고른 것을 푼다 (점선 상자·손잡이가 찍히지 않게) */
+  private setCapture(on: boolean): void {
+    if (on === this.capturing || (on && this.shotBusy)) return;
+    if (on) {
+      this.finishText();
+      this.select(null);
+      this.toolbar.setGrab(null);
+    }
+    this.capturing = on;
+    this.shooting = null;
+    this.toolbar.showShot(null);
+    this.render();
+  }
+
+  /** 누른 곳부터 지금 포인터까지의 사각형 (화면 좌표, 창 안으로 자름) */
+  private shotOf(e: PointerEvent): Rect {
+    return shotRect(this.shooting!.start, { x: e.clientX, y: e.clientY }, innerWidth, innerHeight);
+  }
+
+  /** 막대·판을 숨기고 찍어 r 만 잘라 클립보드에 복사한다. 클립보드를 못 쓰면(http 페이지·권한) 파일로 저장한다.
+   *  클립보드 쓰기는 놓는 순간(사용자 동작) 바로 시작하고 이미지는 나중에 채운다 (기다린 뒤에 쓰면 거절될 수 있다) */
+  private capture(r: Rect): void {
+    this.capturing = false;
+    this.shotBusy = true;
+    this.render();
+    void this.deliver(this.grab(r), new Date(), t('captureFailed')).finally(() => (this.shotBusy = false));
+  }
+
+  /** 이미지를 클립보드에 복사하고 알린다 (알림에 "파일로 저장"). 못 쓰면(http 페이지·권한) 파일로 저장한다.
+   *  클립보드 쓰기는 누른 순간(사용자 동작) 바로 시작하고 이미지는 나중에 채운다 (기다린 뒤에 쓰면 거절될 수 있다).
+   *  그래서 부르는 쪽은 이벤트 처리 안에서 기다리지 않고 바로 부른다. failed: 이미지를 못 얻었을 때 알림 */
+  private deliver(png: Promise<Blob>, at: Date, failed: string): Promise<void> {
+    png.catch(() => {}); // 실패는 아래에서 한 번만 다룬다
+    let copied: Promise<unknown>;
+    try {
+      copied = navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+    } catch (err) {
+      copied = Promise.reject(err); // navigator.clipboard 가 없는 페이지 (http)
+    }
+    const save = (blob: Blob) => ({ label: t('captureSave'), run: () => download(blob, at) });
+    return copied
+      .then(async () => this.toolbar.toast(t('captureCopied'), save(await png)))
+      .catch(async () => {
+        const blob = await png.catch(() => null);
+        if (!blob) return this.toolbar.toast(failed);
+        download(blob, at);
+        this.toolbar.toast(t('captureSaved')); // 누르지 않은 저장이라 왜 파일이 생기는지 알린다
+      });
+  }
+
+  /** 캡처 기록의 한 장을 다시 클립보드에 복사하거나(save 면) 파일로 저장한다 */
+  private reuse(shot: ShotInfo, save: boolean): void {
+    const png = ask({ type: 'inkline-shot', id: shot.id }).then((r) => dataUrlBlob(r.url));
+    const at = new Date(shot.at);
+    if (!save) return void this.deliver(png, at, t('captureGone'));
+    // 직접 누른 저장은 알리지 않는다: Chrome 이 폴더 창이나 다운로드 표시를 띄우고, 창에서 취소했는지는 알 수 없다
+    png.then(
+      (blob) => download(blob, at),
+      () => this.toolbar.toast(t('captureGone')),
+    );
+  }
+
+  /** 막대를 숨긴 화면을 service worker 가 찍어 r 만 잘라 준다 */
+  private async grab(r: Rect): Promise<Blob> {
+    this.toolbar.conceal(true);
+    try {
+      await nextPaint();
+      const res = await ask({ type: 'inkline-capture', rect: r, viewW: innerWidth });
+      return dataUrlBlob(res.url);
+    } finally {
+      this.toolbar.conceal(false);
+    }
+  }
+
   // ── 글 ──────────────────────────────────────────────────────
   private startText(e: PointerEvent): void {
     const [at] = this.toPoints(e);
@@ -819,7 +937,11 @@ export class Inkline {
     const k = keyName(e);
     let handled = true;
     if (e.key === 'Escape') {
-      if (!this.toolbar.closeMenus()) this.escape(); // 열린 목록이 있으면 닫기만
+      // 열린 목록이 있으면 닫기만, 캡처 고르는 중이면 캡처만 취소
+      if (!this.toolbar.closeMenus()) {
+        if (this.capturing) this.setCapture(false);
+        else this.escape();
+      }
     }
     else if (mod && !e.shiftKey && !e.altKey && k === 'KeyZ') this.undo();
     else if (mod || e.altKey) handled = false;

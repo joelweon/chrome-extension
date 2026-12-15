@@ -47,6 +47,45 @@
   "close": {
     "message": "Terminé · Les lignes restent (Échap s'il n'y en a pas)"
   },
+  "capture": {
+    "message": "Capturer une zone · Faites glisser pour sélectionner, copiée dans le presse-papiers avec vos traits (Échap pour annuler)"
+  },
+  "captureCopied": {
+    "message": "Copié dans le presse-papiers"
+  },
+  "captureSaved": {
+    "message": "Le presse-papiers n'est pas disponible sur cette page : enregistrement dans un fichier"
+  },
+  "captureSave": {
+    "message": "Enregistrer le fichier"
+  },
+  "captureFailed": {
+    "message": "Impossible de capturer cette page"
+  },
+  "captureHistory": {
+    "message": "Historique des captures · 10 dernières"
+  },
+  "captureHistoryEmpty": {
+    "message": "Aucune capture pour l'instant"
+  },
+  "captureHistoryClear": {
+    "message": "Effacer l'historique"
+  },
+  "captureGone": {
+    "message": "Cette capture n'est plus dans l'historique"
+  },
+  "captureView": {
+    "message": "Voir en grand"
+  },
+  "captureCopy": {
+    "message": "Copier dans le presse-papiers"
+  },
+  "captureDelete": {
+    "message": "Supprimer"
+  },
+  "captureViewClose": {
+    "message": "Fermer (Échap)"
+  },
   "pen": {
     "message": "Stylo"
   },

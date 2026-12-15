@@ -47,6 +47,45 @@
   "close": {
     "message": "Xong · Nét vẽ vẫn được giữ lại (Esc khi không có nét nào)"
   },
+  "capture": {
+    "message": "Chụp vùng · Kéo để chọn, sao chép vào bảng nhớ tạm cùng các nét vẽ (Esc để hủy)"
+  },
+  "captureCopied": {
+    "message": "Đã sao chép vào bảng nhớ tạm"
+  },
+  "captureSaved": {
+    "message": "Trang này không dùng được bảng nhớ tạm nên sẽ lưu thành tệp"
+  },
+  "captureSave": {
+    "message": "Lưu tệp"
+  },
+  "captureFailed": {
+    "message": "Không thể chụp trang này"
+  },
+  "captureHistory": {
+    "message": "Lịch sử ảnh chụp · 10 ảnh gần nhất"
+  },
+  "captureHistoryEmpty": {
+    "message": "Chưa có ảnh chụp"
+  },
+  "captureHistoryClear": {
+    "message": "Xóa lịch sử"
+  },
+  "captureGone": {
+    "message": "Ảnh chụp này không còn trong lịch sử"
+  },
+  "captureView": {
+    "message": "Xem lớn hơn"
+  },
+  "captureCopy": {
+    "message": "Sao chép vào bảng nhớ tạm"
+  },
+  "captureDelete": {
+    "message": "Xóa"
+  },
+  "captureViewClose": {
+    "message": "Đóng (Esc)"
+  },
   "pen": {
     "message": "Bút"
   },

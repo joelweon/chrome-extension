@@ -47,6 +47,45 @@
   "close": {
     "message": "结束 · 已画的线会保留 (没有线时按 Esc)"
   },
+  "capture": {
+    "message": "区域截图 · 拖动选择，连同绘制的线条复制到剪贴板 (Esc 取消)"
+  },
+  "captureCopied": {
+    "message": "已复制到剪贴板"
+  },
+  "captureSaved": {
+    "message": "此页面无法使用剪贴板，改为保存为文件"
+  },
+  "captureSave": {
+    "message": "保存为文件"
+  },
+  "captureFailed": {
+    "message": "无法截取此页面"
+  },
+  "captureHistory": {
+    "message": "截图历史 · 最近 10 张"
+  },
+  "captureHistoryEmpty": {
+    "message": "还没有截图"
+  },
+  "captureHistoryClear": {
+    "message": "清除历史"
+  },
+  "captureGone": {
+    "message": "此截图已不在历史中"
+  },
+  "captureView": {
+    "message": "放大查看"
+  },
+  "captureCopy": {
+    "message": "复制到剪贴板"
+  },
+  "captureDelete": {
+    "message": "删除"
+  },
+  "captureViewClose": {
+    "message": "关闭 (Esc)"
+  },
   "pen": {
     "message": "画笔"
   },

@@ -47,6 +47,45 @@
   "close": {
     "message": "Gotowe · Linie zostaną (Esc, gdy nie ma linii)"
   },
+  "capture": {
+    "message": "Zrzut obszaru · Przeciągnij, aby zaznaczyć; kopiuje się do schowka razem z Twoimi liniami (Esc anuluje)"
+  },
+  "captureCopied": {
+    "message": "Skopiowano do schowka"
+  },
+  "captureSaved": {
+    "message": "Na tej stronie schowek jest niedostępny, więc zapisuję do pliku"
+  },
+  "captureSave": {
+    "message": "Zapisz plik"
+  },
+  "captureFailed": {
+    "message": "Nie udało się przechwycić tej strony"
+  },
+  "captureHistory": {
+    "message": "Historia zrzutów · Ostatnie 10"
+  },
+  "captureHistoryEmpty": {
+    "message": "Brak zrzutów"
+  },
+  "captureHistoryClear": {
+    "message": "Wyczyść historię"
+  },
+  "captureGone": {
+    "message": "Tego zrzutu nie ma już w historii"
+  },
+  "captureView": {
+    "message": "Pokaż większy"
+  },
+  "captureCopy": {
+    "message": "Kopiuj do schowka"
+  },
+  "captureDelete": {
+    "message": "Usuń"
+  },
+  "captureViewClose": {
+    "message": "Zamknij (Esc)"
+  },
   "pen": {
     "message": "Pióro"
   },

@@ -47,6 +47,45 @@
   "close": {
     "message": "Concluir · As linhas ficam (Esc quando não houver linhas)"
   },
+  "capture": {
+    "message": "Capturar área · Arraste para selecionar; é copiada para a área de transferência com seus traços (Esc cancela)"
+  },
+  "captureCopied": {
+    "message": "Copiado para a área de transferência"
+  },
+  "captureSaved": {
+    "message": "Esta página não permite usar a área de transferência; salvando como arquivo"
+  },
+  "captureSave": {
+    "message": "Salvar arquivo"
+  },
+  "captureFailed": {
+    "message": "Não foi possível capturar esta página"
+  },
+  "captureHistory": {
+    "message": "Histórico de capturas · Últimas 10"
+  },
+  "captureHistoryEmpty": {
+    "message": "Nenhuma captura ainda"
+  },
+  "captureHistoryClear": {
+    "message": "Limpar histórico"
+  },
+  "captureGone": {
+    "message": "Esta captura não está mais no histórico"
+  },
+  "captureView": {
+    "message": "Ver maior"
+  },
+  "captureCopy": {
+    "message": "Copiar para a área de transferência"
+  },
+  "captureDelete": {
+    "message": "Excluir"
+  },
+  "captureViewClose": {
+    "message": "Fechar (Esc)"
+  },
   "pen": {
     "message": "Caneta"
   },

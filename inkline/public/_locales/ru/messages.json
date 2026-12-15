@@ -47,6 +47,45 @@
   "close": {
     "message": "Готово · Линии останутся (Esc, если линий нет)"
   },
+  "capture": {
+    "message": "Снимок области · Выделите перетаскиванием, снимок с вашими линиями копируется в буфер обмена (Esc — отмена)"
+  },
+  "captureCopied": {
+    "message": "Скопировано в буфер обмена"
+  },
+  "captureSaved": {
+    "message": "На этой странице буфер обмена недоступен, поэтому снимок сохраняется в файл"
+  },
+  "captureSave": {
+    "message": "Сохранить файл"
+  },
+  "captureFailed": {
+    "message": "Не удалось сделать снимок этой страницы"
+  },
+  "captureHistory": {
+    "message": "История снимков · Последние 10"
+  },
+  "captureHistoryEmpty": {
+    "message": "Снимков пока нет"
+  },
+  "captureHistoryClear": {
+    "message": "Очистить историю"
+  },
+  "captureGone": {
+    "message": "Этого снимка больше нет в истории"
+  },
+  "captureView": {
+    "message": "Открыть крупнее"
+  },
+  "captureCopy": {
+    "message": "Скопировать в буфер обмена"
+  },
+  "captureDelete": {
+    "message": "Удалить"
+  },
+  "captureViewClose": {
+    "message": "Закрыть (Esc)"
+  },
   "pen": {
     "message": "Ручка"
   },

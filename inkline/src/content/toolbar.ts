@@ -26,6 +26,9 @@ import {
   type Swatch,
   type Tool,
 } from '../ink/palette';
+import type { Rect } from '../ink/capture';
+import type { ShotInfo } from '../shared/messages';
+import { drawThumb } from './image';
 import { setHostStyle } from './layer';
 import { t, type MessageKey } from '../shared/i18n';
 
@@ -42,6 +45,8 @@ export interface ToolbarState {
   /** 도구마다 반듯하게 고정했는지. 켠 도구는 버튼 아이콘 아래에 짧은 선 */
   locked: Record<LockTool, boolean>;
   dark: boolean;
+  /** 영역 캡처: 캡처 버튼을 눌러 사각형을 고르는 중 */
+  capturing: boolean;
   canUndo: boolean;
   hasInk: boolean;
 }
@@ -55,6 +60,18 @@ export interface ToolbarHandlers {
   size(dir: number, repeat: boolean): void;
   undo(): void;
   clear(): void;
+  /** 캡처 버튼: 영역 고르기를 켜고 끈다 */
+  capture(): void;
+  /** 캡처 기록 목록 (최근 것부터). 목록을 열 때마다 묻는다 */
+  shots(): Promise<ShotInfo[]>;
+  /** 기록 한 장을 다시 클립보드로, save 면 파일로. 누른 순간 부른다 (클립보드는 사용자 동작 안에서 시작) */
+  reuse(shot: ShotInfo, save: boolean): void;
+  /** 기록 한 장의 원본 (크게 보기) */
+  image(shot: ShotInfo): Promise<Blob>;
+  /** 기록에서 한 장 지우기 */
+  remove(shot: ShotInfo): Promise<void>;
+  /** 캡처 기록 모두 지우기 */
+  forget(): Promise<void>;
   close(): void;
 }
 
@@ -98,11 +115,17 @@ const ICONS = {
   undo: 'M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
   clear: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   close: 'M6 6l12 12M18 6L6 18',
+  // 영역 캡처: 네 귀퉁이와 가운데 십자
+  capture: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M12 9.5v5M9.5 12h5',
+  save: 'M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14',
+  copy: 'M9 9h10v11H9zM5 15V4h10',
   chevron: 'M7 10l5 5 5-5',
   // 크기 − +: 방향키(고른 것 옮기기)·색 목록의 꺾쇠와 헷갈리지 않게 빼기·더하기
   sizeDown: 'M6.5 12h11',
   sizeUp: 'M6.5 12h11M12 6.5v11',
 };
+/** 캡처 알림이 떠 있는 시간 (ms) */
+const TOAST_MS = 4000;
 /** − + 를 누르고 있으면 이만큼(ms) 뒤부터 REPEAT_MS 마다 1pt 씩 */
 const REPEAT_DELAY_MS = 400;
 const REPEAT_MS = 70;
@@ -175,6 +198,66 @@ const CSS = `
   position: fixed; inset: 0; pointer-events: auto; touch-action: none;
   background: transparent; cursor: crosshair;
 }
+/* 영역 캡처: 고르기 전에는 화면 전체를 어둡게, 끄는 동안은 고른 사각형 밖만 (.shot 의 그림자) */
+.surface.capture { background: rgba(0,0,0,.28); }
+.surface.capture.dragging { background: transparent; }
+.shot {
+  position: fixed; pointer-events: none; box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,.95); outline: 1px dashed rgba(0,0,0,.6); outline-offset: -1px;
+  box-shadow: 0 0 0 100vmax rgba(0,0,0,.28);
+}
+.shot[hidden] { display: none; }
+.shot .dims {
+  position: absolute; left: 0; top: calc(100% + 6px); padding: 3px 6px; border-radius: 5px; white-space: nowrap;
+  background: rgba(0,0,0,.72); color: #fff; font: 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+/* 캡처 결과 알림: 화면 아래 가운데 */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: 10px;
+  pointer-events: auto; user-select: none; white-space: nowrap;
+  background: #26282c; color: #f2f2f2; box-shadow: 0 6px 24px rgba(0,0,0,.3);
+  font: 13px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.toast[hidden] { display: none; }
+.toast button { width: auto; height: 28px; padding: 0 10px; border-radius: 7px; background: rgba(255,255,255,.12); }
+.toast button:hover { background: rgba(255,255,255,.2); }
+.toast button[hidden] { display: none; }
+/* 캡처 기록 목록: 작은 그림 + 찍은 시각·크기, 줄 끝에 저장 */
+.menu.shots { width: 340px; box-sizing: border-box; max-height: min(430px, 70vh); overflow-y: auto; }
+.shot-row { display: flex; align-items: center; gap: 2px; }
+.menu .shot-row .item { flex: 1; height: auto; padding: 4px; }
+.shot-row canvas {
+  flex: none; width: 96px; height: 58px; border-radius: 4px;
+  background: rgba(128,128,128,.12); box-shadow: inset 0 0 0 1px rgba(128,128,128,.28);
+}
+.shot-row .meta { display: flex; flex-direction: column; gap: 4px; font-size: 12px; white-space: nowrap; }
+.shot-row .meta small { font-size: 11px; opacity: .65; font-variant-numeric: tabular-nums; }
+.menu .head {
+  position: sticky; top: -4px; z-index: 1; margin: -4px -4px 0; padding: 8px 12px 6px; background: inherit;
+  font-size: 12px; font-weight: 600; white-space: nowrap; opacity: .85;
+}
+.menu .empty { padding: 10px 8px; font-size: 12px; opacity: .65; white-space: nowrap; }
+.menu .clear-shots { height: 30px; padding: 0 8px; width: auto; display: flex; align-items: center; font-size: 12px; }
+.shot-row .acts { display: flex; flex: none; }
+.shot-row .acts button { width: 28px; height: 28px; }
+.shot-row .acts svg { width: 16px; height: 16px; }
+/* 크게 보기: 어두운 바탕 가운데 원본, 아래에 복사·저장·삭제·닫기 */
+.viewer {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: rgba(0,0,0,.72); pointer-events: auto; user-select: none;
+  font: 13px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.viewer[hidden] { display: none; }
+.viewer canvas { flex: none; border-radius: 4px; background: #fff; box-shadow: 0 8px 32px rgba(0,0,0,.5); }
+.viewer .bar2 {
+  display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 10px;
+  background: #26282c; color: #f2f2f2; box-shadow: 0 6px 24px rgba(0,0,0,.5);
+}
+.viewer .bar2 .info { padding: 0 10px; font-size: 12px; opacity: .7; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.viewer .bar2 button { width: auto; padding: 0 10px; display: flex; gap: 6px; white-space: nowrap; }
+.viewer .bar2 svg { width: 16px; height: 16px; }
 .bar {
   position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
   display: flex; align-items: center; gap: 2px; padding: 4px;
@@ -220,6 +303,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .drop > button[aria-expanded="true"] { background: rgba(128,128,128,.16); }
 .drop > button .chev { flex: none; opacity: .6; stroke-width: 2.4; }
 .drop.dim > button { opacity: .5; }
+/* 캡처 버튼 + 꺾쇠: 한 덩어리로 붙인다. 아이콘은 캡처, 꺾쇠는 캡처 기록 목록 */
+.drop.split > button[data-action="capture"] { width: 32px; border-radius: 8px 0 0 8px; }
+.drop.split > button[data-action="history"] { width: 16px; border-radius: 0 8px 8px 0; }
 .menu {
   position: absolute; top: calc(100% + 8px); left: 0; min-width: 172px; z-index: 1;
   display: flex; flex-direction: column; gap: 1px; padding: 4px; border-radius: 10px;
@@ -274,6 +360,12 @@ export class Toolbar {
   private readonly bar: HTMLDivElement;
   private readonly toolButtons = new Map<Tool, HTMLButtonElement>();
   private readonly colorDrop: Drop;
+  /** 캡처 기록 목록 */
+  private readonly historyDrop: Drop;
+  /** 막대의 드롭다운들 (한 번에 하나만 열린다) */
+  private readonly drops: Drop[];
+  /** 기록 목록을 연 횟수: 늦게 온 답이 새로 연 목록을 덮지 않게 */
+  private shotsAsk = 0;
   /** 크기 − 값 + */
   private readonly stepper: HTMLDivElement;
   private readonly sizeDown: HTMLButtonElement;
@@ -290,6 +382,21 @@ export class Toolbar {
   private readonly pickRow: HTMLLabelElement;
   private readonly undoButton: HTMLButtonElement;
   private readonly clearButton: HTMLButtonElement;
+  private readonly captureButton: HTMLButtonElement;
+  /** 끄는 동안 고른 사각형과 그 크기 글자 */
+  private readonly shot: HTMLDivElement;
+  private readonly shotDims: HTMLSpanElement;
+  /** 캡처 결과 알림: 글과 (있으면) 버튼 하나 */
+  private readonly toastBox: HTMLDivElement;
+  private readonly toastText: HTMLSpanElement;
+  private readonly toastButton: HTMLButtonElement;
+  private toastAction: (() => void) | null = null;
+  /** 크게 보기: 원본을 그리는 canvas 와 그 아래 글·버튼. 보는 기록 (없으면 닫힘) */
+  private readonly viewer: HTMLDivElement;
+  private readonly viewCanvas: HTMLCanvasElement;
+  private readonly viewInfo: HTMLSpanElement;
+  private viewing: ShotInfo | null = null;
+  private toastTimer = 0;
   /** 마지막으로 그린 상태 (목록을 누를 때 지금 묶음을 안다) */
   private state: ToolbarState | null = null;
   /** 손 도구 커서: 집을 수 있는 것 위 grab, 끄는 동안 grabbing, 그 밖 null (기본 화살표) */
@@ -336,6 +443,13 @@ export class Toolbar {
     const toolGroup = (g: number) => TOOLS.filter((x) => groupOf(x) === g).map((x) => this.toolButtons.get(x)!);
 
     this.colorDrop = this.makeDrop('color', Object.assign(document.createElement('span'), { className: 'dot' }));
+    // 캡처 기록은 캡처 버튼에 붙은 꺾쇠: 무엇의 기록인지 자리로 보인다 (시계 아이콘은 되돌리기와 헷갈렸다)
+    this.historyDrop = this.makeDrop('history');
+    this.historyDrop.button.title = t('captureHistory');
+    this.historyDrop.button.setAttribute('aria-label', t('captureHistory'));
+    this.historyDrop.menu.classList.add('shots');
+    this.historyDrop.wrap.classList.add('split');
+    this.drops = [this.colorDrop, this.historyDrop];
     this.sizeDown = this.makeStep('size-down', t('sizeDown'), ICONS.sizeDown, -1);
     this.sizeUp = this.makeStep('size-up', t('sizeUp'), ICONS.sizeUp, 1);
     this.sizeValue = Object.assign(document.createElement('span'), { className: 'value' });
@@ -363,12 +477,18 @@ export class Toolbar {
 
     this.undoButton = button('undo', t('undo'), ICONS.undo, () => on.undo());
     this.clearButton = button('clear', t('clearAll'), ICONS.clear, () => on.clear());
+    // 꺾쇠와 같은 묶음 안이라 막대의 '목록 밖 누르기'로 닫히지 않는다: 직접 닫는다
+    this.captureButton = button('capture', t('capture'), ICONS.capture, () => {
+      this.closeMenus();
+      on.capture();
+    });
+    this.historyDrop.wrap.prepend(this.captureButton);
     const close = button('close', t('close'), ICONS.close, () => on.close());
 
     const sep = () => Object.assign(document.createElement('div'), { className: 'sep' });
     this.bar.append(
       grip, ...toolGroup(0), sep(), ...toolGroup(1), sep(), ...toolGroup(2), sep(),
-      this.colorDrop.wrap, this.stepper, sep(), this.undoButton, this.clearButton, sep(), close,
+      this.colorDrop.wrap, this.stepper, sep(), this.undoButton, this.clearButton, sep(), this.historyDrop.wrap, sep(), close,
     );
     // 막대를 눌러도 초점을 가져가지 않는다: 쓰는 중에 색을 바꿔도 입력란에 계속 쓴다.
     // 색 고르기만 예외 (초점이 없으면 색 선택 창이 열리지 않는다)
@@ -377,8 +497,7 @@ export class Toolbar {
     });
     // 열린 목록 밖(막대의 다른 버튼)을 누르면 목록을 닫는다
     this.bar.addEventListener('pointerdown', (e) => {
-      const d = this.colorDrop;
-      if (!d.menu.hidden && !d.wrap.contains(e.target as Node)) this.closeDrop(d);
+      for (const d of this.drops) if (!d.menu.hidden && !d.wrap.contains(e.target as Node)) this.closeDrop(d);
     });
 
     this.editor = document.createElement('textarea');
@@ -389,7 +508,58 @@ export class Toolbar {
     this.editor.spellcheck = false;
     this.editor.setAttribute('aria-label', t('toolText'));
     this.editor.addEventListener('input', () => this.fitEditor());
-    this.top.append(this.surface, this.editor, this.bar);
+    this.shot = document.createElement('div');
+    this.shot.className = 'shot';
+    this.shot.hidden = true;
+    this.shotDims = Object.assign(document.createElement('span'), { className: 'dims' });
+    this.shot.append(this.shotDims);
+
+    this.toastBox = document.createElement('div');
+    this.toastBox.className = 'toast';
+    this.toastBox.setAttribute('role', 'status');
+    this.toastBox.hidden = true;
+    this.toastText = document.createElement('span');
+    this.toastButton = document.createElement('button');
+    this.toastButton.type = 'button';
+    this.toastButton.dataset.action = 'toast';
+    this.toastButton.addEventListener('click', () => {
+      const act = this.toastAction;
+      this.hideToast();
+      act?.();
+    });
+    this.toastBox.append(this.toastText, this.toastButton);
+    this.toastBox.addEventListener('mousedown', (e) => e.preventDefault()); // 입력란 초점을 뺏지 않게
+
+    this.viewer = document.createElement('div');
+    this.viewer.className = 'viewer';
+    this.viewer.hidden = true;
+    this.viewCanvas = document.createElement('canvas');
+    this.viewInfo = Object.assign(document.createElement('span'), { className: 'info' });
+    const viewBar = document.createElement('div');
+    viewBar.className = 'bar2';
+    const viewAct = (name: string, label: string, iconPath: string, run: (shot: ShotInfo) => void) => {
+      const b = button(name, label, iconPath, () => this.viewing && run(this.viewing));
+      b.append(Object.assign(document.createElement('span'), { textContent: label }));
+      return b;
+    };
+    viewBar.append(
+      this.viewInfo,
+      viewAct('view-copy', t('captureCopy'), ICONS.copy, (shot) => this.on.reuse(shot, false)),
+      viewAct('view-save', t('captureSave'), ICONS.save, (shot) => this.on.reuse(shot, true)),
+      viewAct('view-delete', t('captureDelete'), ICONS.clear, (shot) => {
+        this.closeViewer();
+        void this.on.remove(shot).catch(() => {});
+      }),
+      viewAct('view-close', t('captureViewClose'), ICONS.close, () => this.closeViewer()),
+    );
+    this.viewer.append(this.viewCanvas, viewBar);
+    // 그림·버튼 밖 어두운 곳을 누르면 닫는다
+    this.viewer.addEventListener('click', (e) => {
+      if (e.target === this.viewer) this.closeViewer();
+    });
+    this.viewer.addEventListener('mousedown', (e) => e.preventDefault());
+
+    this.top.append(this.surface, this.shot, this.editor, this.bar, this.viewer, this.toastBox); // 알림은 크게 보기 위에
     this.modal.append(this.top);
     root.append(this.modal);
   }
@@ -409,6 +579,8 @@ export class Toolbar {
   hide(): void {
     this.closeMenus();
     this.stopRepeat();
+    this.showShot(null);
+    this.hideToast();
     removeEventListener('resize', this.clamp);
     this.lower();
     this.host.style.setProperty('display', 'none', 'important');
@@ -471,7 +643,7 @@ export class Toolbar {
   setGrab(cursor: string | null): void {
     if (cursor === this.grab) return;
     this.grab = cursor;
-    if (this.state?.tool === 'hand') this.surface.style.cursor = cursor ?? 'default';
+    if (this.state?.tool === 'hand' && !this.state.capturing) this.surface.style.cursor = cursor ?? 'default';
   }
 
   /** 판이 눌리지 않는 상태: 나중에 열린 모달 대화상자가 위에 있어 우리 판이 inert. 닫힌 shadow 라 host 로 잡힌다 */
@@ -510,8 +682,10 @@ export class Toolbar {
 
     this.undoButton.disabled = !s.canUndo;
     this.clearButton.disabled = !s.hasInk;
+    this.captureButton.setAttribute('aria-pressed', String(s.capturing));
+    this.surface.classList.toggle('capture', s.capturing);
     this.bar.classList.toggle('dark', s.dark);
-    this.surface.style.cursor = s.tool === 'hand' ? (this.grab ?? 'default') : cursorFor(s);
+    this.surface.style.cursor = s.capturing ? 'crosshair' : s.tool === 'hand' ? (this.grab ?? 'default') : cursorFor(s);
     // 글 입력란: 남길 글과 같은 색·크기 (쓰는 중에 크기를 바꾸면 첫 줄 자리에 맞춰 다시 놓는다)
     const text = textMetrics(ptPx(s.pt.text));
     const pen = colorOf(swatchOf('pen', s.colorId, s.custom), s.dark);
@@ -527,15 +701,50 @@ export class Toolbar {
 
   /** 열린 목록을 닫는다. 열려 있었으면 true (Esc·판 누르기가 닫기만 하고 끝나게) */
   closeMenus(): boolean {
-    let was = false;
-    const d = this.colorDrop;
-    if (!d.menu.hidden) was = true;
-    this.closeDrop(d);
+    let was = this.closeViewer();
+    for (const d of this.drops) {
+      if (!d.menu.hidden) was = true;
+      this.closeDrop(d);
+    }
     return was;
   }
 
   destroy(): void {
+    this.hideToast();
     this.host.remove();
+  }
+
+  /** 끄는 동안 고른 사각형 (화면 좌표). null 이면 숨긴다 */
+  showShot(r: Rect | null): void {
+    this.shot.hidden = !r;
+    this.surface.classList.toggle('dragging', !!r);
+    if (!r) return;
+    Object.assign(this.shot.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.width}px`, height: `${r.height}px` });
+    this.shotDims.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`;
+  }
+
+  /** 찍는 동안 막대·판·알림을 숨긴다 (그린 선은 따로 있는 층이라 찍힌다). 자리와 상태는 그대로 */
+  conceal(on: boolean): void {
+    if (on) this.host.style.setProperty('visibility', 'hidden', 'important');
+    else this.host.style.removeProperty('visibility');
+  }
+
+  /** 화면 아래에 알림. 버튼이 있으면 누를 수 있게 함께. 잠시 뒤 사라진다 */
+  toast(text: string, act?: { label: string; run: () => void }): void {
+    clearTimeout(this.toastTimer);
+    this.toastText.textContent = text;
+    this.toastButton.hidden = !act;
+    this.toastButton.textContent = act?.label ?? '';
+    this.toastAction = act?.run ?? null;
+    this.toastBox.hidden = false;
+    this.toastTimer = window.setTimeout(() => this.hideToast(), TOAST_MS);
+  }
+
+  /** 알림을 닫고 붙잡아 둔 동작(이미지)도 놓는다 */
+  private hideToast(): void {
+    clearTimeout(this.toastTimer);
+    this.toastBox.hidden = true;
+    this.toastAction = null;
   }
 
   /** 드롭다운 하나: 버튼(얼굴 + 꺾쇠)을 누르면 목록을 열고 닫는다 */
@@ -567,8 +776,15 @@ export class Toolbar {
   private openDrop(d: Drop): void {
     this.closeMenus();
     if (d === this.colorDrop && this.state) this.picker.value = currentSwatch(this.state).color; // 색 선택 창은 지금 색에서 시작
+    if (d === this.historyDrop) this.loadShots();
     d.menu.hidden = false;
     d.button.setAttribute('aria-expanded', 'true');
+    this.placeDrop(d);
+  }
+
+  /** 목록을 막대 아래(아래쪽이면 위)에, 오른쪽 끝에 걸리면 오른쪽에 맞춘다. 내용이 바뀌어 커지면 다시 부른다 */
+  private placeDrop(d: Drop): void {
+    if (d.menu.hidden) return;
     const bar = this.bar.getBoundingClientRect();
     d.menu.classList.toggle('up', bar.top + bar.height / 2 > innerHeight / 2);
     d.menu.classList.remove('end');
@@ -578,6 +794,114 @@ export class Toolbar {
   private closeDrop(d: Drop): void {
     d.menu.hidden = true;
     d.button.setAttribute('aria-expanded', 'false');
+    if (d === this.historyDrop) {
+      this.shotsAsk++;
+      d.menu.replaceChildren(); // 닫으면 작은 그림을 놓는다 (열 때마다 새로 읽는다)
+    }
+  }
+
+  /** 기록 한 장을 화면 가운데 크게 (원본 크기까지, 화면에 맞게 줄임). 그림은 canvas 에 그린다 (페이지 CSP 와 무관) */
+  private openViewer(shot: ShotInfo): void {
+    this.closeMenus();
+    this.viewing = shot;
+    const c = this.viewCanvas;
+    c.width = shot.width;
+    c.height = shot.height;
+    // 찍은 이미지는 기기 픽셀: 화면에서 원본 크기(CSS px)는 배율로 나눈 것. 화면의 90%·78% 안으로
+    const dpr = devicePixelRatio || 1;
+    const s = Math.min(1 / dpr, (innerWidth * 0.9) / shot.width, (innerHeight * 0.78) / shot.height);
+    c.style.width = `${Math.max(1, shot.width * s)}px`;
+    c.style.height = `${Math.max(1, shot.height * s)}px`;
+    this.viewInfo.textContent = `${shot.width} × ${shot.height}`;
+    this.viewer.hidden = false;
+    this.on.image(shot).then(
+      async (blob) => {
+        if (this.viewing !== shot) return;
+        const bmp = await createImageBitmap(blob);
+        if (this.viewing === shot) c.getContext('2d')?.drawImage(bmp, 0, 0);
+        bmp.close();
+      },
+      () => {
+        if (this.viewing === shot) this.closeViewer();
+        this.toast(t('captureGone'));
+      },
+    );
+  }
+
+  /** 크게 보기를 닫고 원본 그림을 놓는다. 열려 있었으면 true */
+  private closeViewer(): boolean {
+    if (!this.viewing) return false;
+    this.viewing = null;
+    this.viewer.hidden = true;
+    this.viewCanvas.width = 0; // 원본 크기의 그림 메모리를 바로 놓는다
+    this.viewCanvas.height = 0;
+    return true;
+  }
+
+  /** 캡처 기록 목록을 새로 읽어 채운다. 읽는 동안은 비워 두고, 그 사이 닫거나 다시 열었으면 버린다 */
+  private loadShots(): void {
+    const ask = ++this.shotsAsk;
+    const menu = this.historyDrop.menu;
+    menu.replaceChildren();
+    const fill = (shots: ShotInfo[]) => {
+      if (ask !== this.shotsAsk) return;
+      const head = Object.assign(document.createElement('div'), { className: 'head', textContent: t('captureHistory') });
+      if (!shots.length) {
+        menu.replaceChildren(head, Object.assign(document.createElement('div'), { className: 'empty', textContent: t('captureHistoryEmpty') }));
+        return;
+      }
+      const when = new Intl.DateTimeFormat(undefined, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const rows = shots.map((shot) => {
+        const row = document.createElement('div');
+        row.className = 'shot-row';
+        // 사진(줄)을 누르면 크게 보기. 복사·다운로드·삭제는 줄 끝 버튼
+        const open = document.createElement('button');
+        open.type = 'button';
+        open.className = 'item';
+        open.dataset.action = 'shot';
+        open.dataset.id = String(shot.id);
+        open.title = t('captureView');
+        const canvas = document.createElement('canvas');
+        canvas.width = 192;
+        canvas.height = 116;
+        void drawThumb(canvas, shot.thumb).catch(() => {});
+        const meta = document.createElement('span');
+        meta.className = 'meta';
+        meta.append(
+          Object.assign(document.createElement('span'), { textContent: when.format(shot.at) }),
+          Object.assign(document.createElement('small'), { textContent: `${shot.width} × ${shot.height}` }),
+        );
+        open.append(canvas, meta);
+        open.addEventListener('click', () => this.openViewer(shot));
+        const acts = document.createElement('span');
+        acts.className = 'acts';
+        acts.append(
+          button('shot-copy', t('captureCopy'), ICONS.copy, () => {
+            this.closeMenus();
+            this.on.reuse(shot, false);
+          }),
+          button('shot-save', t('captureSave'), ICONS.save, () => {
+            this.closeMenus();
+            this.on.reuse(shot, true);
+          }),
+          // 지워도 목록은 열어 둔다 (여러 장을 이어 지우게)
+          button('shot-delete', t('captureDelete'), ICONS.clear, () => {
+            void this.on.remove(shot).then(() => ask === this.shotsAsk && this.loadShots(), () => {});
+          }),
+        );
+        row.append(open, acts);
+        return row;
+      });
+      const clear = document.createElement('button');
+      clear.type = 'button';
+      clear.className = 'clear-shots';
+      clear.dataset.action = 'shots-clear';
+      clear.textContent = t('captureHistoryClear');
+      clear.addEventListener('click', () => void this.on.forget().then(() => ask === this.shotsAsk && fill([]), () => {}));
+      menu.replaceChildren(head, ...rows, document.createElement('hr'), clear);
+      this.placeDrop(this.historyDrop);
+    };
+    this.on.shots().then(fill, () => fill([]));
   }
 
   /** 색 목록: 기본색(줄 끝에 키), 고른 색(있으면), 색 고르기 */

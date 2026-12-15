@@ -47,6 +47,45 @@
   "close": {
     "message": "Fine · Le linee restano (Esc se non ci sono linee)"
   },
+  "capture": {
+    "message": "Cattura area · Trascina per selezionare, viene copiata negli appunti con i tuoi tratti (Esc per annullare)"
+  },
+  "captureCopied": {
+    "message": "Copiato negli appunti"
+  },
+  "captureSaved": {
+    "message": "Gli appunti non sono disponibili su questa pagina, quindi viene salvato come file"
+  },
+  "captureSave": {
+    "message": "Salva file"
+  },
+  "captureFailed": {
+    "message": "Impossibile catturare questa pagina"
+  },
+  "captureHistory": {
+    "message": "Cronologia catture · Ultime 10"
+  },
+  "captureHistoryEmpty": {
+    "message": "Ancora nessuna cattura"
+  },
+  "captureHistoryClear": {
+    "message": "Cancella cronologia"
+  },
+  "captureGone": {
+    "message": "Questa cattura non è più nella cronologia"
+  },
+  "captureView": {
+    "message": "Visualizza più grande"
+  },
+  "captureCopy": {
+    "message": "Copia negli appunti"
+  },
+  "captureDelete": {
+    "message": "Elimina"
+  },
+  "captureViewClose": {
+    "message": "Chiudi (Esc)"
+  },
   "pen": {
     "message": "Penna"
   },

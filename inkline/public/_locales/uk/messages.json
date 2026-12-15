@@ -47,6 +47,45 @@
   "close": {
     "message": "Готово · Лінії залишаться (Esc, якщо ліній немає)"
   },
+  "capture": {
+    "message": "Знімок області · Виділіть перетягуванням, знімок з вашими лініями копіюється в буфер обміну (Esc — скасувати)"
+  },
+  "captureCopied": {
+    "message": "Скопійовано в буфер обміну"
+  },
+  "captureSaved": {
+    "message": "На цій сторінці буфер обміну недоступний, тому знімок зберігається у файл"
+  },
+  "captureSave": {
+    "message": "Зберегти файл"
+  },
+  "captureFailed": {
+    "message": "Не вдалося зробити знімок цієї сторінки"
+  },
+  "captureHistory": {
+    "message": "Історія знімків · Останні 10"
+  },
+  "captureHistoryEmpty": {
+    "message": "Знімків поки немає"
+  },
+  "captureHistoryClear": {
+    "message": "Очистити історію"
+  },
+  "captureGone": {
+    "message": "Цього знімка вже немає в історії"
+  },
+  "captureView": {
+    "message": "Відкрити більшим"
+  },
+  "captureCopy": {
+    "message": "Скопіювати в буфер обміну"
+  },
+  "captureDelete": {
+    "message": "Видалити"
+  },
+  "captureViewClose": {
+    "message": "Закрити (Esc)"
+  },
   "pen": {
     "message": "Ручка"
   },

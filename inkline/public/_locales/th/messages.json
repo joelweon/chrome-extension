@@ -47,6 +47,45 @@
   "close": {
     "message": "เสร็จ · เส้นยังคงอยู่ (Esc เมื่อไม่มีเส้น)"
   },
+  "capture": {
+    "message": "จับภาพพื้นที่ · ลากเพื่อเลือก แล้วคัดลอกไปยังคลิปบอร์ดพร้อมเส้นที่วาด (Esc เพื่อยกเลิก)"
+  },
+  "captureCopied": {
+    "message": "คัดลอกไปยังคลิปบอร์ดแล้ว"
+  },
+  "captureSaved": {
+    "message": "หน้านี้ใช้คลิปบอร์ดไม่ได้ จึงบันทึกเป็นไฟล์แทน"
+  },
+  "captureSave": {
+    "message": "บันทึกไฟล์"
+  },
+  "captureFailed": {
+    "message": "จับภาพหน้านี้ไม่ได้"
+  },
+  "captureHistory": {
+    "message": "ประวัติการจับภาพ · 10 ภาพล่าสุด"
+  },
+  "captureHistoryEmpty": {
+    "message": "ยังไม่มีภาพที่จับไว้"
+  },
+  "captureHistoryClear": {
+    "message": "ล้างประวัติ"
+  },
+  "captureGone": {
+    "message": "ภาพนี้ไม่อยู่ในประวัติแล้ว"
+  },
+  "captureView": {
+    "message": "ดูภาพใหญ่"
+  },
+  "captureCopy": {
+    "message": "คัดลอกไปยังคลิปบอร์ด"
+  },
+  "captureDelete": {
+    "message": "ลบ"
+  },
+  "captureViewClose": {
+    "message": "ปิด (Esc)"
+  },
   "pen": {
     "message": "ปากกา"
   },

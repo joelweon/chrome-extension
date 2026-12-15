@@ -47,6 +47,45 @@
   "close": {
     "message": "Listo · Las líneas se quedan (Esc si no hay líneas)"
   },
+  "capture": {
+    "message": "Capturar área · Arrastra para seleccionar; se copia al portapapeles con tus trazos (Esc para cancelar)"
+  },
+  "captureCopied": {
+    "message": "Copiado al portapapeles"
+  },
+  "captureSaved": {
+    "message": "Esta página no permite usar el portapapeles; se guarda como archivo"
+  },
+  "captureSave": {
+    "message": "Guardar archivo"
+  },
+  "captureFailed": {
+    "message": "No se pudo capturar esta página"
+  },
+  "captureHistory": {
+    "message": "Historial de capturas · Últimas 10"
+  },
+  "captureHistoryEmpty": {
+    "message": "Aún no hay capturas"
+  },
+  "captureHistoryClear": {
+    "message": "Borrar historial"
+  },
+  "captureGone": {
+    "message": "Esta captura ya no está en el historial"
+  },
+  "captureView": {
+    "message": "Ver más grande"
+  },
+  "captureCopy": {
+    "message": "Copiar al portapapeles"
+  },
+  "captureDelete": {
+    "message": "Eliminar"
+  },
+  "captureViewClose": {
+    "message": "Cerrar (Esc)"
+  },
   "pen": {
     "message": "Bolígrafo"
   },

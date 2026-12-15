@@ -433,12 +433,12 @@ try {
   s = await state(page);
   check('막대를 옮기는 동안에는 선이 생기지 않는다', s.pens === 3, `pens=${s.pens}`);
   // 옮긴 막대는 창을 줄여도 화면 안에 남는다
-  await page.setViewportSize({ width: 600, height: 380 });
+  await page.setViewportSize({ width: 660, height: 380 });
   await page.waitForTimeout(150);
   const shrunk = await boxOf(page, isBar);
   check(
     '창을 줄이면 옮긴 막대가 화면 안으로 돌아온다',
-    shrunk.x >= 0 && shrunk.y >= 0 && shrunk.x + shrunk.width <= 600 && shrunk.y + shrunk.height <= 380,
+    shrunk.x >= 0 && shrunk.y >= 0 && shrunk.x + shrunk.width <= 660 && shrunk.y + shrunk.height <= 380,
     `${Math.round(shrunk.x)},${Math.round(shrunk.y)} ${Math.round(shrunk.width)}x${Math.round(shrunk.height)}`,
   );
   await page.setViewportSize({ width: 1100, height: 700 });
@@ -1313,6 +1313,179 @@ try {
     `${fmt(img.at(600, 300))} / ${fmt(img.at(600, 420))} / ${fmt(img.at(450, 350))}`);
   await page.keyboard.press('Escape');
   await page.keyboard.press('1');
+  await clickUi(page, action('close'));
+
+  // ── 영역 캡처 ────────────────────────────────────────────────
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
+  await page.goto(`${BASE}/light.html`);
+  await page.waitForTimeout(200);
+  await page.bringToFront();
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible && !!x.tool);
+  if (s.tool !== 'pen') await page.keyboard.press('1');
+  await page.keyboard.press('q');
+  await drag(page, { x: 60, y: 200 }, { x: 320, y: 200 });
+  const capturePressed = async () => attr((await inspect(page)).find(action('capture')), 'aria-pressed') === 'true';
+  await clickUi(page, action('capture'));
+  check('캡처: 버튼을 누르면 고르기 상태 (버튼 눌림)', await capturePressed());
+  const capBox = await boxOf(page, action('capture'));
+  const chevBox = await boxOf(page, action('history'));
+  check('캡처: 기록 꺾쇠가 캡처 버튼 바로 오른쪽에 붙어 있다', Math.abs(capBox.x + capBox.width - chevBox.x) < 1 && Math.abs(capBox.y - chevBox.y) < 1,
+    `${Math.round(capBox.x + capBox.width)} / ${Math.round(chevBox.x)}`);
+  img = await shot(page, 'capture-1-dim');
+  check('캡처: 고르기 전에는 화면이 어두워진다', lum(img.at(600, 400)) < 0.85, fmt(img.at(600, 400)));
+  await page.mouse.click(600, 400);
+  check('캡처: 누르기만 하면 찍지 않고 계속 고른다', await capturePressed());
+  await page.keyboard.press('Escape');
+  s = await state(page);
+  check('캡처: Esc 는 캡처만 취소 (선·도구 막대 그대로)', !(await capturePressed()) && s.visible && s.pens === 1, JSON.stringify(s));
+
+  await clickUi(page, action('capture'));
+  await page.mouse.move(40, 150);
+  await page.mouse.down();
+  await page.mouse.move(200, 200, { steps: 5 });
+  await page.mouse.move(360, 260, { steps: 5 });
+  img = await shot(page, 'capture-2-drag');
+  check('캡처: 끄는 동안 고른 사각형 안은 밝고 밖은 어둡다', lum(img.at(100, 170)) > lum(img.at(600, 400)) + 0.1,
+    `${fmt(img.at(100, 170))} / ${fmt(img.at(600, 400))}`);
+  await page.mouse.up();
+  const toastText = async () => {
+    const d = await inspect(page);
+    const box = d.find((n) => hasClass(n, 'toast'));
+    return attr(box, 'hidden') === null ? textOf(box?.children?.[0]) : '';
+  };
+  let toast = '';
+  for (let i = 0; i < 40 && !toast; i++) {
+    await page.waitForTimeout(50);
+    toast = await toastText();
+  }
+  check('캡처: 놓으면 찍어서 클립보드에 복사했다고 알린다', toast === '클립보드에 복사했습니다', toast || '알림 없음');
+  check('캡처: 찍은 뒤 고르기가 끝나고 도구는 그대로', !(await capturePressed()) && (await state(page)).tool === 'pen');
+  const shotAfter = await shot(page, 'capture-3-after');
+  const clip = await page.evaluate(async () => {
+    const [item] = await navigator.clipboard.read();
+    const bmp = await createImageBitmap(await item.getType('image/png'));
+    const c = new OffscreenCanvas(bmp.width, bmp.height);
+    const g = c.getContext('2d');
+    g.drawImage(bmp, 0, 0);
+    const px = (x, y) => { const [r, gg, b] = g.getImageData(x, y, 1, 1).data; return { r, g: gg, b }; };
+    return { width: bmp.width, height: bmp.height, line: px(150, 50), corner: px(5, 5) };
+  }).catch((e) => ({ error: String(e) }));
+  check('캡처: 클립보드 PNG 크기가 고른 사각형과 같다 (320×110)', clip.width === 320 && clip.height === 110, JSON.stringify(clip));
+  check('캡처: 그린 선도 함께 찍힌다', !!clip.line && near(clip.line, '#e5484d'), clip.line && fmt(clip.line));
+  const bg = shotAfter.at(45, 155); // 캡처 상자 (5,5) 자리의 페이지 색
+  const hex = (c) => '#' + [c.r, c.g, c.b].map((v) => v.toString(16).padStart(2, '0')).join('');
+  check('캡처: 어둡게 덮은 판·사각형은 찍히지 않는다 (페이지 그대로의 색)', !!clip.corner && near(clip.corner, hex(bg), 6),
+    `${clip.corner && fmt(clip.corner)} / ${fmt(bg)}`);
+  const [shotFile] = await Promise.all([page.waitForEvent('download', { timeout: 3000 }).catch(() => null), clickUi(page, action('toast'))]);
+  const fileName = shotFile?.suggestedFilename() ?? '';
+  check('캡처: 알림의 "파일로 저장" 으로 PNG 파일을 받는다', /^inkline-\d{4}-\d{2}-\d{2}-\d{6}\.png$/.test(fileName), fileName || '다운로드 없음');
+
+  // 캡처 기록: 목록을 열면 방금 찍은 것이 작은 그림·크기와 함께 있다
+  const shotRows = async () => (await inspect(page)).all(action('shot'));
+  /** 안쪽 요소까지 모든 글자 (textOf 는 바로 아래 글자만) */
+  const deepText = (n) => (n.nodeType === 3 ? n.nodeValue : (n.children ?? []).map(deepText).join(' '));
+  const openHistory = async () => {
+    await clickUi(page, action('history'));
+    for (let i = 0; i < 40; i++) {
+      const d = await inspect(page);
+      if (d.all(action('shot')).length || d.find((n) => hasClass(n, 'empty'))) return;
+      await page.waitForTimeout(50);
+    }
+  };
+  await openHistory();
+  const histRows = await shotRows();
+  check('캡처 기록: 목록에 방금 찍은 것 한 장, 크기 320 × 110', histRows.length === 1 && deepText(histRows[0]).includes('320 × 110'), histRows.map(deepText).join(' | '));
+  await page.waitForTimeout(200); // 작은 그림 그리기
+  const thumbBox = await boxOf(page, (n) => n.localName === 'canvas');
+  img = await shot(page, 'history-1-list');
+  let thumbRed = false;
+  for (let y = thumbBox.y; y < thumbBox.y + thumbBox.height && !thumbRed; y++) {
+    for (let x = thumbBox.x; x < thumbBox.x + thumbBox.width && !thumbRed; x++) thumbRed = near(img.at(x, y), '#e5484d', 60);
+  }
+  check('캡처 기록: 작은 그림에 그린 선이 보인다', thumbRed);
+  const head = (await inspect(page)).find((n) => hasClass(n, 'head'));
+  check('캡처 기록: 목록 맨 위에 제목', textOf(head) === '캡처 기록 · 최근 10장', textOf(head));
+  await page.evaluate(() => navigator.clipboard.writeText('비움'));
+  await clickUi(page, action('shot-copy'));
+  await page.waitForTimeout(500);
+  /** 클립보드의 PNG 크기 (그림이 아니면 types) */
+  const clipSize = () => page.evaluate(async () => {
+    const [item] = await navigator.clipboard.read();
+    if (!item.types.includes('image/png')) return { types: item.types };
+    const bmp = await createImageBitmap(await item.getType('image/png'));
+    return { width: bmp.width, height: bmp.height };
+  }).catch((e) => ({ error: String(e) }));
+  const again = await clipSize();
+  check('캡처 기록: 복사 버튼으로 원본이 클립보드에 다시 복사된다 (320×110)', again.width === 320 && again.height === 110, JSON.stringify(again));
+  check('캡처 기록: 다시 복사해도 알림', (await toastText()) === '클립보드에 복사했습니다', await toastText());
+  await openHistory();
+  const [againFile] = await Promise.all([page.waitForEvent('download', { timeout: 3000 }).catch(() => null), clickUi(page, action('shot-save'))]);
+  check('캡처 기록: 저장 버튼으로 파일을 받는다', /^inkline-.*\.png$/.test(againFile?.suggestedFilename() ?? ''), againFile?.suggestedFilename() ?? '다운로드 없음');
+  await page.waitForTimeout(200);
+  // 직접 누른 저장은 Chrome 이 폴더 창·다운로드 표시로 알린다. 우리 알림은 띄우지 않는다
+  check('캡처 기록: 저장 버튼은 "저장" 알림을 띄우지 않는다', !(await toastText()).includes('저장'), await toastText() || '알림 없음');
+  // 크게 보기: 원본 크기(배율 1 이면 320×110 CSS px)로 가운데에, 선이 보인다. 안에서 복사, Esc 로 닫기
+  const viewerOpen = async () => {
+    const v = (await inspect(page)).find((n) => hasClass(n, 'viewer'));
+    return !!v && attr(v, 'hidden') === null;
+  };
+  await openHistory();
+  await clickUi(page, action('shot')); // 사진(줄)을 누르면 크게 보기
+  await page.waitForTimeout(300);
+  // 크게 보기 canvas 는 원본 픽셀 크기 (목록의 작은 그림은 192)
+  const viewBox = await boxOf(page, (n) => n.localName === 'canvas' && attr(n, 'width') === '320');
+  img = await shot(page, 'history-2-view');
+  const vMid = img.at(viewBox.x + 150, viewBox.y + 50);
+  check('크게 보기: 열린다 (원본 크기 320×110, 가운데)', (await viewerOpen()) && Math.round(viewBox.width) === 320 && Math.round(viewBox.height) === 110
+    && Math.abs(viewBox.x + viewBox.width / 2 - 550) < 2, `${Math.round(viewBox.x)},${Math.round(viewBox.y)} ${Math.round(viewBox.width)}x${Math.round(viewBox.height)}`);
+  check('크게 보기: 원본이 그려지고 선이 보인다', near(vMid, '#e5484d'), fmt(vMid));
+  check('크게 보기: 바탕이 어둡다', lum(img.at(30, 650)) < 0.4, fmt(img.at(30, 650)));
+  await page.evaluate(() => navigator.clipboard.writeText('비움'));
+  await clickUi(page, action('view-copy'));
+  await page.waitForTimeout(500);
+  const fromView = await clipSize();
+  check('크게 보기: 복사 버튼', fromView.width === 320 && fromView.height === 110, JSON.stringify(fromView));
+  const [viewFile] = await Promise.all([page.waitForEvent('download', { timeout: 3000 }).catch(() => null), clickUi(page, action('view-save'))]);
+  await page.waitForTimeout(200);
+  check('크게 보기: 저장 버튼으로 파일을 받고 "저장" 알림은 없다', /^inkline-.*\.png$/.test(viewFile?.suggestedFilename() ?? '') && !(await toastText()).includes('저장'),
+    `${viewFile?.suggestedFilename() ?? '다운로드 없음'} / ${await toastText() || '알림 없음'}`);
+  await page.keyboard.press('Escape');
+  s = await state(page);
+  check('크게 보기: Esc 는 크게 보기만 닫는다 (선·막대 그대로)', !(await viewerOpen()) && s.visible && s.pens === 1, JSON.stringify(s));
+
+  // 삭제: 한 장 더 찍어 두 장에서 하나 지우기 (목록은 열린 채)
+  await clickUi(page, action('capture'));
+  await drag(page, { x: 450, y: 300 }, { x: 650, y: 400 }, { steps: 5 });
+  await page.waitForTimeout(800);
+  await openHistory();
+  let listed = (await shotRows()).map(deepText);
+  check('캡처 기록: 두 장, 최근 것(200 × 100)이 위', listed.length === 2 && listed[0].includes('200 × 100') && listed[1].includes('320 × 110'), listed.join(' | '));
+  await clickUi(page, action('shot-delete'));
+  await page.waitForTimeout(400);
+  listed = (await shotRows()).map(deepText);
+  check('캡처 기록: 삭제 버튼으로 그 한 장만 지운다 (목록은 열린 채)', listed.length === 1 && listed[0].includes('320 × 110') && (await menuOpen(page, 'history')), listed.join(' | '));
+  await clickUi(page, action('shot'));
+  await page.waitForTimeout(300);
+  await clickUi(page, action('view-delete'));
+  await page.waitForTimeout(300);
+  await openHistory();
+  check('크게 보기: 삭제 버튼으로 지우고 닫힌다', !(await viewerOpen()) && (await shotRows()).length === 0);
+  await page.keyboard.press('Escape');
+
+  await clickUi(page, action('capture'));
+  await drag(page, { x: 450, y: 300 }, { x: 650, y: 400 }, { steps: 5 });
+  await page.waitForTimeout(800);
+  await openHistory();
+  await clickUi(page, action('shots-clear'));
+  await page.waitForTimeout(300);
+  let emptyNode = (await inspect(page)).find((n) => hasClass(n, 'empty'));
+  check('캡처 기록: 기록 지우기 → 빈 목록', (await shotRows()).length === 0 && textOf(emptyNode) === '캡처 기록이 없습니다', textOf(emptyNode));
+  await page.keyboard.press('Escape'); // 목록 닫기
+  await openHistory();
+  emptyNode = (await inspect(page)).find((n) => hasClass(n, 'empty'));
+  check('캡처 기록: 다시 열어도 비어 있다 (저장소에서 지워짐)', (await shotRows()).length === 0 && !!emptyNode);
+  await page.keyboard.press('Escape');
   await clickUi(page, action('close'));
 
   // ── 들어갈 수 없는 페이지 ────────────────────────────────────
