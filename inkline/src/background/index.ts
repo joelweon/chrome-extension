@@ -5,7 +5,8 @@
 
 import { cropBox, thumbSize } from '../ink/capture';
 import { t } from '../shared/i18n';
-import type { CaptureRequest, ErrorReply, ImageReply, ReplyOf, Request } from '../shared/messages';
+import { lumBytes } from '../ink/shade';
+import type { CaptureRequest, ErrorReply, ImageReply, ReplyOf, Request, ShadeReply, ShadeRequest } from '../shared/messages';
 import { addShot, clearShots, deleteShot, getShot, listShots } from './shots';
 
 const COMMAND = 'toggle-ink';
@@ -65,6 +66,30 @@ async function capture(windowId: number, req: CaptureRequest): Promise<ImageRepl
   return { url: await toDataUrl(png) };
 }
 
+/** 밝기 격자 한 칸 (CSS px). 글자 획은 칸 평균에 묻히고 바탕 밝기가 남는다 */
+const SHADE_CELL = 8;
+
+/** 보이는 화면을 칸마다 밝기 한 바이트로 줄여 돌려준다 (1920×1080 창이면 240×135 = 약 32KB). 찍은 화면은 바로 버린다.
+ *  JPEG 로 찍는다 (PNG 보다 빨리 만든다). Chrome 은 captureVisibleTab 을 초당 2번까지만 받는다: 넘으면 오류로 답한다 */
+async function shade(windowId: number, req: ShadeRequest): Promise<ShadeReply | ErrorReply> {
+  const shot = await chrome.tabs.captureVisibleTab(windowId, { format: 'jpeg', quality: 60 });
+  const image = await createImageBitmap(await (await fetch(shot)).blob());
+  try {
+    const step = (image.width / req.viewW) * SHADE_CELL; // 칸 하나의 기기 px
+    const w = Math.max(1, Math.round(image.width / step));
+    const h = Math.max(1, Math.round(image.height / step));
+    const g = new OffscreenCanvas(w, h).getContext('2d')!;
+    g.imageSmoothingQuality = 'high'; // 크게 줄일 때 칸 안을 고루 평균한다
+    g.drawImage(image, 0, 0, w, h);
+    const bytes = lumBytes(g.getImageData(0, 0, w, h).data);
+    let bin = '';
+    for (const b of bytes) bin += String.fromCharCode(b);
+    return { cell: req.viewW / w, w, h, lum: btoa(bin) };
+  } finally {
+    image.close();
+  }
+}
+
 async function toDataUrl(blob: Blob): Promise<string> {
   const bytes = new Uint8Array(await blob.arrayBuffer());
   let bin = '';
@@ -89,10 +114,12 @@ async function answer(msg: Request, tab: chrome.tabs.Tab): Promise<ReplyOf<Reque
     case 'inkline-shots-clear':
       await clearShots();
       return { ok: true };
+    case 'inkline-shade':
+      return shade(tab.windowId, msg);
   }
 }
 
-const TYPES = new Set<string>(['inkline-capture', 'inkline-shots', 'inkline-shot', 'inkline-shot-delete', 'inkline-shots-clear']);
+const TYPES = new Set<string>(['inkline-capture', 'inkline-shots', 'inkline-shot', 'inkline-shot-delete', 'inkline-shots-clear', 'inkline-shade']);
 
 // 우리 content script 에서 온 것만 (탭 안에서 보낸 것). 페이지 스크립트는 이 통로에 닿지 못한다
 chrome.runtime.onMessage.addListener((msg: Request, sender, reply: (r: ReplyOf<Request>) => void) => {

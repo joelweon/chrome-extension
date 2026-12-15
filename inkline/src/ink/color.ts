@@ -10,6 +10,9 @@ export interface Shade {
 const lin = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const relLum = (r: number, g: number, b: number) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 
+/** 0~255 RGB 픽셀 (이미지·화면 캡처에서 읽은 점) */
+export const rgbShade = (r: number, g: number, b: number): Shade => ({ luminance: relLum(r / 255, g / 255, b / 255), alpha: 1 });
+
 /** `1`, `50%`, 없음 → 0~1 */
 function alphaOf(s: string | undefined): number {
   if (s === undefined || s === '') return 1;

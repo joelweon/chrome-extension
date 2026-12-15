@@ -759,12 +759,12 @@ Lets the user draw pen and highlighter marks on the web page they are viewing, a
 
 | 권한 | 넣을 문장 |
 |---|---|
-| `activeTab` | Used so the drawing tools appear only on the tab where the user pressed the shortcut or clicked the toolbar icon, and, when the user selects an area with the capture button, to take an image of the visible part of that tab. No other tabs are accessed. |
+| `activeTab` | Used so the drawing tools appear only on the tab where the user pressed the shortcut or clicked the toolbar icon, and, when the user selects an area with the capture button, to take an image of the visible part of that tab. When the user highlights over an image or video from another site, the visible part is also captured and immediately reduced to a small brightness grid (light or dark background), then discarded. No other tabs are accessed. |
 | `scripting` | Injects the drawing tools (content script) into that tab when the user asks. The extension is not present on any page otherwise. |
 | `storage` | Remembers the last tool, colors and sizes the user chose (including a custom color they picked), so they are ready next time. Drawn lines are never stored. |
 
 뜻 (한국어)
-- `activeTab`: 사용자가 단축키·아이콘을 누른 탭에서만 그리기 도구를 띄우고, 사용자가 캡처 버튼으로 영역을 고를 때 그 탭의 보이는 화면을 찍는다. 다른 탭에는 접근하지 않는다
+- `activeTab`: 사용자가 단축키·아이콘을 누른 탭에서만 그리기 도구를 띄우고, 사용자가 캡처 버튼으로 영역을 고를 때 그 탭의 보이는 화면을 찍는다. 다른 사이트에서 불러온 이미지·동영상 위에 형광펜을 그을 때도 바탕이 밝은지 어두운지 보려고 화면을 찍어 바로 작은 밝기 격자로 줄이고 버린다. 다른 탭에는 접근하지 않는다
 - `scripting`: 그 탭에 그리기 도구를 넣는다. 평소에는 어떤 페이지에도 들어가 있지 않다
 - `storage`: 마지막으로 고른 도구·색·크기(직접 고른 색 포함)를 기억한다. 그은 선은 저장하지 않는다 (캡처 기록은 이 권한이 아니라 확장 전용 IndexedDB 에 기기 안에만 둔다)
 

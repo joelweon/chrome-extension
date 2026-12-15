@@ -28,14 +28,15 @@ import {
   type Swatch,
   type Tool,
 } from '../ink/palette';
+import { MAX_SAMPLES, SAMPLE_GAP, decide, gridDark, type ShadeGrid, type Votes } from '../ink/shade';
 import { shapeEnd, shapeOutline, type Shape, type ShapeOutline } from '../ink/shapes';
 import { t } from '../shared/i18n';
 import type { ShotInfo } from '../shared/messages';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, type Settings } from '../shared/settings';
 import { Anchors, type Pin } from './anchor';
 import { ask, dataUrlBlob, download } from './image';
-import { InkLayer } from './layer';
-import { pageIsDark } from './page';
+import { InkLayer, slotOf } from './layer';
+import { darkAt, pageIsDark, screenGrid } from './page';
 import { forwardWheel } from './scroll';
 import { Toolbar } from './toolbar';
 
@@ -46,8 +47,10 @@ interface Stroke {
   shape?: Shape;
   /** 글이면 true. points 는 글 상자의 두 모서리 (지우개는 상자 안쪽도 지운다), 색은 stroke 대신 fill */
   text?: boolean;
-  /** 고른 색. 페이지가 밝음↔어두움으로 바뀌면 이 색의 짝으로 다시 칠한다 */
+  /** 고른 색. 바탕이 밝음↔어두움으로 바뀌면 이 색의 짝으로 다시 칠한다 */
   swatch: Swatch;
+  /** 어두운 바탕용 색으로 칠했는지. 형광펜은 그은 자리 바탕(층도 따라 고른다), 펜·도형·글은 페이지 밝기 */
+  dark: boolean;
   points: Point[];
   width: number;
   el: SVGPathElement | SVGTextElement;
@@ -57,6 +60,16 @@ interface Stroke {
   shift?: Point;
   /** 도형이면 다시 만들 수 있는 상자 [시작점, 실제 끝점] (points 와 같은 좌표). 크기 조절 손잡이가 쓴다 */
   box?: Box;
+}
+
+/** 형광펜 한 획의 바탕 표본 (ink/shade.ts). 창 좌표로 모은다. 화면을 찍어야 하는 점은 격자가 올 때까지 pending */
+interface Vote {
+  votes: Votes;
+  samples: number;
+  last: Point;
+  grid: ShadeGrid | null;
+  asked: boolean;
+  pending: Point[];
 }
 
 /** 놓인 자리와 모양. 옮기기·크기 조절·굵기를 되돌릴 때 이 값으로 돌아간다 (d: 도형 path, textSize: 글자 크기) */
@@ -102,6 +115,9 @@ const KEY_NUDGE: Record<string, Point> = { ArrowLeft: { x: -1, y: 0 }, ArrowRigh
 /** Shift+방향키로 옮기는 거리 (px) */
 const NUDGE_FAR = 10;
 
+/** 글을 쓰는 동안 페이지에 알리지 않는 포커스 이동 (onFocusMove) */
+const FOCUS_EVENTS = ['focusin', 'focus', 'focusout', 'blur'] as const;
+
 /** 다음 화면이 그려질 때까지 (숨긴 막대가 실제로 화면에서 빠진 뒤 찍게 두 프레임) */
 const nextPaint = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
 
@@ -119,7 +135,7 @@ export class Inkline {
   private readonly history: Action[] = [];
   /** straight: 지금 반듯하게 (선은 직선, 도형은 정사각형·정원·45° 화살표) = locked 이거나 Shift.
    *  locked: 그 도구를 반듯하게 고정해 두고 시작. Shift 와 무관하게 끝까지 straight */
-  private drawing: { pointerId: number; stroke: Stroke; straight: boolean; locked: boolean } | null = null;
+  private drawing: { pointerId: number; stroke: Stroke; straight: boolean; locked: boolean; vote?: Vote } | null = null;
   private erasing: { pointerId: number; last: Point; removed: Stroke[] } | null = null;
   /** 손으로 끄는 중. start: 누른 점, delta: 지금까지 옮긴 거리 (Shift 면 한 방향) */
   private moving: { pointerId: number; stroke: Stroke; start: Point; delta: Point } | null = null;
@@ -181,14 +197,15 @@ export class Inkline {
     // 판을 띄우기 전에 잰다 (판이 덮으면 elementFromPoint 가 판을 돌려준다)
     const dark = pageIsDark();
     if (dark !== this.dark) {
+      const was = this.dark;
       this.dark = dark;
-      // 꺼 둔 사이 페이지가 밝음↔어두움으로 바뀌었으면 남은 선도 새 칠하기 방식에 맞는 색으로 (어두운 형광색을 곱하면 글자를 가린다)
-      for (const st of this.allStrokes()) this.paint(st);
+      // 꺼 둔 사이 페이지가 밝음↔어두움으로 바뀌었으면 페이지를 따라 칠한 선도 새 방식으로 (어두운 형광색을 곱하면 글자를 가린다).
+      // 페이지와 다른 바탕(어두운 페이지 속 밝은 이미지 등)에 그은 형광펜은 그대로
+      for (const st of this.allStrokes()) if (st.dark === was) this.setDark(st, dark);
     }
     this.onRoute(); // 꺼 둔 사이 SPA 가 다른 화면으로 갔으면 옛 선을 걷는다
     this.layer.attach();
     this.layer.raise();
-    this.layer.setDark(this.dark);
     this.anchors.refresh();
     this.render();
     this.toolbar.show();
@@ -196,6 +213,7 @@ export class Inkline {
     addEventListener('keyup', this.onKeyQuiet, true);
     addEventListener('keypress', this.onKeyQuiet, true);
     addEventListener('toggle', this.onToggle, true);
+    for (const type of FOCUS_EVENTS) addEventListener(type, this.onFocusMove, true);
     document.addEventListener('fullscreenchange', this.raise);
     navigation.addEventListener('currententrychange', this.onRoute);
     this.active = true;
@@ -215,6 +233,7 @@ export class Inkline {
     removeEventListener('keyup', this.onKeyQuiet, true);
     removeEventListener('keypress', this.onKeyQuiet, true);
     removeEventListener('toggle', this.onToggle, true);
+    for (const type of FOCUS_EVENTS) removeEventListener(type, this.onFocusMove, true);
     document.removeEventListener('fullscreenchange', this.raise);
     navigation.removeEventListener('currententrychange', this.onRoute);
     this.active = false;
@@ -232,6 +251,15 @@ export class Inkline {
    *  우리 popover 의 toggle 은 닫힌 shadow 밖으로 나오지 않는다 */
   private readonly onToggle = (e: Event): void => {
     if ((e as ToggleEvent).newState === 'open') this.raise();
+  };
+
+  /** 글을 쓰는 동안 포커스가 입력란으로 오가는 것을 페이지에 알리지 않는다.
+   *  포커스를 창 안에 가두는 모달·첨부 미리보기 창은 창 밖(<html> 끝의 inkline-ui)으로 간 포커스를 focusin 에서 되가져가
+   *  글자가 입력란에 들어가지 않는다. window capture 가 페이지의 어느 리스너보다 먼저라 여기서 멈춘다 */
+  private readonly onFocusMove = (e: FocusEvent): void => {
+    if (!this.writing) return;
+    const to = e.type === 'focusin' || e.type === 'focus' ? e.target : e.relatedTarget;
+    if (to === this.toolbar.host) e.stopImmediatePropagation();
   };
 
   /** SPA 가 다른 화면으로 가면(# 만 바뀐 것은 제외) 옛 화면 좌표의 선을 모두 지운다. Ctrl+Z 로 되돌린다 */
@@ -394,10 +422,19 @@ export class Inkline {
     const ink = inkOf(tool, this.settings.inkTool);
     const width = this.size(sizeKindOf(tool));
     const swatch = this.swatch(ink);
-    const el = this.layer.createPath(ink, colorOf(swatch, this.dark), width);
-    const stroke: Stroke = { tool: ink, shape: isShape(tool) ? tool : undefined, swatch, width, points: [p], el };
+    // 형광펜은 누른 자리 바탕으로 섞는 방식을 먼저 고르고, 끄는 동안 지나간 바탕의 다수결로 고친다 (한 화면에 밝은 곳·어두운 곳이 섞인 페이지)
+    const highlight = ink === 'highlighter';
+    const at = highlight ? darkAt(e.clientX, e.clientY, this.dark) : this.dark;
+    const dark = at === 'screen' ? this.dark : at;
+    const el = this.layer.createPath(slotOf(ink, dark), colorOf(swatch, dark), width);
+    const stroke: Stroke = { tool: ink, shape: isShape(tool) ? tool : undefined, swatch, dark, width, points: [p], el };
     const locked = isLockable(tool) && this.settings.locked[tool];
-    this.drawing = { pointerId: e.pointerId, stroke, straight: locked || e.shiftKey, locked };
+    const start = { x: e.clientX, y: e.clientY };
+    const vote: Vote | undefined = highlight
+      ? { votes: { dark: 0, light: 0 }, samples: 0, last: start, grid: null, asked: false, pending: [] }
+      : undefined;
+    this.drawing = { pointerId: e.pointerId, stroke, straight: locked || e.shiftKey, locked, vote };
+    if (vote) this.sample(stroke, vote, start, at);
     this.redraw();
   };
 
@@ -418,6 +455,12 @@ export class Inkline {
       if (stroke.shape) stroke.points = [stroke.points[0], pts[pts.length - 1]];
       else for (const p of pts) addPoint(stroke.points, p);
       this.drawing.straight = this.drawing.locked || e.shiftKey;
+      const { vote } = this.drawing;
+      const at = { x: e.clientX, y: e.clientY };
+      if (vote && vote.samples < MAX_SAMPLES && Math.hypot(at.x - vote.last.x, at.y - vote.last.y) >= SAMPLE_GAP) {
+        this.sample(stroke, vote, at);
+        this.judge(stroke, vote, false);
+      }
       this.redraw();
     } else if (this.erasing?.pointerId === e.pointerId) {
       for (const p of this.toPoints(e)) {
@@ -486,7 +529,8 @@ export class Inkline {
 
   private finishStroke(): void {
     if (!this.drawing) return;
-    const { stroke, straight } = this.drawing;
+    const { stroke, straight, vote } = this.drawing;
+    if (vote) this.judge(stroke, vote, true);
     const shown = this.shown();
     if (stroke.shape) {
       const [a, b] = [stroke.points[0], stroke.points[stroke.points.length - 1]];
@@ -500,7 +544,7 @@ export class Inkline {
     }
     stroke.points = shown.points; // 지우개 판정도 보이는 모양으로
     // 따로 스크롤되는 영역 안에 그었으면 그 영역의 글자에 붙인다
-    stroke.pin = this.anchors.pin(stroke.el, stroke.tool, stroke.points, stroke.width) ?? undefined;
+    stroke.pin = this.anchors.pin(stroke.el, slotOf(stroke.tool, stroke.dark), stroke.points, stroke.width) ?? undefined;
     this.place(stroke);
     this.strokes.add(stroke);
     this.history.push({ kind: 'add', strokes: [stroke] });
@@ -566,7 +610,7 @@ export class Inkline {
     s.points = offset(s.points, d);
     if (s.box) s.box = offset(s.box, d) as Box;
     s.shift = { x: (s.shift?.x ?? 0) + d.x, y: (s.shift?.y ?? 0) + d.y };
-    if (!keepPin) s.pin = this.anchors.pin(s.el, s.tool, s.points, s.width) ?? undefined;
+    if (!keepPin) s.pin = this.anchors.pin(s.el, slotOf(s.tool, s.dark), s.points, s.width) ?? undefined;
     if (!s.pin || keepPin) this.show(s);
     this.place(s);
     this.strokes.delete(s);
@@ -800,7 +844,7 @@ export class Inkline {
     const el = this.layer.createText(lines, at, color, this.size('text'));
     const b = el.getBBox();
     const points = [{ x: b.x, y: b.y }, { x: b.x + b.width, y: b.y + b.height }];
-    const stroke: Stroke = { tool: 'pen', text: true, swatch, width: 0, points, el };
+    const stroke: Stroke = { tool: 'pen', text: true, swatch, dark: this.dark, width: 0, points, el };
     this.strokes.add(stroke);
     this.history.push({ kind: 'add', strokes: [stroke] });
     this.render();
@@ -828,18 +872,56 @@ export class Inkline {
 
   // ── 되돌리기·모두 지우기 ─────────────────────────────────────
   private hide(s: Stroke): void {
-    if (s.pin) this.anchors.hide(s.el, s.tool, s.pin);
+    if (s.pin) this.anchors.hide(s.el, slotOf(s.tool, s.dark), s.pin);
     else s.el.remove();
   }
 
   private show(s: Stroke): void {
-    if (s.pin) this.anchors.show(s.el, s.tool, s.pin);
-    else this.layer.restore(s.tool, s.el);
+    if (s.pin) this.anchors.show(s.el, slotOf(s.tool, s.dark), s.pin);
+    else this.layer.restore(slotOf(s.tool, s.dark), s.el);
   }
 
   private paint(s: Stroke): void {
-    const color = colorOf(s.swatch, this.dark);
-    s.el.setAttribute(s.text ? 'fill' : 'stroke', color);
+    s.el.setAttribute(s.text ? 'fill' : 'stroke', colorOf(s.swatch, s.dark));
+  }
+
+  /** 바탕 밝기를 바꿔 다시 칠한다. 형광펜은 섞는 층도 옮긴다 (보이는 선만, 지운 선은 되살릴 때 새 층으로) */
+  private setDark(s: Stroke, dark: boolean): void {
+    if (s.dark === dark) return;
+    const shown = s.el.parentNode !== null;
+    if (shown) this.hide(s);
+    s.dark = dark;
+    this.paint(s);
+    if (shown) this.show(s);
+  }
+
+  /** 형광펜 바탕 표본 하나 (창 좌표). at: 이미 잰 판정. 화면을 찍어야 하는 자리면 격자를 한 번 청해 두고, 오면 모아 둔 점을 센다 */
+  private sample(s: Stroke, v: Vote, p: Point, at = darkAt(p.x, p.y, this.dark)): void {
+    v.samples++;
+    v.last = p;
+    if (at !== 'screen') return this.count(v, at);
+    if (v.grid) return this.count(v, gridDark(v.grid, p.x, p.y));
+    v.pending.push(p);
+    if (v.asked) return;
+    v.asked = true;
+    void screenGrid().then((grid) => {
+      if (!grid) return;
+      v.grid = grid;
+      for (const q of v.pending) this.count(v, gridDark(grid, q.x, q.y));
+      v.pending = [];
+      // 다 그은 뒤에 왔으면 마지막 판정으로
+      this.judge(s, v, this.drawing?.stroke !== s);
+    });
+  }
+
+  private count(v: Vote, dark: boolean | null): void {
+    if (dark === true) v.votes.dark++;
+    else if (dark === false) v.votes.light++;
+  }
+
+  /** 모은 표본으로 섞는 방식을 고친다. 밝은 쪽으로 기운다 (ink/shade.ts decide) */
+  private judge(s: Stroke, v: Vote, final: boolean): void {
+    this.setDark(s, decide(s.dark, v.votes, final));
   }
 
   /** 보이는 선과 되돌리기로 살아날 수 있는 선 */
@@ -879,7 +961,6 @@ export class Inkline {
         this.hide(s);
       } else {
         this.strokes.add(s);
-        this.paint(s); // 지운 뒤 페이지 밝기가 바뀌었을 수 있다
         this.show(s);
       }
     }

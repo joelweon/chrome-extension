@@ -28,7 +28,7 @@ function startServer() {
   const server = http.createServer(async (req, res) => {
     const file = join(pagesDir, new URL(req.url, 'http://x').pathname.replace(/^\/+/, '') || 'light.html');
     if (!file.startsWith(pagesDir) || !existsSync(file)) return void res.writeHead(404).end();
-    res.writeHead(200, { 'content-type': extname(file) === '.html' ? 'text/html; charset=utf-8' : 'text/plain', 'cache-control': 'no-store' });
+    res.writeHead(200, { 'content-type': { '.html': 'text/html; charset=utf-8', '.png': 'image/png' }[extname(file)] ?? 'text/plain', 'cache-control': 'no-store' });
     res.end(await readFile(file));
   });
   return new Promise((r) => server.listen(0, '127.0.0.1', () => r({ server, port: server.address().port })));
@@ -117,7 +117,10 @@ const hasClass = (n, c) => (attr(n, 'class') ?? '').split(' ').includes(c);
 
 /** 닫힌 shadow root 안: 선(path) 목록, 도구 막대 노드 */
 async function inspect(page) {
-  const { root } = await (await cdpOf(page)).send('DOM.getDocument', { depth: -1, pierce: true });
+  const cdp = await cdpOf(page);
+  // computed() 가 켠 DOM 도메인은 트리를 캐시해 둔다. 닫힌 shadow root 사이로 옮긴 노드(형광펜 층 바꾸기)를 놓치므로 끄고 새로 읽는다
+  await cdp.send('DOM.disable').catch(() => {}); // 켜져 있지 않으면 오류: 그대로 읽는다
+  const { root } = await cdp.send('DOM.getDocument', { depth: -1, pierce: true });
   const all = [...walk(root)];
   const inside = (host) => (host?.shadowRoots ?? []).flatMap((r) => [...walk(r)]);
   const layer = (name) => inside(all.find((n) => n.localName === 'inkline-ink' && attr(n, 'data-inkline') === name));
@@ -126,7 +129,9 @@ async function inspect(page) {
   const find = (pred) => ui.find(pred) ?? null;
   return {
     pens: ink('pen'),
-    marks: ink('highlighter'),
+    /** 형광펜: 밝은 바탕(곱하기) 층 + 어두운 바탕(밝게) 층 */
+    marks: [...ink('highlighter'), ...ink('highlighterDark')],
+    darkMarks: ink('highlighterDark'),
     /** 고른 도형의 손잡이 (펜 층의 rect[data-handle]) */
     handles: layer('pen').filter((n) => n.localName === 'rect' && attr(n, 'data-handle') != null),
     /** 고른 것 둘레 점선 상자 (손잡이가 아닌 rect) */
@@ -135,8 +140,8 @@ async function inspect(page) {
     texts: layer('pen')
       .filter((n) => n.localName === 'text')
       .map((n) => ({ node: n, lines: (n.children ?? []).map((sp) => (sp.children ?? []).map((c) => c.nodeValue).join('')) })),
-    /** 형광펜 층에서 최상위 층에 올라가는 판 (popover). 섞기·불투명도가 여기 달린다 */
-    markTop: layer('highlighter').find((n) => attr(n, 'popover') === 'manual') ?? null,
+    /** 형광펜 층 둘에서 최상위 층에 올라가는 판 (popover). 섞기가 여기 달린다 */
+    markTops: ['highlighter', 'highlighterDark'].map((name) => layer(name).find((n) => attr(n, 'popover') === 'manual') ?? null),
     find,
     all: (pred) => ui.filter(pred),
     tool: attr(find((n) => attr(n, 'data-action') && attr(n, 'aria-pressed') === 'true'), 'data-action'),
@@ -154,15 +159,17 @@ async function computed(page, node, ...props) {
   return props.map((p) => computedStyle.find((c) => c.name === p)?.value);
 }
 
-/** 그리기 화면 상태: 도구 막대가 보이는지, 눌린 도구, 선 개수, 형광펜 층 섞기 */
+/** 그리기 화면 상태: 도구 막대가 보이는지, 눌린 도구, 선 개수 (darkMarks: 밝게 섞는 층의 형광펜), 형광펜 두 층 섞기 */
 async function state(page) {
   const d = await inspect(page);
   const visible = await page.evaluate(() => {
     const ui = document.querySelector('inkline-ui');
     return !!ui && getComputedStyle(ui).display !== 'none';
   });
-  const blend = d.markTop ? (await computed(page, d.markTop, 'mix-blend-mode', 'opacity')).join('/') : null;
-  return { visible, blend, tool: d.tool, pens: d.pens.length, marks: d.marks.length };
+  const blend = d.markTops.every(Boolean)
+    ? (await Promise.all(d.markTops.map(async (n) => (await computed(page, n, 'mix-blend-mode'))[0]))).join('/')
+    : null;
+  return { visible, blend, tool: d.tool, pens: d.pens.length, marks: d.marks.length, darkMarks: d.darkMarks.length };
 }
 
 /** 도구 막대 안 노드의 화면 위치 */
@@ -311,7 +318,7 @@ try {
     iconTitle === `Inkline 펜·형광펜 켜기/끄기 (${SHORTCUT}) · 도구 변경 1~8 · 색 변경 Q~T · 크기 - +`,
     iconTitle,
   );
-  check('밝은 페이지: 형광펜 층은 곱하기', s.blend === 'multiply/1', s.blend);
+  check('형광펜 층: 밝은 바탕은 곱하기, 어두운 바탕은 밝게', s.blend === 'multiply/lighten', s.blend);
 
   // 펜: 왼쪽 빈 곳에 가로선
   await drag(page, { x: 60, y: 200 }, { x: 320, y: 200 });
@@ -496,13 +503,14 @@ try {
   await page.waitForTimeout(200);
   await clickIcon(page);
   s = await waitFor(page, (x) => x.visible && !!x.tool && !!x.blend);
-  check('어두운 페이지: 형광펜 층은 밝게(lighten)', s.blend === 'lighten/1', s.blend);
   check('어두운 페이지: 도구 막대도 어두운 색', (await inspect(page)).barDark);
   check('shadow root 가 닫혀 있다 (페이지·다른 확장이 선 색을 못 바꾼다)', await page.evaluate(() =>
     [...document.querySelectorAll('inkline-ink, inkline-ui')].every((h) => h.shadowRoot === null)));
   await page.keyboard.press('2');
   const dl = await lineOf(page, 'p1');
   await drag(page, { x: dl.left + 4, y: dl.mid }, { x: dl.left + 300, y: dl.mid }, { shift: true });
+  s = await state(page);
+  check('어두운 페이지: 형광펜은 밝게(lighten) 섞는 층', s.marks === 1 && s.darkMarks === 1, JSON.stringify(s));
   await page.keyboard.press('1');
   await page.keyboard.press('t'); // 5번째 색 (흰색)
   check('T 키로 5번째 색 (흰색)', (await inspect(page)).color === 'white', (await inspect(page)).color);
@@ -535,7 +543,7 @@ try {
   await clickIcon(page);
   s = await waitFor(page, (x) => x.visible);
   const relit = attr((await inspect(page)).marks[0], 'stroke');
-  check('밝아진 뒤 다시 켜면 남은 형광펜도 밝은 색 + 곱하기', s.blend === 'multiply/1' && relit === '#ffe14d', `${s.blend} ${relit}`);
+  check('밝아진 뒤 다시 켜면 남은 형광펜도 밝은 색 + 곱하기 층', s.marks === 1 && s.darkMarks === 0 && relit === '#ffe14d', `${JSON.stringify(s)} ${relit}`);
 
   // Esc 두 번: 모두 지우고 → 끄기
   await page.keyboard.press('Escape');
@@ -551,11 +559,12 @@ try {
   await page.waitForTimeout(200);
   await clickIcon(page);
   s = await waitFor(page, (x) => x.visible && !!x.tool);
-  check('뒤집힌 페이지: 어두운 페이지로 본다 (형광펜 밝게)', s.blend === 'lighten/1', s.blend);
   check('뒤집힌 페이지: 도구 막대도 어두운 색', (await inspect(page)).barDark);
   await page.keyboard.press('2');
   const il = await lineOf(page, 'p1');
   await drag(page, { x: il.left + 4, y: il.mid }, { x: il.left + 300, y: il.mid }, { shift: true });
+  s = await state(page);
+  check('뒤집힌 페이지: 어두운 바탕으로 본다 (형광펜 밝게)', s.darkMarks === 1, JSON.stringify(s));
   await page.keyboard.press('1');
   await page.keyboard.press('q');
   await drag(page, { x: 60, y: 260 }, { x: 320, y: 260 });
@@ -572,6 +581,59 @@ try {
   await waitFor(page, (x) => !x.visible);
   img = await shot(page, 'inverted-2-closed');
   check('뒤집힌 페이지: 끈 뒤에도 선 색이 그대로', near(img.at(190, 260), '#ff6b70', 30), fmt(img.at(190, 260)));
+
+  // ── 어두운 페이지 속 밝은 이미지 (첨부 미리보기 창) ──────────────
+  // 페이지는 어둡게 보지만 형광펜은 획이 지나간 바탕의 다수결로 정한다: 흰 이미지 위는 곱하기, 어두운 바탕 위는 밝게.
+  // 이미지 왼쪽에 검은 배지가 있고 획은 그 위에서 시작한다: 시작점만 보면 어두운 방식이 되어 흰 바탕에서 사라진다.
+  // 같은 출처 이미지는 캔버스로 둘레 픽셀을 읽고, 다른 출처 이미지는 화면을 찍어 줄인 밝기 격자로 본다
+  await page.goto(`${BASE}/mixed.html`);
+  await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth));
+  await clickIcon(page);
+  s = await waitFor(page, (x) => x.visible && !!x.tool);
+  check('밝은 이미지가 있는 어두운 페이지: 페이지는 어둡게 본다 (막대 어두운 색)', (await inspect(page)).barDark);
+  await page.keyboard.press('2');
+  await page.keyboard.press('q');
+  await page.mouse.move(40, 180);
+  await page.mouse.down();
+  await page.mouse.move(44, 180);
+  s = await state(page);
+  check('검은 배지 위에서 시작: 처음에는 어두운 바탕 방식', s.marks === 1 && s.darkMarks === 1, JSON.stringify(s));
+  for (let x = 60; x <= 300; x += 12) await page.mouse.move(x, 180);
+  s = await state(page);
+  check('끄는 동안 흰 바탕이 많아지면 떼기 전에 곱하기 층으로 바뀐다', s.marks === 1 && s.darkMarks === 0, JSON.stringify(s));
+  await page.mouse.up();
+  s = await state(page);
+  const sameMark = (await inspect(page)).marks[0];
+  check('같은 출처 흰 이미지 위 형광펜: 곱하기 층, 밝은 노랑', s.marks === 1 && s.darkMarks === 0 && attr(sameMark, 'stroke') === '#ffe14d', `${JSON.stringify(s)} ${attr(sameMark, 'stroke')}`);
+  await drag(page, { x: 420, y: 450 }, { x: 700, y: 450 }, { shift: true });
+  s = await state(page);
+  check('같은 페이지의 어두운 바탕 위 형광펜: 밝게 층', s.marks === 2 && s.darkMarks === 1, JSON.stringify(s));
+  await drag(page, { x: 40, y: 360 }, { x: 300, y: 360 }, { shift: true });
+  s = await waitFor(page, (x) => x.marks === 3 && x.darkMarks === 1);
+  check('다른 출처 흰 이미지 위 형광펜: 화면을 찍어 보고 곱하기 층으로', s.marks === 3 && s.darkMarks === 1, JSON.stringify(s));
+  await page.mouse.move(600, 600);
+  await page.waitForTimeout(100);
+  img = await shot(page, 'mixed-1-highlight');
+  check('흰 이미지 위 형광펜이 노랗게 보인다 (같은 출처)', near(img.at(170, 180), '#ffe14d', 30), fmt(img.at(170, 180)));
+  check('흰 이미지 위 형광펜이 노랗게 보인다 (다른 출처)', near(img.at(170, 360), '#ffe14d', 30), fmt(img.at(170, 360)));
+  check('검은 배지 위는 검게 남는다 (곱하기, 진짜 형광펜처럼)', near(img.at(50, 180), '#000000', 10), fmt(img.at(50, 180)));
+  // 밝게 섞기: 채널마다 밝은 쪽 = max(#5c4c00, 바탕 #22272e) = #5c4c2e
+  check('어두운 바탕 위 형광펜은 어두운 노랑', near(img.at(560, 450), '#5c4c2e', 12), fmt(img.at(560, 450)));
+
+  // 포커스를 가두는 미리보기 창 위에서 글: 입력란으로 간 포커스를 페이지가 알아채지 못해 되가져가지 않는다
+  await page.keyboard.press('Escape'); // 선 모두 지우기
+  await page.evaluate(() => window.openTrap());
+  await page.keyboard.press('7');
+  await page.mouse.click(500, 500);
+  await page.keyboard.type('abc 가나다');
+  await page.keyboard.press('Enter');
+  const trapText = (await inspect(page)).texts;
+  const trapped = await page.evaluate(() => window.trapped);
+  check('포커스를 가두는 창 위에서도 친 글자가 모두 남는다', trapText.length === 1 && trapText[0].lines.join('|') === 'abc 가나다', JSON.stringify(trapText.map((x) => x.lines)));
+  check('글을 쓰는 동안 페이지가 포커스 이동을 모른다 (되가져가지 않음)', trapped === 0, `trapped=${trapped}`);
+  await page.keyboard.press('Escape');
+  await clickUi(page, action('close'));
+  await waitFor(page, (x) => !x.visible);
 
   // ── 모달 대화상자·전체 화면 ────────────────────────────────────
   // overlay.html 은 열리자마자 모달(쿠키 배너)을 띄운다. 모달 밖은 inert 라 그냥 올라가면 눌리지 않는다
