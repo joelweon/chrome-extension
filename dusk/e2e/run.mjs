@@ -678,6 +678,16 @@ try {
   }
   const keysText = await panelFrame(page).evaluate(() => document.querySelector('#keys').textContent);
   check('패널: 단축키 안내가 Chrome 에 지정된 단축키로 나온다', keysText.trim() === 'Ctrl+Shift+S 이 사이트', keysText);
+  const coffee = await panelFrame(page).evaluate(() => {
+    const a = document.querySelector('#coffee');
+    const r = a?.getBoundingClientRect();
+    return a && { href: a.href, target: a.target, title: a.title, shown: r.width > 0 && r.height > 0 };
+  });
+  check(
+    '패널: 아래 줄에 커피 아이콘 후원 링크 (새 탭)',
+    coffee?.href === 'https://buymeacoffee.com/joel.w' && coffee.target === '_blank' && coffee.title === '커피 한 잔 사 주기' && coffee.shown,
+    JSON.stringify(coffee),
+  );
   await page.waitForTimeout(200);
   await shot(page, 'panel-overlay');
 

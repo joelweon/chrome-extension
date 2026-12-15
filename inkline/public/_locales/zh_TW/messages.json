@@ -148,5 +148,8 @@
   },
   "drawKeys": {
     "message": "切換工具 1~8 · 更換顏色 Q~T · 大小 - +"
+  },
+  "donate": {
+    "message": "請我喝杯咖啡"
   }
 }

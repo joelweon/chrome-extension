@@ -148,5 +148,8 @@
   },
   "drawKeys": {
     "message": "Đổi công cụ 1–8 · Đổi màu Q–T · Cỡ - +"
+  },
+  "donate": {
+    "message": "Mời tôi một ly cà phê"
   }
 }
