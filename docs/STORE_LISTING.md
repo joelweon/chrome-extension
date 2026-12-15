@@ -21,7 +21,7 @@ npm run store-assets -- <폴더>   # 그 확장의 스크린샷 (언어별) · �
 
 | 대시보드 칸 | Dusk | Inkline |
 |---|---|---|
-| 패키지 | `release/dusk-1.0.0.zip` | `release/inkline-1.2.0.zip` |
+| 패키지 | `release/dusk-1.0.1.zip` | `release/inkline-1.2.0.zip` |
 | 스토어 아이콘 128x128 | `dusk/public/icons/icon-128.png` | `inkline/public/icons/icon-128.png` |
 | 스크린샷 1280x800 (언어마다) | `release/store/dusk/<언어>/screenshot-1~2.png` (적용 전후 비교, 설정 화면) | `release/store/inkline/<언어>/screenshot-1~2.png` |
 | 작은 프로모션 타일 440x280 (선택, 언어 공통) | `release/store/dusk/promo-small.png` | `release/store/inkline/promo-small.png` |

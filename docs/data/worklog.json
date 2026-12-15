@@ -3307,6 +3307,138 @@
       "issues": [
         "공개 개인정보처리방침에 캡처 문장이 없다: main push 필요 (EXT-54 guide)"
       ]
+    },
+    {
+      "id": "W-75",
+      "date": "2026-12-15",
+      "epic": "E5",
+      "category": "설정",
+      "status": "완료",
+      "title": "Inkline 1.2.0 제출 확인, 폴더 이전 마무리 (EXT-54, EXT-52)",
+      "summary": "Inkline 1.2.0 을 검토 대기로 보내 EXT-54 를 닫았다. 로컬 dist 는 배포 전 테스트에만 쓰기로 해 EXT-52 도 닫았다.",
+      "cause": "사용자가 1.2.0 을 제출했다고 알렸다. 또 평소에는 웹 스토어판을 쓰고 로컬 dist 는 배포 전 테스트에만 쓴다고 해서, EXT-52 의 Chrome 개발판 상시 로드 기준과 CLAUDE.md 머지 뒤 안내(늘 dist 를 올려 쓴다)가 실제와 맞지 않았다.",
+      "result": "1) RELEASE_NOTES: 1.2.0 = 2026-12-15 제출(검토 대기), 1.1.0 = 게시 확인\n2) EXT-54 완료 + 댓글\n3) EXT-52 완료 기준을 '배포 전 테스트할 때만 dist 로드'로 바꾸고 완료 + 댓글\n4) CLAUDE.md 머지 뒤 빌드: 평소 스토어판, dist 는 배포 전 테스트용\n5) EXT-54 안내에서 이미 끝난 push 단계를 뺌",
+      "tests": [
+        {
+          "cmd": "웹 스토어 업데이트 서버 조회 (Inkline·Dusk ID)",
+          "result": "공개 버전 Inkline 1.1.0, Dusk 1.0.0 (1.2.0 은 심사 중)",
+          "ok": true
+        },
+        {
+          "cmd": "git rev-list --left-right --count origin/main...main",
+          "result": "0 0 (push 됨)",
+          "ok": true
+        },
+        {
+          "cmd": "curl 개인정보처리방침(raw GitHub main)",
+          "result": "200, 로컬 docs/privacy/inkline.md 와 같음 (캡처 기록 포함)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "docs/RELEASE_NOTES.md",
+        "CLAUDE.md",
+        "docs/data/board.json"
+      ],
+      "issues": [
+        "1.2.0 심사 결과는 사용자가 알려 준다"
+      ]
+    },
+    {
+      "id": "W-76",
+      "date": "2026-12-15",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Dusk·Inkline: Buy Me a Coffee 후원 링크 (커피 아이콘)",
+      "summary": "두 확장 화면에 buymeacoffee.com/joel.w 로 가는 커피 아이콘 링크를 붙였다 (풀이는 19개 언어)",
+      "cause": "사용자가 후원 링크를 붙이기로 함. 설명 문구 없이 링크만, 다국어로",
+      "result": "Dusk 설정 화면 아래 줄 오른쪽에 BMC 노란 배경판 로고 링크(20px, 새 탭, 설정 화면이 늘 어두워서). Inkline 도구 막대 닫기 앞에 BMC 공식 로고 버튼(누르면 새 탭, 선·막대 유지): 밝은 막대는 배경 없는 로고(`bmc-logo.svg`), 어두운 막대는 노란 배경판 로고(사용자가 `bmc-logo-yellow.png` 를 벡터로 바꾼 것, 공식 색으로 맞추고 좌표를 정수로 줄여 22KB → 10.5KB, 모서리 둥근 판). 두 확장 19개 언어에 `donate` 문구. Inkline 막대 폭 642 → 674px, content.js 124 → 135KB",
+      "tests": [
+        {
+          "cmd": "npm run typecheck (main 머지 뒤)",
+          "result": "통과",
+          "ok": true
+        },
+        {
+          "cmd": "npm test",
+          "result": "dusk 199, inkline 214 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run e2e",
+          "result": "dusk 113/113, inkline 235/235 passed",
+          "ok": true
+        }
+      ],
+      "files": [
+        "dusk/src/popup/index.html",
+        "dusk/src/popup/popup.css",
+        "inkline/src/content/toolbar.ts",
+        "inkline/src/content/bmc-logo.ts",
+        "dusk/public/_locales/",
+        "inkline/public/_locales/",
+        "dusk/e2e/run.mjs",
+        "inkline/e2e/run.mjs"
+      ],
+      "options": [
+        {
+          "name": "그냥 링크(a·window.open)",
+          "pros": [
+            "외부 요청이 누를 때만 생긴다",
+            "개인정보처리방침·권한 그대로"
+          ],
+          "cons": [
+            "눈에 덜 띈다"
+          ],
+          "chosen": true
+        },
+        {
+          "name": "BMC 위젯 스크립트",
+          "pros": [
+            "눈에 띄는 공식 버튼"
+          ],
+          "cons": [
+            "MV3 원격 코드 금지",
+            "추적 요청·메모리 증가"
+          ]
+        }
+      ],
+      "updated": "2026-12-15"
+    },
+    {
+      "id": "W-77",
+      "date": "2026-12-15",
+      "epic": "E5",
+      "category": "설정",
+      "status": "완료",
+      "title": "Dusk 1.0.1·Inkline 1.2.0(후원 링크) 릴리즈 zip",
+      "summary": "후원 링크를 스토어에 내려고 Dusk 1.0.1 zip 과 Inkline 1.2.0 zip(같은 버전, 다시 만듦)을 만들었다",
+      "cause": "Dusk 1.0.0 은 12/14 제출, Inkline 1.2.0 은 12/15 검토 중. 사용자가 후원 링크를 Inkline 1.2.0 에 함께 넣고 Dusk 는 1.0.1 로 내기로 함",
+      "result": "main push(0 0) 뒤 `npm run release -- inkline current` → release/inkline-1.2.0.zip 덮어씀, `npm run release -- dusk patch` → 1.0.1, release/dusk-1.0.1.zip. 스크린샷은 사용자가 빼기로 함 (스토어 그림에 후원 로고만 빠짐). RELEASE_NOTES·STORE_LISTING 정리, 제출 이슈 EXT-56",
+      "tests": [
+        {
+          "cmd": "npm run release -- inkline current",
+          "result": "검사·단위·빌드·E2E 통과, zip 80KB 19개 언어",
+          "ok": true
+        },
+        {
+          "cmd": "npm run release -- dusk patch",
+          "result": "검사·단위·빌드·E2E 통과, zip 81KB 19개 언어",
+          "ok": true
+        },
+        {
+          "cmd": "zip 검사 (python zipfile)",
+          "result": "manifest 버전 = package.json, _locales 19, 후원 주소·ko 문구 들어 있음",
+          "ok": true
+        }
+      ],
+      "files": [
+        "docs/RELEASE_NOTES.md",
+        "docs/STORE_LISTING.md",
+        "dusk/package.json",
+        "package-lock.json"
+      ]
     }
   ]
 }

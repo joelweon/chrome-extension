@@ -7,9 +7,9 @@
 - 이슈 키: EXT (예: EXT-1). 보드 `docs/data/board.json` (DEV Studio)
 - 구성: 루트 `package.json` 은 npm workspaces (`dusk`, `inkline`). `npm install` 은 루트에서 한 번, 의존성은 루트 `node_modules/` 에 모인다
 - 실행: `npm run build -w <폴더>` → Chrome `chrome://extensions` > 압축해제된 확장 로드 > `<폴더>/dist/` (개발 중 `npm run dev -w <폴더>` 는 watch, 바꾼 뒤 확장 카드 새로고침). 루트 `npm run build` 는 둘 다
-- 머지 뒤 빌드: 브랜치를 main 에 합쳤으면(사용자가 "머지했어"라고 하거나 Claude 가 합쳤을 때) 묻지 않고 프로젝트 폴더에서 바로 빌드한다. 사용자는 늘 프로젝트 폴더의 `<폴더>/dist/` 를 Chrome 에 올려 쓰므로, 빌드하지 않으면 합친 기능이 보이지 않는다
+- 머지 뒤 빌드: 브랜치를 main 에 합쳤으면(사용자가 "머지했어"라고 하거나 Claude 가 합쳤을 때) 묻지 않고 프로젝트 폴더에서 바로 빌드한다. 평소에는 웹 스토어판을 쓰고, 프로젝트 폴더의 `<폴더>/dist/` 는 배포 전 테스트에만 Chrome 에 올린다. 빌드해 두어야 그 테스트와 릴리즈가 합친 코드로 된다
   - 먼저 `git log -1` 로 머지 커밋이 main 에 있는지 확인하고, `git diff --name-only HEAD^1 HEAD` 에 바뀐 확장 폴더(`dusk/`·`inkline/`)만 `npm run build -w <폴더>` (둘 다 바뀌었거나 루트 `package.json`·`scripts/` 가 바뀌었으면 루트 `npm run build`)
-  - 이어서 같은 범위로 `npm test`·`npm run e2e` 를 돌려 결과를 알리고, 사용자에게 `chrome://extensions` 에서 그 확장 카드를 새로고침하라고 안내한다
+  - 이어서 같은 범위로 `npm test`·`npm run e2e` 를 돌려 결과를 알리고, 배포 전 테스트할 때는 `chrome://extensions` 에서 개발판 카드를 새로고침하라고 안내한다 (개발판을 켜는 동안 스토어판은 끈다)
 - 배포: 절차는 아래 "릴리즈" 절. 새 버전은 루트 `npm run release -- <폴더> <patch|minor|major|x.y.z|current>` (검사·E2E 통과 뒤 버전 올리고 zip, git 은 안 건드림). `npm run pack` → `release/<폴더>-<버전>.zip` (웹 스토어용), `npm run store-assets -- <폴더> [언어...]` → `release/store/<폴더>/<언어 이름 – 코드>/` 스크린샷 (작업한 확장만 찍는다. 폴더를 빼면 실패) (폴더 이름은 대시보드 언어 목록과 같게, 예 `네덜란드어 – nl`) (일본어·중국어는 `~/.local/share/fonts` 의 Noto Sans CJK, 태국어는 Noto Sans Thai 필요). 등록 안내 `docs/STORE_LISTING.md`(공통), 확장별 등록 문구 `docs/store/<폴더>.md`, 개인정보처리방침 `docs/privacy/<폴더>.md`
 - 테스트: 루트에서 `npm test`·`npm run typecheck`·`npm run e2e` 는 두 확장 모두, 하나만은 `-w dusk` / `-w inkline`
   - E2E 는 빌드한 `<폴더>/dist/` 를 Playwright Chromium 에 올려 `<폴더>/e2e/pages/` 를 판정, 스크린샷 `<폴더>/e2e/out/`

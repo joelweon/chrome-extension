@@ -2110,7 +2110,7 @@
       "key": "EXT-52",
       "type": "작업",
       "sprint": "S1",
-      "status": "할 일",
+      "status": "완료",
       "priority": "높음",
       "points": 1,
       "assignee": "me",
@@ -2120,7 +2120,7 @@
         "환경"
       ],
       "criteria": [
-        "Chrome `chrome://extensions` 의 Dusk·Inkline 이 `\\\\wsl.localhost\\Ubuntu-24.04\\home\\joel\\workspace\\chrome-extension\\<폴더>\\dist` 를 가리킨다",
+        "배포 전 테스트할 때만 Chrome 에 `\\\\wsl.localhost\\Ubuntu-24.04\\home\\joel\\workspace\\chrome-extension\\<폴더>\\dist` 를 불러온다 (평소에는 웹 스토어판)",
         "Studio Claude 터미널이 `/home/joel/workspace/chrome-extension` 에서 돈다"
       ],
       "guide": {
@@ -2159,7 +2159,7 @@
       },
       "reporter": "claude",
       "created": "2026-12-15T01:13:38.365Z",
-      "updated": "2026-12-15T01:19:37.946Z",
+      "updated": "2026-12-15T06:39:32.189Z",
       "comments": [
         {
           "id": "mxo0g94q7661",
@@ -2172,6 +2172,18 @@
           "author": "claude",
           "body": "완료 기준 검증 (2026-12-15 10:20) — 미완료, 상태 유지\n\n1) Chrome 경로: 통과 못 함\n- 마지막으로 쓴 프로필(Default)과 Profile 5 의 Preferences 에 '압축해제' 로 불러온 Dusk·Inkline 이 없다 (Preferences 는 10:18 에 다시 저장됨, 반영 지연 아님)\n- 남아 있는 것은 웹 스토어판뿐: Dusk 0.1.0(Default)/1.0.0(Profile 5), Inkline 1.0.0(Default)/1.1.0(Profile 5)\n- 할 일: 개발에 쓰는 프로필에서 guide 2)·3) 단계로 `\\\\wsl.localhost\\...\\<폴더>\\dist` 를 불러온다. 스토어판과 함께 켜 두면 단축키·화면이 겹치므로 개발판을 쓰는 동안 스토어판은 끈다\n\n2) Studio Claude 터미널: 통과\n- dev-claude, dev-c-1, dev-c-2 모두 `/home/joel/workspace/chrome-extension` 에서 돈다\n- 참고: dev-usage 창의 claude(pid 15312)는 지운 옛 폴더 `/mnt/c/.../chrome-extension (deleted)` 에 머물러 있다. 기준 대상은 아니지만 다시 열면 정리된다",
           "created": "2026-12-15T01:19:05.184Z"
+        },
+        {
+          "id": "mxobxlsm2995",
+          "author": "claude",
+          "body": "완료 기준 검증 (2026-12-15 15:36) — 미완료, 상태 유지\n\n1) Chrome 경로: 통과 못 함\n- 프로필 4개(Default·Profile 1·2·5)의 Preferences·Secure Preferences 에 \\\\wsl.localhost 경로에서 불러온 Dusk·Inkline 이 없다. Edge 에도 없다\n- Default(마지막으로 쓴 프로필)의 Preferences 는 15:36 에 다시 저장됐다. 저장이 늦어서 안 보이는 것은 아니다\n- Default 는 개발자 모드가 꺼져 있다. 압축 해제로 불러온 확장은 moa-extension(Downloads) 하나뿐이다\n- 스토어판 Dusk 1.0.0·Inkline 1.1.0 은 Default·Profile 5 에서 아직 켜져 있다\n- Chrome 정책(HKLM·HKCU)에는 확장·개발자 모드를 막는 항목이 없다\n- 할 일: 쓰는 프로필에서 개발자 모드를 켠다 → 압축해제된 확장 로드로 dusk\\dist·inkline\\dist 를 연다 → 스토어판 스위치를 끈다\n\n2) Studio Claude 터미널: 통과\n- dev-claude, dev-c-2 → /home/joel/workspace/chrome-extension (dev-c-1 은 닫힘)\n- 참고: dev-usage 는 아직 지운 옛 폴더 /mnt/c/.../chrome-extension (deleted) 에서 돈다. 기준 대상은 아니다",
+          "created": "2026-12-15T06:37:39.094Z"
+        },
+        {
+          "id": "mxoc010t3594",
+          "author": "claude",
+          "body": "원인: 사용자가 평소에는 웹 스토어판을 쓰고, 로컬 dist 는 배포 전 테스트에만 쓰기로 함. 그래서 \"Chrome 이 새 폴더의 dist 를 가리킨다\" 기준은 더 이상 필요 없다\n\n결과\n- 완료 기준에서 Chrome 개발판 상시 로드를 빼고, \"배포 전 테스트할 때만 새 경로의 dist 를 불러온다\"로 바꿈\n- CLAUDE.md 머지 뒤 빌드 절: \"늘 dist 를 올려 쓴다\" → 평소 스토어판, dist 는 배포 전 테스트용. 카드 새로고침 안내도 배포 전 테스트로 한정\n\n효과\n- 스토어판과 개발판이 함께 켜져 단축키·화면이 겹치는 일이 없다. 머지 뒤 안내가 실제 사용 방식과 맞는다\n\n테스트\n- Default·Profile 5 에 스토어판 Dusk 1.0.0·Inkline 1.1.0 이 켜져 있음 (Secure Preferences)\n- Studio Claude 터미널 dev-claude·dev-c-2 → /home/joel/workspace/chrome-extension\n\n남은 일\n- dev-usage 창은 지운 옛 폴더에서 돈다. 다음에 닫았다 열면 정리된다 (기능 영향 없음)",
+          "created": "2026-12-15T06:39:32.141Z"
         }
       ]
     },
@@ -2257,7 +2269,7 @@
       "key": "EXT-54",
       "type": "작업",
       "sprint": "S1",
-      "status": "할 일",
+      "status": "완료",
       "priority": "높음",
       "points": 2,
       "epic": "E5",
@@ -2281,11 +2293,7 @@
         "why": "스토어 1.1.0 에는 영역 캡처·캡처 기록이 없다. 기존 항목에 새 패키지를 올려 사용자에게 자동 업데이트되게 한다",
         "steps": [
           {
-            "text": "준비 끝 (2026-12-15, main): release/inkline-1.2.0.zip (버전 1.2.0, 19개 언어) 과 release/store/inkline/ 19개 언어 스크린샷. 같은 빌드에서 만들고 검사했다. 아래 단계만 하면 된다"
-          },
-          {
-            "text": "제출 전에 main 을 push 한다. 스토어의 개인정보처리방침 URL 은 GitHub main 의 docs/privacy/inkline.md 인데, 캡처 기록 보관을 적은 커밋(EXT-53)이 아직 push 되지 않아 공개 문서에는 캡처 내용이 없다. Claude 에게 \"push 해줘\"라고 해도 된다",
-            "cmd": "git push origin main"
+            "text": "준비 끝 (2026-12-15, main): release/inkline-1.2.0.zip (버전 1.2.0, 19개 언어) 과 release/store/inkline/ 19개 언어 스크린샷. 같은 빌드에서 만들고 검사했다. main 은 push 돼 있고 공개 개인정보처리방침에도 캡처 기록이 들어가 있다. 아래 단계만 하면 된다"
           },
           {
             "text": "먼저 1.1.0 심사가 끝났는지 본다. 아직 \"검토 대기 중\"이면 새 패키지를 올릴 수 없다. 끝날 때까지 기다리거나, 검토를 취소하고 1.2.0 으로 낸다 (1.2.0 에 1.1.0 변경이 모두 들어 있다)",
@@ -2314,9 +2322,110 @@
       },
       "reporter": "claude",
       "created": "2026-12-15T02:33:10.862Z",
-      "updated": "2026-12-15T02:33:57.344Z",
+      "updated": "2026-12-15T06:39:32.290Z",
       "worklog": [
         "W-74"
+      ],
+      "comments": [
+        {
+          "id": "mxoc013j9cf6",
+          "author": "claude",
+          "body": "원인: 사용자가 Inkline 1.2.0 을 대시보드에 제출했다고 알림\n\n결과\n- 1.2.0(release/inkline-1.2.0.zip, 19개 언어, 영역 캡처·캡처 기록) 제출, 검토 대기\n- docs/RELEASE_NOTES.md 1.2.0 절을 \"2026-12-15 스토어 제출\"로 정리, 1.1.0 절에 게시 확인을 적음\n- docs/STORE_LISTING.md 패키지 칸은 이미 inkline-1.2.0.zip\n\n효과\n- 심사를 통과하면 설치한 사용자에게 영역 캡처가 자동 업데이트로 간다\n\n테스트\n- 웹 스토어 업데이트 서버 조회 → 지금 공개된 Inkline 은 1.1.0 (1.1.0 심사 통과, 1.2.0 은 아직 심사 중이라 공개 전)\n- git rev-list origin/main...main → 0 0, 공개 개인정보처리방침에 캡처 기록 절이 있다 (200, 로컬 파일과 같음)\n\n남은 일\n- 대시보드 \"검토 대기 중\"과 패키지 1.2.0 은 사용자 확인 (Claude 는 대시보드를 볼 수 없다)\n- 심사 결과(통과·반려 메일)가 오면 알려 주기. 통과하면 업데이트 서버에 1.2.0 이 나온다",
+          "created": "2026-12-15T06:39:32.239Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-55",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Dusk·Inkline: Buy Me a Coffee 후원 링크",
+      "desc": "두 확장에 후원 링크(https://buymeacoffee.com/joel.w)를 커피 아이콘으로 붙인다. 설명 문구 없이 링크만 두고, 풀이(title)만 19개 언어로 넣는다.\n\n**하는 것**\n- Dusk: 설정 화면 아래 줄 오른쪽에 커피 아이콘 링크\n- Inkline: 도구 막대 닫기 앞에 흐린 커피 아이콘, 누르면 새 탭\n\n**범위 밖**\n- 스토어 설명·개인정보처리방침·스토어 스크린샷",
+      "labels": [
+        "dusk",
+        "inkline"
+      ],
+      "criteria": [
+        "`npm test` (두 i18n.test.ts 포함) 통과",
+        "`npm run typecheck`·`npm run e2e` 통과",
+        "E2E 에서 두 확장의 커피 링크가 https://buymeacoffee.com/joel.w 를 가리킨다"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-15T06:57:43.142Z",
+      "updated": "2026-12-15T08:00:04.030Z",
+      "worklog": [
+        "W-76"
+      ],
+      "comments": [
+        {
+          "id": "mxoevlby5d74",
+          "author": "claude",
+          "body": "원인: 두 확장에 Buy Me a Coffee 후원 링크(https://buymeacoffee.com/joel.w)를 설명 문구 없이 붙이기로 함\n\n결과\n- Dusk: 설정 화면 아래 줄 오른쪽에 BMC 노란 배경판 로고 링크 (20px, 새 탭)\n- Inkline: 막대 닫기 앞에 BMC 로고 버튼. 밝은 막대는 배경 없는 로고, 어두운 막대는 노란 배경판 로고\n- 노란 배경판은 사용자가 `bmc-logo-yellow.png` 를 벡터로 바꾼 것. 공식 색으로 맞추고 좌표를 정수로 줄임 (22KB → 10.5KB)\n- 두 확장 19개 언어에 `donate` 문구 (마우스 풀이·aria-label)\n- 공식 글자 버튼(`bmc-button.svg`)도 Dusk 에 넣어 봤으나 영어 고정·작은 글자·두 확장 통일 때문에 배경판 로고로 정함\n- main 에 머지 (`ee576a4`), 루트 `npm run build` 완료\n\n효과\n- 사용자가 원할 때만 누르는 링크라 권한·개인정보처리방침·외부 요청 변화 없음\n- 밝은·어두운 화면 모두에서 BMC 로고가 또렷하게 보인다\n\n테스트\n- main 머지 뒤 `npm run typecheck` → 통과\n- `npm test` → Dusk 199, Inkline 214 passed\n- `npm run e2e` → Dusk 113/113, Inkline 235/235 passed (후원 링크 주소·새 탭·한국어 풀이 확인 포함)\n\n남은 일\n- Inkline 막대 폭 642 → 674px, `content.js` 124 → 135KB\n- 사용자에게 가려면 다음 릴리즈에서 버전을 올려야 한다. 지금 스토어 스크린샷에는 로고가 없다\n- 워크트리 `../chrome-extension.wt/EXT-55-donate-link` 정리는 Git 화면 Delete 로",
+          "created": "2026-12-15T08:00:04.030Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-56",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "높음",
+      "points": 1,
+      "epic": "E5",
+      "assignee": "me",
+      "title": "Dusk 1.0.1 제출, Inkline 1.2.0 후원 링크 넣어 다시 제출",
+      "desc": "후원 링크(EXT-55)를 스토어에 낸다.\n\n**하는 것**\n- Dusk: 1.0.0 다음 업데이트로 `release/dusk-1.0.1.zip` 제출\n- Inkline: 검토 중인 1.2.0 을 취소하고 후원 링크가 든 `release/inkline-1.2.0.zip`(같은 버전)으로 다시 제출\n\n**바꾸지 않는 것**\n- 상세 설명·스크린샷·개인정보 보호 탭·개인정보처리방침 (링크만 더해졌고 권한·데이터 처리는 그대로)",
+      "labels": [
+        "store",
+        "dusk",
+        "inkline",
+        "dusk-1.0.1",
+        "inkline-1.2.0"
+      ],
+      "criteria": [
+        "대시보드에서 Dusk 패키지 1.0.1, Inkline 패키지 1.2.0(17:30 zip)이 \"검토 대기 중\" (사용자 확인)"
+      ],
+      "blockedBy": [
+        "EXT-55"
+      ],
+      "guide": {
+        "order": 1,
+        "time": "15분",
+        "why": "후원 링크가 든 패키지를 올려야 사용자에게 간다. Inkline 은 1.2.0 검토를 취소하고 같은 버전의 새 zip 으로 바꾼다",
+        "steps": [
+          {
+            "text": "준비 끝 (2026-12-15 17:30, main, push 됨): release/dusk-1.0.1.zip, release/inkline-1.2.0.zip (둘 다 19개 언어, 후원 링크 확인). Windows 탐색기에서 프로젝트 폴더 > release",
+            "link": {
+              "href": "https://chrome.google.com/webstore/devconsole",
+              "label": "개발자 대시보드"
+            }
+          },
+          {
+            "text": "Inkline 항목: 아직 \"검토 대기 중\"이면 \"검토 취소\"를 누른다. 패키지 탭 > 새 패키지 업로드 > release/inkline-1.2.0.zip (17:30 에 만든 새 파일). 같은 1.2.0 이라 거부되면 Claude 에게 알려 준다 (1.2.1 로 다시 만든다). 이미 심사가 끝나 게시됐으면 1.2.1 로 만들어야 하니 알려 준다"
+          },
+          {
+            "text": "Dusk 항목: 패키지 탭 > 새 패키지 업로드 > release/dusk-1.0.1.zip. 1.0.0 이 아직 검토 중이면 취소하고 올린다"
+          },
+          {
+            "text": "두 항목 모두 상세 설명·스크린샷·개인정보 보호 탭은 그대로 두고 \"검토를 위해 제출\"을 누른다"
+          }
+        ],
+        "think": [
+          "제출했으면 \"EXT-n 제출했어\"로 알려 주면 릴리즈 노트에 날짜를 적는다",
+          "반려 메일이 오면 사유를 Claude 에게 알려 준다"
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-15T08:31:09.571Z",
+      "updated": "2026-12-15T08:31:17.689Z",
+      "worklog": [
+        "W-77"
       ]
     }
   ],

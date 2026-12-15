@@ -1,6 +1,6 @@
 {
   "name": "dusk-dark-mode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "어떤 사이트든 다크 테마로 바꿔 주는 Chrome MV3 확장",
   "type": "module",
