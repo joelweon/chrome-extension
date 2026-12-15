@@ -6,6 +6,7 @@
 // 켜 있는 동안 판과 막대는 최상위 층(top layer)에 올린다: 모달 <dialog>·전체 화면 요소 위에서도 보이고 눌린다.
 // 보통은 popover 로 올리고, 페이지의 모달 대화상자가 열려 있어 막혔으면(모달 밖은 inert) 감싼 <dialog> 를 모달로 띄워
 // 그 위로 간다. popover 를 <dialog> 에 바로 달지 않는 까닭: dialog 는 popover 로 열어도 초점을 가져가 페이지 입력란의 초점을 뺏는다.
+import { BMC_LOGO_PATHS, BMC_LOGO_TILE_PATHS, BMC_LOGO_TILE_VIEWBOX, BMC_LOGO_VIEWBOX } from './bmc-logo';
 import {
   PALETTE,
   SIZE_RANGE,
@@ -124,6 +125,8 @@ const ICONS = {
   sizeDown: 'M6.5 12h11',
   sizeUp: 'M6.5 12h11M12 6.5v11',
 };
+/** 후원 링크 (도구 막대 끝 커피 아이콘) */
+const DONATE_URL = 'https://buymeacoffee.com/joel.w';
 /** 캡처 알림이 떠 있는 시간 (ms) */
 const TOAST_MS = 4000;
 /** − + 를 누르고 있으면 이만큼(ms) 뒤부터 REPEAT_MS 마다 1pt 씩 */
@@ -139,6 +142,21 @@ function icon(d: string, size = 18): SVGSVGElement {
   const path = document.createElementNS(SVG_NS, 'path');
   path.setAttribute('d', d);
   svg.append(path);
+  return svg;
+}
+
+/** Buy Me a Coffee 공식 로고 (채움 여러 색, 선 아이콘이 아니다) */
+function bmcLogo(viewBox: string, paths: readonly (readonly [string, string])[], className: string): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', viewBox);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.classList.add(className);
+  for (const [d, fill] of paths) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill', fill);
+    svg.append(path);
+  }
   return svg;
 }
 
@@ -289,6 +307,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .grip { width: 18px; cursor: grab; display: grid; place-items: center; opacity: .55; }
 .grip svg { stroke-width: 2.6; }
 .grip:active { cursor: grabbing; }
+/* 후원 링크: BMC 공식 로고 그대로 (막대 아이콘의 선 스타일을 받지 않게).
+   밝은 막대는 배경 없는 로고, 어두운 막대는 남색 외곽선이 묻혀 공식 노란 배경판 로고 */
+.coffee svg { stroke: none; }
+.coffee .plain { width: auto; height: 20px; }
+.coffee .tile { display: none; width: 22px; height: 22px; border-radius: 6px; background: #ffdd00; }
+.dark .coffee .plain { display: none; }
+.dark .coffee .tile { display: block; }
 .sep { width: 1px; height: 20px; margin: 0 4px; background: rgba(128,128,128,.3); }
 .dot {
   flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--c);
@@ -484,11 +509,21 @@ export class Toolbar {
     });
     this.historyDrop.wrap.prepend(this.captureButton);
     const close = button('close', t('close'), ICONS.close, () => on.close());
+    // 새 탭으로 연다. 그린 선과 막대는 그대로 둔다
+    const coffee = button('coffee', t('donate'), '', () => {
+      this.closeMenus();
+      window.open(DONATE_URL, '_blank', 'noopener');
+    });
+    coffee.classList.add('coffee');
+    coffee.replaceChildren(
+      bmcLogo(BMC_LOGO_VIEWBOX, BMC_LOGO_PATHS, 'plain'),
+      bmcLogo(BMC_LOGO_TILE_VIEWBOX, BMC_LOGO_TILE_PATHS, 'tile'),
+    );
 
     const sep = () => Object.assign(document.createElement('div'), { className: 'sep' });
     this.bar.append(
       grip, ...toolGroup(0), sep(), ...toolGroup(1), sep(), ...toolGroup(2), sep(),
-      this.colorDrop.wrap, this.stepper, sep(), this.undoButton, this.clearButton, sep(), this.historyDrop.wrap, sep(), close,
+      this.colorDrop.wrap, this.stepper, sep(), this.undoButton, this.clearButton, sep(), this.historyDrop.wrap, sep(), coffee, close,
     );
     // 막대를 눌러도 초점을 가져가지 않는다: 쓰는 중에 색을 바꿔도 입력란에 계속 쓴다.
     // 색 고르기만 예외 (초점이 없으면 색 선택 창이 열리지 않는다)

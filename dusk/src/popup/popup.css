@@ -339,3 +339,31 @@ footer .link {
   flex: none;
   font-size: 11.5px;
 }
+.foot-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* 후원 링크: Buy Me a Coffee 노란 배경판 로고 (공식 색 그대로) */
+.coffee {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin-bottom: -2px;
+  border-radius: 5px;
+  background: #ffdd00;
+  overflow: hidden;
+}
+.coffee:hover {
+  box-shadow: 0 0 0 2px rgba(255, 221, 0, 0.35);
+}
+.coffee:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.coffee svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

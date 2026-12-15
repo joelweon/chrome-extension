@@ -148,5 +148,8 @@
   },
   "drawKeys": {
     "message": "Trocar ferramenta 1–8 · Trocar cor Q–T · Tamanho - +"
+  },
+  "donate": {
+    "message": "Me pague um café"
   }
 }

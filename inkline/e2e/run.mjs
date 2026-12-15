@@ -325,6 +325,22 @@ try {
   });
   s = await state(page);
   check('페이지가 만든 가짜 키는 무시한다 (선·도구 그대로)', s.visible && s.pens === 1 && s.tool === 'pen', JSON.stringify(s));
+
+  // 후원 링크: 막대 끝 커피 아이콘 → 새 탭. 외부 사이트는 실제로 받지 않는다
+  await ctx.route('https://buymeacoffee.com/**', (r) => r.fulfill({ contentType: 'text/html', body: 'coffee' }));
+  const coffeeTitle = attr((await inspect(page)).find(action('coffee')), 'title');
+  const [coffeeTab] = await Promise.all([ctx.waitForEvent('page'), clickUi(page, action('coffee'))]);
+  await coffeeTab.waitForLoadState().catch(() => {});
+  const coffeeUrl = coffeeTab.url();
+  await coffeeTab.close();
+  await page.bringToFront();
+  await page.mouse.move(600, 400); // 아이콘 위에 머문 마우스가 다음 스크린샷에 남지 않게
+  s = await state(page);
+  check(
+    '커피 아이콘: 후원 페이지를 새 탭으로 열고 막대·선은 그대로',
+    coffeeTitle === '커피 한 잔 사 주기' && coffeeUrl === 'https://buymeacoffee.com/joel.w' && s.visible && s.pens === 1,
+    `${coffeeTitle} ${coffeeUrl} ${JSON.stringify(s)}`,
+  );
   let img = await shot(page, 'light-1-pen');
   const penPx = img.at(190, 200);
   check('펜 선 픽셀이 빨강', near(penPx, '#e5484d'), fmt(penPx));
@@ -432,13 +448,13 @@ try {
   check('손잡이로 도구 막대를 옮긴다', Math.abs(after.y - before.y - 400 + g.height / 2) < 30, `${Math.round(before.y)} → ${Math.round(after.y)}`);
   s = await state(page);
   check('막대를 옮기는 동안에는 선이 생기지 않는다', s.pens === 3, `pens=${s.pens}`);
-  // 옮긴 막대는 창을 줄여도 화면 안에 남는다
-  await page.setViewportSize({ width: 660, height: 380 });
+  // 옮긴 막대는 창을 줄여도 화면 안에 남는다 (막대 폭 674px 보다 조금 넓게)
+  await page.setViewportSize({ width: 700, height: 380 });
   await page.waitForTimeout(150);
   const shrunk = await boxOf(page, isBar);
   check(
     '창을 줄이면 옮긴 막대가 화면 안으로 돌아온다',
-    shrunk.x >= 0 && shrunk.y >= 0 && shrunk.x + shrunk.width <= 660 && shrunk.y + shrunk.height <= 380,
+    shrunk.x >= 0 && shrunk.y >= 0 && shrunk.x + shrunk.width <= 700 && shrunk.y + shrunk.height <= 380,
     `${Math.round(shrunk.x)},${Math.round(shrunk.y)} ${Math.round(shrunk.width)}x${Math.round(shrunk.height)}`,
   );
   await page.setViewportSize({ width: 1100, height: 700 });

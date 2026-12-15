@@ -136,5 +136,8 @@
   },
   "noShortcut": {
     "message": "Sem atalho: defina um em chrome://extensions/shortcuts"
+  },
+  "donate": {
+    "message": "Paga-me um café"
   }
 }

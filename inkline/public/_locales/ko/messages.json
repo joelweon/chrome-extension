@@ -148,5 +148,8 @@
   },
   "drawKeys": {
     "message": "도구 변경 1~8 · 색 변경 Q~T · 크기 - +"
+  },
+  "donate": {
+    "message": "커피 한 잔 사 주기"
   }
 }

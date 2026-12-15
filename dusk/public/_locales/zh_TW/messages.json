@@ -136,5 +136,8 @@
   },
   "noShortcut": {
     "message": "未設定快速鍵：可在 chrome://extensions/shortcuts 設定"
+  },
+  "donate": {
+    "message": "請我喝杯咖啡"
   }
 }
