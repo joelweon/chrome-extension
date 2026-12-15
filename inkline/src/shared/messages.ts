@@ -31,7 +31,13 @@ export interface ForgetShotsRequest {
   type: 'inkline-shots-clear';
 }
 
-export type Request = CaptureRequest | ShotsRequest | ShotRequest | DeleteShotRequest | ForgetShotsRequest;
+/** 보이는 화면을 줄인 밝기 격자. 다른 출처 이미지·캔버스·동영상 위에 형광펜을 그을 때 바탕 밝기를 본다. viewW: 창 너비 (CSS px) */
+export interface ShadeRequest {
+  type: 'inkline-shade';
+  viewW: number;
+}
+
+export type Request = CaptureRequest | ShotsRequest | ShotRequest | DeleteShotRequest | ForgetShotsRequest | ShadeRequest;
 
 /** 캡처 기록 한 장: 찍은 시각(ms), 원본 크기(px), 작은 그림 (PNG data URL) */
 export interface ShotInfo {
@@ -46,6 +52,13 @@ export interface ShotInfo {
 export interface ImageReply {
   url: string;
 }
+/** 밝기 격자 (ink/shade.ts ShadeGrid). lum 은 칸마다 밝기 바이트의 base64 */
+export interface ShadeReply {
+  cell: number;
+  w: number;
+  h: number;
+  lum: string;
+}
 export interface ShotsReply {
   shots: ShotInfo[];
 }
@@ -58,4 +71,6 @@ export type ReplyOf<R extends Request> = (R extends CaptureRequest | ShotRequest
   ? ImageReply
   : R extends ShotsRequest
     ? ShotsReply
-    : { ok: true }) | ErrorReply;
+    : R extends ShadeRequest
+      ? ShadeReply
+      : { ok: true }) | ErrorReply;

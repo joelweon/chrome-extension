@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { invertsColors, isDarkShade, parseCssColor } from './color';
+import { invertsColors, isDarkShade, parseCssColor, rgbShade } from './color';
 
 const dark = (s: string) => isDarkShade(parseCssColor(s)!);
 
@@ -49,5 +49,14 @@ describe('invertsColors', () => {
     expect(invertsColors('grayscale(1) blur(2px)')).toBe(false);
     expect(invertsColors('invert(0.2)')).toBe(false);
     expect(invertsColors('invert(1) invert(1)')).toBe(false);
+  });
+});
+
+describe('rgbShade', () => {
+  it('이미지·화면에서 읽은 픽셀도 같은 기준으로 판정한다', () => {
+    expect(isDarkShade(rgbShade(255, 255, 255))).toBe(false);
+    expect(isDarkShade(rgbShade(232, 238, 248))).toBe(false); // 밝은 파랑 바탕
+    expect(isDarkShade(rgbShade(34, 39, 43))).toBe(true); // 미리보기 창 위쪽
+    expect(rgbShade(128, 128, 128).luminance).toBeCloseTo(parseCssColor('rgb(128, 128, 128)')!.luminance);
   });
 });

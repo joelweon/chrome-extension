@@ -1,8 +1,8 @@
 // 그린 선을 담는 SVG 층. 문서 원점(0,0)에 붙은 0x0 요소 안에 overflow: visible SVG 를 두어
 // 선이 페이지 좌표에 고정되고(스크롤을 따라감) 페이지의 스크롤 크기는 늘리지 않는다.
 // 따로 스크롤되는 영역(본문 상자·iframe)에 붙은 선은 그 안에 영역마다 둔 상자(createView)에 담는다 (anchor.ts).
-// 형광펜 층과 펜 층을 나눈다: 형광펜은 층 전체를 페이지와 곱하기(multiply)로 섞어 글자가 비치고,
-// 펜은 섞지 않아 선명하다. 펜이 항상 형광펜 위에 온다.
+// 형광펜 층 둘과 펜 층을 나눈다: 형광펜은 층 전체를 페이지와 섞어 글자가 비치고(밝은 바탕은 곱하기, 어두운 바탕은 밝게),
+// 펜은 섞지 않아 선명하다. 펜이 항상 형광펜 위에 온다. 형광펜은 그은 자리 바탕에 따라 선마다 층을 고른다 (slotOf).
 // shadow root 는 닫아 둔다: 페이지 스크립트나 다크 모드 확장(Dusk 등)이 선 색(stroke)을 다시 바꾸지 못하게.
 // 처음 켤 때부터 층을 최상위 층(top layer, popover)에 올려 둔다: 모달 <dialog> 배경·전체 화면 요소 위에도 선이 보이고,
 // <html> 의 filter(필터 방식 다크 모드)도 받지 않는다. 끈 뒤에도 내리지 않는다 (내리면 기준 상자가 바뀌어
@@ -13,6 +13,18 @@ import { HANDLE, type Box } from '../ink/resize';
 import { TEXT_FONT, textMetrics, type InkTool } from '../ink/palette';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/** 선을 담는 층. highlighter: 밝은 바탕 형광펜 (곱하기), highlighterDark: 어두운 바탕 형광펜 (밝게), pen: 섞지 않음 */
+export type Slot = InkTool | 'highlighterDark';
+
+/** 선의 층: 형광펜은 그은 자리 바탕이 어두우면 밝게 섞는 층 */
+export const slotOf = (tool: InkTool, dark: boolean): Slot => (tool === 'highlighter' && dark ? 'highlighterDark' : tool);
+
+/** 밝은 바탕: 밝은 색을 곱하기로 섞어 어두운 글자가 그대로 보인다.
+ *  어두운 바탕: 짙은 색을 밝게(lighten)로 섞는다. 채널마다 밝은 쪽이 남아 어두운 바탕만 물들고 밝은 글자는 그대로다
+ *  (반투명으로 덮으면 글자까지 물들어 대비가 4 아래로 떨어진다). 그래서 밝은 바탕 위의 밝게 층은 보이지 않는다.
+ *  최상위 층은 host 의 opacity·blend 를 받지 않으므로 올라가는 판에 단다 */
+const BLEND: Record<Slot, string | null> = { highlighter: 'multiply', highlighterDark: 'lighten', pen: null };
 const Z_TOP = 2147483647;
 
 /** 페이지 CSS 가 건드리지 못하게 모든 속성을 초기화한 뒤 필요한 것만 !important 로 */
@@ -21,7 +33,7 @@ export function setHostStyle(el: HTMLElement, props: Record<string, string>): vo
   for (const [k, v] of Object.entries(props)) el.style.setProperty(k, v, 'important');
 }
 
-function makeLayer(name: string, z: number): { host: HTMLElement; top: HTMLDivElement; group: SVGGElement } {
+function makeLayer(name: string, z: number, blend: string | null): { host: HTMLElement; top: HTMLDivElement; group: SVGGElement } {
   const host = document.createElement('inkline-ink');
   host.dataset.inkline = name;
   setHostStyle(host, {
@@ -41,6 +53,7 @@ function makeLayer(name: string, z: number): { host: HTMLElement; top: HTMLDivEl
   top.setAttribute('popover', 'manual');
   // style 속성 대신 CSSOM: 페이지 CSP(style-src)가 막지 않는다
   top.style.cssText = 'all:initial;display:block;position:absolute;left:0;top:0;width:0;height:0;overflow:visible;pointer-events:none';
+  if (blend) top.style.setProperty('mix-blend-mode', blend);
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('width', '1');
   svg.setAttribute('height', '1');
@@ -58,15 +71,15 @@ function makeLayer(name: string, z: number): { host: HTMLElement; top: HTMLDivEl
 export class InkLayer {
   private readonly hosts: HTMLElement[];
   private readonly tops: HTMLDivElement[];
-  private readonly groups: Record<InkTool, SVGGElement>;
+  private readonly groups: Record<Slot, SVGGElement>;
 
   constructor() {
-    const marks = makeLayer('highlighter', Z_TOP - 2);
-    const pens = makeLayer('pen', Z_TOP - 1);
     // 순서대로 올린다: 펜이 형광펜 위
-    this.hosts = [marks.host, pens.host];
-    this.tops = [marks.top, pens.top];
-    this.groups = { highlighter: marks.group, pen: pens.group };
+    const slots: Slot[] = ['highlighter', 'highlighterDark', 'pen'];
+    const layers = slots.map((slot, i) => makeLayer(slot, Z_TOP - slots.length + i, BLEND[slot]));
+    this.hosts = layers.map((l) => l.host);
+    this.tops = layers.map((l) => l.top);
+    this.groups = Object.fromEntries(slots.map((slot, i) => [slot, layers[i].group])) as Record<Slot, SVGGElement>;
   }
 
   /** 페이지가 <html> 을 갈아 끼웠거나 처음이면 붙인다 */
@@ -84,27 +97,17 @@ export class InkLayer {
     }
   }
 
-  /** 밝은 페이지: 밝은 색을 곱하기로 섞어 어두운 글자가 그대로 보인다.
-   *  어두운 페이지: 짙은 색을 밝게(lighten)로 섞는다. 채널마다 밝은 쪽이 남아 어두운 바탕만 물들고 밝은 글자는 그대로다
-   *  (반투명으로 덮으면 글자까지 물들어 대비가 4 아래로 떨어진다).
-   *  최상위 층은 host 의 opacity·blend 를 받지 않으므로 올라가는 판에 단다 */
-  setDark(dark: boolean): void {
-    const marks = this.tops[0];
-    marks.style.setProperty('mix-blend-mode', dark ? 'lighten' : 'multiply');
-    marks.style.setProperty('opacity', '1');
-  }
-
   /** 문서 원점의 화면 위치. 선 좌표 = client 좌표 - origin (html 의 position·여백과 무관하게 맞는다) */
   origin(): { x: number; y: number } {
-    const r = this.tops[1].getBoundingClientRect();
+    const r = this.tops[0].getBoundingClientRect();
     return { x: r.left, y: r.top };
   }
 
-  createPath(tool: InkTool, color: string, width: number): SVGPathElement {
+  createPath(slot: Slot, color: string, width: number): SVGPathElement {
     const path = document.createElementNS(SVG_NS, 'path');
     path.setAttribute('stroke', color);
     path.setAttribute('stroke-width', String(width));
-    this.groups[tool].append(path);
+    this.groups[slot].append(path);
     return path;
   }
 
@@ -164,17 +167,17 @@ export class InkLayer {
   }
 
   /** 되돌리기로 다시 보이게 */
-  restore(tool: InkTool, el: SVGElement): void {
-    this.groups[tool].append(el);
+  restore(slot: Slot, el: SVGElement): void {
+    this.groups[slot].append(el);
   }
 
   /** 따로 스크롤되는 영역 하나에 붙은 선을 담는 상자. 영역의 보이는 크기로 잘라 보인다 (anchor.ts 가 옮긴다) */
-  createView(tool: InkTool): { box: SVGSVGElement; group: SVGGElement } {
+  createView(slot: Slot): { box: SVGSVGElement; group: SVGGElement } {
     const box = document.createElementNS(SVG_NS, 'svg');
     box.style.cssText = 'overflow:hidden';
     const group = document.createElementNS(SVG_NS, 'g');
     box.append(group);
-    this.groups[tool].append(box);
+    this.groups[slot].append(box);
     return { box, group };
   }
 

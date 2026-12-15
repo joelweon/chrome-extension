@@ -6,9 +6,8 @@
 // - 영역(요소·iframe 창)은 WeakRef 로만 잡는다: SPA 가 영역을 갈아 끼우면 선은 숨고 옛 요소는 메모리에서 풀린다
 // - 붙은 선이 보이는 동안만 scroll·resize 를 듣는다. 위치 계산은 화면 갱신마다 한 번으로 모은다
 import type { Point } from '../ink/geometry';
-import type { InkTool } from '../ink/palette';
 import { SCROLLABLE, bodyIsBox, elementAt, frameBox, frameDoc, innerBox, parentOf, styleOf, type Box } from './dom';
-import type { InkLayer } from './layer';
+import type { InkLayer, Slot } from './layer';
 
 type Area = Element | Window;
 
@@ -112,7 +111,7 @@ interface View {
 }
 
 export class Anchor {
-  readonly views: Record<InkTool, View>;
+  readonly views: Record<Slot, View>;
   /** 보이는 선 수 */
   shown = 0;
   /** 마지막으로 잰 영역 내용 원점과 보이는 상자 (선 층 좌표). 영역을 볼 수 없으면 null */
@@ -124,7 +123,7 @@ export class Anchor {
     readonly clippers: WeakRef<Element>[],
     layer: InkLayer,
   ) {
-    this.views = { highlighter: layer.createView('highlighter'), pen: layer.createView('pen') };
+    this.views = { highlighter: layer.createView('highlighter'), highlighterDark: layer.createView('highlighterDark'), pen: layer.createView('pen') };
   }
 
   /** 지금 영역 위치로 상자를 옮긴다. o = 선 층 원점의 화면 위치 */
@@ -164,7 +163,7 @@ export class Anchors {
   constructor(private readonly layer: InkLayer) {}
 
   /** 다 그은(또는 손으로 옮겨 놓은) 선(선 층 좌표)이 따로 스크롤되는 영역 안에 통째로 들어 있으면 그 영역에 붙이고 Pin 을 돌려준다 */
-  pin(el: SVGElement, tool: InkTool, points: Point[], width: number): Pin | null {
+  pin(el: SVGElement, slot: Slot, points: Point[], width: number): Pin | null {
     if (!points.length) return null;
     const o = this.layer.origin();
     let [x1, y1, x2, y2] = [Infinity, Infinity, -Infinity, -Infinity];
@@ -186,15 +185,15 @@ export class Anchors {
       if (!anchor.origin) return null;
       // 지금 보이는 자리 그대로 두려면 요소를 -at 만큼 옮겨 보여야 한다 (선 층 좌표 → 영역 내용 좌표). transform 은 부르는 쪽이 단다
       const pin = { anchor, at: anchor.origin };
-      this.show(el, tool, pin);
+      this.show(el, slot, pin);
       return pin;
     }
     return null;
   }
 
   /** 붙은 선을 보이게 (되돌리기) */
-  show(el: SVGElement, tool: InkTool, pin: Pin): void {
-    const { group } = pin.anchor.views[tool];
+  show(el: SVGElement, slot: Slot, pin: Pin): void {
+    const { group } = pin.anchor.views[slot];
     if (el.parentNode === group) return;
     group.append(el);
     pin.anchor.shown++;
@@ -203,8 +202,8 @@ export class Anchors {
   }
 
   /** 붙은 선을 숨긴다 (지우기) */
-  hide(el: SVGElement, tool: InkTool, pin: Pin): void {
-    const counted = el.parentNode === pin.anchor.views[tool].group;
+  hide(el: SVGElement, slot: Slot, pin: Pin): void {
+    const counted = el.parentNode === pin.anchor.views[slot].group;
     el.remove();
     if (!counted) return;
     pin.anchor.shown--;
