@@ -28,6 +28,10 @@ Pull out a pen or highlighter on any web page with a single shortcut.
 · With the hand tool, drag text, shapes and lines to a new spot. Hold Shift to move only horizontally or vertically, or nudge the selected item with the arrow keys (Shift+arrow: 10px).
 · Click a shape and drag its handles to resize it. - + change the thickness or text size of the selected item.
 
+■ Capture an area
+· Click the capture button and drag over the screen: that part is copied to the clipboard together with your lines. Esc cancels.
+· The ▾ on the capture button opens your last 10 captures. Click one to view it larger, copy it again, save it as a file or delete it.
+
 ■ Lines that stay with the page
 Lines follow the text as you scroll the page or a panel inside it. Ctrl+Z undoes, and the trash button clears everything.
 (On some sites, lines and notes may not follow.)
@@ -36,7 +40,7 @@ Lines follow the text as you scroll the page or a panel inside it. Ctrl+Z undoes
 It runs only on the tab where you click the icon or press the shortcut (activeTab). It doesn't ask for access to all sites and isn't present on any page until you call it.
 
 ■ Privacy
-Only your last tool, colors and sizes are remembered, in this browser. Your lines and page content are never stored or sent anywhere.
+Only your last tool, colors and sizes, and your last 10 captures, are kept in this browser. Delete captures one by one or with Clear history. Your lines aren't saved, and nothing is ever sent anywhere.
 
 You can change the shortcut at chrome://extensions/shortcuts.
 ```
@@ -63,6 +67,10 @@ Pak op elke webpagina een pen of markeerstift met één sneltoets.
 · Sleep met het handgereedschap tekst, vormen en lijnen naar een andere plek. Houd Shift ingedrukt om alleen horizontaal of verticaal te verplaatsen, of verschuif de selectie met de pijltoetsen (Shift+pijl: 10px).
 · Klik op een vorm en sleep de grepen om het formaat te wijzigen. Met - + verander je de dikte of tekstgrootte van de selectie.
 
+■ Een gebied vastleggen
+· Klik op de vastlegknop en sleep over het scherm: dat deel wordt samen met je lijnen naar het klembord gekopieerd. Esc annuleert.
+· Met ▾ op de vastlegknop open je je laatste 10 opnames. Klik op een opname om die groter te bekijken, opnieuw te kopiëren, als bestand op te slaan of te verwijderen.
+
 ■ Lijnen die bij de pagina blijven
 Lijnen volgen de tekst als je door de pagina of door een paneel daarin scrolt. Ctrl+Z maakt ongedaan en de prullenbakknop wist alles.
 (Op sommige sites volgen lijnen en notities mogelijk niet.)
@@ -71,7 +79,7 @@ Lijnen volgen de tekst als je door de pagina of door een paneel daarin scrolt. C
 Werkt alleen op het tabblad waar je het pictogram of de sneltoets gebruikt (activeTab). Vraagt geen toegang tot alle sites en is op geen enkele pagina aanwezig totdat je het oproept.
 
 ■ Privacy
-Alleen je laatste gereedschap, kleuren en groottes worden onthouden, in deze browser. Je lijnen en de pagina-inhoud worden nooit opgeslagen of verstuurd.
+Alleen je laatste gereedschap, kleuren en groottes en je laatste 10 opnames worden bewaard, in deze browser. Verwijder opnames één voor één of met Geschiedenis wissen. Je lijnen worden niet opgeslagen en er wordt nooit iets verstuurd.
 
 Je kunt de sneltoets wijzigen via chrome://extensions/shortcuts.
 ```
@@ -98,6 +106,10 @@ Hol dir auf jeder Webseite mit einem Tastenkürzel Stift oder Textmarker.
 · Ziehe mit dem Hand-Werkzeug Texte, Formen und Linien an eine andere Stelle. Mit gedrückter Umschalttaste geht es nur waagerecht oder senkrecht, mit den Pfeiltasten verschiebst du die Auswahl schrittweise (Umschalt+Pfeil: 10px).
 · Klicke eine Form an und ziehe an den Griffen, um die Größe zu ändern. - + ändern die Strichstärke oder Textgröße der Auswahl.
 
+■ Bereich aufnehmen
+· Klicke auf die Aufnahme-Schaltfläche und ziehe über den Bildschirm: Dieser Teil wird mit deinen Linien in die Zwischenablage kopiert. Esc bricht ab.
+· Das ▾ an der Aufnahme-Schaltfläche öffnet deine letzten 10 Aufnahmen. Klicke eine an, um sie größer anzusehen, erneut zu kopieren, als Datei zu speichern oder zu löschen.
+
 ■ Linien, die bei der Seite bleiben
 Linien folgen dem Text, wenn du die Seite oder einen Bereich darin scrollst. Strg+Z macht rückgängig, der Papierkorb löscht alles.
 (Auf manchen Websites folgen Linien und Notizen eventuell nicht.)
@@ -106,7 +118,7 @@ Linien folgen dem Text, wenn du die Seite oder einen Bereich darin scrollst. Str
 Läuft nur in dem Tab, in dem du das Symbol oder das Tastenkürzel nutzt (activeTab). Fordert keinen Zugriff auf alle Websites an und ist auf keiner Seite geladen, bis du es aufrufst.
 
 ■ Datenschutz
-Nur dein letztes Werkzeug, deine Farben und Größen werden in diesem Browser gespeichert. Deine Linien und Seiteninhalte werden nie gespeichert oder gesendet.
+Nur dein letztes Werkzeug, deine Farben und Größen sowie deine letzten 10 Aufnahmen werden in diesem Browser gespeichert. Aufnahmen löschst du einzeln oder mit „Verlauf löschen“. Deine Linien werden nicht gespeichert, und es wird nie etwas gesendet.
 
 Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 ```
@@ -133,6 +145,10 @@ Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 · Инструментом «Рука» перетаскивайте текст, фигуры и линии на новое место. С Shift — только по горизонтали или вертикали, а стрелками можно понемногу сдвигать выбранное (Shift+стрелка — на 10px).
 · Нажмите на фигуру и потяните за точки по краям, чтобы изменить размер. - + меняют толщину или размер текста выбранного элемента.
 
+■ Снимок области
+· Нажмите кнопку снимка и выделите часть экрана: она копируется в буфер обмена вместе с вашими линиями. Esc — отмена.
+· Стрелка ▾ на кнопке снимка открывает 10 последних снимков. Нажмите на снимок, чтобы открыть его крупнее, снова скопировать, сохранить в файл или удалить.
+
 ■ Линии привязаны к странице
 Линии движутся вместе с текстом при прокрутке — и всей страницы, и панели внутри неё. Ctrl+Z отменяет действие, а кнопка с корзиной стирает всё.
 (На некоторых сайтах линии и заметки могут не двигаться вместе с текстом.)
@@ -141,7 +157,7 @@ Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 Расширение работает только во вкладке, где вы нажали его значок или сочетание клавиш (activeTab). Оно не запрашивает доступ ко всем сайтам и не появляется ни на одной странице, пока вы его не вызовете.
 
 ■ Конфиденциальность
-В этом браузере запоминаются только последние выбранные инструмент, цвета и размеры. Ваши линии и содержимое страниц никогда не сохраняются и никуда не отправляются.
+В этом браузере хранятся только последние выбранные инструмент, цвета и размеры, а также 10 последних снимков. Снимки можно удалять по одному или кнопкой «Очистить историю». Ваши линии не сохраняются, и ничего никуда не отправляется.
 
 Быструю клавишу можно изменить на странице chrome://extensions/shortcuts.
 ```
@@ -168,6 +184,10 @@ Chỉ một phím tắt là có ngay bút hoặc bút dạ quang trên mọi tra
 · Dùng công cụ bàn tay để kéo chữ, hình và nét vẽ sang chỗ khác. Giữ Shift để chỉ di chuyển ngang hoặc dọc, hoặc dùng phím mũi tên để nhích mục đã chọn (Shift+mũi tên: 10px).
 · Nhấp vào hình rồi kéo tay nắm để đổi kích thước. - + đổi độ dày hoặc cỡ chữ của mục đã chọn.
 
+■ Chụp một vùng
+· Nhấn nút chụp rồi kéo trên màn hình: phần đó được sao chép vào bảng nhớ tạm cùng các nét vẽ. Esc để hủy.
+· Dấu ▾ trên nút chụp mở 10 ảnh chụp gần nhất. Nhấn vào một ảnh để xem lớn hơn, sao chép lại, lưu thành tệp hoặc xóa.
+
 ■ Nét vẽ bám theo trang
 Nét vẽ đi theo văn bản khi bạn cuộn, dù là cả trang hay một khung bên trong. Ctrl+Z để hoàn tác, nút thùng rác để xóa tất cả.
 (Trên một số trang, nét vẽ và ghi chú có thể không đi theo.)
@@ -176,7 +196,7 @@ Nét vẽ đi theo văn bản khi bạn cuộn, dù là cả trang hay một khu
 Chỉ chạy trên thẻ mà bạn nhấp vào biểu tượng hoặc nhấn phím tắt (activeTab). Không xin quyền truy cập mọi trang web và không có mặt trên trang nào cho đến khi bạn gọi.
 
 ■ Quyền riêng tư
-Chỉ công cụ, màu và cỡ bạn dùng gần nhất được ghi nhớ, trong trình duyệt này. Nét vẽ và nội dung trang của bạn không bao giờ được lưu hay gửi đi đâu cả.
+Chỉ công cụ, màu và cỡ bạn dùng gần nhất cùng 10 ảnh chụp gần nhất được lưu, trong trình duyệt này. Bạn có thể xóa từng ảnh hoặc dùng Xóa lịch sử. Nét vẽ không được lưu và không có gì được gửi đi đâu cả.
 
 Bạn có thể thay đổi phím tắt tại chrome://extensions/shortcuts.
 ```
@@ -203,6 +223,10 @@ Saca un bolígrafo o un resaltador en cualquier página web con un solo atajo.
 · Con la herramienta Mano, arrastra textos, formas y trazos a otro sitio. Mantén Mayús para moverlos solo en horizontal o vertical, o desplaza lo seleccionado con las flechas (Mayús+flecha: 10px).
 · Haz clic en una forma y arrastra sus tiradores para cambiar el tamaño. - + cambian el grosor o el tamaño de texto de lo seleccionado.
 
+■ Captura de un área
+· Pulsa el botón de captura y arrastra sobre la pantalla: esa parte se copia al portapapeles junto con tus trazos. Esc cancela.
+· El ▾ del botón de captura abre tus últimas 10 capturas. Pulsa una para verla más grande, copiarla de nuevo, guardarla como archivo o eliminarla.
+
 ■ Líneas que siguen a la página
 Las líneas siguen al texto al desplazar la página o un panel dentro de ella. Ctrl+Z deshace y el botón de la papelera lo borra todo.
 (En algunos sitios, es posible que las líneas y las notas no sigan al texto.)
@@ -211,7 +235,7 @@ Las líneas siguen al texto al desplazar la página o un panel dentro de ella. C
 Solo actúa en la pestaña en la que haces clic en el icono o pulsas el atajo (activeTab). No pide acceso a todos los sitios y no está presente en ninguna página hasta que lo activas.
 
 ■ Privacidad
-Solo se recuerdan tu última herramienta, colores y tamaños, en este navegador. Tus líneas y el contenido de las páginas nunca se guardan ni se envían.
+Solo se guardan tu última herramienta, colores y tamaños, y tus últimas 10 capturas, en este navegador. Puedes eliminar las capturas una a una o con Borrar historial. Tus líneas no se guardan y nunca se envía nada.
 
 Puedes cambiar el atajo en chrome://extensions/shortcuts.
 ```
@@ -238,6 +262,10 @@ Puedes cambiar el atajo en chrome://extensions/shortcuts.
 · Інструментом «Рука» перетягуйте текст, фігури й лінії на нове місце. Із Shift — лише по горизонталі або вертикалі, а стрілками можна потроху зсувати вибране (Shift+стрілка — на 10px).
 · Натисніть на фігуру й потягніть за точки по краях, щоб змінити розмір. - + змінюють товщину або розмір тексту вибраного елемента.
 
+■ Знімок області
+· Натисніть кнопку знімка й виділіть частину екрана: вона копіюється в буфер обміну разом із вашими лініями. Esc — скасувати.
+· Стрілка ▾ на кнопці знімка відкриває 10 останніх знімків. Натисніть на знімок, щоб відкрити його більшим, знову скопіювати, зберегти у файл або видалити.
+
 ■ Лінії прив’язані до сторінки
 Лінії рухаються разом із текстом під час прокручування — і всієї сторінки, і панелі всередині неї. Ctrl+Z скасовує дію, а кнопка з кошиком стирає все.
 (На деяких сайтах лінії й нотатки можуть не рухатися разом із текстом.)
@@ -246,7 +274,7 @@ Puedes cambiar el atajo en chrome://extensions/shortcuts.
 Розширення працює лише у вкладці, де ви натиснули його значок або комбінацію клавіш (activeTab). Воно не запитує доступу до всіх сайтів і не з’являється на жодній сторінці, доки ви його не викличете.
 
 ■ Конфіденційність
-У цьому браузері запам’ятовуються лише останні вибрані інструмент, кольори й розміри. Ваші лінії та вміст сторінок ніколи не зберігаються й нікуди не надсилаються.
+У цьому браузері зберігаються лише останні вибрані інструмент, кольори й розміри, а також 10 останніх знімків. Знімки можна видаляти по одному або кнопкою «Очистити історію». Ваші лінії не зберігаються, і нічого нікуди не надсилається.
 
 Комбінацію клавіш можна змінити на сторінці chrome://extensions/shortcuts.
 ```
@@ -273,6 +301,10 @@ Tira fuori una penna o un evidenziatore su qualsiasi pagina web con una sola sco
 · Con lo strumento Mano, trascina testi, forme e tratti in un altro punto. Tieni premuto Maiusc per spostarli solo in orizzontale o in verticale, oppure sposta la selezione con i tasti freccia (Maiusc+freccia: 10px).
 · Fai clic su una forma e trascina le maniglie per ridimensionarla. - + cambiano lo spessore o la dimensione del testo dell'elemento selezionato.
 
+■ Cattura di un'area
+· Fai clic sul pulsante di cattura e trascina sullo schermo: quella parte viene copiata negli appunti insieme ai tuoi tratti. Esc annulla.
+· La ▾ sul pulsante di cattura apre le tue ultime 10 catture. Fai clic su una per visualizzarla più grande, copiarla di nuovo, salvarla come file o eliminarla.
+
 ■ Linee che seguono la pagina
 Le linee seguono il testo mentre scorri la pagina o un pannello al suo interno. Ctrl+Z annulla e il pulsante del cestino cancella tutto.
 (Su alcuni siti, linee e note potrebbero non seguire il testo.)
@@ -281,7 +313,7 @@ Le linee seguono il testo mentre scorri la pagina o un pannello al suo interno. 
 Funziona solo nella scheda in cui fai clic sull'icona o premi la scorciatoia (activeTab). Non chiede l'accesso a tutti i siti e non è presente su nessuna pagina finché non lo richiami.
 
 ■ Privacy
-Vengono ricordati solo l'ultimo strumento, i colori e le dimensioni, in questo browser. Le tue linee e i contenuti delle pagine non vengono mai salvati né inviati.
+Vengono conservati solo l'ultimo strumento, i colori, le dimensioni e le ultime 10 catture, in questo browser. Puoi eliminare le catture una alla volta o con Cancella cronologia. Le tue linee non vengono salvate e nulla viene mai inviato.
 
 Puoi modificare la scorciatoia in chrome://extensions/shortcuts.
 ```
@@ -308,6 +340,10 @@ Keluarkan pena atau stabilo di halaman web mana pun hanya dengan satu pintasan.
 · Dengan alat tangan, seret teks, bentuk, dan garis ke tempat lain. Tahan Shift untuk memindahkan hanya mendatar atau tegak, atau geser yang dipilih dengan tombol panah (Shift+panah: 10px).
 · Klik bentuk lalu seret pegangannya untuk mengubah ukuran. - + mengubah ketebalan atau ukuran teks item yang dipilih.
 
+■ Tangkap area
+· Klik tombol tangkap lalu seret di layar: bagian itu disalin ke papan klip bersama garis Anda. Esc untuk batal.
+· Tanda ▾ pada tombol tangkap membuka 10 tangkapan terakhir. Klik salah satunya untuk melihat lebih besar, menyalin lagi, menyimpan sebagai file, atau menghapusnya.
+
 ■ Garis yang tetap menempel di halaman
 Garis mengikuti teks saat Anda menggulir, baik seluruh halaman maupun panel di dalamnya. Ctrl+Z untuk mengurungkan, dan tombol tempat sampah untuk menghapus semuanya.
 (Di beberapa situs, garis dan catatan mungkin tidak ikut bergerak.)
@@ -316,7 +352,7 @@ Garis mengikuti teks saat Anda menggulir, baik seluruh halaman maupun panel di d
 Hanya berjalan di tab tempat Anda mengklik ikon atau menekan pintasan (activeTab). Tidak meminta akses ke semua situs dan tidak ada di halaman mana pun sampai Anda memanggilnya.
 
 ■ Privasi
-Hanya alat, warna, dan ukuran terakhir Anda yang diingat, di browser ini. Garis dan konten halaman Anda tidak pernah disimpan atau dikirim ke mana pun.
+Hanya alat, warna, dan ukuran terakhir Anda serta 10 tangkapan terakhir yang disimpan, di browser ini. Hapus tangkapan satu per satu atau dengan Hapus riwayat. Garis Anda tidak disimpan dan tidak ada yang dikirim ke mana pun.
 
 Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 ```
@@ -343,6 +379,10 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · 手のひらツールで、文字・図形・線をドラッグして好きな場所へ動かせます。Shift を押しながらドラッグすると水平・垂直方向だけに動き、選んだものは矢印キーで少しずつ動かせます（Shift+矢印で 10px）。
 · 図形をクリックしてハンドルをドラッグするとサイズが変わります。- + で、選んだものの太さ・文字サイズを変えます。
 
+■ 範囲をキャプチャ
+· キャプチャボタンを押して画面をドラッグすると、その部分を線ごとクリップボードにコピーします。Esc で取り消し。
+· キャプチャボタンの ▾ で最近の10枚を開けます。クリックすると拡大表示、もう一度コピー、ファイルに保存、削除ができます。
+
 ■ ページと一緒に動く線
 引いた線は、ページ全体でもページ内の領域でも、スクロールすると文字についていきます。Ctrl+Z で元に戻し、ゴミ箱ボタンですべて消せます。
 （一部のサイトでは、線やメモがついていかないことがあります。）
@@ -351,7 +391,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 アイコンをクリックするかショートカットを押したタブでのみ動作します（activeTab）。すべてのサイトへのアクセス権限は求めず、呼び出すまではどのページでも動作しません。
 
 ■ プライバシー
-最後に選んだツール・色・サイズだけをこのブラウザ内に記憶します。引いた線やページの内容は保存も送信もしません。
+最後に選んだツール・色・サイズと最近のキャプチャ10枚だけをこのブラウザ内に保存します。キャプチャは1枚ずつ、または「履歴を消去」でいつでも消せます。引いた線は保存せず、どこにも送信しません。
 
 ショートカットは chrome://extensions/shortcuts で変更できます。
 ```
@@ -378,6 +418,10 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · 用手形工具拖曳文字、形狀和線條，移到其他位置。按住 Shift 可只沿水平或垂直方向移動，也可以用方向鍵微調所選內容（Shift+方向鍵移動 10px）。
 · 點選形狀後拖曳控點即可調整大小。按 - + 調整所選內容的粗細或文字大小。
 
+■ 區域擷取
+· 按下擷取按鈕並在畫面上拖曳，該區域會連同繪製的線條複製到剪貼簿。按 Esc 取消。
+· 擷取按鈕上的 ▾ 可開啟最近 10 張擷取。點選一張即可放大檢視、再次複製、儲存為檔案或刪除。
+
 ■ 跟著頁面移動的線
 無論捲動整個頁面還是頁面內的區域，畫好的線都會跟著文字移動。按 Ctrl+Z 復原，點垃圾桶按鈕全部清除。
 （在部分網站上，線和註記可能不會跟著移動。）
@@ -386,7 +430,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 只在你點選圖示或按下快速鍵的分頁中執行（activeTab）。不需要存取所有網站的權限，在你叫出之前，不會在任何頁面上執行。
 
 ■ 隱私
-只在這個瀏覽器中記住你最後選擇的工具、顏色和大小。畫的線和頁面內容不會被儲存或傳送。
+只在這個瀏覽器中保存你最後選擇的工具、顏色和大小，以及最近 10 張擷取。擷取可以逐張刪除，或用「清除記錄」全部刪除。畫的線不會被儲存，任何內容都不會被傳送。
 
 可在 chrome://extensions/shortcuts 變更快速鍵。
 ```
@@ -413,6 +457,10 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · 用抓手工具拖动文字、形状和线条，移到其他位置。按住 Shift 可只沿水平或垂直方向移动，也可以用方向键微调所选内容（Shift+方向键移动 10px）。
 · 点击形状后拖动控制点即可调整大小。按 - + 调整所选内容的粗细或文字大小。
 
+■ 区域截图
+· 点击截图按钮并在屏幕上拖动，该区域会连同绘制的线条复制到剪贴板。按 Esc 取消。
+· 截图按钮上的 ▾ 可打开最近 10 张截图。点击一张即可放大查看、再次复制、保存为文件或删除。
+
 ■ 随页面移动的线
 无论滚动整个页面还是页面内的区域，画好的线都会跟着文字移动。按 Ctrl+Z 撤销，点垃圾桶按钮全部清除。
 （在部分网站上，线和批注可能不会跟着移动。）
@@ -421,7 +469,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 只在你点击图标或按下快捷键的标签页中运行（activeTab）。不需要访问所有网站的权限，在你调用之前，不会在任何页面上运行。
 
 ■ 隐私
-只在本浏览器中记住你最后选择的工具、颜色和大小。画的线和页面内容不会被保存或发送。
+只在本浏览器中保存你最后选择的工具、颜色和大小，以及最近 10 张截图。截图可以逐张删除，或用“清除历史”全部删除。画的线不会被保存，任何内容都不会被发送。
 
 可在 chrome://extensions/shortcuts 中修改快捷键。
 ```
@@ -448,6 +496,10 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · ใช้เครื่องมือ “มือ” ลากข้อความ รูปทรง และเส้นไปยังตำแหน่งอื่น กด Shift ค้างไว้เพื่อย้ายเฉพาะแนวนอนหรือแนวตั้ง หรือใช้ปุ่มลูกศรเลื่อนสิ่งที่เลือกทีละน้อย (Shift+ลูกศร: 10px)
 · คลิกรูปทรงแล้วลากจุดจับเพื่อปรับขนาด - + เปลี่ยนความหนาหรือขนาดตัวอักษรของสิ่งที่เลือก
 
+■ จับภาพพื้นที่
+· คลิกปุ่มจับภาพแล้วลากบนหน้าจอ ส่วนนั้นจะถูกคัดลอกไปยังคลิปบอร์ดพร้อมเส้นที่วาด กด Esc เพื่อยกเลิก
+· ปุ่ม ▾ บนปุ่มจับภาพจะเปิด 10 ภาพล่าสุด คลิกภาพเพื่อดูภาพใหญ่ คัดลอกอีกครั้ง บันทึกเป็นไฟล์ หรือลบ
+
 ■ เส้นอยู่กับหน้าเว็บ
 เส้นจะเลื่อนตามข้อความเมื่อคุณเลื่อนหน้าหรือแผงที่อยู่ภายในหน้า Ctrl+Z เพื่อเลิกทำ และปุ่มถังขยะจะลบทั้งหมด
 (ในบางเว็บไซต์ เส้นและบันทึกอาจไม่เลื่อนตาม)
@@ -456,7 +508,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 ทำงานเฉพาะแท็บที่คุณคลิกไอคอนหรือกดแป้นพิมพ์ลัด (activeTab) ไม่ขอสิทธิ์เข้าถึงทุกเว็บไซต์ และไม่อยู่บนหน้าใดเลยจนกว่าคุณจะเรียกใช้
 
 ■ ความเป็นส่วนตัว
-จดจำเฉพาะเครื่องมือ สี และขนาดที่ใช้ล่าสุดในเบราว์เซอร์นี้ เส้นและเนื้อหาของหน้าไม่ถูกเก็บหรือส่งไปที่ใด
+เก็บเฉพาะเครื่องมือ สี และขนาดที่ใช้ล่าสุด และภาพที่จับไว้ 10 ภาพล่าสุดในเบราว์เซอร์นี้ ลบทีละภาพหรือกด "ล้างประวัติ" ได้ทุกเมื่อ เส้นที่วาดไม่ถูกเก็บ และไม่มีสิ่งใดถูกส่งไปที่ใด
 
 คุณเปลี่ยนแป้นพิมพ์ลัดได้ที่ chrome://extensions/shortcuts
 ```
@@ -483,6 +535,10 @@ Tek bir kısayolla her web sayfasında kalem ya da vurgulayıcı elinizin altın
 · El aracıyla metinleri, şekilleri ve çizgileri başka bir yere sürükleyin. Yalnızca yatay veya dikey taşımak için Shift tuşunu basılı tutun ya da seçileni ok tuşlarıyla kaydırın (Shift+ok: 10px).
 · Bir şekle tıklayıp tutamaçlarını sürükleyerek boyutlandırın. - + seçilenin kalınlığını ya da yazı boyutunu değiştirir.
 
+■ Alan yakalama
+· Yakalama düğmesine tıklayıp ekranda sürükleyin: o kısım çizgilerinizle birlikte panoya kopyalanır. İptal için Esc.
+· Yakalama düğmesindeki ▾ son 10 yakalamanızı açar. Birine tıklayıp büyük görüntüleyin, yeniden kopyalayın, dosya olarak kaydedin veya silin.
+
 ■ Sayfayla birlikte kalan çizgiler
 Çizgiler, ister sayfanın tamamını ister içindeki bir paneli kaydırın, metni takip eder. Ctrl+Z geri alır, çöp kutusu düğmesi her şeyi temizler.
 (Bazı sitelerde çizgiler ve notlar metni takip etmeyebilir.)
@@ -491,7 +547,7 @@ Tek bir kısayolla her web sayfasında kalem ya da vurgulayıcı elinizin altın
 Yalnızca simgeyi tıkladığınız veya kısayola bastığınız sekmede çalışır (activeTab). Tüm sitelere erişim istemez ve siz çağırana kadar hiçbir sayfada bulunmaz.
 
 ■ Gizlilik
-Bu tarayıcıda yalnızca son kullandığınız araç, renkler ve boyutlar hatırlanır. Çizgileriniz ve sayfa içerikleriniz asla saklanmaz veya hiçbir yere gönderilmez.
+Bu tarayıcıda yalnızca son kullandığınız araç, renkler ve boyutlar ile son 10 yakalamanız saklanır. Yakalamaları tek tek ya da Geçmişi temizle ile silebilirsiniz. Çizgileriniz saklanmaz ve hiçbir şey hiçbir yere gönderilmez.
 
 Kısayolu chrome://extensions/shortcuts adresinden değiştirebilirsiniz.
 ```
@@ -518,6 +574,10 @@ Pegue uma caneta ou um marca-texto em qualquer página da web com um só atalho.
 · Com a ferramenta Mão, arraste textos, formas e traços para outro lugar. Segure Shift para mover só na horizontal ou vertical, ou mova o selecionado com as setas do teclado (Shift+seta: 10px).
 · Clique em uma forma e arraste as alças para redimensionar. - + mudam a espessura ou o tamanho do texto do item selecionado.
 
+■ Capturar uma área
+· Clique no botão de captura e arraste sobre a tela: essa parte é copiada para a área de transferência junto com seus traços. Esc cancela.
+· O ▾ do botão de captura abre suas últimas 10 capturas. Clique em uma para ver maior, copiar de novo, salvar como arquivo ou excluir.
+
 ■ Linhas que acompanham a página
 As linhas acompanham o texto quando você rola a página ou um painel dentro dela. Ctrl+Z desfaz e o botão da lixeira apaga tudo.
 (Em alguns sites, as linhas e as notas podem não acompanhar.)
@@ -526,7 +586,7 @@ As linhas acompanham o texto quando você rola a página ou um painel dentro del
 Funciona só na guia em que você clica no ícone ou usa o atalho (activeTab). Não pede acesso a todos os sites e não está presente em nenhuma página até você ativá-lo.
 
 ■ Privacidade
-Só a última ferramenta, as cores e os tamanhos são lembrados, neste navegador. Suas linhas e o conteúdo das páginas nunca são salvos nem enviados.
+Só a última ferramenta, as cores, os tamanhos e suas últimas 10 capturas são guardados, neste navegador. Exclua capturas uma a uma ou com Limpar histórico. Suas linhas não são salvas e nada é enviado a lugar nenhum.
 
 Você pode mudar o atalho em chrome://extensions/shortcuts.
 ```
@@ -553,6 +613,10 @@ Pegue numa caneta ou num marcador em qualquer página web com um só atalho.
 · Com a ferramenta Mão, arraste textos, formas e traços para outro sítio. Mantenha Shift premido para mover só na horizontal ou na vertical, ou desloque o selecionado com as teclas de seta (Shift+seta: 10px).
 · Clique numa forma e arraste as pegas para redimensionar. - + alteram a espessura ou o tamanho do texto do item selecionado.
 
+■ Capturar uma área
+· Clique no botão de captura e arraste sobre o ecrã: essa parte é copiada para a área de transferência juntamente com os seus traços. Esc cancela.
+· O ▾ do botão de captura abre as suas últimas 10 capturas. Clique numa para a ver maior, copiá-la de novo, guardá-la como ficheiro ou eliminá-la.
+
 ■ Linhas que acompanham a página
 As linhas acompanham o texto quando desloca a página ou um painel dentro dela. Ctrl+Z anula e o botão do caixote do lixo apaga tudo.
 (Em alguns sites, as linhas e as notas podem não acompanhar.)
@@ -561,7 +625,7 @@ As linhas acompanham o texto quando desloca a página ou um painel dentro dela. 
 Funciona apenas no separador em que clica no ícone ou usa o atalho (activeTab). Não pede acesso a todos os sites e não está presente em nenhuma página até o ativar.
 
 ■ Privacidade
-Só a última ferramenta, as cores e os tamanhos são memorizados, neste navegador. As suas linhas e o conteúdo das páginas nunca são guardados nem enviados.
+Só a última ferramenta, as cores, os tamanhos e as suas últimas 10 capturas são guardados, neste navegador. Elimine capturas uma a uma ou com Limpar histórico. As suas linhas não são guardadas e nada é enviado para lado nenhum.
 
 Pode alterar o atalho em chrome://extensions/shortcuts.
 ```
@@ -588,6 +652,10 @@ Pióro lub zakreślacz na każdej stronie internetowej – wystarczy jeden skró
 · Narzędziem „Rączka” przeciągnij tekst, kształty i linie w inne miejsce. Z wciśniętym Shift – tylko w poziomie lub w pionie, a strzałkami przesuniesz zaznaczenie po trochu (Shift+strzałka: 10px).
 · Kliknij kształt i przeciągnij uchwyty, aby zmienić rozmiar. - + zmieniają grubość lub rozmiar tekstu zaznaczenia.
 
+■ Zrzut obszaru
+· Kliknij przycisk zrzutu i przeciągnij po ekranie: ten fragment trafi do schowka razem z Twoimi liniami. Esc anuluje.
+· Strzałka ▾ na przycisku zrzutu otwiera 10 ostatnich zrzutów. Kliknij zrzut, aby pokazać go większy, skopiować ponownie, zapisać jako plik lub usunąć.
+
 ■ Linie, które przesuwają się ze stroną
 Linie podążają za tekstem podczas przewijania – zarówno całej strony, jak i panelu wewnątrz niej. Ctrl+Z cofa, a przycisk kosza czyści wszystko.
 (W niektórych witrynach linie i notatki mogą nie podążać za tekstem.)
@@ -596,7 +664,7 @@ Linie podążają za tekstem podczas przewijania – zarówno całej strony, jak
 Rozszerzenie działa tylko na karcie, na której klikniesz jego ikonę lub użyjesz skrótu klawiszowego (activeTab). Nie prosi o dostęp do wszystkich witryn i nie pojawia się na żadnej stronie, dopóki go nie wywołasz.
 
 ■ Prywatność
-W tej przeglądarce zapamiętywane są tylko ostatnio używane narzędzie, kolory i rozmiary. Twoje linie i zawartość stron nigdy nie są zapisywane ani nigdzie wysyłane.
+W tej przeglądarce przechowywane są tylko ostatnio używane narzędzie, kolory i rozmiary oraz 10 ostatnich zrzutów. Zrzuty usuniesz pojedynczo lub przyciskiem Wyczyść historię. Twoje linie nie są zapisywane i nic nie jest nigdzie wysyłane.
 
 Skrót klawiszowy możesz zmienić na stronie chrome://extensions/shortcuts.
 ```
@@ -623,6 +691,10 @@ Sortez un stylo ou un surligneur sur n'importe quelle page web d'un seul raccour
 · Avec l'outil Main, faites glisser les textes, les formes et les traits vers un autre endroit. Maintenez Maj pour déplacer seulement à l'horizontale ou à la verticale, ou décalez la sélection avec les flèches du clavier (Maj+flèche : 10px).
 · Cliquez sur une forme et tirez ses poignées pour la redimensionner. - + changent l'épaisseur ou la taille du texte de l'élément sélectionné.
 
+■ Capturer une zone
+· Cliquez sur le bouton de capture et faites glisser sur l'écran : cette partie est copiée dans le presse-papiers avec vos traits. Échap annule.
+· Le ▾ du bouton de capture ouvre vos 10 dernières captures. Cliquez sur l'une d'elles pour la voir en grand, la copier à nouveau, l'enregistrer dans un fichier ou la supprimer.
+
 ■ Des lignes qui suivent la page
 Les lignes suivent le texte quand vous faites défiler la page ou un panneau à l'intérieur. Ctrl+Z annule, la corbeille efface tout.
 (Sur certains sites, les lignes et les notes peuvent ne pas suivre.)
@@ -631,7 +703,7 @@ Les lignes suivent le texte quand vous faites défiler la page ou un panneau à 
 Il n'agit que sur l'onglet où vous utilisez l'icône ou le raccourci (activeTab). Il ne demande pas l'accès à tous les sites et n'est présent sur aucune page tant que vous ne l'appelez pas.
 
 ■ Confidentialité
-Seuls votre dernier outil, vos couleurs et vos tailles sont mémorisés, dans ce navigateur. Vos lignes et le contenu des pages ne sont jamais enregistrés ni envoyés.
+Seuls votre dernier outil, vos couleurs et vos tailles, ainsi que vos 10 dernières captures, sont conservés, dans ce navigateur. Supprimez les captures une à une ou avec Effacer l'historique. Vos lignes ne sont pas enregistrées et rien n'est jamais envoyé.
 
 Vous pouvez modifier le raccourci dans chrome://extensions/shortcuts.
 ```
@@ -658,6 +730,10 @@ Vous pouvez modifier le raccourci dans chrome://extensions/shortcuts.
 · 손 도구로 글자·도형·선을 끌어 다른 자리로 옮깁니다. Shift 를 누른 채 끌면 가로·세로로만 움직이고, 고른 것은 방향키로 조금씩 옮깁니다(Shift+방향키는 10px).
 · 도형을 누르면 나오는 손잡이를 끌어 크기를 바꿉니다. - + 로 고른 것의 굵기·글자 크기를 바꿉니다.
 
+■ 영역 캡처
+· 캡처 버튼을 누르고 화면을 끌면 그 부분을 그린 선과 함께 클립보드에 복사합니다. Esc 로 취소합니다.
+· 캡처 버튼의 ▾ 로 최근 10장 기록을 엽니다. 사진을 누르면 크게 보고, 다시 복사하거나 파일로 저장하거나 지웁니다.
+
 ■ 페이지와 함께 움직이는 선
 그은 선은 페이지 전체든 페이지 안의 영역이든 스크롤하면 글자를 따라갑니다. Ctrl+Z 로 되돌리고, 휴지통 버튼으로 모두 지웁니다.
 (일부 사이트에서는 선이나 메모가 따라가지 않을 수 있습니다.)
@@ -666,7 +742,7 @@ Vous pouvez modifier le raccourci dans chrome://extensions/shortcuts.
 아이콘이나 단축키를 누른 탭에만 들어갑니다(activeTab). 모든 사이트 접근 권한을 요구하지 않고, 평소에는 어떤 페이지에도 들어가 있지 않습니다.
 
 ■ 개인정보
-마지막으로 고른 도구·색·크기만 이 브라우저 안에 기억합니다. 그은 선과 페이지 내용은 저장하거나 보내지 않습니다.
+마지막으로 고른 도구·색·크기와 최근 캡처 10장만 이 브라우저 안에 보관합니다. 캡처는 한 장씩 또는 "기록 지우기"로 언제든 지웁니다. 그은 선은 저장하지 않고, 어떤 것도 밖으로 보내지 않습니다.
 
 단축키는 chrome://extensions/shortcuts 에서 바꿀 수 있습니다.
 ```
@@ -676,25 +752,25 @@ Vous pouvez modifier le raccourci dans chrome://extensions/shortcuts.
 **단일 목적**
 
 ```
-Lets the user draw pen and highlighter marks on the web page they are viewing.
+Lets the user draw pen and highlighter marks on the web page they are viewing, and copy a selected area with those marks as an image.
 ```
 
 **권한 사유**
 
 | 권한 | 넣을 문장 |
 |---|---|
-| `activeTab` | Used so the drawing tools appear only on the tab where the user pressed the shortcut or clicked the toolbar icon. No other tabs are accessed. |
+| `activeTab` | Used so the drawing tools appear only on the tab where the user pressed the shortcut or clicked the toolbar icon, and, when the user selects an area with the capture button, to take an image of the visible part of that tab. No other tabs are accessed. |
 | `scripting` | Injects the drawing tools (content script) into that tab when the user asks. The extension is not present on any page otherwise. |
-| `storage` | Remembers the last tool, colors and sizes the user chose (including a custom color they picked), so they are ready next time. Drawn lines and page content are never stored. |
+| `storage` | Remembers the last tool, colors and sizes the user chose (including a custom color they picked), so they are ready next time. Drawn lines are never stored. |
 
 뜻 (한국어)
-- `activeTab`: 사용자가 단축키·아이콘을 누른 탭에서만 그리기 도구를 띄운다. 다른 탭에는 접근하지 않는다
+- `activeTab`: 사용자가 단축키·아이콘을 누른 탭에서만 그리기 도구를 띄우고, 사용자가 캡처 버튼으로 영역을 고를 때 그 탭의 보이는 화면을 찍는다. 다른 탭에는 접근하지 않는다
 - `scripting`: 그 탭에 그리기 도구를 넣는다. 평소에는 어떤 페이지에도 들어가 있지 않다
-- `storage`: 마지막으로 고른 도구·색·크기(직접 고른 색 포함)를 기억한다. 그은 선과 페이지 내용은 저장하지 않는다
+- `storage`: 마지막으로 고른 도구·색·크기(직접 고른 색 포함)를 기억한다. 그은 선은 저장하지 않는다 (캡처 기록은 이 권한이 아니라 확장 전용 IndexedDB 에 기기 안에만 둔다)
 
 **원격 코드**: "아니요"
 
-**데이터 사용**: 수집하는 데이터 없음. 세 가지 확인란 모두 체크 (Dusk 와 같다)
+**데이터 사용**: 수집하는 데이터 없음. 세 가지 확인란 모두 체크 (Dusk 와 같다). 캡처 기록(최근 10장)은 기기 밖으로 나가지 않으므로 수집에 들지 않는다 (1.2.0)
 
 **개인정보처리방침 URL** (한국어·영어가 한 문서에 있다)
 
