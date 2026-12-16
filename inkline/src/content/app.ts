@@ -180,6 +180,8 @@ export class Inkline {
     s.addEventListener('pointercancel', this.onUp);
     // 판이 휠을 가로막으므로 안쪽 스크롤 상자에 대신 굴려 준다 (preventDefault 하려고 passive: false)
     s.addEventListener('wheel', this.onWheel, { passive: false });
+    // 오른쪽 버튼은 모두 지우기라 판 위에서는 오른쪽 메뉴를 띄우지 않는다
+    s.addEventListener('contextmenu', this.onContextMenu);
     s.addEventListener('lostpointercapture', this.onUp);
     void loadSettings().then((loaded) => {
       this.settings = loaded;
@@ -378,10 +380,15 @@ export class Inkline {
   }
 
   private readonly onDown = (e: PointerEvent): void => {
-    // 왼쪽 버튼만 (Shift 나 반듯하게 고정이면 직선·정사각형). 오른쪽 버튼은 페이지 메뉴 그대로
-    if (e.button !== 0 || this.drawing || this.erasing || this.moving || this.resizing) return;
+    // 왼쪽 버튼은 지금 도구 (Shift 나 반듯하게 고정이면 직선·정사각형), 오른쪽 버튼은 모두 지우기 (Ctrl+Z 로 되돌림)
+    const right = e.button === 2;
+    if ((e.button !== 0 && !right) || this.drawing || this.erasing || this.moving || this.resizing || this.shooting) return;
     e.preventDefault();
     if (this.toolbar.closeMenus()) return; // 열린 색·크기 목록 밖을 누르면 닫기만
+    if (right) {
+      if (!this.capturing) this.clear(); // 캡처 고르는 중에는 지우지 않는다
+      return;
+    }
     if (this.capturing) {
       if (this.shooting || this.shotBusy) return;
       this.toolbar.surface.setPointerCapture(e.pointerId);
@@ -436,6 +443,10 @@ export class Inkline {
     this.drawing = { pointerId: e.pointerId, stroke, straight: locked || e.shiftKey, locked, vote };
     if (vote) this.sample(stroke, vote, start, at);
     this.redraw();
+  };
+
+  private readonly onContextMenu = (e: MouseEvent): void => {
+    e.preventDefault();
   };
 
   private readonly onWheel = (e: WheelEvent): void => {
