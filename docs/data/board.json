@@ -2435,6 +2435,158 @@
           "created": "2026-12-15T08:44:37.325Z"
         }
       ]
+    },
+    {
+      "key": "EXT-57",
+      "type": "버그",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "높음",
+      "points": 3,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 어두운 화면 속 밝은 이미지에서 형광펜이 사라지고, 미리보기 창에서 글이 안 써짐",
+      "desc": "어두운 페이지 안의 밝은 이미지(첨부파일 미리보기 창 등)에서 형광펜이 안 보이고, 글을 써도 남지 않는다. 펜은 잘 보인다.\n\n**증상**\n- 형광펜: 어두운 바탕 위에서는 보이는데, 흰 이미지 위로 넘어가면 경계에서 선이 잘린다\n- 글: 미리보기 창 위에서 글을 쓰면 아무것도 남지 않는다\n\n**왜**\n- 형광펜: 페이지 밝기를 켤 때 한 번, CSS 배경색으로 정한다. `<img>` 는 배경이 없어 뒤의 어두운 창 배경을 읽는다. 그래서 어두운 페이지용 `lighten` 으로 섞이고, 흰 바탕에서는 흰색이 이겨 사라진다\n- 글: 미리보기 창이 포커스를 가둔다. Inkline 입력란(`<html>` 끝)이 받은 포커스를 창이 `focusin` 에서 되가져가서, 글자가 입력란에 들어가지 않는다\n\n**고칠 방향**\n- 글: 쓰는 동안 Inkline 요소에서 생긴 `focusin` 을 window capture 에서 막는다 (페이지의 포커스 가두기가 알아채지 못하게)\n- 형광펜: 형광펜 층을 `multiply` 층과 `lighten` 층 둘로 나누고, 선마다 시작점 아래가 밝은지 어두운지 보고 층·색을 정한다\n- 시작점이 이미지 위면 그 점의 픽셀로 판단한다. 같은 출처면 1x1 캔버스, 다른 출처면 화면 캡처(초당 2회 제한, 넘으면 앞 판정 재사용)\n\n**범위 밖**\n- 한 획이 밝은 곳과 어두운 곳을 가로지르면 넘어간 쪽은 흐리게 보인다 (시작점 기준)",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "어두운 페이지 속 흰 이미지 위에 그은 형광펜이 보인다 (E2E 픽셀 판정)",
+        "같은 페이지의 어두운 바탕 위 형광펜도 그대로 보인다",
+        "포커스를 가두는 모달 위에서 글을 쓰면 친 글자가 모두 남는다 (E2E)",
+        "npm test·typecheck·e2e (-w inkline) 통과"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-15T08:56:13.597Z",
+      "updated": "2026-12-15T09:42:35.357Z",
+      "worklog": [
+        "W-78"
+      ],
+      "comments": [
+        {
+          "id": "mxoh8yjta3e1",
+          "author": "claude",
+          "body": "구현·자동 테스트 끝, 검토로 옮김 (워크트리 `../chrome-extension.wt/EXT-57-inkline-mixed-bg`, 커밋 전)\n\n- 형광펜: 층을 multiply·lighten 둘로 나누고 선마다 누른 자리 바탕으로 고른다. 이미지는 픽셀을 본다 (같은 출처 1x1 캔버스, 다른 출처는 화면 캡처 한 점)\n- 글: 쓰는 동안 Inkline 입력란으로 가는 포커스 이벤트를 window capture 에서 멈춰 포커스 가두기 창이 되가져가지 않는다\n- 테스트: `npm test -w inkline` 215 passed, typecheck 통과, E2E 244/244 (새 `mixed.html`: 같은/다른 출처 흰 이미지, 포커스 가두기 창)\n\n남은 일\n- 실제 첨부 미리보기 창에서 사용자 확인\n- 화면 캡처를 영역 캡처 밖에서도 쓰게 되어 개인정보처리방침·스토어 권한 사유의 \"캡처 버튼을 누를 때만\" 문구와 어긋난다. 문구를 고칠지 결정 필요",
+          "created": "2026-12-15T09:06:26.921Z"
+        },
+        {
+          "id": "mxohawvkb828",
+          "author": "claude",
+          "body": "개인정보처리방침(한·영)과 스토어 activeTab 권한 사유에 형광펜용 한 점 읽기를 더했다 (사용자 결정: 문구 수정). 시행일 2026-12-15. 릴리즈 노트 Inkline 진행 중(1.2.1)에 기록. 제출할 때 docs/store/inkline.md 권한 사유를 대시보드에 다시 넣는다",
+          "created": "2026-12-15T09:07:58.064Z"
+        },
+        {
+          "id": "mxoi215l3190",
+          "author": "claude",
+          "body": "시작점 한 점 판정 → 획 전체 다수결로 바꿈 (사용자 지적: 검은 배지 위에서 시작하면 흰 바탕 부분이 사라짐)\n\n- 24px 마다 바탕 표본, 그리는 중에는 2표 차이부터 바꾸고 다 그으면 많은 쪽 (`inkline/src/ink/shade.ts`)\n- 이미지는 둘레 16px 밝기 중앙값, 다른 출처는 화면을 8px 칸 밝기 격자로 줄여 획 하나에 한 번만 찍는다\n- 테스트: 단위 221, typecheck, E2E 247/247 (검은 배지에서 시작한 획이 떼기 전에 곱하기로 바뀜)\n- 개인정보처리방침·권한 사유·릴리즈 노트 문구도 밝기 격자 방식으로 고침",
+          "created": "2026-12-15T09:29:03.321Z",
+          "updated": "2026-12-15T09:29:09.400Z",
+          "updatedBy": "claude"
+        },
+        {
+          "id": "mxoia66u3ea2",
+          "author": "claude",
+          "body": "판정을 밝은 쪽으로 기울임 (사용자 결정): 그리는 중 밝게는 1표, 어둡게는 2표 앞서야 바꾸고, 다 그으면 어두운 쪽이 더 많을 때만 어둡게 (비기면 밝게). 단위 223, typecheck, E2E 247/247. 개발판 dist 다시 빌드함",
+          "created": "2026-12-15T09:35:23.094Z"
+        },
+        {
+          "id": "mxoiick50c6f",
+          "author": "claude",
+          "body": "원인: 어두운 화면 속 밝은 이미지(첨부 미리보기)에서 형광펜이 사라지고, 미리보기 창에서 글이 안 써짐\n\n결과\n- 형광펜: 층을 곱하기·밝게 둘로 나누고 획이 지나간 바탕의 다수결(밝은 쪽으로 기울임)로 고른다. 이미지는 둘레 밝기 중앙값, 다른 출처는 화면을 줄인 밝기 격자\n- 글: 쓰는 동안 입력란으로 가는 포커스 이벤트를 페이지에 숨긴다\n- 개인정보처리방침·권한 사유 문구 수정, main 머지(9a8aa7f), 1.2.1 zip\n\n효과: 미리보기 창 같은 섞인 화면에서도 형광펜이 보이고 글이 써진다\n\n테스트: 머지 뒤 main 에서 npm test 223 passed, typecheck, E2E 247/247, npm run release -- inkline 1.2.1 통과\n\n남은 일: 스토어 제출 (EXT-58)",
+          "created": "2026-12-15T09:41:44.597Z"
+        },
+        {
+          "id": "mxoijfpvc80f",
+          "author": "claude",
+          "body": "main 9a8aa7f 로 완료 기준 따로 다시 검증함 (프로젝트 폴더, 다른 세션의 완료 처리와 별개)\n\n테스트\n- `npm run build -w inkline` → 성공, `npm test -w inkline` → 223 passed, `npm run typecheck -w inkline` → 오류 없음\n- `npm run e2e -w inkline` 3회 → 246/247, 247/247, 247/247\n- 1회차 실패는 EXT-57 과 무관한 \"새로고침 뒤 마지막 도구·색\" 시간 초과. 같은 때 1.2.1 릴리즈 E2E 가 함께 돌아 생긴 것으로 보임\n- 기준 1: 흰 이미지 위 형광펜이 곱하기 층, rgb(255,225,77) (같은 출처·다른 출처)\n- 기준 2: 같은 페이지 어두운 바탕 형광펜은 밝게 층, 어두운 노랑 rgb(92,76,46)\n- 기준 3: 포커스를 가두는 창에서 \"abc 가나다\" 모두 남음, 페이지가 포커스 이동을 모름 (trapped=0)\n- `release/inkline-1.2.1.zip` manifest 1.2.1, `_locales` 19개\n\n남은 일\n- 실제 첨부 미리보기 창 확인 (guide). 워크트리가 지워지므로 개발판 경로를 프로젝트 폴더 `inkline/dist` (1.2.1, main 빌드)로 바꿈",
+          "created": "2026-12-15T09:42:35.347Z"
+        }
+      ],
+      "guide": {
+        "order": 1,
+        "time": "5분",
+        "why": "실제 첨부 미리보기 창에서 형광펜이 흰 이미지 위에 보이고 글이 써지는지 확인한다 (자동 테스트는 비슷하게 만든 페이지로만 했다)",
+        "steps": [
+          {
+            "text": "Chrome chrome://extensions 에서 스토어판 Inkline 을 끄고, 개발자 모드 > 압축해제된 확장 로드 > 아래 폴더 (프로젝트 폴더의 main 빌드 1.2.1, 이미 빌드됨)",
+            "code": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joel\\workspace\\chrome-extension\\inkline\\dist"
+          },
+          {
+            "text": "문제가 났던 사이트에서 이미지 첨부를 눌러 미리보기 창을 띄우고 Ctrl+Shift+X → 형광펜(2)으로 흰 이미지 위와 위쪽 어두운 띠 위에 각각 긋는다. 둘 다 보이면 OK (다른 출처 이미지는 선이 0.1초쯤 늦게 나타난다)"
+          },
+          {
+            "text": "텍스트(7)로 미리보기 창 위를 누르고 한글·영문을 쳐 본 뒤 Enter. 친 글이 그대로 남으면 OK"
+          },
+          {
+            "text": "확인이 끝나면 개발판을 끄고 스토어판을 다시 켠다"
+          }
+        ],
+        "think": [
+          "결과를 \"EXT-57 확인했어\" 또는 안 된 점과 함께 알려 준다"
+        ]
+      }
+    },
+    {
+      "key": "EXT-58",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "높음",
+      "points": 1,
+      "epic": "E5",
+      "assignee": "me",
+      "title": "Inkline 1.2.1 웹 스토어 제출",
+      "desc": "EXT-57 을 스토어에 낸다.\n\n**하는 것**\n- `release/inkline-1.2.1.zip` 업로드\n- `activeTab` 권한 사유를 새 문장으로 (형광펜용 화면 밝기 읽기)\n\n**바꾸지 않는 것**\n- 상세 설명·스크린샷 (화면·문구 변경 없음), 권한 목록",
+      "labels": [
+        "store",
+        "inkline",
+        "inkline-1.2.1"
+      ],
+      "criteria": [
+        "대시보드에서 Inkline 패키지 1.2.1 이 \"검토 대기 중\" (사용자 확인)",
+        "개인정보처리방침 URL 에 형광펜 화면 밝기 문구가 보인다 (push 뒤)"
+      ],
+      "blockedBy": [
+        "EXT-57"
+      ],
+      "guide": {
+        "order": 1,
+        "time": "10분",
+        "why": "EXT-57(어두운 화면 속 밝은 이미지의 형광펜, 미리보기 창의 글 입력)을 사용자에게 보낸다. 화면 밝기를 읽는 동작이 더해져 개인정보처리방침과 activeTab 권한 사유도 함께 바꾼다",
+        "steps": [
+          {
+            "text": "먼저 push: 개인정보처리방침 URL 은 GitHub main 의 파일이라 push 해야 새 문구(형광펜용 화면 밝기 읽기)가 보인다. 1.2.1 버전 올림(inkline/package.json·package-lock.json)과 문서도 커밋할지 Claude 에게 말해 주면 커밋해 준다",
+            "cmd": "git push origin main"
+          },
+          {
+            "text": "준비 끝 (2026-12-15, main): release/inkline-1.2.1.zip (19개 언어, 84 KB). Windows 탐색기에서 프로젝트 폴더 > release",
+            "link": {
+              "href": "https://chrome.google.com/webstore/devconsole",
+              "label": "개발자 대시보드"
+            }
+          },
+          {
+            "text": "Inkline 항목 > 패키지 탭 > 새 패키지 업로드 > release/inkline-1.2.1.zip. 1.2.0 이 아직 검토 중이면 검토를 취소하고 올린다"
+          },
+          {
+            "text": "개인정보 보호 탭 > activeTab 권한 사유를 아래 문장으로 바꾼다 (docs/store/inkline.md 와 같다)",
+            "code": "Used so the drawing tools appear only on the tab where the user pressed the shortcut or clicked the toolbar icon, and, when the user selects an area with the capture button, to take an image of the visible part of that tab. When the user highlights over an image or video from another site, the visible part is also captured and immediately reduced to a small brightness grid (light or dark background), then discarded. No other tabs are accessed."
+          },
+          {
+            "text": "상세 설명·스크린샷은 그대로 두고 \"검토를 위해 제출\"을 누른다"
+          }
+        ],
+        "think": [
+          "제출했으면 \"EXT-n 제출했어\"로 알려 주면 릴리즈 노트에 날짜를 적는다",
+          "반려 메일이 오면 사유를 Claude 에게 알려 준다"
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-15T09:41:35.938Z",
+      "updated": "2026-12-15T09:41:44.715Z",
+      "worklog": [
+        "W-79"
+      ]
     }
   ],
   "deleted": [
