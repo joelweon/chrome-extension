@@ -42,7 +42,7 @@
     "message": "Rückgängig (Strg+Z)"
   },
   "clearAll": {
-    "message": "Alles löschen (Esc)"
+    "message": "Alles löschen (Esc, Rechtsklick)"
   },
   "close": {
     "message": "Fertig · Linien bleiben (Esc, wenn keine Linien da sind)"

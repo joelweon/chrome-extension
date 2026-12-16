@@ -42,7 +42,7 @@
     "message": "復原 (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "全部清除 (Esc)"
+    "message": "全部清除 (Esc、右鍵)"
   },
   "close": {
     "message": "結束 · 已畫的線會保留 (沒有線時按 Esc)"

@@ -42,7 +42,7 @@
     "message": "Annuler (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "Tout effacer (Échap)"
+    "message": "Tout effacer (Échap, clic droit)"
   },
   "close": {
     "message": "Terminé · Les lignes restent (Échap s'il n'y en a pas)"

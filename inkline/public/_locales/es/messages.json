@@ -42,7 +42,7 @@
     "message": "Deshacer (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "Borrar todo (Esc)"
+    "message": "Borrar todo (Esc, clic derecho)"
   },
   "close": {
     "message": "Listo · Las líneas se quedan (Esc si no hay líneas)"

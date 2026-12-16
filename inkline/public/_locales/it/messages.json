@@ -42,7 +42,7 @@
     "message": "Annulla (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "Cancella tutto (Esc)"
+    "message": "Cancella tutto (Esc, clic destro)"
   },
   "close": {
     "message": "Fine · Le linee restano (Esc se non ci sono linee)"

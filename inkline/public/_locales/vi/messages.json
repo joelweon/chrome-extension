@@ -42,7 +42,7 @@
     "message": "Hoàn tác (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "Xóa tất cả (Esc)"
+    "message": "Xóa tất cả (Esc, nhấp chuột phải)"
   },
   "close": {
     "message": "Xong · Nét vẽ vẫn được giữ lại (Esc khi không có nét nào)"

@@ -42,7 +42,7 @@
     "message": "撤销 (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "全部清除 (Esc)"
+    "message": "全部清除 (Esc、右键)"
   },
   "close": {
     "message": "结束 · 已画的线会保留 (没有线时按 Esc)"

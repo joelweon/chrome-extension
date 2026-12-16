@@ -42,7 +42,7 @@
     "message": "Desfazer (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "Limpar tudo (Esc)"
+    "message": "Limpar tudo (Esc, clique direito)"
   },
   "close": {
     "message": "Concluir · As linhas ficam (Esc quando não houver linhas)"
