@@ -353,10 +353,23 @@ try {
   check('펜 선 픽셀이 빨강', near(penPx, '#e5484d'), fmt(penPx));
   check('펜 선 밖은 그대로 흰색', near(img.at(190, 215), '#ffffff', 6), fmt(img.at(190, 215)));
 
-  // 오른쪽 버튼으로는 그리지 않는다 (페이지 메뉴 몫)
-  await drag(page, { x: 60, y: 260 }, { x: 320, y: 266 }, { button: 'right' });
+  // 오른쪽 버튼은 어느 도구든 모두 지우기: 그리지 않고 선을 모두 지운다. 판 위에서는 오른쪽 메뉴를 막는다
+  await page.evaluate(() => {
+    window.__menus = [];
+    addEventListener('contextmenu', (e) => window.__menus.push(e.defaultPrevented));
+  });
+  await page.mouse.click(600, 500, { button: 'right' });
   s = await state(page);
-  check('오른쪽 버튼으로 끌면 아무것도 그려지지 않는다', s.pens === 1, `pens=${s.pens}`);
+  const menus = await page.evaluate(() => window.__menus);
+  check('펜 도구에서 오른쪽 버튼을 누르면 선이 모두 지워진다 (도구는 펜 그대로)', s.pens === 0 && s.tool === 'pen', `pens=${s.pens} tool=${s.tool}`);
+  check('판 위의 오른쪽 메뉴는 막는다', menus.length > 0 && menus.every(Boolean), JSON.stringify(menus));
+  await page.keyboard.press('Control+z');
+  s = await state(page);
+  check('오른쪽 버튼으로 지운 선도 Ctrl+Z 로 돌아온다', s.pens === 1, `pens=${s.pens}`);
+  await drag(page, { x: 60, y: 260 }, { x: 320, y: 266 }, { button: 'right' });
+  await page.keyboard.press('Control+z');
+  s = await state(page);
+  check('오른쪽 버튼으로 끌어도 그리지 않는다', s.pens === 1, `pens=${s.pens}`);
 
   // 고른 펜을 한 번 더 누르면(1 키) 직선 고정: 아이콘 아래 선, Shift 없이 떨려도 반듯한 직선. 저장된다. 다시 누르면 풀린다
   await page.keyboard.press('1');
