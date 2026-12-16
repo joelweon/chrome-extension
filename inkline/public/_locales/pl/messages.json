@@ -42,7 +42,7 @@
     "message": "Cofnij (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "Wyczyść wszystko (Esc)"
+    "message": "Wyczyść wszystko (Esc, prawy klik)"
   },
   "close": {
     "message": "Gotowe · Linie zostaną (Esc, gdy nie ma linii)"

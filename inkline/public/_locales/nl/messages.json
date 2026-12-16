@@ -42,7 +42,7 @@
     "message": "Ongedaan maken (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "Alles wissen (Esc)"
+    "message": "Alles wissen (Esc, rechtsklik)"
   },
   "close": {
     "message": "Klaar · Lijnen blijven staan (Esc als er geen lijnen zijn)"

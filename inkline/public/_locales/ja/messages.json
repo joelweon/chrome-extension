@@ -42,7 +42,7 @@
     "message": "元に戻す (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "すべて消す (Esc)"
+    "message": "すべて消す (Esc・右クリック)"
   },
   "close": {
     "message": "終了 · 引いた線は残る (線がないときは Esc)"

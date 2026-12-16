@@ -42,7 +42,7 @@
     "message": "Geri al (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "Tümünü temizle (Esc)"
+    "message": "Tümünü temizle (Esc, sağ tık)"
   },
   "close": {
     "message": "Bitti · Çizgiler kalır (çizgi yokken Esc)"

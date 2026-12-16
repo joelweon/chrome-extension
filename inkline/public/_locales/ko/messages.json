@@ -42,7 +42,7 @@
     "message": "되돌리기 (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "모두 지우기 (Esc)"
+    "message": "모두 지우기 (Esc·오른쪽 클릭)"
   },
   "close": {
     "message": "끝내기 · 그린 선은 남는다 (선이 없을 때 Esc)"

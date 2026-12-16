@@ -42,7 +42,7 @@
     "message": "Urungkan (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "Hapus semua (Esc)"
+    "message": "Hapus semua (Esc, klik kanan)"
   },
   "close": {
     "message": "Selesai · Garis tetap ada (Esc jika tidak ada garis)"

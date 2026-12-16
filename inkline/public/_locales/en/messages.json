@@ -42,7 +42,7 @@
     "message": "Undo (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "Clear all (Esc)"
+    "message": "Clear all (Esc, right-click)"
   },
   "close": {
     "message": "Done · Lines stay (Esc when there are no lines)"

@@ -42,7 +42,7 @@
     "message": "เลิกทำ (Ctrl+Z)"
   },
   "clearAll": {
-    "message": "ลบทั้งหมด (Esc)"
+    "message": "ลบทั้งหมด (Esc, คลิกขวา)"
   },
   "close": {
     "message": "เสร็จ · เส้นยังคงอยู่ (Esc เมื่อไม่มีเส้น)"
