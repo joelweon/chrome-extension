@@ -3599,6 +3599,40 @@
         "docs/RELEASE_NOTES.md",
         "docs/STORE_LISTING.md"
       ]
+    },
+    {
+      "id": "W-80",
+      "date": "2026-12-16",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline: 오른쪽 버튼으로 모두 지우기 (EXT-59)",
+      "summary": "그리기 모드에서 오른쪽 버튼을 누르면 지금 도구와 관계없이 모두 지운다",
+      "cause": "원인: 지우려면 도구를 바꾸거나 막대의 모두 지우기 버튼까지 가야 했다. 오른쪽 버튼은 판 위에서 쓸모없는 페이지 메뉴만 띄웠다. 처음엔 끄는 자리만 지우는 지우개로 만들었다가 사용자 요청으로 모두 지우기로 바꿨다",
+      "result": "1) 오른쪽 버튼을 누르면 모두 지우기 (도구는 그대로, Ctrl+Z 로 되돌림)\n2) 판 위에서는 오른쪽 메뉴를 막는다 (막대 위는 그대로)\n3) 캡처 고르는 중에는 지우지 않는다",
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline",
+          "result": "통과",
+          "ok": true
+        },
+        {
+          "cmd": "npm test -w inkline",
+          "result": "223 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run e2e -w inkline",
+          "result": "250/250 passed (오른쪽 버튼 모두 지우기·메뉴 막기·Ctrl+Z 포함)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/content/app.ts",
+        "inkline/e2e/run.mjs",
+        "README.md"
+      ],
+      "updated": "2026-12-16"
     }
   ]
 }

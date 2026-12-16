@@ -2587,6 +2587,46 @@
       "worklog": [
         "W-79"
       ]
+    },
+    {
+      "key": "EXT-59",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 오른쪽 버튼을 누르면 모두 지우기",
+      "desc": "**하는 것**\n- 그리기 모드에서 오른쪽 버튼을 누르면 지금 도구와 관계없이 선·도형·글을 모두 지운다 (모두 지우기 버튼과 같음)\n- 그리기 판 위의 페이지 오른쪽 메뉴는 띄우지 않는다\n- Ctrl+Z 로 되돌린다\n\n**범위 밖**\n- 캡처 영역을 고르는 중에는 지우지 않는다",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "펜 도구에서 오른쪽 버튼을 누르면 선이 모두 지워지고 도구는 그대로",
+        "Ctrl+Z 로 돌아온다",
+        "npm test·typecheck·e2e (-w inkline) 통과"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-16T06:39:28.790Z",
+      "updated": "2026-12-16T06:48:29.374Z",
+      "comments": [
+        {
+          "id": "mxprij0qdd4e",
+          "author": "claude",
+          "body": "원인: 펜을 쓰다 지우려면 도구를 바꿨다 와야 했고, 판 위 오른쪽 메뉴는 쓸모가 없었다\n\n결과\n- 오른쪽 버튼으로 누르거나 끌면 어느 도구든 그 자리를 지운다 (지우개 크기, 끄는 동안 지우개 커서)\n- 판 위에서는 오른쪽 메뉴를 막는다. 캡처 고르는 중에는 지우지 않는다\n- `inkline/src/content/app.ts` 오른쪽 버튼 지우기, `toolbar.ts` 커서, `e2e/run.mjs`·`README.md`\n\n효과\n- 도구를 바꾸지 않고 바로 고쳐 그릴 수 있다\n\n테스트\n- `npm run typecheck -w inkline` → 통과\n- `npm test -w inkline` → 223 passed\n- `npm run e2e -w inkline` → 250/250 passed\n\n남은 일\n- 브랜치 `EXT-59-inkline-right-erase` 커밋·머지 (요청 시)\n- 스토어 설명·지우개 버튼 툴팁(19개 언어)에 안내 추가는 다음 릴리즈 때 결정",
+          "created": "2026-12-16T06:41:35.690Z"
+        },
+        {
+          "id": "mxprre7ycbdc",
+          "author": "claude",
+          "body": "원인: 사용자 요청으로 오른쪽 버튼을 '끄는 자리 지우기'에서 '모두 지우기'로 바꿈\n\n결과\n- 오른쪽 버튼을 누르면 어느 도구든 선·도형·글을 모두 지운다 (모두 지우기 버튼과 같음)\n- 판 위 오른쪽 메뉴는 막고, 캡처 고르는 중에는 지우지 않는다\n- 지우개 커서 바꾸기는 걷어 냄: `toolbar.ts` 는 원래대로\n\n효과\n- 막대까지 가지 않고 한 번에 판을 비울 수 있다\n\n테스트\n- `npm run typecheck -w inkline` → 통과\n- `npm test -w inkline` → 223 passed\n- `npm run e2e -w inkline` → 250/250 passed\n\n남은 일\n- 브랜치 `EXT-59-inkline-right-erase` 커밋·머지 (요청 시)\n- 스토어 설명·모두 지우기 툴팁(19개 언어) 안내는 다음 릴리즈 때",
+          "created": "2026-12-16T06:48:29.374Z"
+        }
+      ],
+      "worklog": [
+        "W-80"
+      ]
     }
   ],
   "deleted": [
