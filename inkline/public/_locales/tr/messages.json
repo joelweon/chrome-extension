@@ -151,5 +151,8 @@
   },
   "donate": {
     "message": "Bana bir kahve ısmarla"
+  },
+  "passOn": {
+    "message": "Sayfa artık kullanılabilir · Yeniden çizmek için orta tıklayın"
   }
 }

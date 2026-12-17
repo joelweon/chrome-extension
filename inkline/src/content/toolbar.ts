@@ -48,6 +48,8 @@ export interface ToolbarState {
   dark: boolean;
   /** 영역 캡처: 캡처 버튼을 눌러 사각형을 고르는 중 */
   capturing: boolean;
+  /** 페이지 조작 모드: 판이 포인터를 받지 않는다. 눌린 도구 없이 보인다 */
+  passing: boolean;
   canUndo: boolean;
   hasInk: boolean;
 }
@@ -216,6 +218,8 @@ const CSS = `
   position: fixed; inset: 0; pointer-events: auto; touch-action: none;
   background: transparent; cursor: crosshair;
 }
+/* 페이지 조작 모드: 판을 지나 페이지가 포인터를 받는다 */
+.surface.pass { pointer-events: none; }
 /* 영역 캡처: 고르기 전에는 화면 전체를 어둡게, 끄는 동안은 고른 사각형 밖만 (.shot 의 그림자) */
 .surface.capture { background: rgba(0,0,0,.28); }
 .surface.capture.dragging { background: transparent; }
@@ -625,7 +629,8 @@ export class Toolbar {
   raise(): void {
     this.lower();
     this.top.showPopover();
-    if (this.blocked()) {
+    // 페이지 조작 모드는 모달로 띄우지 않는다: 모달이면 페이지가 inert 라 누를 수 없다 (판도 포인터를 받지 않아 blocked 로 잴 수 없다)
+    if (!this.state?.passing && this.blocked()) {
       this.top.hidePopover();
       this.modal.showModal();
       this.top.showPopover();
@@ -689,7 +694,7 @@ export class Toolbar {
   render(s: ToolbarState): void {
     this.state = s;
     for (const [t, b] of this.toolButtons) {
-      b.setAttribute('aria-pressed', String(s.tool === t));
+      b.setAttribute('aria-pressed', String(!s.passing && s.tool === t));
       if (isLockable(t)) b.dataset.locked = String(s.locked[t]);
     }
     const sw = currentSwatch(s);
@@ -719,6 +724,7 @@ export class Toolbar {
     this.clearButton.disabled = !s.hasInk;
     this.captureButton.setAttribute('aria-pressed', String(s.capturing));
     this.surface.classList.toggle('capture', s.capturing);
+    this.surface.classList.toggle('pass', s.passing);
     this.bar.classList.toggle('dark', s.dark);
     this.surface.style.cursor = s.capturing ? 'crosshair' : s.tool === 'hand' ? (this.grab ?? 'default') : cursorFor(s);
     // 글 입력란: 남길 글과 같은 색·크기 (쓰는 중에 크기를 바꾸면 첫 줄 자리에 맞춰 다시 놓는다)
@@ -776,7 +782,7 @@ export class Toolbar {
   }
 
   /** 알림을 닫고 붙잡아 둔 동작(이미지)도 놓는다 */
-  private hideToast(): void {
+  hideToast(): void {
     clearTimeout(this.toastTimer);
     this.toastBox.hidden = true;
     this.toastAction = null;

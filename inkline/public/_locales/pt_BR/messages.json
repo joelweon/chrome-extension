@@ -151,5 +151,8 @@
   },
   "donate": {
     "message": "Me pague um café"
+  },
+  "passOn": {
+    "message": "Agora dá para usar a página · Clique do meio para voltar a desenhar"
   }
 }

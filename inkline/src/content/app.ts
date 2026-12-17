@@ -117,6 +117,8 @@ const NUDGE_FAR = 10;
 
 /** 글을 쓰는 동안 페이지에 알리지 않는 포커스 이동 (onFocusMove) */
 const FOCUS_EVENTS = ['focusin', 'focus', 'focusout', 'blur'] as const;
+/** 가운데 버튼의 포인터·마우스 이벤트. 켜 있는 동안 가운데 버튼은 페이지 조작 모드 켜고 끄기 몫 (onMiddle) */
+const MIDDLE_EVENTS = ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'auxclick'] as const;
 
 /** 다음 화면이 그려질 때까지 (숨긴 막대가 실제로 화면에서 빠진 뒤 찍게 두 프레임) */
 const nextPaint = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
@@ -156,6 +158,9 @@ export class Inkline {
   private shooting: { pointerId: number; start: Point } | null = null;
   /** 찍어서 자르는 중 (그동안 다시 캡처하지 않는다) */
   private shotBusy = false;
+  /** 페이지 조작 모드: 가운데 버튼으로 켜고 끈다. 판이 포인터를 받지 않아 페이지를 진짜 마우스로 누르고, 키도 페이지 몫.
+   *  도구 막대·선은 그대로 */
+  private passing = false;
 
   constructor(readonly build: string) {
     this.toolbar = new Toolbar({
@@ -216,6 +221,7 @@ export class Inkline {
     addEventListener('keypress', this.onKeyQuiet, true);
     addEventListener('toggle', this.onToggle, true);
     for (const type of FOCUS_EVENTS) addEventListener(type, this.onFocusMove, true);
+    for (const type of MIDDLE_EVENTS) addEventListener(type, this.onMiddle, true);
     document.addEventListener('fullscreenchange', this.raise);
     navigation.addEventListener('currententrychange', this.onRoute);
     this.active = true;
@@ -230,12 +236,14 @@ export class Inkline {
     this.finishResize();
     this.select(null);
     this.finishText();
+    this.passing = false; // 다시 켜면 그리기부터
     this.toolbar.hide();
     removeEventListener('keydown', this.onKey, true);
     removeEventListener('keyup', this.onKeyQuiet, true);
     removeEventListener('keypress', this.onKeyQuiet, true);
     removeEventListener('toggle', this.onToggle, true);
     for (const type of FOCUS_EVENTS) removeEventListener(type, this.onFocusMove, true);
+    for (const type of MIDDLE_EVENTS) removeEventListener(type, this.onMiddle, true);
     document.removeEventListener('fullscreenchange', this.raise);
     navigation.removeEventListener('currententrychange', this.onRoute);
     this.active = false;
@@ -263,6 +271,33 @@ export class Inkline {
     const to = e.type === 'focusin' || e.type === 'focus' ? e.target : e.relatedTarget;
     if (to === this.toolbar.host) e.stopImmediatePropagation();
   };
+
+  /** 가운데 버튼: 페이지 조작 모드를 켜고 끈다. 판 위든 페이지 위든 window capture 에서 받아
+   *  페이지에는 보내지 않는다 (링크를 새 탭으로 열기·자동 스크롤·붙여넣기가 함께 일어나지 않게) */
+  private readonly onMiddle = (e: MouseEvent): void => {
+    if (e.button !== 1 || !e.isTrusted) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (e.type !== 'pointerdown' || this.drawing || this.erasing || this.moving || this.resizing || this.shooting) return;
+    this.setPass(!this.passing);
+  };
+
+  /** 페이지 조작 모드를 켜고 끈다. 켜면 하던 일(캡처 고르기·글 쓰기·고르기·열린 목록)을 끝낸다 */
+  private setPass(on: boolean): void {
+    if (on === this.passing) return;
+    if (on) {
+      this.setCapture(false);
+      this.finishText();
+      this.select(null);
+      this.toolbar.closeMenus();
+      this.toolbar.setGrab(null);
+    }
+    this.passing = on;
+    this.render();
+    this.raise(); // 조작 모드는 모달로 띄우지 않는다 (모달이면 페이지가 inert), 돌아오면 다시 판단
+    if (on) this.toolbar.toast(t('passOn'));
+    else this.toolbar.hideToast();
+  }
 
   /** SPA 가 다른 화면으로 가면(# 만 바뀐 것은 제외) 옛 화면 좌표의 선을 모두 지운다. Ctrl+Z 로 되돌린다 */
   private readonly onRoute = (): void => {
@@ -295,6 +330,10 @@ export class Inkline {
   /** 도구를 고른다. 이미 고른 도구를 다시 고르면(버튼·숫자 키) 그 도구의 반듯하게 고정을 켜고 끈다.
    *  repeat: 숫자 키를 누르고 있어 반복된 것 (켜고 끄기를 되풀이하지 않는다) */
   private setTool(tool: Tool, repeat = false): void {
+    if (this.passing) {
+      this.setPass(false); // 조작 모드에서 도구를 누르면 그 도구로 다시 그리기. 지금 도구면 고정을 바꾸지 않는다
+      if (tool === this.settings.tool) return;
+    }
     if (this.capturing) {
       this.setCapture(false); // 캡처를 그만두고 그 도구로. 지금 도구를 눌렀으면 캡처 취소만 (고정을 바꾸지 않는다)
       if (tool === this.settings.tool) return;
@@ -367,6 +406,7 @@ export class Inkline {
       locked,
       dark: this.dark,
       capturing: this.capturing,
+      passing: this.passing,
       canUndo: this.history.length > 0,
       hasInk: this.strokes.size > 0,
     });
@@ -766,6 +806,7 @@ export class Inkline {
   private setCapture(on: boolean): void {
     if (on === this.capturing || (on && this.shotBusy)) return;
     if (on) {
+      this.setPass(false);
       this.finishText();
       this.select(null);
       this.toolbar.setGrab(null);
@@ -1021,6 +1062,7 @@ export class Inkline {
   private readonly onKey = (e: KeyboardEvent): void => {
     // 페이지 스크립트가 만든 가짜 키(dispatchEvent)로 선을 지우거나 도구를 바꾸지 못하게
     if (!e.isTrusted) return;
+    if (this.passing) return; // 페이지 조작 모드: 키는 페이지 입력란·단축키 몫
     // 나중에 열린 모달 대화상자가 판을 덮고 있으면(올리지 못한 경우) 키는 그 대화상자 몫: Esc 로 닫고 입력란에 글자를 친다
     if (this.toolbar.blocked()) return;
     if (this.writing) return this.onWritingKey(e);

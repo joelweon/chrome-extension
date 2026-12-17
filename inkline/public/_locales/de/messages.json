@@ -151,5 +151,8 @@
   },
   "donate": {
     "message": "Spendier mir einen Kaffee"
+  },
+  "passOn": {
+    "message": "Die Seite ist jetzt bedienbar · Mittelklick zum Weiterzeichnen"
   }
 }

@@ -151,5 +151,8 @@
   },
   "donate": {
     "message": "Buy me a coffee"
+  },
+  "passOn": {
+    "message": "You can use the page now · Middle-click to draw again"
   }
 }
