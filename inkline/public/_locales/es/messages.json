@@ -151,5 +151,8 @@
   },
   "donate": {
     "message": "Invítame a un café"
+  },
+  "passOn": {
+    "message": "Ya se puede usar la página · Clic central para volver a dibujar"
   }
 }

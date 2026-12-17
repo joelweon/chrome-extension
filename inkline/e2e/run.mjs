@@ -488,16 +488,60 @@ try {
   s = await state(page);
   check('Esc 로 지운 것도 Ctrl+Z 로 돌아온다', s.pens === 3 && s.marks === 1, JSON.stringify(s));
 
+  // 가운데 버튼: 페이지 조작 모드. 판이 포인터를 받지 않아 페이지 버튼이 진짜 클릭으로 눌리고, 키도 페이지 몫. 막대·선은 그대로
+  const counterBox = await page.locator('#counter').boundingBox();
+  const counterAt = { x: counterBox.x + counterBox.width / 2, y: counterBox.y + counterBox.height / 2 };
+  await page.evaluate(() => {
+    window.__middle = 0;
+    for (const type of ['mousedown', 'mouseup', 'auxclick']) addEventListener(type, (e) => e.button === 1 && window.__middle++);
+  });
+  await page.mouse.click(counterAt.x, counterAt.y, { button: 'middle' });
+  s = await state(page);
+  ui = await inspect(page);
+  const passBox = ui.find((n) => hasClass(n, 'toast'));
+  const passToast = attr(passBox, 'hidden') === null ? textOf(passBox?.children?.[0]) : '';
+  check(
+    '가운데 버튼: 조작 모드 (막대·선 그대로, 눌린 도구 없음, 알림)',
+    s.visible && s.pens === 3 && s.tool === null && passToast.startsWith('페이지를 누를 수 있습니다'),
+    `${JSON.stringify(s)} ${passToast}`,
+  );
+  check('가운데 클릭은 페이지로 보내지 않는다 (버튼이 눌리지 않음)', (await page.textContent('#counter')) === '0' && (await page.evaluate(() => window.__middle)) === 0);
+  await page.click('#counter', { timeout: 2000 });
+  check('조작 모드에서는 페이지 버튼을 누를 수 있다', (await page.textContent('#counter')) === '1');
+  const passKeys0 = await page.evaluate(() => window.pageKeys);
+  await page.keyboard.press('2');
+  const passKeys1 = await page.evaluate(() => window.pageKeys);
+  check('조작 모드에서 키는 페이지 몫 (도구가 바뀌지 않음)', passKeys1 > passKeys0 && (await state(page)).tool === null, `${passKeys0}→${passKeys1}`);
+  await page.mouse.click(600, 500, { button: 'middle' });
+  s = await state(page);
+  check('가운데 버튼을 한 번 더 누르면 그리기로 (도구 펜 그대로)', s.tool === 'pen', JSON.stringify(s));
+  await drag(page, { x: 60, y: 600 }, { x: 320, y: 606 });
+  s = await state(page);
+  check('돌아오면 다시 그려진다', s.pens === 4, `pens=${s.pens}`);
+  await page.keyboard.press('Control+z');
+  const lockedBefore = attr((await inspect(page)).find(action('pen')), 'data-locked');
+  await page.mouse.click(600, 500, { button: 'middle' });
+  await clickUi(page, action('pen'));
+  ui = await inspect(page);
+  s = await state(page);
+  check(
+    '조작 모드에서 도구 버튼을 누르면 그 도구로 그리기 (고정은 그대로)',
+    ui.tool === 'pen' && attr(ui.find(action('pen')), 'data-locked') === lockedBefore && s.pens === 3,
+    `${ui.tool} ${lockedBefore} ${JSON.stringify(s)}`,
+  );
+  await page.mouse.click(600, 500, { button: 'middle' });
+
   // 닫기 버튼: 선은 남기고 끄기 → 페이지를 다시 쓸 수 있다
   await clickUi(page, action('close'));
   s = await state(page);
   check('닫기 버튼으로 도구 막대가 사라진다', !s.visible);
   check('닫기로 끈 뒤에도 그린 선은 남는다', s.pens === 3 && s.marks === 1, JSON.stringify(s));
   await page.click('#counter');
-  check('끈 뒤에는 페이지를 클릭할 수 있다', (await page.textContent('#counter')) === '1');
+  check('끈 뒤에는 페이지를 클릭할 수 있다', (await page.textContent('#counter')) === '2');
   await clickIcon(page);
   s = await waitFor(page, (x) => x.visible);
   check('다시 누르면 이어서 그린다', s.visible && s.pens === 3, JSON.stringify(s));
+  check('조작 모드에서 닫았어도 다시 켜면 그리기부터', s.tool === 'pen', JSON.stringify(s));
   await clickIcon(page);
   s = await waitFor(page, (x) => !x.visible);
   check('그리기 중 한 번 더 누르면 끝난다', !s.visible);
