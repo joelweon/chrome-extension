@@ -13,6 +13,7 @@ Pull out a pen or highlighter on any web page with a single shortcut.
 
 ■ Ready when you are
 · Press Ctrl+Shift+X or click the toolbar icon to show the toolbar on the page. Press it again to close.
+· Middle-click to use the page's links and buttons while the toolbar and your lines stay put. Middle-click again to keep drawing.
 · 1 pen, 2 highlighter, 3 eraser, 4 rectangle, 5 ellipse, 6 arrow, 7 text, 8 hand. Q to T switch colors, and - and + change the size.
 · Pick from five colors or choose your own. Set the size in points with - +, separately for the pen (shared with shapes), highlighter, text and eraser.
 
@@ -52,6 +53,7 @@ Pak op elke webpagina een pen of markeerstift met één sneltoets.
 
 ■ Altijd bij de hand
 · Druk op Ctrl+Shift+X of klik op het pictogram in de werkbalk om de balk op de pagina te tonen. Druk nog een keer om hem te sluiten.
+· Klik met de middelste knop om links en knoppen op de pagina te gebruiken terwijl de balk en je lijnen blijven staan. Klik nogmaals met de middelste knop om verder te tekenen.
 · 1 pen, 2 markeerstift, 3 gum, 4 rechthoek, 5 ellips, 6 pijl, 7 tekst, 8 hand. Met Q t/m T wissel je van kleur, met - en + van grootte.
 · Kies uit vijf kleuren of een eigen kleur. Stel de grootte in punten in met - +, apart voor pen (ook voor vormen), markeerstift, tekst en gum.
 
@@ -91,6 +93,7 @@ Hol dir auf jeder Webseite mit einem Tastenkürzel Stift oder Textmarker.
 
 ■ Sofort bereit
 · Drücke Strg+Umschalt+X oder klicke auf das Symbol in der Symbolleiste, um die Werkzeugleiste auf der Seite einzublenden. Erneut drücken schließt sie.
+· Klicke mit der mittleren Maustaste, um Links und Schaltflächen der Seite zu benutzen, während Leiste und Linien bleiben. Ein weiterer Mittelklick zeichnet weiter.
 · 1 Stift, 2 Textmarker, 3 Radierer, 4 Rechteck, 5 Ellipse, 6 Pfeil, 7 Text, 8 Hand. Q bis T wechseln die Farbe, - und + die Größe.
 · Wähle aus fünf Farben oder einer eigenen Farbe. Die Größe stellst du mit - + in Punkt ein, getrennt für Stift (gilt auch für Formen), Textmarker, Text und Radierer.
 
@@ -130,6 +133,7 @@ Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 
 ■ Всегда под рукой
 · Нажмите Ctrl+Shift+X или значок на панели инструментов браузера, чтобы показать на странице панель Inkline. Повторное нажатие закрывает её.
+· Нажмите среднюю кнопку мыши, чтобы пользоваться ссылками и кнопками страницы, не убирая панель и линии. Нажмите её снова, чтобы продолжить рисовать.
 · 1 — ручка, 2 — маркер, 3 — ластик, 4 — прямоугольник, 5 — эллипс, 6 — стрелка, 7 — текст, 8 — рука. Клавиши от Q до T меняют цвет, - и + — размер.
 · Пять цветов или свой собственный. Размер задаётся в пунктах кнопками - + — отдельно для ручки (фигуры рисуются её размером), маркера, текста и ластика.
 
@@ -169,6 +173,7 @@ Chỉ một phím tắt là có ngay bút hoặc bút dạ quang trên mọi tra
 
 ■ Sẵn sàng khi bạn cần
 · Nhấn Ctrl+Shift+X hoặc nhấp vào biểu tượng trên thanh công cụ để hiện thanh công cụ vẽ trên trang. Nhấn lần nữa để đóng.
+· Nhấn chuột giữa để bấm liên kết và nút trên trang mà vẫn giữ thanh công cụ và nét vẽ. Nhấn chuột giữa lần nữa để vẽ tiếp.
 · 1 là bút, 2 là bút dạ quang, 3 là tẩy, 4 là hình chữ nhật, 5 là hình elip, 6 là mũi tên, 7 là văn bản, 8 là bàn tay. Q đến T để đổi màu, - và + để đổi cỡ.
 · Chọn một trong năm màu hoặc màu riêng của bạn. Chỉnh cỡ theo đơn vị pt bằng - +, riêng cho bút (dùng chung cho hình), bút dạ quang, văn bản và tẩy.
 
@@ -208,6 +213,7 @@ Saca un bolígrafo o un resaltador en cualquier página web con un solo atajo.
 
 ■ Listo cuando lo necesitas
 · Pulsa Ctrl+Shift+X o haz clic en el icono de la barra de herramientas para mostrar la barra en la página. Púlsalo otra vez para cerrarla.
+· Haz clic con el botón central para usar los enlaces y botones de la página sin quitar la barra ni tus líneas. Vuelve a hacer clic con el botón central para seguir dibujando.
 · 1 bolígrafo, 2 resaltador, 3 borrador, 4 rectángulo, 5 elipse, 6 flecha, 7 texto, 8 mano. Las teclas de la Q a la T cambian el color; - y +, el tamaño.
 · Elige entre cinco colores o uno propio. Ajusta el tamaño en puntos con - +, por separado para el bolígrafo (que también usan las formas), el resaltador, el texto y el borrador.
 
@@ -247,6 +253,7 @@ Puedes cambiar el atajo en chrome://extensions/shortcuts.
 
 ■ Завжди напоготові
 · Натисніть Ctrl+Shift+X або значок на панелі інструментів браузера, щоб показати на сторінці панель Inkline. Повторне натискання закриває її.
+· Натисніть середню кнопку миші, щоб користуватися посиланнями й кнопками сторінки, не прибираючи панель і лінії. Натисніть її знову, щоб продовжити малювати.
 · 1 — ручка, 2 — маркер, 3 — гумка, 4 — прямокутник, 5 — еліпс, 6 — стрілка, 7 — текст, 8 — рука. Клавіші від Q до T змінюють колір, - і + — розмір.
 · П’ять кольорів або власний. Розмір задаєте в пунктах кнопками - + — окремо для ручки (фігури малюються її розміром), маркера, тексту й гумки.
 
@@ -286,6 +293,7 @@ Tira fuori una penna o un evidenziatore su qualsiasi pagina web con una sola sco
 
 ■ Pronto quando vuoi
 · Premi Ctrl+Maiusc+X o fai clic sull'icona nella barra degli strumenti per mostrare la barra sulla pagina. Premi di nuovo per chiuderla.
+· Fai clic con il tasto centrale per usare link e pulsanti della pagina lasciando la barra e le linee. Un altro clic centrale per continuare a disegnare.
 · 1 penna, 2 evidenziatore, 3 gomma, 4 rettangolo, 5 ellisse, 6 freccia, 7 testo, 8 mano. I tasti da Q a T cambiano il colore; - e +, la dimensione.
 · Scegli tra cinque colori o uno tuo. Regola la dimensione in punti con - +, separatamente per penna (usata anche dalle forme), evidenziatore, testo e gomma.
 
@@ -325,6 +333,7 @@ Keluarkan pena atau stabilo di halaman web mana pun hanya dengan satu pintasan.
 
 ■ Siap kapan saja
 · Tekan Ctrl+Shift+X atau klik ikon di toolbar untuk menampilkan bilah alat di halaman. Tekan sekali lagi untuk menutupnya.
+· Klik tengah untuk memakai tautan dan tombol di halaman sementara bilah alat dan garis tetap ada. Klik tengah lagi untuk lanjut menggambar.
 · 1 pena, 2 stabilo, 3 penghapus, 4 persegi panjang, 5 elips, 6 panah, 7 teks, 8 tangan. Q sampai T untuk mengganti warna, - dan + untuk mengganti ukuran.
 · Pilih dari lima warna atau warna sendiri. Atur ukuran dalam poin dengan - +, secara terpisah untuk pena (juga dipakai bentuk), stabilo, teks, dan penghapus.
 
@@ -364,6 +373,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ すぐに使える
 · Ctrl+Shift+X またはツールバーのアイコンを押すと、ページ上にツールバーが表示されます。もう一度押すと閉じます。
+· 中ボタンを押すと、ツールバーと線を残したままページのリンクやボタンを使えます。もう一度押すと描画に戻ります。
 · 1 ペン、2 蛍光ペン、3 消しゴム、4 四角形、5 楕円、6 矢印、7 テキスト、8 手のひら。Q〜T で色を、- + でサイズを変えます。
 · 色は5色か好きな色を選べます。サイズは - + を使ってポイント単位で調整でき、ペン（図形も共通）・蛍光ペン・テキスト・消しゴムごとに個別に保存されます。
 
@@ -403,6 +413,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ 隨叫隨用
 · 按 Ctrl+Shift+X 或點選工具列圖示，頁面上會出現工具列。再按一次即可關閉。
+· 按滑鼠中鍵，即可在保留工具列和線條的同時使用頁面上的連結和按鈕。再按一次即可繼續繪製。
 · 1 畫筆，2 螢光筆，3 橡皮擦，4 矩形，5 橢圓，6 箭頭，7 文字，8 手形。按 Q 到 T 切換顏色，按 - + 調整大小。
 · 可從五種顏色或自訂顏色中選擇。用 - + 以點（pt）為單位調整大小，畫筆（形狀共用）、螢光筆、文字和橡皮擦可分別設定。
 
@@ -442,6 +453,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ 随用随取
 · 按 Ctrl+Shift+X 或点击工具栏图标，页面上会出现工具栏。再按一次即可关闭。
+· 按鼠标中键，即可在保留工具栏和线条的同时使用页面上的链接和按钮。再按一次即可继续绘制。
 · 1 画笔，2 荧光笔，3 橡皮擦，4 矩形，5 椭圆，6 箭头，7 文字，8 抓手。按 Q 到 T 切换颜色，按 - + 调整大小。
 · 可从五种颜色或自定义颜色中选择。用 - + 以磅（pt）为单位调整大小，画笔（形状共用）、荧光笔、文字和橡皮擦可分别设置。
 
@@ -481,6 +493,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 
 ■ พร้อมใช้ทันที
 · กด Ctrl+Shift+X หรือคลิกไอคอนบนแถบเครื่องมือเพื่อแสดงแถบเครื่องมือบนหน้า กดอีกครั้งเพื่อปิด
+· คลิกปุ่มกลางเพื่อใช้ลิงก์และปุ่มบนหน้าโดยที่แถบเครื่องมือและเส้นยังอยู่ คลิกปุ่มกลางอีกครั้งเพื่อวาดต่อ
 · 1 ปากกา, 2 ปากกาเน้นข้อความ, 3 ยางลบ, 4 สี่เหลี่ยม, 5 วงรี, 6 ลูกศร, 7 ข้อความ, 8 มือ ปุ่ม Q ถึง T เปลี่ยนสี และ - กับ + เปลี่ยนขนาด
 · เลือกได้จากห้าสีหรือกำหนดสีเอง ปรับขนาดเป็นหน่วยพอยต์ (pt) ด้วย - + แยกกันสำหรับปากกา (รูปทรงใช้ขนาดเดียวกัน) ปากกาเน้นข้อความ เครื่องมือข้อความ และยางลบ
 
@@ -520,6 +533,7 @@ Tek bir kısayolla her web sayfasında kalem ya da vurgulayıcı elinizin altın
 
 ■ İstediğiniz an hazır
 · Sayfada araç çubuğunu göstermek için Ctrl+Shift+X tuşlarına basın veya tarayıcı araç çubuğundaki simgeyi tıklayın. Kapatmak için tekrar basın.
+· Araç çubuğu ve çizgiler yerinde kalırken sayfadaki bağlantıları ve düğmeleri kullanmak için orta tıklayın. Çizmeye devam etmek için yeniden orta tıklayın.
 · 1 kalem, 2 vurgulayıcı, 3 silgi, 4 dikdörtgen, 5 elips, 6 ok, 7 metin, 8 el. Q ile T arası rengi, - ve + boyutu değiştirir.
 · Beş renkten birini ya da kendi renginizi seçin. Boyutu - + ile punto cinsinden ayarlayın; kalem (şekiller de aynı boyutu kullanır), vurgulayıcı, metin ve silgi için ayrı ayrı saklanır.
 
@@ -559,6 +573,7 @@ Pegue uma caneta ou um marca-texto em qualquer página da web com um só atalho.
 
 ■ Pronto quando você quiser
 · Pressione Ctrl+Shift+X ou clique no ícone da barra de ferramentas para mostrar a barra na página. Pressione de novo para fechar.
+· Clique com o botão do meio para usar os links e botões da página sem tirar a barra nem as linhas. Clique com o botão do meio de novo para continuar desenhando.
 · 1 caneta, 2 marca-texto, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto, 8 mão. As teclas de Q a T trocam a cor; - e +, o tamanho.
 · Escolha entre cinco cores ou uma personalizada. Ajuste o tamanho em pontos com - +, separadamente para caneta (usada também pelas formas), marca-texto, texto e borracha.
 
@@ -598,6 +613,7 @@ Pegue numa caneta ou num marcador em qualquer página web com um só atalho.
 
 ■ Pronto quando precisar
 · Prima Ctrl+Shift+X ou clique no ícone da barra de ferramentas para mostrar a barra na página. Prima novamente para fechar.
+· Clique com o botão do meio para utilizar as ligações e os botões da página sem retirar a barra nem as linhas. Clique novamente com o botão do meio para continuar a desenhar.
 · 1 caneta, 2 marcador, 3 borracha, 4 retângulo, 5 elipse, 6 seta, 7 texto, 8 mão. As teclas de Q a T mudam a cor; - e +, o tamanho.
 · Escolha entre cinco cores ou uma personalizada. Ajuste o tamanho em pontos com - +, separadamente para caneta (usada também pelas formas), marcador, texto e borracha.
 
@@ -637,6 +653,7 @@ Pióro lub zakreślacz na każdej stronie internetowej – wystarczy jeden skró
 
 ■ Zawsze pod ręką
 · Naciśnij Ctrl+Shift+X lub kliknij ikonę na pasku narzędzi przeglądarki, aby wyświetlić na stronie pasek Inkline. Ponowne naciśnięcie go zamyka.
+· Kliknij środkowym przyciskiem, aby korzystać z linków i przycisków strony, a pasek i linie zostaną na miejscu. Kliknij środkowym przyciskiem ponownie, aby dalej rysować.
 · 1 – pióro, 2 – zakreślacz, 3 – gumka, 4 – prostokąt, 5 – elipsa, 6 – strzałka, 7 – tekst, 8 – rączka. Klawisze od Q do T zmieniają kolor, a - i + rozmiar.
 · Wybierz jeden z pięciu kolorów lub własny. Rozmiar ustawiasz w punktach przyciskami - +, osobno dla pióra (kształty używają tego samego rozmiaru), zakreślacza, tekstu i gumki.
 
@@ -676,6 +693,7 @@ Sortez un stylo ou un surligneur sur n'importe quelle page web d'un seul raccour
 
 ■ Toujours à portée de main
 · Appuyez sur Ctrl+Maj+X ou cliquez sur l'icône de la barre d'outils pour afficher la barre sur la page. Appuyez de nouveau pour la fermer.
+· Faites un clic du milieu pour utiliser les liens et boutons de la page sans retirer la barre ni vos lignes. Un autre clic du milieu permet de reprendre le dessin.
 · 1 stylo, 2 surligneur, 3 gomme, 4 rectangle, 5 ellipse, 6 flèche, 7 texte, 8 main. De Q à T pour changer la couleur, - et + pour la taille (sur un clavier AZERTY, le - du pavé numérique).
 · Choisissez parmi cinq couleurs ou la vôtre. Réglez la taille en points avec - +, séparément pour le stylo (également utilisé par les formes), le surligneur, le texte et la gomme.
 
@@ -715,6 +733,7 @@ Vous pouvez modifier le raccourci dans chrome://extensions/shortcuts.
 
 ■ 바로 꺼내 쓰기
 · Ctrl+Shift+X 또는 툴바 아이콘을 누르면 페이지 위에 도구 막대가 뜹니다. 한 번 더 누르면 닫힙니다.
+· 가운데 버튼을 누르면 막대와 선을 둔 채 페이지의 링크·버튼을 누를 수 있습니다. 한 번 더 누르면 다시 그립니다.
 · 1 펜, 2 형광펜, 3 지우개, 4 사각형, 5 원, 6 화살표, 7 텍스트, 8 손. Q~T 로 색을, - + 로 크기를 바꿉니다.
 · 색은 기본 5가지와 직접 고른 색입니다. 크기는 - + 를 눌러 pt 단위로 맞추며, 펜(도형 포함)·형광펜·텍스트·지우개마다 따로 기억합니다.
 
