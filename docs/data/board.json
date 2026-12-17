@@ -2530,7 +2530,7 @@
       "key": "EXT-58",
       "type": "작업",
       "sprint": "S1",
-      "status": "할 일",
+      "status": "완료",
       "priority": "높음",
       "points": 1,
       "epic": "E5",
@@ -2583,9 +2583,17 @@
       },
       "reporter": "claude",
       "created": "2026-12-15T09:41:35.938Z",
-      "updated": "2026-12-15T09:41:44.715Z",
+      "updated": "2026-12-16T07:29:26.355Z",
       "worklog": [
         "W-79"
+      ],
+      "comments": [
+        {
+          "id": "mxpt81zy9a4c",
+          "author": "claude",
+          "body": "원인: 사용자가 1.2.1 이 스토어에 올라가 있다고 알림\n\n결과\n- 릴리즈 노트 1.2.1 절을 \"스토어 제출\"로 바꿈 (제출 날짜는 사용자 확인 뒤 적는다)\n\n효과\n- 다음 버전(1.3.0)을 1.2.1 보다 높은 번호로 냄\n\n테스트\n- 실행 안 함: 제출은 대시보드에서 사용자가 함\n\n남은 일\n- 제출 날짜를 릴리즈 노트에 적기",
+          "created": "2026-12-16T07:29:26.302Z"
+        }
       ]
     },
     {
@@ -2609,7 +2617,7 @@
       ],
       "reporter": "claude",
       "created": "2026-12-16T06:39:28.790Z",
-      "updated": "2026-12-16T06:48:29.374Z",
+      "updated": "2026-12-16T07:16:42.595Z",
       "comments": [
         {
           "id": "mxprij0qdd4e",
@@ -2622,10 +2630,138 @@
           "author": "claude",
           "body": "원인: 사용자 요청으로 오른쪽 버튼을 '끄는 자리 지우기'에서 '모두 지우기'로 바꿈\n\n결과\n- 오른쪽 버튼을 누르면 어느 도구든 선·도형·글을 모두 지운다 (모두 지우기 버튼과 같음)\n- 판 위 오른쪽 메뉴는 막고, 캡처 고르는 중에는 지우지 않는다\n- 지우개 커서 바꾸기는 걷어 냄: `toolbar.ts` 는 원래대로\n\n효과\n- 막대까지 가지 않고 한 번에 판을 비울 수 있다\n\n테스트\n- `npm run typecheck -w inkline` → 통과\n- `npm test -w inkline` → 223 passed\n- `npm run e2e -w inkline` → 250/250 passed\n\n남은 일\n- 브랜치 `EXT-59-inkline-right-erase` 커밋·머지 (요청 시)\n- 스토어 설명·모두 지우기 툴팁(19개 언어) 안내는 다음 릴리즈 때",
           "created": "2026-12-16T06:48:29.374Z"
+        },
+        {
+          "id": "mxpsropv95a6",
+          "author": "claude",
+          "body": "원인: 오른쪽 클릭 모두 지우기를 앱 안에서 알 방법이 없었다\n\n결과\n- 모두 지우기 버튼 툴팁을 19개 언어 모두 `모두 지우기 (Esc·오른쪽 클릭)` 식으로 바꿈\n- 스토어 설명 안내는 다음 릴리즈 때 하기로 하고 이슈로 따로 남김\n\n효과\n- 버튼에 마우스를 올리면 오른쪽 클릭으로도 지울 수 있음을 알 수 있다\n\n테스트\n- `npm run typecheck -w inkline` → 통과\n- `npm test -w inkline` → 223 passed (19개 언어 키 맞춤 포함)\n- `npm run e2e -w inkline` → 250/250 passed\n\n남은 일\n- 툴팁 변경 19개 파일 커밋 (요청 시)\n- `public/` 이 바뀌어 다음 제출 때 스토어 스크린샷 다시 찍기",
+          "created": "2026-12-16T07:16:42.595Z"
         }
       ],
       "worklog": [
         "W-80"
+      ]
+    },
+    {
+      "key": "EXT-60",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 1,
+      "epic": "E5",
+      "assignee": "claude",
+      "title": "Inkline 스토어 설명에 오른쪽 클릭 모두 지우기 안내 (19개 언어)",
+      "desc": "**하는 것**\n- `docs/store/inkline.md` 19개 언어 상세 설명의 단축키 줄에 \"오른쪽 클릭 또는 Esc 로 모두 지우기\" 추가\n- EXT-59 가 들어가는 다음 릴리즈 때 함께 (대시보드에 문구 다시 붙여 넣기)",
+      "labels": [
+        "store",
+        "inkline"
+      ],
+      "criteria": [
+        "19개 언어 설명에 모두 들어감",
+        "릴리즈 노트 진행 중 절에 기능 기록"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-16T07:16:42.539Z",
+      "updated": "2026-12-16T07:29:26.252Z",
+      "comments": [
+        {
+          "id": "mxpt81xa49f4",
+          "author": "claude",
+          "body": "원인: 오른쪽 클릭 모두 지우기를 스토어 설명에서도 알리기로 함 (1.3.0 에 같이)\n\n결과\n- `docs/store/inkline.md` 19개 언어 상세 설명의 되돌리기 문장에 오른쪽 클릭 안내를 더함\n- 예: \"휴지통 버튼이나 오른쪽 클릭으로 모두 지웁니다\"\n\n효과\n- 스토어에서 기능을 보고 설치한 사용자도 오른쪽 클릭 동작을 안다\n\n테스트\n- 19개 언어 블록 모두 한 문장씩 바뀐 것 확인 (`git diff --stat` 19줄 변경)\n\n남은 일\n- 대시보드에 문구 다시 넣기: EXT-61",
+          "created": "2026-12-16T07:29:26.206Z"
+        }
+      ],
+      "worklog": [
+        "W-81"
+      ]
+    },
+    {
+      "key": "EXT-61",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "높음",
+      "points": 1,
+      "epic": "E5",
+      "assignee": "me",
+      "title": "Inkline 1.3.0 웹 스토어 제출",
+      "desc": "**하는 것**\n- 오른쪽 클릭으로 모두 지우기(EXT-59·60)를 담은 1.3.0 을 대시보드에 올리고 상세 설명 19개 언어를 바꾼다",
+      "labels": [
+        "store",
+        "inkline",
+        "inkline-1.3.0"
+      ],
+      "criteria": [
+        "대시보드에 1.3.0 이 검토 대기",
+        "릴리즈 노트 1.3.0 절에 제출 날짜"
+      ],
+      "guide": {
+        "order": 1,
+        "time": "15분",
+        "why": "오른쪽 클릭으로 모두 지우기(EXT-59)를 사용자에게 보낸다. 상세 설명에 안내가 더해져 19개 언어 문구도 다시 넣는다",
+        "steps": [
+          {
+            "text": "준비 끝 (2026-12-16, push 한 main d604b4e): release/inkline-1.3.0.zip (19개 언어, 84 KB). Windows 탐색기에서 프로젝트 폴더 > release",
+            "link": {
+              "href": "https://chrome.google.com/webstore/devconsole",
+              "label": "개발자 대시보드"
+            }
+          },
+          {
+            "text": "Inkline 항목 > 패키지 탭 > 새 패키지 업로드 > release/inkline-1.3.0.zip. 1.2.1 이 아직 검토 중이면 검토를 취소하고 올린다"
+          },
+          {
+            "text": "스토어 등록정보 탭 > 언어마다 상세 설명을 docs/store/inkline.md 의 그 언어 블록으로 바꾼다 (19개 언어, 바뀐 곳은 \"휴지통 버튼이나 오른쪽 클릭으로 모두 지웁니다\" 한 문장)"
+          },
+          {
+            "text": "스크린샷·권한 사유·개인정보 보호 탭은 그대로 두고 \"검토를 위해 제출\"을 누른다"
+          }
+        ],
+        "think": [
+          "제출했으면 \"EXT-n 제출했어\"로 알려 주면 릴리즈 노트에 날짜를 적는다",
+          "반려 메일이 오면 사유를 Claude 에게 알려 준다"
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-16T07:29:08.918Z",
+      "updated": "2026-12-16T07:29:08.918Z",
+      "worklog": [
+        "W-81"
+      ]
+    },
+    {
+      "key": "EXT-62",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "검토",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 가운데 버튼으로 페이지 조작 모드 켜고 끄기",
+      "desc": "그리기 판을 연 채로 페이지 링크·버튼을 누를 수 있게 한다.\n\n**하는 것**\n- 가운데 버튼을 누르면 판이 클릭을 받지 않고 페이지에 넘긴다 (도구 막대·선은 그대로)\n- 한 번 더 가운데 버튼, 또는 도구 버튼을 누르면 다시 그리기\n- 조작 모드 동안 키는 페이지 몫 (도구 키가 입력을 가로채지 않음)\n- 켜질 때 알림으로 돌아가는 법을 알린다\n\n**범위 밖**\n- 그리기 모드에서 가운데 클릭으로 링크를 새 탭으로 여는 것 (켜 있는 동안 가운데 버튼은 이 전환 몫)",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "가운데 클릭 뒤 페이지 버튼이 진짜 클릭으로 눌린다",
+        "다시 가운데 클릭하면 펜으로 그려진다",
+        "npm test·typecheck·e2e (-w inkline) 통과"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-17T06:13:00.691Z",
+      "updated": "2026-12-17T06:18:12.727Z",
+      "worklog": [
+        "W-82"
+      ],
+      "comments": [
+        {
+          "id": "mxr64b49c7d9",
+          "author": "claude",
+          "body": "원인: 판을 연 채로는 페이지 링크·버튼을 누를 수 없어 X 로 닫았다 다시 열어야 했다\n\n결과\n- 가운데 버튼으로 페이지 조작 모드 켜고 끄기: 막대·선은 그대로, 페이지를 진짜 마우스로 누른다\n- 조작 모드 동안 키는 페이지 몫, 도구·캡처 버튼을 누르면 그리기로 돌아온다\n- 켤 때 알림으로 돌아가는 법 안내 (`passOn`, 19개 언어)\n- 켜 있는 동안 가운데 클릭은 페이지로 보내지 않는다 (새 탭 열기·자동 스크롤 없음)\n- `inkline/src/content/app.ts`·`toolbar.ts`, E2E, README·ARCHITECTURE\n\n효과\n- 표시를 지우거나 막대를 닫지 않고 바로 페이지를 쓰고 돌아온다\n\n테스트\n- `npm run typecheck -w inkline` → 통과\n- `npm test -w inkline` → 223 passed\n- `npm run e2e -w inkline` → 258/258 passed (가운데 버튼 검사 8개 추가)\n\n남은 일\n- 워크트리 `EXT-62-inkline-pass` 에 커밋 안 한 상태: 사용자가 실제 Chrome 에서 확인한 뒤 커밋·머지\n- 스토어 상세 설명(19개 언어)에 안내 추가는 다음 릴리즈 때",
+          "created": "2026-12-17T06:18:12.681Z"
+        }
       ]
     }
   ],

@@ -33,7 +33,7 @@ Pull out a pen or highlighter on any web page with a single shortcut.
 · The ▾ on the capture button opens your last 10 captures. Click one to view it larger, copy it again, save it as a file or delete it.
 
 ■ Lines that stay with the page
-Lines follow the text as you scroll the page or a panel inside it. Ctrl+Z undoes, and the trash button clears everything.
+Lines follow the text as you scroll the page or a panel inside it. Ctrl+Z undoes, and the trash button or a right-click clears everything.
 (On some sites, lines and notes may not follow.)
 
 ■ Only the access it needs
@@ -72,7 +72,7 @@ Pak op elke webpagina een pen of markeerstift met één sneltoets.
 · Met ▾ op de vastlegknop open je je laatste 10 opnames. Klik op een opname om die groter te bekijken, opnieuw te kopiëren, als bestand op te slaan of te verwijderen.
 
 ■ Lijnen die bij de pagina blijven
-Lijnen volgen de tekst als je door de pagina of door een paneel daarin scrolt. Ctrl+Z maakt ongedaan en de prullenbakknop wist alles.
+Lijnen volgen de tekst als je door de pagina of door een paneel daarin scrolt. Ctrl+Z maakt ongedaan en de prullenbakknop of een rechtsklik wist alles.
 (Op sommige sites volgen lijnen en notities mogelijk niet.)
 
 ■ Alleen de toegang die nodig is
@@ -111,7 +111,7 @@ Hol dir auf jeder Webseite mit einem Tastenkürzel Stift oder Textmarker.
 · Das ▾ an der Aufnahme-Schaltfläche öffnet deine letzten 10 Aufnahmen. Klicke eine an, um sie größer anzusehen, erneut zu kopieren, als Datei zu speichern oder zu löschen.
 
 ■ Linien, die bei der Seite bleiben
-Linien folgen dem Text, wenn du die Seite oder einen Bereich darin scrollst. Strg+Z macht rückgängig, der Papierkorb löscht alles.
+Linien folgen dem Text, wenn du die Seite oder einen Bereich darin scrollst. Strg+Z macht rückgängig, der Papierkorb oder ein Rechtsklick löscht alles.
 (Auf manchen Websites folgen Linien und Notizen eventuell nicht.)
 
 ■ Nur der nötige Zugriff
@@ -150,7 +150,7 @@ Das Tastenkürzel änderst du unter chrome://extensions/shortcuts.
 · Стрелка ▾ на кнопке снимка открывает 10 последних снимков. Нажмите на снимок, чтобы открыть его крупнее, снова скопировать, сохранить в файл или удалить.
 
 ■ Линии привязаны к странице
-Линии движутся вместе с текстом при прокрутке — и всей страницы, и панели внутри неё. Ctrl+Z отменяет действие, а кнопка с корзиной стирает всё.
+Линии движутся вместе с текстом при прокрутке — и всей страницы, и панели внутри неё. Ctrl+Z отменяет действие, а кнопка с корзиной или правый клик стирает всё.
 (На некоторых сайтах линии и заметки могут не двигаться вместе с текстом.)
 
 ■ Только необходимый доступ
@@ -189,7 +189,7 @@ Chỉ một phím tắt là có ngay bút hoặc bút dạ quang trên mọi tra
 · Dấu ▾ trên nút chụp mở 10 ảnh chụp gần nhất. Nhấn vào một ảnh để xem lớn hơn, sao chép lại, lưu thành tệp hoặc xóa.
 
 ■ Nét vẽ bám theo trang
-Nét vẽ đi theo văn bản khi bạn cuộn, dù là cả trang hay một khung bên trong. Ctrl+Z để hoàn tác, nút thùng rác để xóa tất cả.
+Nét vẽ đi theo văn bản khi bạn cuộn, dù là cả trang hay một khung bên trong. Ctrl+Z để hoàn tác, nút thùng rác hoặc nhấp chuột phải để xóa tất cả.
 (Trên một số trang, nét vẽ và ghi chú có thể không đi theo.)
 
 ■ Chỉ dùng quyền cần thiết
@@ -228,7 +228,7 @@ Saca un bolígrafo o un resaltador en cualquier página web con un solo atajo.
 · El ▾ del botón de captura abre tus últimas 10 capturas. Pulsa una para verla más grande, copiarla de nuevo, guardarla como archivo o eliminarla.
 
 ■ Líneas que siguen a la página
-Las líneas siguen al texto al desplazar la página o un panel dentro de ella. Ctrl+Z deshace y el botón de la papelera lo borra todo.
+Las líneas siguen al texto al desplazar la página o un panel dentro de ella. Ctrl+Z deshace y el botón de la papelera o un clic derecho lo borra todo.
 (En algunos sitios, es posible que las líneas y las notas no sigan al texto.)
 
 ■ Solo el acceso necesario
@@ -267,7 +267,7 @@ Puedes cambiar el atajo en chrome://extensions/shortcuts.
 · Стрілка ▾ на кнопці знімка відкриває 10 останніх знімків. Натисніть на знімок, щоб відкрити його більшим, знову скопіювати, зберегти у файл або видалити.
 
 ■ Лінії прив’язані до сторінки
-Лінії рухаються разом із текстом під час прокручування — і всієї сторінки, і панелі всередині неї. Ctrl+Z скасовує дію, а кнопка з кошиком стирає все.
+Лінії рухаються разом із текстом під час прокручування — і всієї сторінки, і панелі всередині неї. Ctrl+Z скасовує дію, а кнопка з кошиком або правий клік стирає все.
 (На деяких сайтах лінії й нотатки можуть не рухатися разом із текстом.)
 
 ■ Лише потрібний доступ
@@ -306,7 +306,7 @@ Tira fuori una penna o un evidenziatore su qualsiasi pagina web con una sola sco
 · La ▾ sul pulsante di cattura apre le tue ultime 10 catture. Fai clic su una per visualizzarla più grande, copiarla di nuovo, salvarla come file o eliminarla.
 
 ■ Linee che seguono la pagina
-Le linee seguono il testo mentre scorri la pagina o un pannello al suo interno. Ctrl+Z annulla e il pulsante del cestino cancella tutto.
+Le linee seguono il testo mentre scorri la pagina o un pannello al suo interno. Ctrl+Z annulla e il pulsante del cestino o un clic destro cancella tutto.
 (Su alcuni siti, linee e note potrebbero non seguire il testo.)
 
 ■ Solo l'accesso necessario
@@ -345,7 +345,7 @@ Keluarkan pena atau stabilo di halaman web mana pun hanya dengan satu pintasan.
 · Tanda ▾ pada tombol tangkap membuka 10 tangkapan terakhir. Klik salah satunya untuk melihat lebih besar, menyalin lagi, menyimpan sebagai file, atau menghapusnya.
 
 ■ Garis yang tetap menempel di halaman
-Garis mengikuti teks saat Anda menggulir, baik seluruh halaman maupun panel di dalamnya. Ctrl+Z untuk mengurungkan, dan tombol tempat sampah untuk menghapus semuanya.
+Garis mengikuti teks saat Anda menggulir, baik seluruh halaman maupun panel di dalamnya. Ctrl+Z untuk mengurungkan, dan tombol tempat sampah atau klik kanan untuk menghapus semuanya.
 (Di beberapa situs, garis dan catatan mungkin tidak ikut bergerak.)
 
 ■ Hanya akses yang diperlukan
@@ -384,7 +384,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · キャプチャボタンの ▾ で最近の10枚を開けます。クリックすると拡大表示、もう一度コピー、ファイルに保存、削除ができます。
 
 ■ ページと一緒に動く線
-引いた線は、ページ全体でもページ内の領域でも、スクロールすると文字についていきます。Ctrl+Z で元に戻し、ゴミ箱ボタンですべて消せます。
+引いた線は、ページ全体でもページ内の領域でも、スクロールすると文字についていきます。Ctrl+Z で元に戻し、ゴミ箱ボタンか右クリックですべて消せます。
 （一部のサイトでは、線やメモがついていかないことがあります。）
 
 ■ 必要な権限だけ
@@ -423,7 +423,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · 擷取按鈕上的 ▾ 可開啟最近 10 張擷取。點選一張即可放大檢視、再次複製、儲存為檔案或刪除。
 
 ■ 跟著頁面移動的線
-無論捲動整個頁面還是頁面內的區域，畫好的線都會跟著文字移動。按 Ctrl+Z 復原，點垃圾桶按鈕全部清除。
+無論捲動整個頁面還是頁面內的區域，畫好的線都會跟著文字移動。按 Ctrl+Z 復原，點垃圾桶按鈕或按右鍵全部清除。
 （在部分網站上，線和註記可能不會跟著移動。）
 
 ■ 只需要必要的權限
@@ -462,7 +462,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · 截图按钮上的 ▾ 可打开最近 10 张截图。点击一张即可放大查看、再次复制、保存为文件或删除。
 
 ■ 随页面移动的线
-无论滚动整个页面还是页面内的区域，画好的线都会跟着文字移动。按 Ctrl+Z 撤销，点垃圾桶按钮全部清除。
+无论滚动整个页面还是页面内的区域，画好的线都会跟着文字移动。按 Ctrl+Z 撤销，点垃圾桶按钮或点右键全部清除。
 （在部分网站上，线和批注可能不会跟着移动。）
 
 ■ 只需必要的权限
@@ -501,7 +501,7 @@ Anda dapat mengubah pintasan di chrome://extensions/shortcuts.
 · ปุ่ม ▾ บนปุ่มจับภาพจะเปิด 10 ภาพล่าสุด คลิกภาพเพื่อดูภาพใหญ่ คัดลอกอีกครั้ง บันทึกเป็นไฟล์ หรือลบ
 
 ■ เส้นอยู่กับหน้าเว็บ
-เส้นจะเลื่อนตามข้อความเมื่อคุณเลื่อนหน้าหรือแผงที่อยู่ภายในหน้า Ctrl+Z เพื่อเลิกทำ และปุ่มถังขยะจะลบทั้งหมด
+เส้นจะเลื่อนตามข้อความเมื่อคุณเลื่อนหน้าหรือแผงที่อยู่ภายในหน้า Ctrl+Z เพื่อเลิกทำ และปุ่มถังขยะหรือคลิกขวาจะลบทั้งหมด
 (ในบางเว็บไซต์ เส้นและบันทึกอาจไม่เลื่อนตาม)
 
 ■ ขอสิทธิ์เท่าที่จำเป็น
@@ -540,7 +540,7 @@ Tek bir kısayolla her web sayfasında kalem ya da vurgulayıcı elinizin altın
 · Yakalama düğmesindeki ▾ son 10 yakalamanızı açar. Birine tıklayıp büyük görüntüleyin, yeniden kopyalayın, dosya olarak kaydedin veya silin.
 
 ■ Sayfayla birlikte kalan çizgiler
-Çizgiler, ister sayfanın tamamını ister içindeki bir paneli kaydırın, metni takip eder. Ctrl+Z geri alır, çöp kutusu düğmesi her şeyi temizler.
+Çizgiler, ister sayfanın tamamını ister içindeki bir paneli kaydırın, metni takip eder. Ctrl+Z geri alır, çöp kutusu düğmesi veya sağ tık her şeyi temizler.
 (Bazı sitelerde çizgiler ve notlar metni takip etmeyebilir.)
 
 ■ Yalnızca gereken erişim
@@ -579,7 +579,7 @@ Pegue uma caneta ou um marca-texto em qualquer página da web com um só atalho.
 · O ▾ do botão de captura abre suas últimas 10 capturas. Clique em uma para ver maior, copiar de novo, salvar como arquivo ou excluir.
 
 ■ Linhas que acompanham a página
-As linhas acompanham o texto quando você rola a página ou um painel dentro dela. Ctrl+Z desfaz e o botão da lixeira apaga tudo.
+As linhas acompanham o texto quando você rola a página ou um painel dentro dela. Ctrl+Z desfaz e o botão da lixeira ou um clique direito apaga tudo.
 (Em alguns sites, as linhas e as notas podem não acompanhar.)
 
 ■ Só o acesso necessário
@@ -618,7 +618,7 @@ Pegue numa caneta ou num marcador em qualquer página web com um só atalho.
 · O ▾ do botão de captura abre as suas últimas 10 capturas. Clique numa para a ver maior, copiá-la de novo, guardá-la como ficheiro ou eliminá-la.
 
 ■ Linhas que acompanham a página
-As linhas acompanham o texto quando desloca a página ou um painel dentro dela. Ctrl+Z anula e o botão do caixote do lixo apaga tudo.
+As linhas acompanham o texto quando desloca a página ou um painel dentro dela. Ctrl+Z anula e o botão do caixote do lixo ou um clique direito apaga tudo.
 (Em alguns sites, as linhas e as notas podem não acompanhar.)
 
 ■ Só o acesso necessário
@@ -657,7 +657,7 @@ Pióro lub zakreślacz na każdej stronie internetowej – wystarczy jeden skró
 · Strzałka ▾ na przycisku zrzutu otwiera 10 ostatnich zrzutów. Kliknij zrzut, aby pokazać go większy, skopiować ponownie, zapisać jako plik lub usunąć.
 
 ■ Linie, które przesuwają się ze stroną
-Linie podążają za tekstem podczas przewijania – zarówno całej strony, jak i panelu wewnątrz niej. Ctrl+Z cofa, a przycisk kosza czyści wszystko.
+Linie podążają za tekstem podczas przewijania – zarówno całej strony, jak i panelu wewnątrz niej. Ctrl+Z cofa, a przycisk kosza lub prawy klik czyści wszystko.
 (W niektórych witrynach linie i notatki mogą nie podążać za tekstem.)
 
 ■ Tylko niezbędny dostęp
@@ -696,7 +696,7 @@ Sortez un stylo ou un surligneur sur n'importe quelle page web d'un seul raccour
 · Le ▾ du bouton de capture ouvre vos 10 dernières captures. Cliquez sur l'une d'elles pour la voir en grand, la copier à nouveau, l'enregistrer dans un fichier ou la supprimer.
 
 ■ Des lignes qui suivent la page
-Les lignes suivent le texte quand vous faites défiler la page ou un panneau à l'intérieur. Ctrl+Z annule, la corbeille efface tout.
+Les lignes suivent le texte quand vous faites défiler la page ou un panneau à l'intérieur. Ctrl+Z annule, la corbeille ou un clic droit efface tout.
 (Sur certains sites, les lignes et les notes peuvent ne pas suivre.)
 
 ■ Seulement l'accès nécessaire
@@ -735,7 +735,7 @@ Vous pouvez modifier le raccourci dans chrome://extensions/shortcuts.
 · 캡처 버튼의 ▾ 로 최근 10장 기록을 엽니다. 사진을 누르면 크게 보고, 다시 복사하거나 파일로 저장하거나 지웁니다.
 
 ■ 페이지와 함께 움직이는 선
-그은 선은 페이지 전체든 페이지 안의 영역이든 스크롤하면 글자를 따라갑니다. Ctrl+Z 로 되돌리고, 휴지통 버튼으로 모두 지웁니다.
+그은 선은 페이지 전체든 페이지 안의 영역이든 스크롤하면 글자를 따라갑니다. Ctrl+Z 로 되돌리고, 휴지통 버튼이나 오른쪽 클릭으로 모두 지웁니다.
 (일부 사이트에서는 선이나 메모가 따라가지 않을 수 있습니다.)
 
 ■ 필요한 권한만

@@ -3609,7 +3609,7 @@
       "title": "Inkline: 오른쪽 버튼으로 모두 지우기 (EXT-59)",
       "summary": "그리기 모드에서 오른쪽 버튼을 누르면 지금 도구와 관계없이 모두 지운다",
       "cause": "원인: 지우려면 도구를 바꾸거나 막대의 모두 지우기 버튼까지 가야 했다. 오른쪽 버튼은 판 위에서 쓸모없는 페이지 메뉴만 띄웠다. 처음엔 끄는 자리만 지우는 지우개로 만들었다가 사용자 요청으로 모두 지우기로 바꿨다",
-      "result": "1) 오른쪽 버튼을 누르면 모두 지우기 (도구는 그대로, Ctrl+Z 로 되돌림)\n2) 판 위에서는 오른쪽 메뉴를 막는다 (막대 위는 그대로)\n3) 캡처 고르는 중에는 지우지 않는다",
+      "result": "1) 오른쪽 버튼을 누르면 모두 지우기 (도구는 그대로, Ctrl+Z 로 되돌림)\n2) 판 위에서는 오른쪽 메뉴를 막는다 (막대 위는 그대로)\n3) 캡처 고르는 중에는 지우지 않는다\n4) 모두 지우기 버튼 툴팁 19개 언어에 오른쪽 클릭 안내 (예: 모두 지우기 (Esc·오른쪽 클릭)). 스토어 설명은 다음 릴리즈 때",
       "tests": [
         {
           "cmd": "npm run typecheck -w inkline",
@@ -3630,9 +3630,107 @@
       "files": [
         "inkline/src/content/app.ts",
         "inkline/e2e/run.mjs",
-        "README.md"
+        "README.md",
+        "inkline/public/_locales/*/messages.json"
       ],
       "updated": "2026-12-16"
+    },
+    {
+      "id": "W-81",
+      "date": "2026-12-16",
+      "epic": "E5",
+      "category": "설정",
+      "status": "완료",
+      "title": "Inkline 1.3.0 릴리즈 zip, 스토어 설명에 오른쪽 클릭 안내 (EXT-60·61)",
+      "summary": "오른쪽 클릭 모두 지우기를 담은 Inkline 1.3.0 zip 을 만들고 상세 설명 19개 언어에 안내를 더했다",
+      "cause": "원인: 1.2.1 은 이미 스토어에 올라가 있어, 머지한 EXT-59(오른쪽 클릭 모두 지우기)는 더 높은 버전으로 내야 했다",
+      "result": "1) 버전 1.2.1 → 1.3.0 (기능 추가는 minor), release/inkline-1.3.0.zip (19개 언어, 84 KB), push 한 main d604b4e 에서\n2) 스크린샷은 다시 찍지 않음 (오른쪽 클릭·툴팁은 사진에 안 보임, 사용자 선택)\n3) docs/store/inkline.md 19개 언어에 \"휴지통 버튼이나 오른쪽 클릭으로 모두 지웁니다\"\n4) 릴리즈 노트 1.3.0 절, STORE_LISTING 패키지 칸, 제출 이슈 EXT-61 (guide)",
+      "tests": [
+        {
+          "cmd": "git rev-list --left-right --count origin/main...main",
+          "result": "0 0 (push 뒤)",
+          "ok": true
+        },
+        {
+          "cmd": "npm run release -- inkline 1.3.0",
+          "result": "타입 검사·단위·빌드·E2E 통과, zip 생성",
+          "ok": true
+        },
+        {
+          "cmd": "zip 검사 (Python zipfile)",
+          "result": "manifest 1.3.0 = package.json, _locales 19, ko 툴팁 새 문구, content.js 에 contextmenu",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/package.json",
+        "package-lock.json",
+        "docs/store/inkline.md",
+        "docs/RELEASE_NOTES.md",
+        "docs/STORE_LISTING.md"
+      ]
+    },
+    {
+      "id": "W-82",
+      "date": "2026-12-17",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "Inkline: 가운데 버튼으로 페이지 조작 모드 켜고 끄기 (EXT-62)",
+      "summary": "그리기 판을 연 채로 가운데 버튼 한 번에 페이지 링크·버튼을 진짜 클릭으로 누르고, 한 번 더 누르면 다시 그린다",
+      "cause": "원인: 판을 연 채로는 페이지를 누를 수 없어, 링크·버튼을 쓰려면 X 로 닫았다 다시 열어야 했다",
+      "result": "1) 가운데 버튼 = 조작 모드 켜고 끄기. 판 pointer-events:none, 막대·선 그대로, 눌린 도구 없이 보이고 알림으로 돌아가는 법 안내\n2) 조작 모드 동안 키는 페이지 몫, 도구·캡처 버튼을 누르면 그리기로 돌아온다, 닫았다 켜면 그리기부터\n3) 켜 있는 동안 가운데 버튼 이벤트는 window capture 에서 막아 페이지에 보내지 않는다 (새 탭 열기·자동 스크롤·붙여넣기 방지)\n4) 조작 모드에서는 막대를 모달 대신 popover 로만 올린다 (모달이면 페이지가 inert)\n5) 새 문구 passOn 19개 언어, README·ARCHITECTURE",
+      "options": [
+        {
+          "name": "조작 모드 켜고 끄기 (판 pointer-events:none)",
+          "chosen": true,
+          "pros": [
+            "진짜 클릭이라 모든 사이트에서 동작",
+            "호버·끌기·글자 선택·입력도 된다"
+          ],
+          "cons": [
+            "켜고 끄는 데 한 번씩 더 누른다"
+          ]
+        },
+        {
+          "name": "가운데 클릭 한 번 = 판 아래 요소에 클릭 대신 보내기",
+          "chosen": false,
+          "pros": [
+            "한 번에 끝난다"
+          ],
+          "cons": [
+            "스크립트 클릭(isTrusted=false)이라 일부 사이트에서 안 됨",
+            "호버 메뉴·끌기·선택 불가",
+            "가운데 클릭=새 탭 습관과 겹침"
+          ]
+        }
+      ],
+      "reason": "사이트마다 되고 안 되는 차이가 생기면 버그처럼 느껴진다. 예외 없이 되는 쪽을 골랐다 (사용자 선택)",
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline",
+          "result": "통과",
+          "ok": true
+        },
+        {
+          "cmd": "npm test -w inkline",
+          "result": "223 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run e2e -w inkline",
+          "result": "258/258 passed (가운데 버튼 8개 새 검사)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/content/app.ts",
+        "inkline/src/content/toolbar.ts",
+        "inkline/e2e/run.mjs",
+        "inkline/public/_locales/ko/messages.json",
+        "README.md",
+        "docs/ARCHITECTURE.md"
+      ]
     }
   ]
 }
