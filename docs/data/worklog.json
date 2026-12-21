@@ -3808,6 +3808,205 @@
         "docs/STORE_LISTING.md"
       ],
       "updated": "2026-12-17"
+    },
+    {
+      "id": "W-85",
+      "date": "2026-12-17",
+      "epic": "E6",
+      "category": "결정",
+      "status": "결정",
+      "title": "EXT-8 Inkline 새로고침 뒤 선 복원: 하지 않음으로 닫음",
+      "summary": "완료 검증 결과 선 복원은 구현되지 않았고, 지금 방침과 맞지 않아 하지 않기로 했다.",
+      "cause": "EXT-8 완료 검증 요청. 굵기 조절은 EXT-30 에서 끝났지만 선 저장·복원 코드는 없고, E2E 는 반대로 새로고침하면 선이 사라지는 것을 확인한다",
+      "result": "1) EXT-8 을 완료 + '하지 않음' 레이블로 닫음 (보드에 닫힘 상태가 없음)\n2) 그은 선은 저장하지 않는다는 방침 유지: 개인정보처리방침 한·영, 스토어 개인정보 탭, E2E 판정 그대로\n3) 다시 필요해지면 새 이슈로, 방침 문구와 E2E 판정을 함께 바꾼다",
+      "options": [
+        {
+          "name": "하지 않음으로 닫기",
+          "chosen": true,
+          "pros": [
+            "개인정보 문구·가벼움 우선 방침 유지",
+            "백로그 정리"
+          ],
+          "cons": [
+            "새로고침하면 선이 사라지는 불편은 그대로"
+          ]
+        },
+        {
+          "name": "백로그에 두기",
+          "chosen": false,
+          "pros": [
+            "나중에 할 여지"
+          ],
+          "cons": [
+            "방침과 맞지 않는 이슈가 계속 남음"
+          ]
+        },
+        {
+          "name": "지금 구현",
+          "chosen": false,
+          "pros": [
+            "새로고침 뒤에도 선 유지"
+          ],
+          "cons": [
+            "페이지별 저장으로 저장소·메모리 사용 증가",
+            "개인정보처리방침·스토어 문구·E2E 를 함께 바꿔야 함"
+          ]
+        }
+      ],
+      "reason": "선을 저장하지 않는 것이 개인정보 안내와 가벼움 우선 방침의 전제라 그대로 두는 쪽을 골랐다",
+      "tests": [
+        {
+          "cmd": "grep -n 새로고침하면 inkline/e2e/run.mjs",
+          "result": "556행: 새로고침하면 그린 선은 사라진다 (저장하지 않음)",
+          "ok": true
+        },
+        {
+          "cmd": "grep -rn 복원 inkline/src",
+          "result": "선 복원 코드 없음 (layer.restore 는 되돌리기용)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "docs/data/board.json"
+      ]
+    },
+    {
+      "id": "W-86",
+      "date": "2026-12-21",
+      "epic": "E6",
+      "category": "버그",
+      "status": "완료",
+      "title": "EXT-64 Inkline: 영역 캡처 커서를 직접 그린 십자로",
+      "summary": "캡처 모드 커서를 OS 기본 crosshair 에서 흰 테두리를 두른 검은 십자로 바꿨다.",
+      "cause": "영역 캡처 모드의 십자 커서가 회색 바탕에서 보이지 않는다 (사용자 확인). OS 기본 crosshair 는 Windows 에서 바탕색을 뒤집어 그려 회색 위에서 사라지고, 캡처 모드는 화면을 28% 어둡게 덮어 밝은 페이지도 회색이 된다",
+      "result": "1) 캡처 모드 커서: 가운데를 비운 22px 십자, 검은 선 2px + 흰 테두리 4px (도형 커서와 같은 모양)\n2) 도형 커서와 그리는 함수를 하나로 합침 (`crossCursor`)\n3) E2E: 캡처 모드 커서가 직접 그린 SVG(흰·검은 선)인지 판정",
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline",
+          "result": "통과",
+          "ok": true
+        },
+        {
+          "cmd": "npm test -w inkline",
+          "result": "223 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run e2e -w inkline",
+          "result": "첫 회 258/259 (형광펜 밝기 검사 1건, 캡처와 무관), 다시 두 번 259/259",
+          "ok": true
+        },
+        {
+          "cmd": "커서 SVG 를 #fff·#b8b8b8·#808080·#5c5c5c·#2a2a2a·#000 바탕에 그려 봄",
+          "result": "여섯 바탕 모두 또렷이 보임",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/content/toolbar.ts",
+        "inkline/e2e/run.mjs"
+      ],
+      "issues": [
+        "E2E '밝아진 뒤 다시 켜면 남은 형광펜도 밝은 색' 이 가끔 실패 (다시 돌리면 통과)"
+      ]
+    },
+    {
+      "id": "W-87",
+      "date": "2026-12-21",
+      "epic": "E6",
+      "category": "구현",
+      "status": "완료",
+      "title": "EXT-65 Inkline: 영역 캡처 중 마우스 옆 확대 창",
+      "summary": "캡처로 고르는 동안 커서 주변 15×15 px 를 8배로 보여 주는 작은 확대 창을 커서 옆에 띄운다.",
+      "cause": "영역 캡처 경계를 픽셀 단위로 맞추기 어렵다 (사용자 요청)",
+      "result": "1) 캡처 버튼을 누르면 어둡게 덮기 전 화면을 한 장 찍어(`inkline-snapshot`) 들고, 커서 옆 124px 창에 8배로 그린다. 격자와 가운데 칸 표시\n2) 고르기 전에는 커서 오른쪽 아래, 끄는 동안에는 끄는 방향 쪽(고른 사각형 바깥). 창 가장자리에서는 반대쪽\n3) 스크롤·창 크기 변경 시 숨기고 300ms 멈추면 다시 찍는다. 캡처를 끝내거나 취소하면 찍어 둔 화면을 버린다\n4) service worker: 초당 2회 찍기 제한에 걸리면 550ms 기다려 최대 3번 시도 (확대 창 직후 최종 캡처). 밝기 격자는 그대로\n5) 도구 막대 위에서는 확대 창을 숨긴다",
+      "options": [
+        {
+          "name": "시작할 때 한 장 찍어 두고 잘라 그리기",
+          "chosen": true,
+          "pros": [
+            "움직일 때마다 바로 그림",
+            "찍기 제한(초당 2회)에 안 걸림"
+          ],
+          "cons": [
+            "캡처 모드 동안 화면 한 장 메모리 (1080p 약 8MB)",
+            "영상처럼 바뀌는 화면은 미리보기가 멈춰 있음"
+          ]
+        },
+        {
+          "name": "움직일 때마다 찍기",
+          "chosen": false,
+          "pros": [
+            "늘 지금 화면"
+          ],
+          "cons": [
+            "초당 2회 제한으로 끊김",
+            "찍는 동안 판을 걷어야 해 깜빡임"
+          ]
+        }
+      ],
+      "reason": "부드럽게 따라와야 쓸모가 있어 한 장 방식을 골랐고, 메모리는 캡처 모드 동안만 쓰고 바로 놓는다",
+      "tests": [
+        {
+          "cmd": "npm run typecheck -w inkline",
+          "result": "통과",
+          "ok": true
+        },
+        {
+          "cmd": "npm test -w inkline",
+          "result": "231 passed",
+          "ok": true
+        },
+        {
+          "cmd": "npm run e2e -w inkline",
+          "result": "271/271 (세 번 연속)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/src/ink/capture.ts",
+        "inkline/src/ink/capture.test.ts",
+        "inkline/src/content/app.ts",
+        "inkline/src/content/toolbar.ts",
+        "inkline/src/background/index.ts",
+        "inkline/src/shared/messages.ts",
+        "inkline/e2e/run.mjs",
+        "docs/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "W-88",
+      "date": "2026-12-21",
+      "epic": "E5",
+      "category": "설정",
+      "status": "완료",
+      "title": "Inkline 1.5.0 릴리즈 zip 준비 (EXT-64·65)",
+      "summary": "push 한 main 에서 release/inkline-1.5.0.zip 을 만들고 검사했다. 스크린샷·상세 설명은 그대로.",
+      "cause": "1.4.0 을 낸 뒤 합친 캡처 커서(EXT-64)와 캡처 확대 창(EXT-65)을 스토어에 보낸다 (/release inkline)",
+      "result": "1) main push (2d0ef4d..e5d4ffe) 뒤 `npm run release -- inkline 1.5.0` → release/inkline-1.5.0.zip (19개 언어, 88 KB), 버전 1.4.0 → 1.5.0\n2) 스크린샷 다시 찍지 않음: 커서·확대 창은 스토어 사진 장면에 안 나옴 (판단, 사용자도 zip 만 고름)\n3) 상세 설명 그대로: 확대 창 안내 넣지 않음 (사용자 결정). 개인정보처리방침도 그대로 (확대 창 화면은 메모리에만 두고 저장·전송 안 함, '저장하거나 보내지 않습니다'와 맞음)\n4) 릴리즈 노트 1.5.0 진행 중 절, STORE_LISTING 패키지 칸, 제출 이슈 EXT-66",
+      "tests": [
+        {
+          "cmd": "npm run release -- inkline 1.5.0",
+          "result": "typecheck·단위·빌드·E2E 271/271 통과 뒤 zip",
+          "ok": true
+        },
+        {
+          "cmd": "zip manifest.json 버전 / _locales 수",
+          "result": "1.5.0 = package.json, 19 = 지원 언어 수",
+          "ok": true
+        },
+        {
+          "cmd": "docs/store/inkline.md 상세 설명 수",
+          "result": "19",
+          "ok": true
+        }
+      ],
+      "files": [
+        "inkline/package.json",
+        "package-lock.json",
+        "docs/RELEASE_NOTES.md",
+        "docs/STORE_LISTING.md"
+      ]
     }
   ]
 }

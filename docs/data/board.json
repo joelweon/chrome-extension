@@ -444,7 +444,7 @@
       "key": "EXT-8",
       "type": "스토리",
       "sprint": null,
-      "status": "백로그",
+      "status": "완료",
       "priority": "낮음",
       "points": 5,
       "epic": "E6",
@@ -452,7 +452,8 @@
       "title": "Inkline: 새로고침 뒤 선 복원·굵기 조절",
       "desc": "지금은 새로고침하면 선이 사라진다. 페이지별로 선을 저장해 다시 띄울 때 복원한다. (굵기 조절은 EXT-30 에서 했다)",
       "labels": [
-        "inkline"
+        "inkline",
+        "하지 않음"
       ],
       "criteria": [
         "E2E: 선을 긋고 새로고침한 뒤 다시 켜면 같은 선이 보인다",
@@ -460,7 +461,20 @@
       ],
       "reporter": "claude",
       "created": "2026-12-09T05:07:27.201Z",
-      "updated": "2026-12-10T05:53:36.588Z"
+      "updated": "2026-12-17T07:36:22.037Z",
+      "comments": [
+        {
+          "id": "mxr8w7io6338",
+          "author": "claude",
+          "body": "원인: 완료 검증 요청. 확인해 보니 선 복원은 구현되지 않았고, 지금 방침(그은 선은 저장하지 않음)과 맞지 않아 하지 않기로 했다\n\n결과\n- 굵기 조절은 EXT-30 에서 끝남. 선 저장·복원은 없음\n- E2E 는 반대로 \"새로고침하면 그린 선은 사라진다 (저장하지 않음)\"를 확인한다\n- 개인정보처리방침(`docs/privacy/inkline.md` 한·영)과 스토어 개인정보 탭·storage 사유에 \"그은 선은 저장하지 않는다\"고 적혀 있다\n- 사용자 결정(2026-12-17): 하지 않음으로 닫는다. 보드에 닫힘 상태가 없어 `완료` + `하지 않음` 레이블로 표시\n\n효과\n- 백로그에 남은 하나가 정리되어 할 일이 명확해짐\n- 개인정보 문구·가벼움 우선 방침이 그대로 유지됨\n\n테스트\n- `grep -n 새로고침 inkline/e2e/run.mjs` → 556행 \"그린 선은 사라진다 (저장하지 않음)\" 판정\n- `grep -rn 복원 inkline/src` → 선 복원 코드 없음 (`layer.restore` 는 되돌리기용)\n- `grep -n 저장 docs/privacy/inkline.md docs/store/inkline.md` → 방침 18·47행, 개인정보 탭 764·788행 확인\n\n남은 일\n- 나중에 선 저장이 필요해지면 새 이슈로: 개인정보처리방침·스토어 개인정보 탭과 E2E 판정을 함께 바꿔야 한다",
+          "created": "2026-12-17T07:35:53.616Z",
+          "updated": "2026-12-17T07:36:22.037Z",
+          "updatedBy": "claude"
+        }
+      ],
+      "worklog": [
+        "W-85"
+      ]
     },
     {
       "key": "EXT-9",
@@ -2790,7 +2804,7 @@
       "key": "EXT-63",
       "type": "작업",
       "sprint": "S1",
-      "status": "할 일",
+      "status": "완료",
       "priority": "높음",
       "points": 1,
       "epic": "E5",
@@ -2835,9 +2849,159 @@
       },
       "reporter": "claude",
       "created": "2026-12-17T06:30:39.563Z",
-      "updated": "2026-12-17T06:30:52.302Z",
+      "updated": "2026-12-17T06:44:18.175Z",
       "worklog": [
         "W-84"
+      ],
+      "comments": [
+        {
+          "id": "mxr71v0z08aa",
+          "author": "claude",
+          "body": "원인: 가운데 버튼 페이지 조작 모드(EXT-62)를 담은 1.4.0 을 스토어에 낸다\n\n결과\n- 사용자가 2026-12-17 대시보드에 `release/inkline-1.4.0.zip` 을 올리고 검토 제출\n- 상세 설명 19개 언어에 가운데 버튼 안내 반영\n- 릴리즈 노트 1.4.0 절에 제출 날짜 (2026-12-17, 검토 대기)\n\n효과\n- 승인되면 사용자가 판을 연 채 페이지 링크·버튼을 쓸 수 있다\n\n테스트\n- 릴리즈 노트 1.4.0 절 제목·본문에 2026-12-17 제출 확인 (grep)\n- zip manifest 버전 1.4.0 확인 (Python zipfile)\n- 대시보드 검토 대기는 사용자 확인 (대시보드는 로그인 필요라 Claude 가 볼 수 없음)\n\n남은 일\n- 승인되면 스토어 상세 페이지 버전이 1.4.0 인지 확인, 반려 메일이 오면 사유를 알려 주기\n- 릴리즈 노트 변경은 커밋 전",
+          "created": "2026-12-17T06:44:18.131Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-64",
+      "type": "버그",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 1,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 영역 캡처 십자 커서가 회색 바탕에서 안 보임",
+      "desc": "영역 캡처 모드의 십자 커서가 회색 바탕에서 보이지 않는다.\n\n**왜**\n- OS 기본 `crosshair` 를 써서 Windows 에서는 바탕색을 뒤집어 그린다. 회색은 뒤집어도 회색이다\n- 캡처 모드는 화면을 28% 어둡게 덮어 밝은 페이지도 회색이 된다\n\n**고칠 방향**\n- 도형 커서처럼 직접 그린 십자: 검은 선에 흰 테두리, 가운데는 비운다",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "캡처 모드 커서가 직접 그린 SVG 십자다 (OS crosshair 아님)",
+        "흰·검은·회색 페이지에서 커서가 보인다 (사용자 확인)",
+        "npm test·typecheck·e2e (-w inkline) 통과"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-21T02:19:46.142Z",
+      "updated": "2026-12-21T04:04:45.462Z",
+      "worklog": [
+        "W-86"
+      ],
+      "comments": [
+        {
+          "id": "mxwnia1d2699",
+          "author": "claude",
+          "body": "원인: 영역 캡처 십자 커서가 회색 바탕에서 안 보임 (OS crosshair 는 바탕색을 뒤집어 그림)\n\n결과\n- 캡처 커서를 흰 테두리를 두른 검은 십자로 직접 그림 (도형 커서와 같은 모양)\n- `inkline/src/content/toolbar.ts`, E2E 에 커서 판정 추가\n- 워크트리 `EXT-64-inkline-capture-cursor` 에 있음, 아직 커밋 안 함\n\n효과\n- 흰·회색·검은 바탕 어디서나 캡처 시작점을 찾을 수 있다\n\n테스트\n- `npm test -w inkline` → 223 passed, typecheck 통과\n- `npm run e2e -w inkline` → 259/259 (첫 회 형광펜 검사 1건 흔들림, 재실행 두 번 통과)\n- 커서 그림을 회색 6단계 바탕에 그려 확인 → 모두 보임\n\n남은 일\n- 실제 Chrome 에서 회색 페이지 위 캡처 커서 확인 (headless 스크린샷엔 커서가 안 찍힘)\n- 커밋·머지는 요청 시",
+          "created": "2026-12-21T02:23:48.817Z"
+        },
+        {
+          "id": "mxwqzdwa7a38",
+          "author": "claude",
+          "body": "main 에 머지 (bbcbf3a). 머지 뒤 `npm run build -w inkline`, `npm test -w inkline` 223 passed, `npm run e2e -w inkline` 259/259. 실제 Chrome 에서 회색 바탕 확인만 남음",
+          "created": "2026-12-21T04:01:05.818Z"
+        },
+        {
+          "id": "mxwr43c2a2c2",
+          "author": "claude",
+          "body": "원인: 영역 캡처 십자 커서가 회색 바탕에서 안 보임 (OS crosshair 는 바탕색을 뒤집어 그림)\n\n결과\n- 캡처 커서를 흰 테두리를 두른 검은 십자로 직접 그림 (도형 커서와 같은 모양)\n- main 머지 `bbcbf3a`, 브랜치·워크트리 정리\n\n효과\n- 흰·회색·검은 바탕 어디서나 캡처 시작점을 찾을 수 있다\n\n테스트\n- 머지 뒤 main: `npm test -w inkline` → 231 passed, `npm run e2e -w inkline` → 271/271\n- 커서 그림을 회색 6단계 바탕에 그려 확인 → 모두 보임\n- 사용자 확인 뒤 종료 요청",
+          "created": "2026-12-21T04:04:45.410Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-65",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 3,
+      "epic": "E6",
+      "assignee": "claude",
+      "title": "Inkline: 영역 캡처 중 마우스 옆 확대 미리보기",
+      "desc": "영역 캡처로 고를 때 마우스 옆에 커서 주변을 크게 보여 주는 작은 창을 띄워, 경계를 픽셀 단위로 맞추게 한다.\n\n**하는 것**\n- 캡처 버튼을 누를 때 보이는 화면을 한 장 찍어 두고(막대·어둡게 덮은 판 없이), 커서 주변을 8배로 그린다\n- 120px 정사각형, 픽셀 격자와 가운데 십자. 고르기 전·끄는 동안 모두 따라다니고 창 가장자리에서는 반대쪽으로\n- 캡처가 끝나거나 취소되면 찍어 둔 화면을 버린다 (메모리)\n\n**범위 밖**\n- 캡처 모드 동안 바뀌는 화면(영상 등)을 미리보기에 다시 반영하는 것",
+      "labels": [
+        "inkline"
+      ],
+      "criteria": [
+        "캡처 모드에서 마우스를 움직이면 확대 창이 커서 옆에 뜨고 커서 아래 픽셀을 보여 준다",
+        "창 가장자리에서 확대 창이 화면 밖으로 나가지 않는다",
+        "캡처가 끝나거나 Esc 로 취소하면 확대 창과 찍어 둔 화면이 사라진다",
+        "찍은 캡처 결과에 확대 창이 들어가지 않는다",
+        "npm test·typecheck·e2e (-w inkline) 통과"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-21T03:48:43.557Z",
+      "updated": "2026-12-21T04:04:45.564Z",
+      "worklog": [
+        "W-87"
+      ],
+      "comments": [
+        {
+          "id": "mxwqzdte5962",
+          "author": "claude",
+          "body": "원인: 영역 캡처 경계를 픽셀 단위로 맞추기 어렵다 (사용자 요청)\n\n결과\n- 캡처로 고르는 동안 커서 옆에 커서 주변을 8배로 보여 주는 확대 창 (격자, 가운데 칸 표시)\n- 끄는 동안에는 끄는 방향 쪽에 떠서 고른 곳·크기 표시를 가리지 않는다\n- 스크롤하면 다시 찍고, 캡처가 끝나면 찍어 둔 화면을 버린다\n- 찍기 제한(초당 2회)에 걸리면 service worker 가 잠깐 기다려 다시 찍는다\n- 워크트리 `EXT-65-inkline-capture-loupe`, 아직 커밋 안 함\n\n효과\n- 고를 곳의 경계를 픽셀 단위로 맞출 수 있다\n\n테스트\n- `npm test -w inkline` → 231 passed, typecheck 통과\n- `npm run e2e -w inkline` → 271/271 세 번 연속 (확대 창 위치·내용·스크롤·찍히지 않음 검사 추가)\n\n남은 일\n- 실제 Chrome 에서 확대 창 크기·배율이 쓸 만한지 확인\n- 커밋·머지는 요청 시",
+          "created": "2026-12-21T04:01:05.714Z"
+        },
+        {
+          "id": "mxwr43ez375b",
+          "author": "claude",
+          "body": "원인: 영역 캡처 경계를 픽셀 단위로 맞추기 어렵다 (사용자 요청)\n\n결과\n- 캡처로 고르는 동안 커서 옆 확대 창 (8배, 격자, 가운데 칸 표시), 끄는 동안은 끄는 방향 쪽\n- main 머지 `e5d4ffe`, 브랜치·워크트리 정리\n\n효과\n- 고를 곳의 경계를 픽셀 단위로 맞출 수 있다\n\n테스트\n- 머지 뒤 main: `npm run build -w inkline`, typecheck 통과, `npm test -w inkline` → 231 passed, `npm run e2e -w inkline` → 271/271\n\n남은 일\n- 다음 Inkline 릴리즈에 EXT-64·65 를 함께 낸다 (스토어 설명에 확대 창 안내를 더할지 그때 정한다)",
+          "created": "2026-12-21T04:04:45.515Z"
+        }
+      ]
+    },
+    {
+      "key": "EXT-66",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "높음",
+      "points": 1,
+      "epic": "E5",
+      "assignee": "me",
+      "title": "Inkline 1.5.0 웹 스토어 제출",
+      "desc": "**하는 것**\n- 캡처 커서(EXT-64)와 캡처 확대 창(EXT-65)을 담은 1.5.0 을 대시보드에 올린다. 상세 설명·스크린샷은 그대로",
+      "labels": [
+        "store",
+        "inkline",
+        "inkline-1.5.0"
+      ],
+      "criteria": [
+        "대시보드에 1.5.0 이 검토 대기",
+        "릴리즈 노트 1.5.0 절에 제출 날짜"
+      ],
+      "guide": {
+        "order": 1,
+        "time": "10분",
+        "why": "영역 캡처 십자 커서가 회색 바탕에서도 보이게 한 것(EXT-64)과 캡처 중 마우스 옆 확대 창(EXT-65)을 사용자에게 보낸다",
+        "steps": [
+          {
+            "text": "준비 끝 (2026-12-21, push 한 main e5d4ffe): release/inkline-1.5.0.zip (19개 언어, 88 KB). Windows 탐색기에서 프로젝트 폴더 > release",
+            "link": {
+              "href": "https://chrome.google.com/webstore/devconsole",
+              "label": "개발자 대시보드"
+            }
+          },
+          {
+            "text": "1.4.0 이 아직 검토 대기면 먼저 검토를 취소한다 (검토 중에는 새 패키지를 받지 않는다. 1.5.0 에 1.4.0 변경도 들어 있다)"
+          },
+          {
+            "text": "Inkline 항목 > 패키지 탭 > 새 패키지 업로드 > release/inkline-1.5.0.zip"
+          },
+          {
+            "text": "상세 설명·스크린샷·권한 사유·개인정보 보호 탭은 그대로 두고 \"검토를 위해 제출\"을 누른다"
+          }
+        ],
+        "think": [
+          "제출했으면 \"EXT-n 제출했어\"로 알려 주면 릴리즈 노트에 날짜를 적는다",
+          "반려 메일이 오면 사유를 Claude 에게 알려 준다"
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-21T04:08:46.157Z",
+      "updated": "2026-12-21T04:09:13.798Z",
+      "worklog": [
+        "W-88"
       ]
     }
   ],
