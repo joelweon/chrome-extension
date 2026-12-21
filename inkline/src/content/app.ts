@@ -158,6 +158,13 @@ export class Inkline {
   private shooting: { pointerId: number; start: Point } | null = null;
   /** 찍어서 자르는 중 (그동안 다시 캡처하지 않는다) */
   private shotBusy = false;
+  /** 캡처 확대 창에 쓰는 찍어 둔 화면. 고르는 동안만 들고 있고 끝나면 버린다 (화면 한 장 크기의 메모리) */
+  private peek: ImageBitmap | null = null;
+  /** 확대 창 화면 요청 번호: 늦게 온 답(그 사이 캡처를 끝냈거나 스크롤로 다시 찍음)은 버린다 */
+  private peekAsk = 0;
+  private peekTimer = 0;
+  /** 캡처 고르는 동안 판 위의 마지막 포인터 (화면 좌표). 판 밖(도구 막대 위)이면 null */
+  private pointer: Point | null = null;
   /** 페이지 조작 모드: 가운데 버튼으로 켜고 끈다. 판이 포인터를 받지 않아 페이지를 진짜 마우스로 누르고, 키도 페이지 몫.
    *  도구 막대·선은 그대로 */
   private passing = false;
@@ -188,6 +195,7 @@ export class Inkline {
     // 오른쪽 버튼은 모두 지우기라 판 위에서는 오른쪽 메뉴를 띄우지 않는다
     s.addEventListener('contextmenu', this.onContextMenu);
     s.addEventListener('lostpointercapture', this.onUp);
+    s.addEventListener('pointerleave', this.onLeave);
     void loadSettings().then((loaded) => {
       this.settings = loaded;
       this.render();
@@ -496,6 +504,10 @@ export class Inkline {
   };
 
   private readonly onMove = (e: PointerEvent): void => {
+    if (this.capturing) {
+      this.pointer = { x: e.clientX, y: e.clientY };
+      this.showLoupe();
+    }
     if (this.shooting?.pointerId === e.pointerId) {
       const r = this.shotOf(e);
       this.toolbar.showShot(r.width || r.height ? r : null);
@@ -552,6 +564,13 @@ export class Inkline {
       if (e.type === 'pointerup') this.resizeTo(e);
       this.finishResize();
     }
+  };
+
+  /** 판을 벗어나면(도구 막대 위로) 확대 창을 숨긴다. 끄는 중이면 포인터를 잡고 있어 그대로 */
+  private readonly onLeave = (): void => {
+    if (this.shooting) return;
+    this.pointer = null;
+    this.showLoupe();
   };
 
   /** 지우개로 지운 선을 되돌리기 기록에 남긴다 (지우던 도중에 닫아도 Ctrl+Z 로 살릴 수 있게) */
@@ -815,6 +834,60 @@ export class Inkline {
     this.shooting = null;
     this.toolbar.showShot(null);
     this.render();
+    this.peekOn(on);
+  }
+
+  // 캡처 확대 창: 고르기를 시작할 때 보이는 화면을 한 장 찍어 두고 커서 주변을 크게 그린다.
+  // 페이지 픽셀은 content script 가 읽을 수 없어 service worker 가 찍는다. 스크롤·창 크기가 바뀌면 다시 찍는다
+  private peekOn(on: boolean): void {
+    const opts = { capture: true, passive: true } as const;
+    if (on) {
+      addEventListener('scroll', this.onPeekStale, opts);
+      addEventListener('resize', this.onPeekStale, opts);
+      this.takePeek();
+    } else {
+      removeEventListener('scroll', this.onPeekStale, opts);
+      removeEventListener('resize', this.onPeekStale, opts);
+      this.dropPeek();
+      this.pointer = null;
+      this.showLoupe();
+    }
+  }
+
+  private takePeek(): void {
+    const n = ++this.peekAsk;
+    this.toolbar.bare(true); // 어둡게 덮은 판 없이 찍는다
+    void nextPaint()
+      .then(() => ask({ type: 'inkline-snapshot' }))
+      .then((r) => createImageBitmap(dataUrlBlob(r.url)))
+      .then((bmp) => {
+        if (n !== this.peekAsk || !this.capturing) return bmp.close();
+        this.peek = bmp;
+        this.showLoupe();
+      })
+      .catch(() => {}) // 못 찍으면 확대 창 없이 고른다
+      .finally(() => n === this.peekAsk && this.toolbar.bare(false));
+  }
+
+  /** 찍어 둔 화면을 버리고 확대 창을 숨긴다. 오는 중인 답도 버린다 */
+  private dropPeek(): void {
+    this.peekAsk++;
+    clearTimeout(this.peekTimer);
+    this.peek?.close();
+    this.peek = null;
+    this.toolbar.bare(false);
+    this.showLoupe();
+  }
+
+  /** 스크롤·창 크기 변경: 찍어 둔 화면이 맞지 않는다. 멈추고 잠시 뒤 다시 찍는다 */
+  private readonly onPeekStale = (): void => {
+    if (!this.capturing) return;
+    this.dropPeek();
+    this.peekTimer = window.setTimeout(() => this.capturing && this.takePeek(), 300);
+  };
+
+  private showLoupe(): void {
+    this.toolbar.showLoupe(this.capturing ? this.peek : null, this.pointer, this.shooting?.start);
   }
 
   /** 누른 곳부터 지금 포인터까지의 사각형 (화면 좌표, 창 안으로 자름) */
@@ -826,6 +899,7 @@ export class Inkline {
    *  클립보드 쓰기는 놓는 순간(사용자 동작) 바로 시작하고 이미지는 나중에 채운다 (기다린 뒤에 쓰면 거절될 수 있다) */
   private capture(r: Rect): void {
     this.capturing = false;
+    this.peekOn(false);
     this.shotBusy = true;
     this.render();
     void this.deliver(this.grab(r), new Date(), t('captureFailed')).finally(() => (this.shotBusy = false));

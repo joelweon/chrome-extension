@@ -27,7 +27,8 @@ import {
   type Swatch,
   type Tool,
 } from '../ink/palette';
-import type { Rect } from '../ink/capture';
+import { LOUPE, loupeAt, loupeSource, type Rect } from '../ink/capture';
+import type { Point } from '../ink/geometry';
 import type { ShotInfo } from '../shared/messages';
 import { drawThumb } from './image';
 import { setHostStyle } from './layer';
@@ -214,6 +215,9 @@ function cursorFor(state: ToolbarState): string {
   );
 }
 
+/** 확대 창 테두리 (CSS px) */
+const LOUPE_BORDER = 2;
+
 const CSS = `
 :host { all: initial; }
 /* 최상위 층에 올라가는 판(.top popover)과 막혔을 때만 모달로 여는 감싸개(.modal dialog).
@@ -235,6 +239,16 @@ const CSS = `
   box-shadow: 0 0 0 100vmax rgba(0,0,0,.28);
 }
 .shot[hidden] { display: none; }
+/* 캡처 확대 창: 커서 옆에서 커서 주변을 크게 (그림은 canvas, 크기는 LOUPE) */
+.loupe {
+  position: fixed; pointer-events: none; box-sizing: content-box; width: ${LOUPE.size}px; height: ${LOUPE.size}px;
+  border: ${LOUPE_BORDER}px solid #fff; border-radius: 6px; background: #808080;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.55), 0 4px 14px rgba(0,0,0,.35);
+}
+.loupe[hidden] { display: none; }
+/* 확대 창에 쓸 화면을 찍는 동안: 어둡게 덮은 판·고른 사각형·확대 창을 걷는다 (막대는 그대로라 깜빡이지 않는다) */
+.top.bare .surface { background: transparent; }
+.top.bare .shot, .top.bare .loupe { visibility: hidden; }
 .shot .dims {
   position: absolute; left: 0; top: calc(100% + 6px); padding: 3px 6px; border-radius: 5px; white-space: nowrap;
   background: rgba(0,0,0,.72); color: #fff; font: 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -421,6 +435,7 @@ export class Toolbar {
   /** 끄는 동안 고른 사각형과 그 크기 글자 */
   private readonly shot: HTMLDivElement;
   private readonly shotDims: HTMLSpanElement;
+  private readonly loupe: HTMLCanvasElement;
   /** 캡처 결과 알림: 글과 (있으면) 버튼 하나 */
   private readonly toastBox: HTMLDivElement;
   private readonly toastText: HTMLSpanElement;
@@ -558,6 +573,7 @@ export class Toolbar {
     this.shot.hidden = true;
     this.shotDims = Object.assign(document.createElement('span'), { className: 'dims' });
     this.shot.append(this.shotDims);
+    this.loupe = Object.assign(document.createElement('canvas'), { className: 'loupe', hidden: true });
 
     this.toastBox = document.createElement('div');
     this.toastBox.className = 'toast';
@@ -604,7 +620,7 @@ export class Toolbar {
     });
     this.viewer.addEventListener('mousedown', (e) => e.preventDefault());
 
-    this.top.append(this.surface, this.shot, this.editor, this.bar, this.viewer, this.toastBox); // 알림은 크게 보기 위에
+    this.top.append(this.surface, this.shot, this.loupe, this.editor, this.bar, this.viewer, this.toastBox); // 알림은 크게 보기 위에
     this.modal.append(this.top);
     root.append(this.modal);
   }
@@ -768,6 +784,52 @@ export class Toolbar {
     if (!r) return;
     Object.assign(this.shot.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.width}px`, height: `${r.height}px` });
     this.shotDims.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`;
+  }
+
+  /** 확대 창에 쓸 화면을 찍는 동안 어둡게 덮은 판·사각형·확대 창을 걷는다 */
+  bare(on: boolean): void {
+    this.top.classList.toggle('bare', on);
+  }
+
+  /** 캡처 확대 창: 찍어 둔 화면 img 에서 at(화면 좌표) 주변을 LOUPE.zoom 배로 그려 커서 옆에 띄운다. 둘 중 하나라도 없으면 숨긴다.
+   *  가운데 칸이 커서 아래 픽셀이다 (흰·검은 테두리). 칸마다 옅은 격자. from: 끄는 중이면 누른 곳 (loupeAt) */
+  showLoupe(img: ImageBitmap | null, at: Point | null, from?: Point): void {
+    const c = this.loupe;
+    c.hidden = !img || !at;
+    if (!img || !at) return;
+    const { size, zoom } = LOUPE;
+    const cells = size / zoom;
+    const dpr = devicePixelRatio || 1;
+    const px = Math.round(size * dpr);
+    if (c.width !== px) c.width = c.height = px;
+    const pos = loupeAt(at, size + LOUPE_BORDER * 2, innerWidth, innerHeight, from);
+    c.style.left = `${pos.x}px`;
+    c.style.top = `${pos.y}px`;
+    const g = c.getContext('2d');
+    if (!g) return;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, px, px); // 창 밖(이미지 밖)은 비워 둔 회색 바탕
+    g.imageSmoothingEnabled = false; // 픽셀을 뭉개지 않고 네모로 키운다
+    const src = loupeSource(at, cells, img.width / innerWidth);
+    g.drawImage(img, src.x, src.y, src.width, src.height, 0, 0, px, px);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.beginPath();
+    for (let i = 1; i < cells; i++) {
+      g.moveTo(i * zoom, 0);
+      g.lineTo(i * zoom, size);
+      g.moveTo(0, i * zoom);
+      g.lineTo(size, i * zoom);
+    }
+    g.lineWidth = 1 / dpr;
+    g.strokeStyle = 'rgba(128,128,128,.35)';
+    g.stroke();
+    const mid = Math.floor(cells / 2) * zoom;
+    g.lineWidth = 3;
+    g.strokeStyle = '#fff';
+    g.strokeRect(mid - 0.5, mid - 0.5, zoom + 1, zoom + 1);
+    g.lineWidth = 1;
+    g.strokeStyle = '#000';
+    g.strokeRect(mid - 0.5, mid - 0.5, zoom + 1, zoom + 1);
   }
 
   /** 찍는 동안 막대·판·알림을 숨긴다 (그린 선은 따로 있는 층이라 찍힌다). 자리와 상태는 그대로 */
