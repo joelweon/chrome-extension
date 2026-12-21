@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_SHOTS, cropBox, isShot, overflowIds, shotName, shotRect, thumbSize } from './capture';
+import { LOUPE, MAX_SHOTS, cropBox, isShot, loupeAt, loupeSource, overflowIds, shotName, shotRect, thumbSize } from './capture';
 
 describe('shotRect', () => {
   it('어느 방향으로 끌어도 왼쪽 위 기준 사각형', () => {
@@ -65,5 +65,44 @@ describe('thumbSize', () => {
   });
   it('아주 가늘어도 1px 은 남는다', () => {
     expect(thumbSize(4000, 4, 200, 120)).toEqual({ width: 200, height: 1 });
+  });
+});
+
+describe('loupeAt', () => {
+  const view = { w: 1000, h: 800 };
+  it('커서 오른쪽 아래에 둔다', () => {
+    expect(loupeAt({ x: 100, y: 100 }, 124, view.w, view.h, undefined, 18)).toEqual({ x: 118, y: 118 });
+  });
+  it('오른쪽이 모자라면 왼쪽으로, 아래가 모자라면 위로 (축마다 따로)', () => {
+    expect(loupeAt({ x: 950, y: 100 }, 124, view.w, view.h, undefined, 18)).toEqual({ x: 808, y: 118 });
+    expect(loupeAt({ x: 100, y: 780 }, 124, view.w, view.h, undefined, 18)).toEqual({ x: 118, y: 638 });
+    expect(loupeAt({ x: 990, y: 790 }, 124, view.w, view.h, undefined, 18)).toEqual({ x: 848, y: 648 });
+  });
+  it('끄는 중이면 끄는 방향 쪽(고른 사각형 바깥)에 둔다', () => {
+    expect(loupeAt({ x: 300, y: 300 }, 124, view.w, view.h, { x: 500, y: 500 }, 18)).toEqual({ x: 158, y: 158 });
+    expect(loupeAt({ x: 300, y: 300 }, 124, view.w, view.h, { x: 100, y: 500 }, 18)).toEqual({ x: 318, y: 158 });
+    expect(loupeAt({ x: 300, y: 300 }, 124, view.w, view.h, { x: 100, y: 100 }, 18)).toEqual({ x: 318, y: 318 });
+  });
+  it('끄는 방향 쪽이 모자라면 반대쪽으로', () => {
+    expect(loupeAt({ x: 50, y: 60 }, 124, view.w, view.h, { x: 500, y: 500 }, 18)).toEqual({ x: 68, y: 78 });
+  });
+  it('창이 작아 양쪽 다 모자라도 창 안에 남는다', () => {
+    const p = loupeAt({ x: 60, y: 60 }, 124, 150, 150, undefined, 18);
+    expect(p.x).toBeGreaterThanOrEqual(0);
+    expect(p.x + 124).toBeLessThanOrEqual(150);
+    expect(p.y).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe('loupeSource', () => {
+  it('커서 칸이 가운데 오는 홀수 칸 (기본 15칸)', () => {
+    expect(LOUPE.size / LOUPE.zoom).toBe(15);
+    expect(loupeSource({ x: 100.6, y: 50 }, 15, 1)).toEqual({ x: 93, y: 43, width: 15, height: 15 });
+  });
+  it('배율 2 화면은 이미지 px 로 두 배', () => {
+    expect(loupeSource({ x: 100, y: 50 }, 15, 2)).toEqual({ x: 186, y: 86, width: 30, height: 30 });
+  });
+  it('창 가장자리에서는 이미지 밖으로 나간다', () => {
+    expect(loupeSource({ x: 2, y: 0 }, 15, 1)).toEqual({ x: -5, y: -7, width: 15, height: 15 });
   });
 });

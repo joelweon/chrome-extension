@@ -36,12 +36,24 @@ async function updateTitle(): Promise<void> {
   await chrome.action.setTitle({ title: `${t('actionTitle')} (${shortcut || t('noShortcut')}) · ${t('drawKeys')}` });
 }
 
+/** 보이는 화면을 찍는다. Chrome 은 초당 2번까지만 받는다: 넘으면(캡처 확대 창을 찍은 바로 뒤 등) 잠깐 기다려 다시 찍는다 */
+async function grabTab(windowId: number, options: chrome.extensionTypes.ImageDetails): Promise<string> {
+  for (let tries = 1; ; tries++) {
+    try {
+      return await chrome.tabs.captureVisibleTab(windowId, options);
+    } catch (err) {
+      if (tries >= 3 || !String(err).includes('MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND')) throw err;
+      await new Promise((r) => setTimeout(r, 550));
+    }
+  }
+}
+
 /** 작은 그림 최대 크기 (px). 목록에 96×58 로 보이고 배율 2 화면에서도 선명하게 */
 const THUMB = { width: 192, height: 116 };
 
 /** 영역 캡처: 그 탭의 보이는 화면을 찍어(activeTab 이 허락) 고른 사각형만 PNG 로 자르고 캡처 기록에 남긴다 */
 async function capture(windowId: number, req: CaptureRequest): Promise<ImageReply | ErrorReply> {
-  const shot = await chrome.tabs.captureVisibleTab(windowId, { format: 'png' });
+  const shot = await grabTab(windowId, { format: 'png' });
   const image = await createImageBitmap(await (await fetch(shot)).blob());
   let png: Blob;
   let thumb: Blob;
@@ -102,6 +114,8 @@ async function answer(msg: Request, tab: chrome.tabs.Tab): Promise<ReplyOf<Reque
   switch (msg.type) {
     case 'inkline-capture':
       return capture(tab.windowId, msg);
+    case 'inkline-snapshot':
+      return { url: await grabTab(tab.windowId, { format: 'png' }) };
     case 'inkline-shots':
       return { shots: await listShots(toDataUrl) };
     case 'inkline-shot': {
@@ -119,7 +133,7 @@ async function answer(msg: Request, tab: chrome.tabs.Tab): Promise<ReplyOf<Reque
   }
 }
 
-const TYPES = new Set<string>(['inkline-capture', 'inkline-shots', 'inkline-shot', 'inkline-shot-delete', 'inkline-shots-clear', 'inkline-shade']);
+const TYPES = new Set<string>(['inkline-capture', 'inkline-snapshot', 'inkline-shots', 'inkline-shot', 'inkline-shot-delete', 'inkline-shots-clear', 'inkline-shade']);
 
 // 우리 content script 에서 온 것만 (탭 안에서 보낸 것). 페이지 스크립트는 이 통로에 닿지 못한다
 chrome.runtime.onMessage.addListener((msg: Request, sender, reply: (r: ReplyOf<Request>) => void) => {

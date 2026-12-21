@@ -36,6 +36,31 @@ export function cropBox(r: Rect, viewW: number, imageW: number, imageH: number):
   return { x: x1, y: y1, width: Math.max(0, x2 - x1), height: Math.max(0, y2 - y1) };
 }
 
+// ── 확대 창 ────────────────────────────────────────────────────
+/** 캡처 고르는 동안 커서 옆에 띄우는 확대 창. size: 그림 한 변 (CSS px), zoom: 배율, gap: 커서와 띄우는 거리.
+ *  size / zoom 이 홀수여야 커서 칸이 가운데에 온다 (15칸) */
+export const LOUPE = { size: 120, zoom: 8, gap: 18 };
+
+/** 확대 창(한 변 box) 왼쪽 위 (화면 좌표). 커서 오른쪽 아래에 두고, 창 밖으로 나가면 그 축만 커서 반대쪽으로 넘긴다.
+ *  from: 끄는 중이면 누른 곳. 끄는 방향 쪽(고른 사각형 바깥)에 두어 고른 곳과 크기 표시를 가리지 않는다 */
+export function loupeAt(p: Point, box: number, viewW: number, viewH: number, from?: Point, gap = LOUPE.gap): Point {
+  const place = (v: number, start: number | undefined, view: number) => {
+    const after = v + gap;
+    const before = v - gap - box;
+    const back = start !== undefined && v < start; // 왼쪽(위)으로 끄는 중
+    const at = back ? (before >= 0 ? before : after) : after + box <= view ? after : before;
+    return Math.max(0, Math.min(view - box, at));
+  };
+  return { x: place(p.x, from?.x, viewW), y: place(p.y, from?.y, viewH) };
+}
+
+/** 확대 창에 그릴 찍은 이미지의 픽셀 상자: 커서가 있는 CSS px 칸을 가운데로 cells×cells 칸.
+ *  scale: 이미지 px / CSS px. 창 가장자리에서는 이미지 밖으로 나간다 (drawImage 가 잘라 그린다) */
+export function loupeSource(p: Point, cells: number, scale: number): Rect {
+  const half = Math.floor(cells / 2);
+  return { x: (Math.floor(p.x) - half) * scale, y: (Math.floor(p.y) - half) * scale, width: cells * scale, height: cells * scale };
+}
+
 /** 저장 파일 이름: inkline-2026-12-15-143005.png (지역 시각) */
 export function shotName(d: Date): string {
   const p = (n: number) => String(n).padStart(2, '0');

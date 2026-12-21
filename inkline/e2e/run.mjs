@@ -1467,6 +1467,53 @@ try {
   check('캡처: 커서는 흰 테두리를 두른 검은 십자 (OS crosshair 는 회색 바탕에서 사라진다)',
     capCursor.startsWith('url("data:image/svg+xml') && decodeURIComponent(capCursor).includes('stroke="#fff"') && decodeURIComponent(capCursor).includes('stroke="#000"'),
     capCursor.slice(0, 40));
+  // 확대 창: 고르기를 시작할 때 찍어 둔 화면에서 커서 주변을 8배로 (가운데 칸이 커서 아래 픽셀)
+  const bareDone = async () => {
+    for (let i = 0; i < 60; i++) {
+      if (!hasClass((await inspect(page)).find((n) => hasClass(n, 'top')), 'bare')) return true;
+      await page.waitForTimeout(50);
+    }
+    return false;
+  };
+  const isLoupe = (n) => hasClass(n, 'loupe');
+  const loupeBox = async () => (attr((await inspect(page)).find(isLoupe), 'hidden') === null ? boxOf(page, isLoupe) : null);
+  const waitLoupe = async () => {
+    for (let i = 0; i < 60; i++) {
+      const b = await loupeBox();
+      if (b) return b;
+      await page.waitForTimeout(50);
+    }
+    return null;
+  };
+  check('캡처: 확대 창에 쓸 화면을 찍고 나서 어둡게 덮는다', await bareDone());
+  check('캡처: 커서가 도구 막대 위에 있으면 확대 창이 없다', !(await loupeBox()));
+  await page.mouse.move(150, 200); // 빨간 선 위
+  let lb = await waitLoupe();
+  check('캡처: 확대 창이 커서 오른쪽 아래에 뜬다', !!lb && Math.round(lb.x) === 168 && Math.round(lb.y) === 218 && Math.round(lb.width) === 124,
+    JSON.stringify(lb));
+  img = await shot(page, 'capture-1-loupe');
+  check('캡처: 확대 창 가운데 칸은 커서 아래 픽셀 (빨간 선)', near(img.at(230, 280), '#e5484d'), fmt(img.at(230, 280)));
+  check('캡처: 확대 창은 어둡게 덮기 전 화면 (구석 칸은 밝은 페이지 바탕)', lum(img.at(174, 224)) > 0.85, fmt(img.at(174, 224)));
+  await page.mouse.move(1090, 690);
+  lb = await loupeBox();
+  check('캡처: 창 오른쪽 아래 구석에서는 확대 창이 커서 왼쪽 위로 (창 안에)',
+    !!lb && lb.x + lb.width <= 1090 && lb.y + lb.height <= 690 && lb.x >= 0 && lb.y >= 0, JSON.stringify(lb));
+  // 스크롤하면 찍어 둔 화면이 맞지 않는다: 숨겼다가 멈추면 다시 찍는다 (선은 문서에 붙어 함께 올라간다)
+  await page.mouse.move(150, 200);
+  await waitLoupe();
+  await page.mouse.wheel(0, 150);
+  await page.waitForTimeout(100);
+  const scrolledY = await page.evaluate(() => scrollY);
+  const hiddenWhileStale = !(await loupeBox());
+  await page.mouse.move(150, 201);
+  lb = await waitLoupe();
+  img = await shot(page, 'capture-1-scrolled');
+  check('캡처: 스크롤하면 확대 창을 숨겼다가 다시 찍어 띄운다 (빨간 선이 올라가 가운데는 바탕색)',
+    scrolledY > 0 && hiddenWhileStale && !!lb && !near(img.at(230, 281), '#e5484d'), `scrollY ${scrolledY} / ${hiddenWhileStale} / ${fmt(img.at(230, 281))}`);
+  await page.mouse.wheel(0, -scrolledY);
+  await page.waitForTimeout(100);
+  await page.mouse.move(150, 200);
+  await waitLoupe();
   const capBox = await boxOf(page, action('capture'));
   const chevBox = await boxOf(page, action('history'));
   check('캡처: 기록 꺾쇠가 캡처 버튼 바로 오른쪽에 붙어 있다', Math.abs(capBox.x + capBox.width - chevBox.x) < 1 && Math.abs(capBox.y - chevBox.y) < 1,
@@ -1478,16 +1525,23 @@ try {
   await page.keyboard.press('Escape');
   s = await state(page);
   check('캡처: Esc 는 캡처만 취소 (선·도구 막대 그대로)', !(await capturePressed()) && s.visible && s.pens === 1, JSON.stringify(s));
+  check('캡처: 취소하면 확대 창도 사라진다', !(await loupeBox()));
 
+  // 오른쪽 아래에서 왼쪽 위로 끈다: 확대 창은 끄는 방향 쪽(고른 사각형 바깥)에 뜬다
   await clickUi(page, action('capture'));
-  await page.mouse.move(40, 150);
+  await page.mouse.move(360, 260);
+  check('캡처: 다시 고르면 확대 창이 다시 뜬다', !!(await waitLoupe()));
   await page.mouse.down();
   await page.mouse.move(200, 200, { steps: 5 });
-  await page.mouse.move(360, 260, { steps: 5 });
+  await page.mouse.move(40, 150, { steps: 5 });
+  lb = await loupeBox();
+  // 커서 (40,150) 은 창 왼쪽에 가까워 왼쪽엔 자리가 없다: 가로는 오른쪽, 세로는 끄는 방향(위)으로 → 고른 사각형 위 바깥
+  check('캡처: 끄는 동안 확대 창은 끄는 방향 쪽 (고른 사각형·크기 표시를 가리지 않게)', !!lb && Math.round(lb.x) === 58 && Math.round(lb.y) === 8, JSON.stringify(lb));
   img = await shot(page, 'capture-2-drag');
-  check('캡처: 끄는 동안 고른 사각형 안은 밝고 밖은 어둡다', lum(img.at(100, 170)) > lum(img.at(600, 400)) + 0.1,
-    `${fmt(img.at(100, 170))} / ${fmt(img.at(600, 400))}`);
+  check('캡처: 끄는 동안 고른 사각형 안은 밝고 밖은 어둡다', lum(img.at(300, 240)) > lum(img.at(600, 400)) + 0.1,
+    `${fmt(img.at(300, 240))} / ${fmt(img.at(600, 400))}`);
   await page.mouse.up();
+  check('캡처: 놓자마자 확대 창을 숨긴다 (찍는 화면에 들어가지 않게)', !(await loupeBox()));
   const toastText = async () => {
     const d = await inspect(page);
     const box = d.find((n) => hasClass(n, 'toast'));
@@ -1516,6 +1570,7 @@ try {
   const hex = (c) => '#' + [c.r, c.g, c.b].map((v) => v.toString(16).padStart(2, '0')).join('');
   check('캡처: 어둡게 덮은 판·사각형은 찍히지 않는다 (페이지 그대로의 색)', !!clip.corner && near(clip.corner, hex(bg), 6),
     `${clip.corner && fmt(clip.corner)} / ${fmt(bg)}`);
+  check('캡처: 찍은 뒤 확대 창이 사라진다', !(await loupeBox()));
   const [shotFile] = await Promise.all([page.waitForEvent('download', { timeout: 3000 }).catch(() => null), clickUi(page, action('toast'))]);
   const fileName = shotFile?.suggestedFilename() ?? '';
   check('캡처: 알림의 "파일로 저장" 으로 PNG 파일을 받는다', /^inkline-\d{4}-\d{2}-\d{2}-\d{6}\.png$/.test(fileName), fileName || '다운로드 없음');
@@ -1536,7 +1591,7 @@ try {
   const histRows = await shotRows();
   check('캡처 기록: 목록에 방금 찍은 것 한 장, 크기 320 × 110', histRows.length === 1 && deepText(histRows[0]).includes('320 × 110'), histRows.map(deepText).join(' | '));
   await page.waitForTimeout(200); // 작은 그림 그리기
-  const thumbBox = await boxOf(page, (n) => n.localName === 'canvas');
+  const thumbBox = await boxOf(page, (n) => n.localName === 'canvas' && !isLoupe(n));
   img = await shot(page, 'history-1-list');
   let thumbRed = false;
   for (let y = thumbBox.y; y < thumbBox.y + thumbBox.height && !thumbRed; y++) {

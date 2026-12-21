@@ -9,6 +9,11 @@ export interface CaptureRequest {
   viewW: number;
 }
 
+/** 영역 캡처 확대 창: 보이는 화면 전체 (PNG data URL, 기록에 남기지 않는다) */
+export interface SnapshotRequest {
+  type: 'inkline-snapshot';
+}
+
 /** 캡처 기록 목록 (최근 것부터, 작은 그림만) */
 export interface ShotsRequest {
   type: 'inkline-shots';
@@ -37,7 +42,7 @@ export interface ShadeRequest {
   viewW: number;
 }
 
-export type Request = CaptureRequest | ShotsRequest | ShotRequest | DeleteShotRequest | ForgetShotsRequest | ShadeRequest;
+export type Request = CaptureRequest | SnapshotRequest | ShotsRequest | ShotRequest | DeleteShotRequest | ForgetShotsRequest | ShadeRequest;
 
 /** 캡처 기록 한 장: 찍은 시각(ms), 원본 크기(px), 작은 그림 (PNG data URL) */
 export interface ShotInfo {
@@ -67,7 +72,7 @@ export interface ErrorReply {
 }
 
 /** 요청마다의 답. 못 했으면 ErrorReply */
-export type ReplyOf<R extends Request> = (R extends CaptureRequest | ShotRequest
+export type ReplyOf<R extends Request> = (R extends CaptureRequest | SnapshotRequest | ShotRequest
   ? ImageReply
   : R extends ShotsRequest
     ? ShotsReply
