@@ -3983,7 +3983,7 @@
       "title": "Inkline 1.5.0 릴리즈 zip 준비 (EXT-64·65)",
       "summary": "push 한 main 에서 release/inkline-1.5.0.zip 을 만들고 검사했다. 스크린샷·상세 설명은 그대로.",
       "cause": "1.4.0 을 낸 뒤 합친 캡처 커서(EXT-64)와 캡처 확대 창(EXT-65)을 스토어에 보낸다 (/release inkline)",
-      "result": "1) main push (2d0ef4d..e5d4ffe) 뒤 `npm run release -- inkline 1.5.0` → release/inkline-1.5.0.zip (19개 언어, 88 KB), 버전 1.4.0 → 1.5.0\n2) 스크린샷 다시 찍지 않음: 커서·확대 창은 스토어 사진 장면에 안 나옴 (판단, 사용자도 zip 만 고름)\n3) 상세 설명 그대로: 확대 창 안내 넣지 않음 (사용자 결정). 개인정보처리방침도 그대로 (확대 창 화면은 메모리에만 두고 저장·전송 안 함, '저장하거나 보내지 않습니다'와 맞음)\n4) 릴리즈 노트 1.5.0 진행 중 절, STORE_LISTING 패키지 칸, 제출 이슈 EXT-66",
+      "result": "1) main push (2d0ef4d..e5d4ffe) 뒤 `npm run release -- inkline 1.5.0` → release/inkline-1.5.0.zip (19개 언어, 88 KB), 버전 1.4.0 → 1.5.0\n2) 스크린샷 다시 찍지 않음: 커서·확대 창은 스토어 사진 장면에 안 나옴 (판단, 사용자도 zip 만 고름)\n3) 상세 설명 그대로: 확대 창 안내 넣지 않음 (사용자 결정). 개인정보처리방침도 그대로 (확대 창 화면은 메모리에만 두고 저장·전송 안 함)\n4) 릴리즈 노트 1.5.0 절, STORE_LISTING 패키지 칸, 제출 이슈 EXT-66\n5) 2026-12-21 사용자가 대시보드에 제출 (검토 대기), EXT-66 완료",
       "tests": [
         {
           "cmd": "npm run release -- inkline 1.5.0",
@@ -4006,7 +4006,8 @@
         "package-lock.json",
         "docs/RELEASE_NOTES.md",
         "docs/STORE_LISTING.md"
-      ]
+      ],
+      "updated": "2026-12-21"
     }
   ]
 }
