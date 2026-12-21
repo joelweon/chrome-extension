@@ -1463,6 +1463,10 @@ try {
   const capturePressed = async () => attr((await inspect(page)).find(action('capture')), 'aria-pressed') === 'true';
   await clickUi(page, action('capture'));
   check('캡처: 버튼을 누르면 고르기 상태 (버튼 눌림)', await capturePressed());
+  const capCursor = await surfaceCursor();
+  check('캡처: 커서는 흰 테두리를 두른 검은 십자 (OS crosshair 는 회색 바탕에서 사라진다)',
+    capCursor.startsWith('url("data:image/svg+xml') && decodeURIComponent(capCursor).includes('stroke="#fff"') && decodeURIComponent(capCursor).includes('stroke="#000"'),
+    capCursor.slice(0, 40));
   const capBox = await boxOf(page, action('capture'));
   const chevBox = await boxOf(page, action('history'));
   check('캡처: 기록 꺾쇠가 캡처 버튼 바로 오른쪽에 붙어 있다', Math.abs(capBox.x + capBox.width - chevBox.x) < 1 && Math.abs(capBox.y - chevBox.y) < 1,

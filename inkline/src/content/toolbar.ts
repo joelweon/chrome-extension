@@ -175,34 +175,40 @@ function button(name: string, title: string, iconPath: string, onClick: () => vo
 
 const currentSwatch = (s: ToolbarState): Swatch => swatchOf(s.inkTool, s.colorId, s.custom);
 
+const svgCursor = (svg: string, half: number) =>
+  `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${half} ${half}, crosshair`;
+
+/** 가운데를 비운 십자: 누를 곳이 가려지지 않는다. 흰 테두리로 어느 바탕(회색 포함)에서나 보인다 */
+function crossCursor(color: string): string {
+  const lines = 'M11 2v6M11 14v6M2 11h6M14 11h6';
+  return svgCursor(
+    `<svg xmlns="${SVG_NS}" width="22" height="22" fill="none" stroke-linecap="round"><path d="${lines}" stroke="#fff" stroke-width="4"/><path d="${lines}" stroke="${color}" stroke-width="2"/></svg>`,
+    11,
+  );
+}
+
+/** 영역 캡처 커서. OS 기본 crosshair 는 Windows 에서 바탕색을 뒤집어 그려 회색 위에서 사라진다 */
+const CAPTURE_CURSOR = crossCursor('#000');
+
 /** 커서: 펜·형광펜은 실제 굵기와 색의 점, 도형은 그 색의 십자, 글은 I 자, 지우개는 지우는 범위의 원 (손은 setGrab) */
 function cursorFor(state: ToolbarState): string {
-  const enc = (svg: string, half: number) =>
-    `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${half} ${half}, crosshair`;
   const size = ptPx(state.pt[sizeKindOf(state.tool)]);
   if (state.tool === 'eraser') {
     const s = size * 2 + 4;
     const c = s / 2;
-    return enc(
+    return svgCursor(
       `<svg xmlns="${SVG_NS}" width="${s}" height="${s}"><circle cx="${c}" cy="${c}" r="${size}" fill="rgba(255,255,255,.5)" stroke="#555" stroke-width="1.5"/></svg>`,
       c,
     );
   }
   if (state.tool === 'text') return 'text';
   const color = colorOf(currentSwatch(state), state.dark);
-  if (isShape(state.tool)) {
-    // 가운데를 비운 십자: 누를 곳이 가려지지 않는다. 흰 테두리로 어느 바탕에서나 보인다
-    const lines = 'M11 2v6M11 14v6M2 11h6M14 11h6';
-    return enc(
-      `<svg xmlns="${SVG_NS}" width="22" height="22" fill="none" stroke-linecap="round"><path d="${lines}" stroke="#fff" stroke-width="4"/><path d="${lines}" stroke="${color}" stroke-width="2"/></svg>`,
-      11,
-    );
-  }
+  if (isShape(state.tool)) return crossCursor(color);
   const r = Math.max(size / 2, 3);
   const s = Math.ceil(r * 2 + 4);
   const c = s / 2;
   const fillOpacity = state.tool === 'highlighter' ? 0.55 : 1;
-  return enc(
+  return svgCursor(
     `<svg xmlns="${SVG_NS}" width="${s}" height="${s}"><circle cx="${c}" cy="${c}" r="${r}" fill="${color}" fill-opacity="${fillOpacity}" stroke="#fff" stroke-width="1"/></svg>`,
     c,
   );
@@ -726,7 +732,7 @@ export class Toolbar {
     this.surface.classList.toggle('capture', s.capturing);
     this.surface.classList.toggle('pass', s.passing);
     this.bar.classList.toggle('dark', s.dark);
-    this.surface.style.cursor = s.capturing ? 'crosshair' : s.tool === 'hand' ? (this.grab ?? 'default') : cursorFor(s);
+    this.surface.style.cursor = s.capturing ? CAPTURE_CURSOR : s.tool === 'hand' ? (this.grab ?? 'default') : cursorFor(s);
     // 글 입력란: 남길 글과 같은 색·크기 (쓰는 중에 크기를 바꾸면 첫 줄 자리에 맞춰 다시 놓는다)
     const text = textMetrics(ptPx(s.pt.text));
     const pen = colorOf(swatchOf('pen', s.colorId, s.custom), s.dark);
